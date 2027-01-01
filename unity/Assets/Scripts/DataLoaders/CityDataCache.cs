@@ -80,6 +80,7 @@ public sealed class CityDataCache : MonoBehaviour
     /// How run-down unsafe areas look (0-1), from the core's public safety score: per parcel, and per street as the mean of the parcels fronting it.
     /// </summary>
     private readonly Dictionary<int, float> parcelBlight = new(), streetBlight = new();
+    private readonly Dictionary<int, List<Tenant>> tenants = new();
     private const float SafeScore = .1f, WorstScore = .5f;   // Scores at which blight starts to show and is complete.
     /// <summary>Paths whose records were refreshed but whose travel times were not fetched yet. Kept across failed synchronizations.</summary>
     private readonly HashSet<int> motionPending = new();
@@ -244,7 +245,7 @@ public sealed class CityDataCache : MonoBehaviour
         protectedSites.Clear();
         networkPathIds.Clear();
         water.Clear(); parcelObstacles.Clear(); pathObstacles.Clear(); runwayPavement.Clear(); motion.Clear(); motionPending.Clear();
-        parcelBlight.Clear(); streetBlight.Clear();
+        parcelBlight.Clear(); streetBlight.Clear(); tenants.Clear();
         MotionActiveHours = 0;
         IsComplete = false;
         completedTicket = requestedTicket;
@@ -451,6 +452,8 @@ public sealed class CityDataCache : MonoBehaviour
     public bool TryGetNode(int nodeId, out NodeData node) => nodes.TryGet(nodeId, out node);
     public bool TryGetMotion(int pathId, out RoadMotionData data) => motion.TryGetValue(pathId, out data);
     public float ParcelBlight(int parcelId) => parcelBlight.TryGetValue(parcelId, out float blight) ? blight : 0f;
+    /// <summary>Businesses renting floors in the building, in order of ID. Empty for a building nobody rents.</summary>
+    public IReadOnlyList<Tenant> Tenants(int buildingId) => tenants.TryGetValue(buildingId, out var list) ? list : Array.Empty<Tenant>();
     public float StreetBlight(int pathId) => streetBlight.TryGetValue(pathId, out float blight) ? blight : 0f;
 
     /// <summary>Register records the managers fetched themselves (single-object refreshes after edits), keeping the newest version.</summary>
@@ -625,6 +628,7 @@ public sealed class CityDataCache : MonoBehaviour
             if (ok) yield return SyncTable(paths, "paths", (PagedPathListResponse r) => r.paths, motionPending, keepValues, canceled, v => ok = v);
             if (ok) yield return SyncTable(parcels, "parcels", (ParcelListResponse r) => r.parcels, null, keepValues, canceled, v => ok = v);
             if (ok) yield return SyncSafety(canceled);
+            if (ok) yield return SyncTenants(canceled);
             if (ok) yield return SyncNodes(canceled, v => ok = v);
             if (ok) yield return SyncProps(canceled, v => ok = v);
             if (ok) yield return SyncMotion(canceled, v => ok = v);
@@ -752,6 +756,32 @@ public sealed class CityDataCache : MonoBehaviour
             if (street.sum > 0f) streetBlight[path] = street.sum / street.count;
         BuildingWindowLights.RefreshAll();
         InstancedPartMember.RefreshFenceProps();
+        Revision++;
+    }
+
+    /// <summary>Only the ground-floor shops depend on this, so a failure keeps the previous tenants and does not fail the synchronization.</summary>
+    private IEnumerator SyncTenants(Func<bool> canceled)
+    {
+        BuildingTenantsResponse response = null;
+        yield return ApiClient.GetBulk<BuildingTenantsResponse>("/buildings/tenants", r => response = r,
+            error => { if (!canceled()) Debug.LogWarning($"CityDataCache: building tenants: {error}"); }, timeoutSeconds: 60, isCanceled: canceled);
+        if (canceled() || response?.building_id == null || response.name == null) yield break;
+        int count = response.count;
+        int[] Ints(byte[] bytes)
+        {
+            var values = new int[count];
+            Buffer.BlockCopy(bytes, 0, values, 0, count * sizeof(int));
+            return values;
+        }
+        int[] building = Ints(response.building_id), id = Ints(response.agent_id), variant = Ints(response.variant), status = Ints(response.status);
+        var area = new float[count];
+        Buffer.BlockCopy(response.area, 0, area, 0, count * sizeof(float));
+        tenants.Clear();
+        for (int i = 0; i < count; i++)
+        {
+            if (!tenants.TryGetValue(building[i], out var list)) tenants[building[i]] = list = new List<Tenant>();
+            list.Add(new Tenant { id = id[i], variant = variant[i], status = status[i], area = area[i], name = response.name[i] });
+        }
         Revision++;
     }
 

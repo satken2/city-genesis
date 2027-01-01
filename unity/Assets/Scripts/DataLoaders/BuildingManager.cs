@@ -1906,6 +1906,7 @@ public class BuildingManager : BaseApiDataManager
             lod != DrawLod.Far && GraphicsConfig.DetailModels && FireEffectManager.IsBlazing(data.agent_id) ? ":fire" : "",
             lod != DrawLod.Far && !GraphicsConfig.DetailModels ? ":far" : "",
             data.agent_id == interiorBuildingId ? FormattableString.Invariant($":opening:{interiorRight:R}:{interiorOpening:R}:{interiorForward:R}:{interiorBack:R}") : "",
+            openGroundFloors.Contains(data.agent_id) ? ":ground" : "",
         });
     }
 
@@ -2026,6 +2027,7 @@ public class BuildingManager : BaseApiDataManager
         BuildingMeshResult meshResult = new BuildingMeshBuilder().Generate(buildingData, false, DrawLod.Far, separateExterior: true);
         if (buildingData.agent_id == interiorBuildingId)
             BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening, interiorForward, interiorBack);
+        bool groundOpen = OpenGroundFloor(buildingData, meshResult);
         BuildingWindowLights.Prepare(meshResult, buildingData, true);
         // Far GameObjects have no colliders, so release the generated collider mesh here.
         if (meshResult?.ColliderMesh != null && meshResult.ColliderMesh != meshResult.Mesh)
@@ -2033,6 +2035,7 @@ public class BuildingManager : BaseApiDataManager
         var renderIdentity = buildingGO.AddComponent<RenderCacheIdentity>();
         renderIdentity.key = renderKey;
         renderIdentity.mesh = meshResult?.Mesh;
+        renderIdentity.groundOpen = groundOpen;
         DrawLodStats.AddGenerationMs(DrawLodStats.Category.Building, farWatch.Elapsed.TotalMilliseconds);
         if (meshResult?.Mesh != null)
         {
@@ -2151,6 +2154,25 @@ public class BuildingManager : BaseApiDataManager
             else CreateOrUpdateBuildingObject(data, IsBuildingInDynamicCell(data), drawLod: lod);
             if (pending) QueueDeferredDetail(id.Value, data, request.isDynamic, request.drawLod);
         }
+    }
+
+    private readonly HashSet<int> openGroundFloors = new HashSet<int>();
+
+    /// <summary>1階の正面を抜いた形で描くかを切り替える。抜いた所には GroundFloorManager が店を置く。作り直しは通常の生成キューで行い、それまで今の描画物を残す。</summary>
+    internal void SetGroundFloorOpen(int id, bool open)
+    {
+        if (open ? !openGroundFloors.Add(id) : !openGroundFloors.Remove(id)) return;
+        var shown = GetBuildingObject(id);
+        if (shown == null || deferredDetailBuildings.ContainsKey(id) || !buildingDataCache.TryGetValue(id, out var data)) return;
+        QueueDeferredDetail(id, data, IsBuildingInDynamicCell(data), DrawLodInfo.GetDrawLod(shown, DrawLod.Normal));
+    }
+
+    private bool OpenGroundFloor(BuildingSummary data, BuildingMeshResult result)
+    {
+        if (result?.Mesh == null || !openGroundFloors.Contains(data.agent_id)) return false;
+        var site = GroundFloorSite.Create(data);
+        site?.Open(result.Mesh);
+        return site != null;
     }
 
     public List<BuildingSummary> GetAllBuildings()
@@ -2865,11 +2887,13 @@ public class BuildingManager : BaseApiDataManager
         // and only its mesh takes the far shape. Far results carry no collider mesh, so it comes from the footprint.
         bool farShape = !GraphicsConfig.DetailModels;
         BuildingMeshResult meshResult;
+        bool groundOpen;
         try
         {
             meshResult = new BuildingMeshBuilder().Generate(buildingData, true, farShape ? DrawLod.Far : drawLod, separateExterior: true, animate: true);
             if (buildingData.agent_id == interiorBuildingId)
                 BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening, interiorForward, interiorBack);
+            groundOpen = OpenGroundFloor(buildingData, meshResult);
         }
         catch
         {
@@ -2881,6 +2905,7 @@ public class BuildingManager : BaseApiDataManager
         var renderIdentity = buildingGO.AddComponent<RenderCacheIdentity>();
         renderIdentity.key = renderKey;
         renderIdentity.mesh = meshResult?.Mesh;
+        renderIdentity.groundOpen = groundOpen;
         renderIdentity.colliderMesh = colliderMesh;
         renderIdentity.windowFlames = BuildingWindowLights.Prepare(meshResult, buildingData, farShape);
         DrawLodStats.AddGenerationMs(DrawLodStats.Category.Building, genWatch.Elapsed.TotalMilliseconds);

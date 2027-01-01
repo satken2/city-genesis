@@ -1,0 +1,157 @@
+using System.Collections;
+using System.Collections.Generic;
+using GeneratedModels;
+using UnityEngine;
+
+/// <summary>
+/// Shows the shops of buildings around a camera near the ground. A building whose look has ground-floor parts gets them while its front is within reach
+/// (<see cref="GroundFloorSite.InReach"/>), which happens only when walking or riding because other cameras stay higher.
+/// The shops appear together with a mesh of the building that leaves them room (<see cref="BuildingManager.SetGroundFloorOpen"/>), so neither shows without the other.
+/// </summary>
+public sealed class GroundFloorManager : MonoBehaviour
+{
+    private const float ScanInterval = .25f, ScanRadius = 100f;
+
+    private sealed class Front
+    {
+        public GroundFloorView view;
+        public Coroutine worker;
+        public long content;        // What the view, or the one being built, shows.
+        public bool leaving;
+    }
+
+    private readonly Dictionary<int, Front> fronts = new();
+    private readonly List<int> gone = new();
+    private int session = -1;
+    private float nextScan;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Bootstrap()
+    {
+        if (FindAnyObjectByType<GroundFloorManager>() == null)
+            new GameObject("GroundFloorManager").AddComponent<GroundFloorManager>();
+    }
+
+    private void Update()
+    {
+        int currentSession = TransitDataStore.Ensure().Session;
+        if (session != currentSession) { Clear(); session = currentSession; }
+        var buildings = BuildingManager.Instance;
+        if (buildings == null || CityDataCache.Instance == null) return;
+        if (Time.unscaledTime >= nextScan)
+        {
+            nextScan = Time.unscaledTime + ScanInterval;
+            bool running = GraphicsConfig.DetailModels && GraphicsConfig.CloseModels
+                && GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted();
+            Scan(buildings, running ? Camera.main : null);
+        }
+        Present(buildings);
+    }
+
+    private void Scan(BuildingManager buildings, Camera camera)
+    {
+        foreach (var front in fronts.Values) front.leaving = true;
+        if (camera != null)
+        {
+            Vector3 eye = camera.transform.position;
+            foreach (int id in buildings.QueryBuildingIdsInBounds(eye.x - ScanRadius, eye.z - ScanRadius, eye.x + ScanRadius, eye.z + ScanRadius))
+            {
+                var data = buildings.GetBuildingSummary(id);
+                var shown = buildings.GetBuildingObject(id);
+                if (data == null || shown == null) continue;
+                fronts.TryGetValue(id, out var front);
+                if (!GroundFloorSite.InReach(data, eye, shown.transform.position.y, front != null)) continue;
+                if (front == null) fronts[id] = front = new Front();
+                front.leaving = false;
+                long content = ContentOf(data);
+                if (front.worker != null || (front.content == content && (front.view == null || !front.view.Lost))) continue;
+                front.content = content;
+                front.worker = RenderWorkScheduler.Start(this, Build(id, front, data), "groundFloor", () => false);
+            }
+        }
+        foreach (var (id, front) in fronts)
+        {
+            if (!front.leaving) continue;
+            if (front.worker != null) RenderWorkScheduler.Stop(this, front.worker);
+            buildings.SetGroundFloorOpen(id, false);
+        }
+    }
+
+    private static long ContentOf(BuildingSummary data)
+    {
+        unchecked
+        {
+            long hash = 17;
+            void Mix(int value) => hash = hash * 1099511628211L + value;
+            Mix(data.version);
+            Mix(data.has_power ? 1 : 0);
+            Mix(CityInfoStore.Language?.GetHashCode() ?? 0);
+            foreach (var tenant in CityDataCache.Instance.Tenants(data.agent_id))
+            {
+                Mix(tenant.id);
+                Mix(tenant.variant);
+                Mix(tenant.status);
+                Mix(tenant.area.GetHashCode());
+                Mix(tenant.name?.GetHashCode() ?? 0);
+            }
+            return hash;
+        }
+    }
+
+    private IEnumerator Build(int id, Front front, BuildingSummary data)
+    {
+        GroundFloorView view = null;
+        try
+        {
+            var site = GroundFloorSite.Create(data);
+            if (site == null) yield break;
+            view = GroundFloorView.Create(transform, id);
+            yield return new GroundFloorBuilder(site, data, CityDataCache.Instance.Tenants(id), CityInfoStore.Language, view).Build();
+            if (front.view != null) Destroy(front.view.gameObject);
+            front.view = view;
+            view = null;
+            BuildingManager.Instance?.SetGroundFloorOpen(id, true);
+        }
+        finally
+        {
+            front.worker = null;
+            if (view != null) Destroy(view.gameObject);
+        }
+    }
+
+    /// <summary>Show the shops exactly while the displayed mesh of the building has the opening. Those out of reach stay until it is closed.</summary>
+    private void Present(BuildingManager buildings)
+    {
+        gone.Clear();
+        foreach (var (id, front) in fronts)
+        {
+            var shown = BuildingPresentation.Displayed(buildings.GetBuildingObject(id));
+            bool open = shown != null && shown.activeInHierarchy && shown.TryGetComponent(out RenderCacheIdentity identity) && identity.groundOpen;
+            if (front.leaving && !open) { gone.Add(id); continue; }
+            if (front.view == null) continue;
+            bool visible = open && !ObjectVisibilityFilter.IsHidden(InputObjectType.BUILDING, id);
+            if (front.view.gameObject.activeSelf != visible) front.view.gameObject.SetActive(visible);
+            if (visible) front.view.transform.position = shown.transform.position;
+        }
+        foreach (int id in gone) Remove(id);
+    }
+
+    private void Remove(int id)
+    {
+        if (fronts[id].view != null) Destroy(fronts[id].view.gameObject);
+        fronts.Remove(id);
+    }
+
+    private void Clear()
+    {
+        RenderWorkScheduler.StopAll(this);
+        foreach (var (id, front) in fronts)
+        {
+            BuildingManager.Instance?.SetGroundFloorOpen(id, false);
+            if (front.view != null) Destroy(front.view.gameObject);
+        }
+        fronts.Clear();
+    }
+
+    private void OnDestroy() => Clear();
+}

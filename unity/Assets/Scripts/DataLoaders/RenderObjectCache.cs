@@ -118,6 +118,8 @@ public sealed class RenderCacheIdentity : MonoBehaviour
     public string key;
     public long bytes;
     public Mesh mesh, colliderMesh;
+    /// <summary>1階の正面を抜いてある(<see cref="BuildingManager.SetGroundFloorOpen"/>)。</summary>
+    public bool groundOpen;
     // 炎の描画物は独立しているが、発生面はこのLODのガラスの形状と同じ寿命を持つ。
     internal Mesh windowFlames;
     public Material[] materials;

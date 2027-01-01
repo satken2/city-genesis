@@ -31,3 +31,19 @@ public class PathOverviewResponse
     public byte[] point_offset;
     public byte[] points;
 }
+
+/// <summary>
+/// Response from GET /buildings/tenants: businesses renting floors in buildings, ordered by building and tenant ID.
+/// Columns are little-endian byte arrays (int32; float32 for area) except name.
+/// </summary>
+[System.Serializable]
+public class BuildingTenantsResponse
+{
+    public int count;
+    public byte[] building_id;
+    public byte[] agent_id;
+    public byte[] variant;
+    public byte[] status;
+    public byte[] area;
+    public string[] name;
+}

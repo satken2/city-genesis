@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Static store for city settings fetched from GET /api/v1/city.
+/// Static store for city settings fetched from GET /api/v1/city and /sessions.
 /// Shares the city government's agent ID and the traffic side across consumers of the same city.
 ///
 /// traffic_hand is fixed per city and never changes during play.
@@ -20,6 +20,8 @@ public static class CityInfoStore
     public static int TrafficHand { get; private set; } = Constants.TRAFFIC_HAND_LEFT;
     public static int? CityAgentId { get; private set; }
     public static int SimulationDays { get; private set; }
+    /// <summary>Language of the city (names and shops in it), which is separate from the display language. Null until known.</summary>
+    public static string Language { get; private set; }
     public static int ObstructionLightHeight { get; private set; } = DefaultLightHeight;
     private const int DefaultLightHeight = 60;
     private static int generation;
@@ -38,6 +40,7 @@ public static class CityInfoStore
         TrafficHand = Constants.TRAFFIC_HAND_LEFT;
         CityAgentId = null;
         SimulationDays = 0;
+        Language = null;
         Epoch = 0;
         yield return ApiClient.Get<CityEnvelope>("/city/",
             env =>
@@ -50,6 +53,10 @@ public static class CityInfoStore
                 Epoch = env.city.epoch ?? 0;
             },
             err => Debug.LogWarning($"CityInfoStore: 都市情報の取得に失敗: {err}"));
+        if (request != generation) yield break;
+        yield return ApiClient.Get<Session>("/sessions",
+            session => { if (request == generation) Language = session?.language; },
+            err => Debug.LogWarning($"CityInfoStore: 都市の言語の取得に失敗: {err}"));
     }
 
     // 都市の同期と設定の保存が重なっても、先に送った要求で新しい値を上書きしない。
@@ -76,6 +83,8 @@ public static class CityInfoStore
     // GET /api/v1/city response (required fields only).
     [Serializable]
     private class CityEnvelope { public CityInfo city; }
+    [Serializable]
+    private class Session { public string language; }
     [Serializable]
     private class CityInfo
     {

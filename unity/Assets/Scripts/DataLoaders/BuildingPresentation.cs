@@ -35,6 +35,10 @@ public sealed class BuildingPresentation : MonoBehaviour
         return false;
     }
 
+    /// <summary>実際に見えている描画物。差し替えの準備中は、まだ表示している古い物。</summary>
+    public static GameObject Displayed(GameObject go)
+        => go != null && go.TryGetComponent(out BuildingPresentation state) && state.pending && state.fallback != null ? state.fallback : go;
+
     /// <summary>
     /// next を建物の描画物にする。previous はそれまでの描画物(無ければ null)で、入れ替えが済んだら cache へ退避する。
     /// previous がまだ外構を待って隠れていたなら、その前から見えている物を引き継ぐ。

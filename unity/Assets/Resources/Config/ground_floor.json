@@ -1,0 +1,701 @@
+{
+  "regions": {"ja": "ja", "zh-Hans": "zh", "zh-Hant": "zh", "de": "eu", "fr": "eu", "it": "eu", "nl": "eu", "es-ES": "eu", "pt-PT": "eu", "da": "eu", "sv": "eu", "nb": "eu", "fi": "eu", "pl": "eu", "cs": "eu", "hu": "eu", "ro": "eu", "bg": "eu", "el": "eu", "uk": "eu", "ru": "eu"},
+  "emblems": ["basket", "bowl", "cross", "hanger", "scissors", "steamer", "pot", "cup", "fork", "pizza", "mug", "gem", "bottle", "dish", "dot"],
+  "vacant": {
+    "front": "auto_dark",
+    "floor": "concrete",
+    "wall": "offwhite",
+    "ceiling": "grey",
+    "light": [0.1, 0.1, 0.1],
+    "signs": [],
+    "items": []
+  },
+  "other": {
+    "front": "auto_frosted",
+    "floor": "wood",
+    "wall": "white",
+    "ceiling": "white",
+    "light": [1, 0.95, 0.86],
+    "signs": [["#E6EAEE", "#324664"], ["#F6FAF6", "#28826E"]],
+    "emblem": "dot",
+    "items": [
+      {"m": ["sofa"], "x": -1, "dx": 0.5, "y": 1.9, "yaw": 90},
+      {"m": ["register_wood"], "x": 0.25, "y": 3.2},
+      {"m": ["plant1"], "x": 1, "dx": 0.72, "y": 0.7},
+      {"m": ["plant0"], "x": -1, "dx": 0.52, "y": 0.8},
+      {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+    ]
+  },
+  "trades": {
+    "1005": {
+      "*": [
+        {
+          "front": "open_dark",
+          "floor": "tile",
+          "wall": "white",
+          "ceiling": "white",
+          "light": [1, 0.97, 0.92],
+          "signs": [["#1C783E", "#FFFCEC"], ["#C83024", "#FFFAEC"], ["#FAC428", "#781E14"]],
+          "emblem": "basket",
+          "items": [
+            {"m": ["stand"], "x": -1, "dx": 0.82, "y": -0.62, "minw": 2.3, "with": [{"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": -0.5, "y": -0.42, "z": 0.42}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "y": -0.42, "z": 0.42}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": 0.5, "y": -0.42, "z": 0.42}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": -0.5, "y": -0.02, "z": 0.66}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "y": -0.02, "z": 0.66}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": 0.5, "y": -0.02, "z": 0.66}]},
+            {"m": ["cooler0", "cooler1"], "on": "wall", "side": "a", "pitch": 1.82, "from": 1.2, "to": -0.9},
+            {"m": ["shelf_food0", "shelf_food1", "shelf_food2", "shelf_food3"], "on": "wall", "side": "b", "pitch": 0.9, "from": 0.9, "to": -0.7},
+            {"m": ["gondola_food0", "gondola_food1", "gondola_food2", "gondola_food3"], "y": 1.9, "dy": 0.9, "count": 3, "yaw": 90, "minw": 3.5},
+            {"m": ["register_white"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        },
+        {
+          "front": "open_green",
+          "floor": "concrete",
+          "wall": "offwhite",
+          "ceiling": "white",
+          "light": [1, 0.95, 0.86],
+          "signs": [["#1C783E", "#FFFCEC"], ["#C83024", "#FFFAEC"], ["#FAC428", "#781E14"]],
+          "emblem": "basket",
+          "items": [
+            {"m": ["stand"], "x": -1, "dx": 0.82, "y": -0.62, "minw": 2.3, "with": [{"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": -0.5, "y": -0.42, "z": 0.42}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "y": -0.42, "z": 0.42}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": 0.5, "y": -0.42, "z": 0.42}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": -0.5, "y": -0.02, "z": 0.66}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "y": -0.02, "z": 0.66}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": 0.5, "y": -0.02, "z": 0.66}]},
+            {"m": ["cooler0", "cooler1"], "on": "wall", "side": "a", "pitch": 1.82, "from": 1.2, "to": -0.9},
+            {"m": ["shelf_food0", "shelf_food1", "shelf_food2", "shelf_food3"], "on": "wall", "side": "b", "pitch": 0.9, "from": 0.9, "to": -0.7},
+            {"m": ["gondola_food0", "gondola_food1", "gondola_food2", "gondola_food3"], "y": 1.9, "dy": 0.9, "count": 3, "yaw": 90, "minw": 3.5},
+            {"m": ["register_white"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        },
+        {
+          "front": "auto_dark",
+          "floor": "tile",
+          "wall": "white",
+          "ceiling": "white",
+          "light": [1, 0.98, 0.95],
+          "signs": [["#1C783E", "#FFFCEC"], ["#C83024", "#FFFAEC"], ["#FAC428", "#781E14"]],
+          "emblem": "basket",
+          "items": [
+            {"m": ["stand"], "x": -1, "dx": 0.82, "y": -0.62, "minw": 2.3, "with": [{"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": -0.5, "y": -0.42, "z": 0.42}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "y": -0.42, "z": 0.42}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": 0.5, "y": -0.42, "z": 0.42}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": -0.5, "y": -0.02, "z": 0.66}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "y": -0.02, "z": 0.66}, {"m": ["crate_apple", "crate_orange", "crate_tomato", "crate_lemon", "crate_potato", "crate_cabbage", "crate_eggplant"], "x": 0.5, "y": -0.02, "z": 0.66}]},
+            {"m": ["cooler0", "cooler1"], "on": "wall", "side": "a", "pitch": 1.82, "from": 1.2, "to": -0.9},
+            {"m": ["shelf_food0", "shelf_food1", "shelf_food2", "shelf_food3"], "on": "wall", "side": "b", "pitch": 0.9, "from": 0.9, "to": -0.7},
+            {"m": ["gondola_food0", "gondola_food1", "gondola_food2", "gondola_food3"], "y": 1.9, "dy": 0.9, "count": 3, "yaw": 90, "minw": 3.5},
+            {"m": ["register_white"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        }
+      ]
+    },
+    "1006": {
+      "*": [
+        {
+          "front": "salon_green",
+          "floor": "checker",
+          "wall": "cream",
+          "ceiling": "white",
+          "light": [1, 0.88, 0.7],
+          "signs": [["#164838", "#F4E4BE"], ["#F8F0DE", "#6E3C1E"]],
+          "emblem": "dish",
+          "items": [
+            {"m": ["showcase0", "showcase1", "showcase2"], "on": "grid", "pitch": 1.32, "dx": 1, "margin": 0.45, "dy": 9, "from": 1.75, "to": 1.9},
+            {"m": ["shelf_jar0", "shelf_jar1", "shelf_jar2"], "on": "grid", "pitch": 0.92, "dx": 1, "dy": 9, "from": 3.2, "to": 3.3},
+            {"m": ["lamp_pendant"], "on": "grid", "pitch": 1.32, "dx": 1, "margin": 0.45, "dy": 9, "from": 1.7, "to": 1.8, "ceil": true},
+            {"m": ["plant0"], "x": -1, "dx": 0.52, "y": -0.35},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        },
+        {
+          "front": "salon_white",
+          "floor": "wood",
+          "wall": "white",
+          "ceiling": "white",
+          "light": [1, 0.9, 0.76],
+          "signs": [["#164838", "#F4E4BE"], ["#F8F0DE", "#6E3C1E"]],
+          "emblem": "dish",
+          "items": [
+            {"m": ["showcase0", "showcase1", "showcase2"], "on": "grid", "pitch": 1.32, "dx": 1, "margin": 0.45, "dy": 9, "from": 1.75, "to": 1.9},
+            {"m": ["shelf_jar0", "shelf_jar1", "shelf_jar2"], "on": "grid", "pitch": 0.92, "dx": 1, "dy": 9, "from": 3.2, "to": 3.3},
+            {"m": ["lamp_pendant"], "on": "grid", "pitch": 1.32, "dx": 1, "margin": 0.45, "dy": 9, "from": 1.7, "to": 1.8, "ceil": true},
+            {"m": ["plant0"], "x": -1, "dx": 0.52, "y": -0.35},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        }
+      ]
+    },
+    "1008": {
+      "*": [
+        {
+          "front": "timber",
+          "floor": "concrete",
+          "wall": "cream",
+          "ceiling": "darkwood",
+          "light": [1, 0.78, 0.52],
+          "signs": [["#1E223C", "#ECD696"], ["#24180F", "#F0E2C8"]],
+          "emblem": "bottle",
+          "items": [
+            {"m": ["wine0", "wine1", "wine2"], "on": "wall", "pitch": 1.75, "from": 0.6, "to": -0.3},
+            {"m": ["cooler1"], "y": 0.02, "back": true},
+            {"m": ["barrel"], "y": 1.9, "minw": 2.8},
+            {"m": ["crate_bottles"], "x": 1, "dx": 0.35, "y": -0.3},
+            {"m": ["lantern"], "x": 1, "dx": 0.5, "y": -0.42, "ceil": true},
+            {"m": ["lamp_pendant"], "on": "grid", "pitch": 2, "dy": 1.6, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        },
+        {
+          "front": "auto_dark",
+          "floor": "concrete",
+          "wall": "pubwall",
+          "ceiling": "black",
+          "light": [1, 0.82, 0.6],
+          "signs": [["#1E223C", "#ECD696"], ["#24180F", "#F0E2C8"]],
+          "emblem": "bottle",
+          "items": [
+            {"m": ["wine0", "wine1", "wine2"], "on": "wall", "pitch": 1.75, "from": 0.6, "to": -0.3},
+            {"m": ["cooler1"], "y": 0.02, "back": true},
+            {"m": ["barrel"], "y": 1.9, "minw": 2.8},
+            {"m": ["crate_bottles"], "x": 1, "dx": 0.35, "y": -0.3},
+            {"m": ["lantern"], "x": 1, "dx": 0.5, "y": -0.42, "ceil": true},
+            {"m": ["lamp_pendant"], "on": "grid", "pitch": 2, "dy": 1.6, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        }
+      ]
+    },
+    "1009": {
+      "*": [
+        {
+          "front": "salon_white",
+          "floor": "darkwood",
+          "wall": "brickc",
+          "ceiling": "grey",
+          "light": [1, 0.76, 0.5],
+          "signs": [["#2E2A28", "#F0E0C4"], ["#F4EEE2", "#5A3A26"]],
+          "emblem": "cup",
+          "items": [
+            {"m": ["board_photo"], "x": -1, "dx": 0.5, "y": -0.62, "yaw": 10},
+            {"m": ["plant1"], "x": -1, "dx": 0.72, "y": 0.5},
+            {"m": ["showcase0"], "y": 1.5, "back": true},
+            {"m": ["backbar0", "backbar1"], "y": 0.05, "back": true, "minw": 3.1},
+            {"m": ["wine0", "wine1"], "y": 0.05, "back": true, "maxw": 3.1},
+            {"m": ["bistro_table"], "x": -0.55, "y": 1.9, "with": [{"m": ["chair"], "y": -0.52, "yaw": 180}, {"m": ["chair"], "y": 0.52}]},
+            {"m": ["bistro_table"], "x": 0.5, "y": 1.7, "with": [{"m": ["chair"], "y": -0.52, "yaw": 180}, {"m": ["chair"], "y": 0.52}], "minw": 3.0},
+            {"m": ["bistro_table"], "x": 0.5, "y": 3.1, "with": [{"m": ["chair"], "y": -0.52, "yaw": 180}, {"m": ["chair"], "y": 0.52}], "minw": 3.0},
+            {"m": ["lamp_globe"], "x": -0.55, "y": 1.9, "ceil": true},
+            {"m": ["lamp_globe"], "x": -0.55, "y": 3.3, "ceil": true},
+            {"m": ["lamp_globe"], "x": 0.5, "y": 1.7, "ceil": true},
+            {"m": ["lamp_globe"], "x": 0.5, "y": 3.1, "ceil": true}
+          ]
+        },
+        {
+          "front": "auto_red",
+          "floor": "tile",
+          "wall": "white",
+          "ceiling": "white",
+          "light": [1, 0.94, 0.82],
+          "signs": [["#D21E1A", "#FFD23C"], ["#FFC928", "#B41414"]],
+          "emblem": "bowl",
+          "items": [
+            {"m": ["booth"], "x": -1, "dx": 0.62, "y": 1.7, "dy": 1.72, "count": 2},
+            {"m": ["booth"], "x": 1, "dx": 0.62, "y": 1.7, "dy": 1.72, "count": 2, "yaw": 180, "minw": 3.4},
+            {"m": ["register_white"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["menu_photo"], "y": 0.05, "back": true, "z": 1.75},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        },
+        {
+          "front": "cafe_blue",
+          "floor": "tile",
+          "wall": "cream",
+          "ceiling": "white",
+          "light": [1, 0.93, 0.8],
+          "signs": [["#1E4A8C", "#FFFFFF"], ["#F2EBD8", "#1C3E70"]],
+          "emblem": "bowl",
+          "items": [
+            {"m": ["table"], "x": -1, "y": 1.5, "dx": 0.65, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["table"], "x": -1, "y": 2.9, "dx": 0.65, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["table"], "x": 1, "y": 1.5, "dx": 0.65, "minw": 3.0, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["table"], "x": 1, "y": 2.9, "dx": 0.65, "minw": 3.0, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["counter_back"], "y": 1.5, "back": true, "minw": 3.2},
+            {"m": ["kitchen"], "y": 0.05, "back": true, "minw": 3.4},
+            {"m": ["menu_photo"], "x": -1, "dx": 0.01, "y": 2.2, "z": 1.5, "yaw": 90},
+            {"m": ["board_photo"], "x": 1, "dx": 0.5, "y": -0.6, "yaw": -8},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        }
+      ],
+      "ja": [
+        {
+          "front": "timber",
+          "floor": "concrete",
+          "wall": "cream",
+          "ceiling": "white",
+          "light": [1, 0.76, 0.48],
+          "signs": [["#264018", "#F4E2BE"], ["#B0241E", "#FFF6E2"], ["#F4E8CE", "#782818"]],
+          "emblem": "bowl",
+          "items": [
+            {"m": ["noren"], "x": -1, "dx": 1.0, "y": -0.03, "z": 2.38},
+            {"m": ["lantern"], "x": 1, "dx": 0.3, "y": -0.42, "ceil": true},
+            {"m": ["board_photo"], "x": 1, "dx": 0.55, "y": -0.62, "yaw": 8},
+            {"m": ["crate_bottles"], "x": -1, "dx": 0.25, "y": -0.3},
+            {"m": ["counter_side"], "x": -1, "dx": 0.42, "y": 2.3, "yaw": 90},
+            {"m": ["stool"], "x": -1, "dx": 1.18, "y": 1.35, "dy": 0.6, "count": 4},
+            {"m": ["kitchen"], "y": 0.05, "back": true, "minw": 3.4},
+            {"m": ["menu_strips"], "x": 1, "dx": 0.01, "y": 2.3, "z": 1.55, "yaw": -90},
+            {"m": ["table"], "x": 1, "y": 1.4, "dx": 0.55, "minw": 3.2, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["table"], "x": 1, "y": 2.9, "dx": 0.55, "minw": 3.2, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["lamp_pendant"], "x": -0.7, "y": 1.4, "ceil": true},
+            {"m": ["lamp_pendant"], "x": -0.7, "y": 2.3, "ceil": true},
+            {"m": ["lamp_pendant"], "x": -0.7, "y": 3.2, "ceil": true}
+          ]
+        },
+        {
+          "front": "timber",
+          "floor": "concrete",
+          "wall": "white",
+          "ceiling": "white",
+          "light": [1, 0.86, 0.64],
+          "signs": [["#C01E18", "#FFF2C8"], ["#181210", "#F0C040"]],
+          "emblem": "bowl",
+          "items": [
+            {"m": ["noren_red"], "x": -1, "dx": 1.0, "y": -0.03, "z": 2.38},
+            {"m": ["lantern"], "x": -1, "dx": 2.25, "y": -0.42, "ceil": true, "minw": 2.6},
+            {"m": ["board_photo"], "x": 1, "dx": 0.5, "y": -0.6, "yaw": -6},
+            {"m": ["counter_side"], "x": -1, "dx": 0.42, "y": 1.7, "yaw": 90},
+            {"m": ["counter_side"], "x": -1, "dx": 0.42, "y": 4.1, "yaw": 90},
+            {"m": ["stool"], "x": -1, "dx": 1.18, "y": 0.8, "dy": 0.6, "count": 7},
+            {"m": ["kitchen"], "y": 0.05, "back": true, "minw": 3.4},
+            {"m": ["menu_strips"], "x": 1, "dx": 0.01, "y": 1.6, "z": 1.55, "yaw": -90},
+            {"m": ["menu_strips"], "x": 1, "dx": 0.01, "y": 3.6, "z": 1.55, "yaw": -90},
+            {"m": ["crate_bottles"], "x": 1, "dx": 0.35, "y": -0.3},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        },
+        {
+          "front": "bistro_brown",
+          "floor": "darkwood",
+          "wall": "brown",
+          "ceiling": "darkwood",
+          "light": [1, 0.68, 0.4],
+          "signs": [["#3C2415", "#F0DDB0"], ["#6E1F1C", "#F6E4BC"]],
+          "emblem": "cup",
+          "items": [
+            {"m": ["bar_zinc"], "y": 1.45, "back": true, "minw": 3.3},
+            {"m": ["backbar0", "backbar1"], "y": 0.05, "back": true, "minw": 3.1},
+            {"m": ["wine0", "wine1"], "y": 0.05, "back": true, "maxw": 3.1},
+            {"m": ["table"], "x": -1, "y": 1.7, "dx": 0.6, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["table"], "x": -1, "y": 3.1, "dx": 0.6, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["table"], "x": 1, "y": 1.7, "dx": 0.6, "minw": 3.0, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["table"], "x": 1, "y": 3.1, "dx": 0.6, "minw": 3.0, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["lamp_pendant"], "x": -0.62, "y": 1.7, "ceil": true},
+            {"m": ["lamp_pendant"], "x": -0.62, "y": 3.1, "ceil": true},
+            {"m": ["lamp_pendant"], "x": 0.62, "y": 1.7, "ceil": true},
+            {"m": ["lamp_pendant"], "x": 0.62, "y": 3.1, "ceil": true},
+            {"m": ["board_photo"], "x": 1, "dx": 0.4, "y": -0.6, "yaw": -10},
+            {"m": ["plant1"], "x": -1, "dx": 0.72, "y": -0.35}
+          ]
+        }
+      ],
+      "zh": [
+        {
+          "front": "cn_kitchen",
+          "floor": "tile",
+          "wall": "subway",
+          "ceiling": "white",
+          "light": [1, 0.97, 0.9],
+          "signs": [["#C41C18", "#FFE278"], ["#F8E8B0", "#B01814"]],
+          "emblem": "steamer",
+          "items": [
+            {"m": ["steamer5"], "x": -0.775, "y": 0.4, "z": 0.955},
+            {"m": ["steamer3"], "x": -0.575, "y": 0.42, "z": 0.955, "minw": 3.2},
+            {"m": ["steamer5"], "x": -0.275, "y": 0.4, "z": 0.955},
+            {"m": ["buns"], "x": -0.05, "y": 0.38, "z": 0.955, "minw": 3.4},
+            {"m": ["menu_dimsum"], "y": 0.1, "back": true, "z": 1.9},
+            {"m": ["register_white"], "y": 0.7, "back": true, "yaw": 180, "x": 0.15},
+            {"m": ["cooler0"], "on": "wall", "side": "b", "pitch": 1.82, "from": 3.4, "to": -0.3},
+            {"m": ["table_cn"], "x": -0.45, "y": 2.2, "with": [{"m": ["stool_red", "stool_blue"], "y": -0.62}, {"m": ["stool_red"], "x": 0.05, "y": 0.62}, {"m": ["stool_red"], "x": 0.62}, {"m": ["stool_red"], "x": -0.62, "y": 0.05}]},
+            {"m": ["table_cn"], "x": 0.5, "y": 3.3, "with": [{"m": ["stool_red", "stool_blue"], "y": -0.62}, {"m": ["stool_red"], "x": 0.05, "y": 0.62}, {"m": ["stool_red"], "x": 0.62}, {"m": ["stool_red"], "x": -0.62, "y": 0.05}], "minw": 3.2},
+            {"m": ["table_cn"], "x": 0.55, "y": 1.6, "with": [{"m": ["stool_red", "stool_blue"], "y": -0.62}, {"m": ["stool_red"], "x": 0.05, "y": 0.62}, {"m": ["stool_red"], "x": 0.62}, {"m": ["stool_red"], "x": -0.62, "y": 0.05}], "minw": 4.0},
+            {"m": ["table_cn"], "x": -0.4, "y": 3.9, "with": [{"m": ["stool_red", "stool_blue"], "y": -0.62}, {"m": ["stool_red"], "x": 0.05, "y": 0.62}, {"m": ["stool_red"], "x": 0.62}, {"m": ["stool_red"], "x": -0.62, "y": 0.05}]},
+            {"m": ["table_cn"], "x": 0.5, "y": -0.75, "yaw": 8, "minw": 3.4, "with": [{"m": ["stool_red"], "x": -0.66}, {"m": ["stool_blue"], "x": 0.64}]},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        },
+        {
+          "front": "cn_moon",
+          "floor": "darkwood",
+          "wall": "redwall",
+          "ceiling": "black",
+          "light": [1, 0.62, 0.36],
+          "signs": [["#180C0A", "#E2B052"], ["#8E1414", "#FCE2A0"]],
+          "emblem": "pot",
+          "items": [
+            {"m": ["lantern_cn"], "on": "grid", "pitch": 1.1, "dy": 9, "z": 2.95, "from": -0.62, "to": -0.5, "ceil": true},
+            {"m": ["hotpot"], "x": -0.5, "y": 1.8, "with": [{"m": ["chair"], "x": 0.82, "yaw": -90}, {"m": ["chair"], "x": -0.82, "yaw": 90}, {"m": ["chair"], "y": 0.82}, {"m": ["chair"], "y": -0.82, "yaw": 180}], "minw": 3.6},
+            {"m": ["hotpot"], "x": 0.5, "y": 2.0, "with": [{"m": ["chair"], "x": 0.82, "yaw": -90}, {"m": ["chair"], "x": -0.82, "yaw": 90}, {"m": ["chair"], "y": 0.82}, {"m": ["chair"], "y": -0.82, "yaw": 180}], "minw": 3.6},
+            {"m": ["hotpot"], "x": -0.5, "y": 4.0, "with": [{"m": ["chair"], "x": 0.82, "yaw": -90}, {"m": ["chair"], "x": -0.82, "yaw": 90}, {"m": ["chair"], "y": 0.82}, {"m": ["chair"], "y": -0.82, "yaw": 180}], "minw": 3.6},
+            {"m": ["hotpot"], "x": 0.5, "y": 4.1, "with": [{"m": ["chair"], "x": 0.82, "yaw": -90}, {"m": ["chair"], "x": -0.82, "yaw": 90}, {"m": ["chair"], "y": 0.82}, {"m": ["chair"], "y": -0.82, "yaw": 180}], "minw": 3.6},
+            {"m": ["hotpot"], "x": 0, "y": 1.9, "with": [{"m": ["chair"], "x": 0.82, "yaw": -90}, {"m": ["chair"], "x": -0.82, "yaw": 90}, {"m": ["chair"], "y": 0.82}, {"m": ["chair"], "y": -0.82, "yaw": 180}], "maxw": 3.6},
+            {"m": ["hotpot"], "x": 0, "y": 4.0, "with": [{"m": ["chair"], "x": 0.82, "yaw": -90}, {"m": ["chair"], "x": -0.82, "yaw": 90}, {"m": ["chair"], "y": 0.82}, {"m": ["chair"], "y": -0.82, "yaw": 180}], "maxw": 3.6},
+            {"m": ["screen"], "y": 2.95},
+            {"m": ["menu_hotpot"], "y": 0.05, "back": true, "z": 1.4},
+            {"m": ["plant1"], "x": -1, "dx": 0.72, "y": -0.42},
+            {"m": ["plant1"], "x": 1, "dx": 0.72, "y": -0.42, "yaw": 40}
+          ]
+        },
+        {
+          "front": "cn_cafe",
+          "floor": "mosaic",
+          "wall": "mint",
+          "ceiling": "white",
+          "light": [1, 0.92, 0.78],
+          "signs": [["#F6EED0", "#0C6442"], ["#0E6846", "#FAF4DC"]],
+          "emblem": "cup",
+          "items": [
+            {"m": ["booth"], "x": -1, "dx": 0.62, "y": 2.0, "dy": 1.72, "count": 2},
+            {"m": ["booth"], "x": 1, "dx": 0.62, "y": 2.0, "dy": 1.72, "count": 2, "yaw": 180, "minw": 3.3},
+            {"m": ["table_cn"], "y": 2.6, "yaw": 45, "minw": 4.1, "with": [{"m": ["stool_red"], "x": 0.64}, {"m": ["stool_red"], "x": -0.64}]},
+            {"m": ["fan"], "y": 1.7, "ceil": true},
+            {"m": ["fan"], "y": 3.9, "ceil": true, "yaw": 20},
+            {"m": ["menu_cafe"], "y": 0.05, "back": true, "z": 1.55},
+            {"m": ["register_white"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        }
+      ],
+      "eu": [
+        {
+          "front": "bistro_green",
+          "floor": "checker",
+          "wall": "cream",
+          "ceiling": "cream",
+          "light": [1, 0.8, 0.55],
+          "signs": [["#163828", "#F0D696"], ["#5C1420", "#F4E2B6"]],
+          "emblem": "fork",
+          "items": [
+            {"m": ["bar_zinc"], "y": 1.45, "back": true, "minw": 3.3},
+            {"m": ["backbar0", "backbar1"], "y": 0.05, "back": true, "minw": 3.1},
+            {"m": ["wine0", "wine1"], "y": 0.05, "back": true, "maxw": 3.1},
+            {"m": ["bistro_table"], "x": -0.55, "y": 1.6, "with": [{"m": ["bistro_chair"], "y": -0.55, "yaw": 180}, {"m": ["bistro_chair"], "y": 0.55}]},
+            {"m": ["bistro_table"], "x": 0.55, "y": 1.75, "with": [{"m": ["bistro_chair"], "y": -0.55, "yaw": 180}, {"m": ["bistro_chair"], "y": 0.55}], "minw": 3.0},
+            {"m": ["bistro_table"], "x": -0.55, "y": 3.1, "with": [{"m": ["bistro_chair"], "y": -0.55, "yaw": 180}, {"m": ["bistro_chair"], "y": 0.55}]},
+            {"m": ["bistro_table"], "x": 0.55, "y": 3.2, "with": [{"m": ["bistro_chair"], "y": -0.55, "yaw": 180}, {"m": ["bistro_chair"], "y": 0.55}], "minw": 3.0},
+            {"m": ["bistro_table"], "x": -0.62, "y": -0.72, "yaw": 20, "with": [{"m": ["bistro_chair"], "x": -0.56, "y": 0.02, "yaw": -100}, {"m": ["bistro_chair"], "x": 0.56, "y": -0.02, "yaw": 78}], "minw": 3.2},
+            {"m": ["bistro_table"], "x": 0.62, "y": -0.72, "yaw": 20, "with": [{"m": ["bistro_chair"], "x": -0.56, "y": 0.02, "yaw": -100}, {"m": ["bistro_chair"], "x": 0.56, "y": -0.02, "yaw": 78}], "minw": 3.6},
+            {"m": ["lamp_globe"], "on": "grid", "pitch": 1.6, "dy": 1.5, "from": 1.6, "to": -0.9, "ceil": true},
+            {"m": ["board_menu"], "x": 1, "dx": 0.35, "y": -1.3, "yaw": -12},
+            {"m": ["planter"], "x": -1, "dx": 0.52, "y": -1.55}
+          ]
+        },
+        {
+          "front": "pizzeria",
+          "floor": "terracotta",
+          "wall": "plaster",
+          "ceiling": "cream",
+          "light": [1, 0.74, 0.46],
+          "signs": [["#ECDCBE", "#962C18"], ["#2C5A34", "#F6ECD4"]],
+          "emblem": "pizza",
+          "items": [
+            {"m": ["flowers"], "x": -0.64, "y": -0.06, "z": 0.62, "minw": 3.4},
+            {"m": ["flowers"], "x": 0.64, "y": -0.06, "z": 0.62, "minw": 3.4},
+            {"m": ["oven"], "x": -0.45, "y": 1.45, "back": true, "minw": 3.5},
+            {"m": ["register_wood"], "y": 0.7, "back": true, "yaw": 180, "x": 0.55, "minw": 3.3},
+            {"m": ["menu_pizza"], "x": 0.5, "y": 0.05, "back": true, "z": 1.6},
+            {"m": ["table_gingham"], "x": -0.55, "y": 1.4, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["table_gingham"], "x": 0.55, "y": 1.4, "minw": 3.0, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["table_gingham"], "x": -0.55, "y": 2.9, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["table_gingham"], "x": 0.55, "y": 3.0, "minw": 3.0, "with": [{"m": ["chair"], "y": -0.56, "yaw": 180}, {"m": ["chair"], "y": 0.56}]},
+            {"m": ["lamp_pendant"], "x": -0.55, "y": 1.4, "ceil": true},
+            {"m": ["lamp_pendant"], "x": -0.55, "y": 2.9, "ceil": true},
+            {"m": ["lamp_pendant"], "x": 0.55, "y": 1.4, "ceil": true},
+            {"m": ["lamp_pendant"], "x": 0.55, "y": 3.0, "ceil": true},
+            {"m": ["table_gingham"], "x": -0.6, "y": -1.0, "with": [{"m": ["chair"], "x": -0.58, "yaw": 90}, {"m": ["chair"], "x": 0.58, "yaw": -90}], "minw": 3.2}
+          ]
+        },
+        {
+          "front": "pub",
+          "floor": "darkwood",
+          "wall": "pubwall",
+          "ceiling": "brown",
+          "light": [1, 0.68, 0.38],
+          "signs": [["#0E1220", "#E2B65C"], ["#3A0F12", "#E8C47A"]],
+          "emblem": "mug",
+          "items": [
+            {"m": ["bar_taps"], "y": 1.5, "back": true, "minw": 3.5},
+            {"m": ["backbar0", "backbar1"], "y": 0.05, "back": true, "minw": 3.1},
+            {"m": ["wine0", "wine1"], "y": 0.05, "back": true, "maxw": 3.1},
+            {"m": ["bench"], "on": "wall", "pitch": 1.9, "from": 1.0, "to": 3.4},
+            {"m": ["bar_stool"], "on": "grid", "pitch": 0.62, "dx": 1, "margin": 0.5, "dy": 9, "minw": 3.5, "from": 4.0, "to": 4.2},
+            {"m": ["table"], "x": -1, "y": 1.5, "dx": 0.95},
+            {"m": ["table"], "x": -1, "y": 2.5, "dx": 0.95},
+            {"m": ["table"], "x": 1, "y": 1.5, "dx": 0.95, "minw": 3.6},
+            {"m": ["table"], "x": 1, "y": 2.5, "dx": 0.95, "minw": 3.6},
+            {"m": ["lamp_pendant"], "x": -0.5, "y": 1.6, "ceil": true},
+            {"m": ["lamp_pendant"], "x": -0.5, "y": 3.0, "ceil": true},
+            {"m": ["lamp_pendant"], "x": 0.5, "y": 1.6, "ceil": true},
+            {"m": ["lamp_pendant"], "x": 0.5, "y": 3.0, "ceil": true},
+            {"m": ["barrel_table"], "x": -0.65, "y": -0.85, "with": [{"m": ["bar_stool"], "x": 0.5, "y": -0.1}]},
+            {"m": ["barrel_table"], "x": 0.68, "y": -0.85, "minw": 3.4, "with": [{"m": ["bar_stool"], "x": -0.52, "y": 0.05}]},
+            {"m": ["basket"], "x": -0.5, "y": -0.75, "ceil": true},
+            {"m": ["basket"], "x": 0.5, "y": -0.75, "ceil": true}
+          ]
+        }
+      ]
+    },
+    "1010": {
+      "*": [
+        {
+          "front": "fine",
+          "floor": "darkwood",
+          "wall": "dplaster",
+          "ceiling": "black",
+          "light": [1, 0.66, 0.38],
+          "signs": [["#121010", "#CEA862"], ["#46141A", "#ECD6AA"]],
+          "emblem": "dish",
+          "items": [
+            {"m": ["table_white"], "on": "grid", "pitch": 1.7, "dx": 1, "dy": 1.6, "from": 1.9, "to": 3.6, "with": [{"m": ["chair"], "y": -0.58, "yaw": 180}, {"m": ["chair"], "y": 0.58}]},
+            {"m": ["lamp_pendant"], "on": "grid", "pitch": 1.7, "dx": 1, "dy": 1.6, "from": 1.9, "to": 3.6, "ceil": true},
+            {"m": ["plant1"], "x": 1, "dx": 0.72, "y": -0.3}
+          ]
+        }
+      ]
+    },
+    "1013": {
+      "*": [
+        {
+          "front": "window_black",
+          "floor": "wood",
+          "wall": "offwhite",
+          "ceiling": "white",
+          "light": [1, 0.88, 0.72],
+          "signs": [["#F0ECE4", "#2C2A2C"], ["#24344A", "#FAF8F0"], ["#CE785C", "#FFFAF4"]],
+          "emblem": "hanger",
+          "items": [
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": -1, "dx": 0.5, "y": 0.6, "yaw": 8, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": 1, "dx": 0.5, "y": 0.64, "yaw": -8, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": -1, "dx": 1.1, "y": 0.7, "yaw": -4, "minw": 3.9, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": 1, "dx": 1.1, "y": 0.58, "yaw": 6, "minw": 4.6, "z": 0.22},
+            {"m": ["rail0", "rail1"], "on": "wall", "pitch": 2.05, "from": 1.5, "to": -0.6},
+            {"m": ["folded0", "folded1"], "y": 2.3, "yaw": 90, "minw": 2.9, "maxw": 3.6},
+            {"m": ["folded0", "folded1"], "y": 2.2, "minw": 3.6},
+            {"m": ["rack0"], "y": 3.9, "yaw": 90, "maxw": 4.2},
+            {"m": ["rack0"], "x": -0.35, "y": 3.6, "minw": 4.2},
+            {"m": ["rack1"], "x": 0.35, "y": 3.7, "minw": 4.2},
+            {"m": ["register_wood"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 0.95, "ceil": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 2.5, "ceil": true, "yaw": 0},
+            {"m": ["lamp_track"], "y": 4.1, "ceil": true, "yaw": 0}
+          ]
+        },
+        {
+          "front": "auto_white",
+          "floor": "concrete",
+          "wall": "white",
+          "ceiling": "white",
+          "light": [1, 0.94, 0.86],
+          "signs": [["#F0ECE4", "#2C2A2C"], ["#24344A", "#FAF8F0"], ["#CE785C", "#FFFAF4"]],
+          "emblem": "hanger",
+          "items": [
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": -1, "dx": 0.5, "y": 0.6, "yaw": 8},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": 1, "dx": 0.5, "y": 0.64, "yaw": -8},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": -1, "dx": 1.1, "y": 0.7, "yaw": -4, "minw": 3.9},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": 1, "dx": 1.1, "y": 0.58, "yaw": 6, "minw": 4.6},
+            {"m": ["rail0", "rail1"], "on": "wall", "pitch": 2.05, "from": 1.5, "to": -0.6},
+            {"m": ["folded0", "folded1"], "y": 2.3, "yaw": 90, "minw": 2.9, "maxw": 3.6},
+            {"m": ["folded0", "folded1"], "y": 2.2, "minw": 3.6},
+            {"m": ["rack0"], "y": 3.9, "yaw": 90, "maxw": 4.2},
+            {"m": ["rack0"], "x": -0.35, "y": 3.6, "minw": 4.2},
+            {"m": ["rack1"], "x": 0.35, "y": 3.7, "minw": 4.2},
+            {"m": ["register_wood"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 0.95, "ceil": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 2.5, "ceil": true, "yaw": 0},
+            {"m": ["lamp_track"], "y": 4.1, "ceil": true, "yaw": 0}
+          ]
+        },
+        {
+          "front": "window_white",
+          "floor": "wood",
+          "wall": "white",
+          "ceiling": "white",
+          "light": [1, 0.92, 0.8],
+          "signs": [["#F0ECE4", "#2C2A2C"], ["#24344A", "#FAF8F0"], ["#CE785C", "#FFFAF4"]],
+          "emblem": "hanger",
+          "items": [
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": -1, "dx": 0.5, "y": 0.6, "yaw": 8, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": 1, "dx": 0.5, "y": 0.64, "yaw": -8, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": -1, "dx": 1.1, "y": 0.7, "yaw": -4, "minw": 3.9, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": 1, "dx": 1.1, "y": 0.58, "yaw": 6, "minw": 4.6, "z": 0.22},
+            {"m": ["rail0", "rail1"], "on": "wall", "pitch": 2.05, "from": 1.5, "to": -0.6},
+            {"m": ["folded0", "folded1"], "y": 2.3, "yaw": 90, "minw": 2.9, "maxw": 3.6},
+            {"m": ["folded0", "folded1"], "y": 2.2, "minw": 3.6},
+            {"m": ["rack0"], "y": 3.9, "yaw": 90, "maxw": 4.2},
+            {"m": ["rack0"], "x": -0.35, "y": 3.6, "minw": 4.2},
+            {"m": ["rack1"], "x": 0.35, "y": 3.7, "minw": 4.2},
+            {"m": ["register_wood"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 0.95, "ceil": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 2.5, "ceil": true, "yaw": 0},
+            {"m": ["lamp_track"], "y": 4.1, "ceil": true, "yaw": 0}
+          ]
+        }
+      ]
+    },
+    "1014": {
+      "*": [
+        {
+          "front": "window_brass",
+          "floor": "marble",
+          "wall": "cream",
+          "ceiling": "white",
+          "light": [1, 0.86, 0.66],
+          "signs": [["#141416", "#DEC48C"], ["#F6F2EA", "#1E1C1E"]],
+          "emblem": "hanger",
+          "items": [
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": -1, "dx": 0.5, "y": 0.6, "yaw": 8, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": 1, "dx": 0.5, "y": 0.64, "yaw": -8, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": -1, "dx": 1.1, "y": 0.7, "yaw": -4, "minw": 3.9, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": 1, "dx": 1.1, "y": 0.58, "yaw": 6, "minw": 4.6, "z": 0.22},
+            {"m": ["rail0", "rail1"], "on": "wall", "pitch": 2.6, "from": 1.5, "to": -0.6},
+            {"m": ["jewel0"], "y": 2.3, "minw": 3.0},
+            {"m": ["register_wood"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 0.95, "ceil": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 2.5, "ceil": true, "yaw": 0},
+            {"m": ["lamp_track"], "y": 4.1, "ceil": true, "yaw": 0}
+          ]
+        },
+        {
+          "front": "window_black",
+          "floor": "carpet",
+          "wall": "dplaster",
+          "ceiling": "black",
+          "light": [1, 0.8, 0.58],
+          "signs": [["#141416", "#DEC48C"], ["#F6F2EA", "#1E1C1E"]],
+          "emblem": "hanger",
+          "items": [
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": -1, "dx": 0.5, "y": 0.6, "yaw": 8, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": 1, "dx": 0.5, "y": 0.64, "yaw": -8, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": -1, "dx": 1.1, "y": 0.7, "yaw": -4, "minw": 3.9, "z": 0.22},
+            {"m": ["form_rust", "form_navy", "form_sage", "form_cream"], "x": 1, "dx": 1.1, "y": 0.58, "yaw": 6, "minw": 4.6, "z": 0.22},
+            {"m": ["rail0", "rail1"], "on": "wall", "pitch": 2.6, "from": 1.5, "to": -0.6},
+            {"m": ["jewel0"], "y": 2.3, "minw": 3.0},
+            {"m": ["register_wood"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 0.95, "ceil": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 2.5, "ceil": true, "yaw": 0},
+            {"m": ["lamp_track"], "y": 4.1, "ceil": true, "yaw": 0}
+          ]
+        }
+      ]
+    },
+    "1015": {
+      "*": [
+        {
+          "front": "window_brass",
+          "floor": "carpet",
+          "wall": "velvet",
+          "ceiling": "black",
+          "light": [1, 0.84, 0.62],
+          "signs": [["#1A1630", "#E6CC8C"], ["#FAF8F4", "#967030"]],
+          "emblem": "gem",
+          "items": [
+            {"m": ["jewel0", "jewel1", "jewel2"], "on": "wall", "pitch": 1.3, "inset": 0.32, "from": 1.4, "to": -0.6},
+            {"m": ["jewel1"], "x": -1, "dx": 0.65, "y": 0.6, "minw": 3.7},
+            {"m": ["jewel1"], "x": 1, "dx": 0.65, "y": 0.6, "minw": 3.7},
+            {"m": ["lamp_track"], "y": 0.95, "ceil": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 2.5, "ceil": true, "yaw": 0},
+            {"m": ["lamp_track"], "y": 4.0, "ceil": true, "yaw": 0},
+            {"m": ["register_wood"], "y": 0.7, "back": true, "yaw": 180}
+          ]
+        },
+        {
+          "front": "window_black",
+          "floor": "marble",
+          "wall": "cream",
+          "ceiling": "white",
+          "light": [1, 0.88, 0.7],
+          "signs": [["#1A1630", "#E6CC8C"], ["#FAF8F4", "#967030"]],
+          "emblem": "gem",
+          "items": [
+            {"m": ["jewel0", "jewel1", "jewel2"], "on": "wall", "pitch": 1.3, "inset": 0.32, "from": 1.4, "to": -0.6},
+            {"m": ["jewel1"], "x": -1, "dx": 0.65, "y": 0.6, "minw": 3.7},
+            {"m": ["jewel1"], "x": 1, "dx": 0.65, "y": 0.6, "minw": 3.7},
+            {"m": ["lamp_track"], "y": 0.95, "ceil": true, "yaw": 180},
+            {"m": ["lamp_track"], "y": 2.5, "ceil": true, "yaw": 0},
+            {"m": ["lamp_track"], "y": 4.0, "ceil": true, "yaw": 0},
+            {"m": ["register_wood"], "y": 0.7, "back": true, "yaw": 180}
+          ]
+        }
+      ]
+    },
+    "1027": {
+      "*": [
+        {
+          "front": "auto_steel",
+          "floor": "tile",
+          "wall": "white",
+          "ceiling": "white",
+          "light": [0.95, 0.98, 1],
+          "signs": [["#FAFCFC", "#0C8054"], ["#0C8054", "#FFFFFF"]],
+          "emblem": "cross",
+          "items": [
+            {"m": ["wagon0", "wagon1"], "x": 1, "dx": 0.6, "y": -0.62},
+            {"m": ["shelf_drug0", "shelf_drug1", "shelf_drug2", "shelf_drug3"], "on": "wall", "pitch": 0.9, "from": 0.7, "to": -0.6},
+            {"m": ["gondola_drug0", "gondola_drug1", "gondola_drug2", "gondola_drug3"], "x": 0.1, "y": 1.25, "dy": 0.9, "count": 4, "yaw": 90, "minw": 3.5},
+            {"m": ["shelf_drug0", "shelf_drug1", "shelf_drug2", "shelf_drug3"], "on": "grid", "pitch": 0.92, "dx": 1, "margin": 0.5, "dy": 9, "from": 5.9, "to": 5.99},
+            {"m": ["register_white"], "y": 0.7, "back": true, "yaw": 180, "x": 0},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        }
+      ]
+    },
+    "1038": {
+      "*": [
+        {
+          "front": "salon_white",
+          "floor": "wood",
+          "wall": "white",
+          "ceiling": "white",
+          "light": [1, 0.93, 0.84],
+          "signs": [["#343A42", "#ECDEC8"], ["#F0E6DC", "#4A3A34"]],
+          "emblem": "scissors",
+          "items": [
+            {"m": ["board_photo"], "x": 0.28, "y": -0.6, "yaw": -12},
+            {"m": ["plant1"], "x": -1, "dx": 0.72, "y": -0.45},
+            {"m": ["plant0"], "x": -1, "dx": 0.52, "y": 0.55},
+            {"m": ["salon_station"], "on": "wall", "side": "a", "pitch": 1.5, "from": 1.0, "to": -0.3},
+            {"m": ["register_wood"], "x": 1, "dx": 0.9, "y": 2.5, "yaw": 90, "minw": 3.4},
+            {"m": ["lamp_globe"], "on": "grid", "pitch": 2, "dy": 1.5, "from": 1.7, "to": -0.8, "ceil": true}
+          ]
+        }
+      ]
+    },
+    "1088": {
+      "*": [
+        {
+          "front": "auto_white",
+          "floor": "tile",
+          "wall": "white",
+          "ceiling": "white",
+          "light": [0.96, 0.98, 1],
+          "signs": [["#1E60B4", "#FFFFFF"], ["#F4781E", "#FFFFFF"]],
+          "emblem": "basket",
+          "items": [
+            {"m": ["wagon0", "wagon1"], "x": -1, "dx": 0.6, "y": -0.62},
+            {"m": ["shelf_drug0", "shelf_drug1", "shelf_drug2", "shelf_drug3"], "on": "wall", "pitch": 0.9, "from": 0.7, "to": -0.7},
+            {"m": ["gondola_drug0", "gondola_drug1", "gondola_drug2", "gondola_drug3"], "y": 1.6, "dy": 0.9, "count": 4, "yaw": 90, "minw": 3.5},
+            {"m": ["register_white"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        },
+        {
+          "front": "open_dark",
+          "floor": "tile",
+          "wall": "white",
+          "ceiling": "white",
+          "light": [1, 0.97, 0.92],
+          "signs": [["#1E60B4", "#FFFFFF"], ["#F4781E", "#FFFFFF"]],
+          "emblem": "basket",
+          "items": [
+            {"m": ["wagon0", "wagon1"], "x": -1, "dx": 0.6, "y": -0.62},
+            {"m": ["shelf_drug0", "shelf_drug1", "shelf_drug2", "shelf_drug3"], "on": "wall", "pitch": 0.9, "from": 0.7, "to": -0.7},
+            {"m": ["gondola_drug0", "gondola_drug1", "gondola_drug2", "gondola_drug3"], "y": 1.6, "dy": 0.9, "count": 4, "yaw": 90, "minw": 3.5},
+            {"m": ["register_white"], "y": 0.7, "back": true, "yaw": 180},
+            {"m": ["lamp_linear"], "on": "grid", "pitch": 2.0, "dy": 1.5, "from": 0.9, "to": -0.4, "ceil": true}
+          ]
+        }
+      ]
+    }
+  }
+}

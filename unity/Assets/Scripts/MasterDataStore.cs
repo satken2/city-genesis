@@ -63,6 +63,8 @@ public class MasterDataStore : MonoBehaviour
 		public List<int> import_products;
 		public List<int> export_products;
 		public float? cost_ratio;
+		// Gain in sales from foot traffic by product. A trade with a positive value looks for a place where people walk past.
+		public Dictionary<int, float> max_traffic_sales_bonus;
 		public float? min_space;
 		public float? max_space;
 	}

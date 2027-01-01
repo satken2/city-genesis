@@ -1491,6 +1491,16 @@ public static class ModularBodyBuilder
         return maxExtent;
     }
 
+    /// <summary>Lengths (m) the ground-floor corner parts take from both ends of the front edge (vertex 0 to 1), as when the body is assembled.</summary>
+    internal static (float start, float end) MeasureFrontCorners(Vector2[] outline, string prefix, int suffix)
+    {
+        int last = outline.Length - 1;
+        GameObject first = LoadPartWithFallback(prefix, "base", "c", 1, suffix, out _);
+        GameObject second = LoadPartWithFallback(prefix, "base", "c", 2, suffix, out _);
+        return (MeasureCornerExtentAlongEdge(first, outline[last], outline[0], outline[1], NO_Y_SCALE, true),
+            MeasureCornerExtentAlongEdge(second, outline[0], outline[1], outline[2], NO_Y_SCALE, false));
+    }
+
     /// <summary>
     /// Vertex-array cache for projection measurement. `Mesh.vertices` copies arrays on every call,
     /// creating GC pressure when measuring floors × vertices. Targets are shared prefab-asset meshes,

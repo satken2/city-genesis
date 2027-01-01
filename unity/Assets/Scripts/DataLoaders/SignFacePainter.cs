@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 看板の絵柄を生成する。道路・企業看板は全面、玄関の銘板は元の意匠の文字部分だけを描き替える。
+/// 看板の絵柄を生成する。道路・企業看板と店の看板は全面、玄関の銘板は元の意匠の文字部分だけを描き替える。
 /// Text uses UiFontProvider's OS fonts with glyphs placed one by one and no shaping, which suits the generated names
 /// (Latin, Cyrillic, CJK, Hangul). A text with a glyph the font lacks paints nothing, so the sign keeps its fixed image.
 /// Faces are painted at about twice the size they usually show and mipmapped, which keeps edges smooth without multisampling.
@@ -91,6 +91,97 @@ public static class SignFacePainter
         return Render(PlateWidth, PlateHeight, PlateBackground(slot, left, bottom), atlas, text, font);
     }
 
+    // Resources/Textures/ground-emblems: 4x4 white emblems on transparency, the last cell filled.
+    private const int EmblemColumns = 4, SolidCell = EmblemColumns * EmblemColumns - 1;
+    private static Texture2D emblems;
+
+    /// <summary>A shop's sign: an emblem and the name on one line. A narrow sign gives up the emblem, and a name the font cannot write leaves the emblem alone.</summary>
+    internal static RenderTexture PaintShop(string name, Color back, Color ink, int emblem, int width, int height)
+    {
+        var shapes = new Builder();
+        var text = new Builder();
+        Emblem(shapes, SolidCell, new Vector2(width * .5f, height * .5f), new Vector2(width, height) * .5f, back);
+        var font = UiFontProvider.GetFont(FontSize);
+        float natural = TextWidth(font, name);
+        float icon = emblem >= 0 ? height * .75f : 0f, size = height * .58f;
+        if (natural > 0f)
+        {
+            float fitted = (width * .9f - icon) / natural;
+            if (fitted < height * .3f) { icon = 0f; fitted = width * .92f / natural; }
+            size = Mathf.Min(size, fitted);
+        }
+        float left = (width - natural * size - icon) * .5f;
+        if (icon > 0f) Emblem(shapes, emblem, new Vector2(left + icon * .38f, height * .5f), Vector2.one * (height * .3f), ink);
+        if (natural > 0f) Text(text, font, name, new Vector2(left + icon + natural * size * .5f, height * .5f), natural * size + 1f, size, ink);
+        return Render(width, height, shapes, Emblems, text, font);
+    }
+
+    /// <summary>A projecting sign with one panel per floor, the lowest floor at the bottom. A name the font cannot write leaves the floor number.</summary>
+    internal static RenderTexture PaintFloors(IReadOnlyList<(int floor, string name, Color back, Color ink)> panels, int width, int panelHeight)
+    {
+        var shapes = new Builder();
+        var text = new Builder();
+        var font = UiFontProvider.GetFont(FontSize);
+        int height = panelHeight * panels.Count;
+        shapes.Rect(0, 0, width, height, new Color32(20, 20, 22, 255));
+        // Request every glyph before laying out the first panel, as in Paint.
+        var all = new System.Text.StringBuilder("0123456789F");
+        foreach (var panel in panels) all.Append(panel.name);
+        font?.RequestCharactersInTexture(all.ToString(), FontSize, Style);
+        for (int i = 0; i < panels.Count; i++)
+        {
+            var (floor, name, back, ink) = panels[i];
+            float bottom = i * panelHeight, margin = panelHeight * .02f;
+            shapes.Rect(margin, bottom + margin, width - margin, bottom + panelHeight - margin, back);
+            string label = floor + "F";
+            float labelSize = panelHeight * .17f, labelWidth = TextWidth(font, label) * labelSize;
+            Text(text, font, label, new Vector2(width * .07f + labelWidth * .5f, bottom + panelHeight * .84f), labelWidth + 1f, labelSize, ink);
+            var lines = TwoLines(name);
+            for (int k = 0; k < lines.Length; k++)
+                Text(text, font, lines[k], new Vector2(width * .5f, bottom + panelHeight * (lines.Length == 1 ? .42f : k == 0 ? .56f : .25f)),
+                    width * .9f, panelHeight * .26f, ink);
+        }
+        return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
+    }
+
+    private static Texture2D Emblems => emblems != null ? emblems : emblems = Resources.Load<Texture2D>("Textures/ground-emblems");
+
+    private static void Emblem(Builder shapes, int cell, Vector2 center, Vector2 half, Color color)
+    {
+        const float step = 1f / EmblemColumns;
+        var uv = new Vector2(cell % EmblemColumns * step, 1f - (cell / EmblemColumns + 1) * step);
+        // The filled cell is sampled at its center, away from its edges.
+        float inset = cell == SolidCell ? step * .5f : 0f, span = step - inset * 2f;
+        uv += Vector2.one * inset;
+        shapes.Quad(center - half, center + new Vector2(half.x, -half.y), center + half, center + new Vector2(-half.x, half.y), color,
+            uv, uv + new Vector2(span, 0f), uv + new Vector2(span, span), uv + new Vector2(0f, span));
+    }
+
+    /// <summary>Width of a line at a height of 1, or 0 when it cannot be written.</summary>
+    private static float TextWidth(Font font, string value)
+    {
+        if (font == null || string.IsNullOrWhiteSpace(value)) return 0f;
+        font.RequestCharactersInTexture(value, FontSize, Style);
+        var scratch = new Builder();
+        if (!Text(scratch, font, value, Vector2.zero, float.MaxValue, FontSize, Color.white) || scratch.vertices.Count == 0) return 0f;
+        float width = 0f;
+        foreach (char c in value)
+            if (font.GetCharacterInfo(c, out var glyph, FontSize, Style)) width += glyph.advance;
+        return width / FontSize;
+    }
+
+    /// <summary>Break a long name at the space nearest its middle, or at the middle in a script written without spaces.</summary>
+    private static string[] TwoLines(string name)
+    {
+        if (name.Length <= 4) return new[] { name };
+        int middle = name.Length / 2, at = -1;
+        for (int i = 1; i < name.Length - 1; i++)
+            if (name[i] == ' ' && (at < 0 || Mathf.Abs(i - middle) < Mathf.Abs(at - middle))) at = i;
+        if (at > 0) return new[] { name.Substring(0, at), name.Substring(at + 1) };
+        const char firstIdeographic = '\u2E80';
+        return name[middle] < firstIdeographic ? new[] { name } : new[] { name.Substring(0, (name.Length + 1) / 2), name.Substring((name.Length + 1) / 2) };
+    }
+
     private static Builder PlateBackground(int slot, int left, int bottom)
     {
         var back = new Builder();
@@ -125,7 +216,7 @@ public static class SignFacePainter
             GL.LoadPixelMatrix(0, target.width, 0, target.height);
             GL.Clear(false, true, Color.clear);
             Draw(shapes, background, Vector4.zero);
-            Draw(text, font.material.mainTexture, new Vector4(1f, 1f, 1f, 0f));
+            if (text.indices.Count > 0) Draw(text, font.material.mainTexture, new Vector4(1f, 1f, 1f, 0f));
         }
         finally
         {
