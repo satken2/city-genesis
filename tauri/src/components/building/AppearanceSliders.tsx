@@ -4,11 +4,11 @@ import "./AppearanceSliders.css";
 
 /**
  * Appearance variant sliders (visual_variant1/2/3), shared by the appearance window and the footprint editor.
- * The 0-1000 scale matches Unity's appearance selection number (floor of value × 1000). visual_variant selects
- * threshold folders in steps of 100, so allow only those stops.
+ * visual_variant selects one exterior model by its weight (ModelWeights in Unity). Building types have up to 20 models,
+ * so stop every 1/20 of the 0-1000 scale: each model can then be reached and no two stops differ only by rounding.
  */
 const APPEARANCE_SLIDERS = [
-  { key: "visual_variant", step: 100 },
+  { key: "visual_variant", step: 50 },
   { key: "visual_variant2", step: 1 },
   { key: "visual_variant3", step: 1 },
 ] as const;
