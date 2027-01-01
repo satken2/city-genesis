@@ -47,7 +47,7 @@ const HINTBAR_HEIGHT = 68;
 /** Height ratio of the cinema subtitle bar (`opening.rs` CINEMA_BAR_RATIO), shared by the opening bottom bar and tutorial top bar. */
 const CINEMA_BAR_RATIO = 0.125;
 const TIPS_WIDTH = 680;
-const TIPS_HEIGHT = 380;
+const TIPS_HEIGHT = 560;
 const PARAMETER_SETUP_WIDTH = 800;
 const PARAMETER_SETUP_HEIGHT = 680;
 const NOTIFICATION_WIDTH = 320;
@@ -850,7 +850,7 @@ function ensureTipsWindow(): void {
     url: appUrl(""),
     placement: centeredOnMonitor(TIPS_WIDTH, TIPS_HEIGHT),
     visible: false,
-    title: "Today's Tips",
+    title: "Tips",
   });
 }
 

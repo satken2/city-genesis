@@ -235,180 +235,449 @@
     "startGame": "Starta spelet",
     "nowLoading": "Läser in…",
     "startError": "Det gick inte att starta. Försök igen.",
-    "todaysTips": "Dagens tips",
+    "heading": "Stadsplanering världen över",
+    "showAnother": "Visa ett annat tips",
     "gotIt": "Stäng",
     "items": {
-      "tip1": {
-        "title": "Pengar måste rulla",
-        "description": "Stadens byggkostnader och lönerna i de offentliga anläggningarna blir inkomster för företag och hushåll, och de inkomsterna håller i gång handeln och ny produktion. Att bara driva in skatt får inte ekonomin att snurra. Fördela budget till de tjänster och reparationer som behövs, så att pengarna går tillbaka ut i staden."
+      "hongKong": {
+        "title": "Hongkong",
+        "description": "I Hongkong reser sig gröna, obebyggda berg tätt bakom rader av smala bostadsskyskrapor. Staden växer på höjden i stället för att gräva sig in i bergen, eftersom så lite mark går att bygga på. Sluttningarna är oftast branta, omkring 40 % av ytan är skyddad som parker och liknande, och bara ungefär en fjärdedel är bebyggd. Nästan all mark ägs dessutom av myndigheterna, som auktionerar ut rätten att använda den lite i taget, och det håller priserna uppe. För att få plats med så många bostäder att den dyra marken betalar sig måste man bygga uppåt."
       },
-      "tip2": {
-        "title": "Den långa kampen för tryggheten",
-        "description": "Medborgare som växer upp i en otrygg miljö har kvar en större benägenhet att begå brott även som vuxna. Fortsätt både med polisens arbete och med att förbättra miljön som barnen växer upp i. Att förbättra tryggheten på djupet tar minst en generation."
+      "kowloon": {
+        "title": "Kowloon",
+        "description": "I de äldre kvarteren på Kowloonhalvön i Hongkong står hus på drygt tio våningar som om de vore kapade i samma höjd. Fram till 1998 låg det en flygplats alldeles intill staden, och för flygsäkerhetens skull fick husen inte bli för höga. Planen gick in för landning på låg höjd, rakt över bostadskvarteren. Efterfrågan på bostäder var stor, så varje hus byggdes så högt som reglerna tillät och taken hamnade i jämnhöjd. När flygplatsen flyttade ut från staden försvann begränsningen, och där gamla hus ersätts reser sig nu allt fler skyskrapor."
       },
-      "tip3": {
-        "title": "Ur vägen!",
-        "description": "Räddningstjänsten gör bara nytta när den kommer fram. Även om det finns en brandstation sprider sig skadorna om den ligger för långt bort eller om vägarna dit är köbelagda. Se över både budgeten, var stationerna ligger och vägarna fram till olycksplatserna."
+      "paris": {
+        "title": "Paris",
+        "description": "I centrala Paris är husen nästan lika höga, medan skyskraporna står samlade strax utanför stadsgränsen. Inne i staden har höga hus länge varit hårt begränsade. Det började med Tour Montparnasse, en skyskrapa på omkring 210 m som stod klar 1973. Den fick skarp kritik för att ha förstört stadsbilden, och 1977 begränsades hushöjden till 37 m i större delen av staden. Efterfrågan på kontor var ändå stor, så skyskraporna hamnade i La Défense strax västerut, där gränsen inte gäller."
       },
-      "tip5": {
-        "title": "En brant väg",
-        "description": "Vägar i branta sluttningar kräver mer arbete än på plan mark. Den kortaste sträckan på kartan är inte alltid den billigaste. Jämför terrängen med kostnadsberäkningarna och fundera på om en liten omväg är bättre."
+      "london": {
+        "title": "London",
+        "description": "Londons skyskrapor står i några få klungor med låg bebyggelse emellan. På så sätt syns S:t Paulskatedralen fortfarande från kullar och broar långt bort. Arbetet med att skydda utsikten mot katedralen började på 1930-talet, och i dag är det begränsat hur högt man får bygga längs siktlinjerna från vissa utpekade platser. En av dem är en kulle i en park ungefär 16 km bort. Skyskraporna samlas därför där inga siktlinjer går."
       },
-      "tip6": {
-        "title": "Planera i tid",
-        "description": "När befolkningen och antalet fabriker växer ökar också efterfrågan på el och vatten. Börjar du bygga först när det blir brist får du vänta tills anläggningen är klar. Kontrollera att det finns kapacitet över innan du exploaterar en ny stadsdel."
+      "newYork": {
+        "title": "New York",
+        "description": "På Manhattan i New York finns många äldre höghus som smalnar av uppåt som en trappa. Formen kommer av en regel från 1916 som krävde att de övre våningarna drogs in från gatan. Året innan hade en gigantisk byggnad som fyllde hela sin tomt stått klar, och husen och gatorna runt omkring hamnade i skugga. Därför måste nya hus utformas så att ljus och luft nådde ner till gatan. Regeln ändrades 1961, och många senare höghus är raka lådor, lika breda hela vägen upp."
       },
-      "tip7": {
-        "title": "Skynda långsamt",
-        "description": "Högre hastighetsgränser ger snabbare resor men ökar risken för olyckor. Skarpa kurvor kräver också försiktighet. Där det sker många olyckor bör du se över vägens utformning och hastighetsgränsen."
+      "washingtonDc": {
+        "title": "Washington, D.C.",
+        "description": "I centrum av USA:s huvudstad Washington finns inga skyskrapor. Enligt lag beror den tillåtna hushöjden på hur bred gatan framför är. När ett omkring 50 m högt bostadshus byggdes 1894 oroade sig grannarna för att brandkårens stegar inte skulle nå upp vid en brand, och det ledde till en lag som begränsade höjden. I dag får ett hus vara så högt som gatans bredd plus ungefär 6 m. Lagen gäller bara i huvudstaden, så på andra sidan floden, i grannstaten, står höghusen på rad."
       },
-      "tip8": {
-        "title": "En investering i framtiden",
-        "description": "Personalbristen på sjukhus och avancerade fabriker löses inte bara genom att befolkningen växer. Ordna universitetsinriktningar och utbildningsplatser som tar fram den högkvalificerade arbetskraft som behövs, och räkna med tiden det tar innan studenterna tar examen."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "I Vancouver på Kanadas västkust kan man se bergen på andra sidan vattnet mellan bostadstornen i centrum. Staden skyddar utsikten genom att peka ut områden där höga hus inte är tillåtna. År 1989 fastställdes siktlinjer mot bergen från parker, broar och andra platser, och alla byggnader som skulle skymma dem fick en höjdgräns. Bostadshusen byggs dessutom som smala torn med luft emellan. Men det råder bostadsbrist, och 2024 lättades en del av begränsningarna."
       },
-      "tip9": {
-        "title": "Byggt för att hålla",
-        "description": "Om du slarvar med reparationerna förfaller byggnader och vägar, och till slut kan de rasa. Bränder och ras försämrar också medborgarnas stämning, så det är riskabelt att lägga hela budgeten på nybyggen. Spara pengar till reparationer av befintliga anläggningar och till räddningstjänsten."
+      "kyoto": {
+        "title": "Kyoto",
+        "description": "Kyoto, Japans gamla huvudstad, är en storstad med omkring 1,4 miljoner invånare, men i centrum finns inga skyskrapor. Kommunen begränsar hushöjden för att skydda utsikten mot templen och bergen. Sedan 1960-talet har varje nytt torn eller högt hotell väckt debatt om stadsbilden. År 2007 sänktes den högsta tillåtna höjden i centrum från 45 till 31 m, och reklamskyltar på taken förbjöds. Reglerna gör det dock svårt att bygga fler bostäder och kontor, vilket sägs vara en orsak till att unga flyttar därifrån, och på senare år har de lättats i vissa områden."
       },
-      "tip10": {
-        "title": "Storbrand",
-        "description": "När byggnaderna står tätt sprider sig en brand i en byggnad lätt till grannarna. Utöver en bra räddningstjänst skyddar du staden genom att lämna utrymme mellan byggnaderna."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "Fukuoka i sydvästra Japan har över 1,6 miljoner invånare, men nästan inga skyskrapor i centrum. Flygplatsen ligger alldeles intill, och för flygsäkerhetens skull har hushöjden varit begränsad. Tunnelbanan från flygplatsen till centrum tar bara omkring 10 minuter, vilket är mycket bekvämt, men i gengäld fick husen inte bli höga. Sedan 2014 gör ett särskilt undantag från staten det möjligt att bygga högre där säkerheten tillåter. Det satte fart på förnyelsen, och gamla hus i centrum började ersättas på bred front."
       },
-      "tip11": {
-        "title": "Gräv på",
-        "description": "Kontrollera hur resurserna är fördelade innan du väljer plats för gruvor och oljefält. Ju mer du utvinner, desto mindre finns kvar. En stad som lever på gruvdrift behöver också tänka på jobb och skatteintäkter för tiden när fyndigheterna är slut."
+      "shanghai": {
+        "title": "Shanghai",
+        "description": "I Shanghai kantas flodens västra strand av gamla hus i västerländsk stil, medan skyskraporna trängs på den östra. Ända tills utbyggnaden beslutades 1990 bestod Pudong, den östra sidan, mest av åkrar och fabriker. Man tog sig över floden främst med båt, och området var så otillgängligt att folk sa: ”Hellre en säng på västsidan än ett rum i Pudong.” Från 1991 byggdes den ena stora bron efter den andra, och på den öppna marken kunde ett finansdistrikt skapas från grunden. Kontrasten till den gamla västsidan är stor."
       },
-      "tip12": {
-        "title": "Stadens kassako",
-        "description": "När borgmästaren bygger bostäder eller kommersiella byggnader ger hyresgästerna hyresintäkter. Tomma lokaler ger inga intäkter, så kontrollera vilka användningar som efterfrågas, hur mycket som står tomt i närheten och hur läget är."
+      "frankfurt": {
+        "title": "Frankfurt",
+        "description": "Frankfurt i västra Tyskland har en samling skyskrapor som är ovanlig i landet. Det var hit bankerna sökte sig efter andra världskriget. Före kriget var Berlin landets finanscentrum, men när Tyskland delades blev staden omringad av Östtyskland. Västtysklands centralbank placerades i stället i Frankfurt, och de stora affärsbankerna följde efter. Att centrum hade bombats sönder gjorde det också lättare att bygga högt. Än i dag står de flesta av Tysklands skyskrapor här."
       },
-      "tip13": {
-        "title": "Skattmasen kommer",
-        "description": "Skattesatserna påverkar inte bara stadens intäkter utan också företagens kostnader och lönsamhet. Du kan använda dem i näringspolitiken, till exempel genom att sänka skatten för branscher du vill få att växa. Även när skatteintäkterna inte räcker bör du se hur det går för varje bransch innan du höjer skatten rakt över."
+      "auckland": {
+        "title": "Auckland",
+        "description": "I Auckland, Nya Zeelands största stad, syns små vulkaner som ser ut som kullar mellan höghusen. Hushöjden är begränsad för att utsikten mot dem ska bevaras. Staden är byggd på ett fält med omkring 50 vulkaner, och för ursprungsbefolkningen maorierna är de viktiga platser som knyter dem till förfäderna. Sedan 1970-talet får man därför inte bygga högt längs linjerna mellan vissa utsiktspunkter och vulkanerna. En del menar att det skulle gå att bygga många fler bostäder utan begränsningarna, och debatten fortsätter."
       },
-      "tip14": {
-        "title": "Ha alltid en plan B",
-        "description": "När olyckor eller katastrofer slår ut kraftverk eller kraftledningar sprider sig effekterna till fabriker och invånare som är beroende av el. Ordna reserver för viktig infrastruktur, både anläggningar som levererar och vägar som leveranserna tar, så att ett enda fel inte stoppar hela staden."
+      "barcelona": {
+        "title": "Barcelona",
+        "description": "Från luften ser man hur Barcelonas nyare stadsdelar består av tätt packade, kvadratiska kvarter med avskurna hörn. En stadsplan från 1800-talet gav alla kvarter samma form. Hörnen snedskars för att sikten i korsningarna skulle bli bättre och fordonen lättare kunna svänga. Ingenjören bakom planen hade tänkt sig trädgårdar inne i kvarteren, men markägarna ville bygga så mycket som möjligt, och många av gårdarna fylldes med hus och fabriker. Nu gör staden steg för steg om en del av dem till parker igen."
       },
-      "tip15": {
-        "title": "På jakt efter ett hem",
-        "description": "Om du lämnar obebyggd mark i stadens centrum orörd kan människor som har förlorat sina hem samlas där, och då uppstår lätt en slum. Ordna bostäder med överkomliga hyror, så flyttar invånarna dit efter hand och slummen krymper av sig själv."
+      "sanFrancisco": {
+        "title": "San Francisco",
+        "description": "I San Francisco går gatorna spikrakt uppför även de brantaste backarna. De drogs upp som ett rutnät utan hänsyn till terrängen. I mitten av 1800-talet strömmade folk till staden och marken såldes snabbt, och likadana rektangulära tomter var enkla att mäta upp och sälja. Lantmätaren föreslog också gator som följde terrängen, men de som redan ägde mark sa nej. Backarna blev för branta för hästvagnar, och senare byggdes därför kabelspårvägen."
       },
-      "tip16": {
-        "title": "Industrikluster",
-        "description": "När liknande branscher och de som tillverkar deras råvaror ligger nära varandra blir läget gynnsammare för produktion. Fundera på att samla närliggande branscher i stället för att sprida ut fabrikerna över hela staden. Tänk dock på buller och luftföroreningar nära bostadsområden."
+      "tokyoMainRoads": {
+        "title": "Tokyos stora gator",
+        "description": "Längs Tokyos stora gator står höga hus som en mur, och alldeles bakom breder tvåvåningshusen ut sig. Hur stort man får bygga beror på gatan framför tomten. Marken utmed de stora gatorna är avsedd för stora byggnader, medan området bakom är avsett för låga bostadshus. Dessutom gäller att ju smalare gatan är, desto mindre golvyta får man bygga. Husen längs de stora gatorna är också tänkta att fungera som en barriär som hindrar bränder från att sprida sig efter en jordbävning."
       },
-      "tip17": {
-        "title": "Jobba dygnet runt",
-        "description": "Om du förlänger arbetstiden i regelpanelen kan samma antal människor stå för mer produktion. Samtidigt blir hälsan och fritiden lidande, och nöjeskonsumtionen minskar. Ägnar man för mycket tid åt att tjäna pengar finns ingen tid kvar att göra av med dem."
+      "tokyoWoodenDistricts": {
+        "title": "Tokyos trähuskvarter",
+        "description": "Runt Tokyos centrum finns det fortfarande kvarter där trähus står tätt längs gränder som är för smala för bilar. Husen byggdes i all hast innan några riktiga gator hade anlagts. Efter den stora jordbävningen 1923 flyttade människor som hade förlorat sina hem ut till byarna runt staden, och hus växte upp längs stigarna mellan åkrarna. Efter andra världskriget tillkom hyreshus i trä för inflyttade från landsorten. Brandrisken vid jordbävningar är välkänd, men reglerna gör det svårt att bygga nytt på tomter vid smala gränder, och därför står de gamla husen kvar."
       },
-      "tip18": {
-        "title": "Pendlingshelvetet",
-        "description": "Långa pendlingstider minskar fritiden, och då minskar också konsumtionen av till exempel nöjen. Se över avståndet mellan bostäder och arbetsplatser och köerna längs pendlingsvägarna. Även det livligaste nöjeskvarteret är bara utsikt genom bilrutan för medborgare som bara hinner hem och sova."
+      "shutoExpressway": {
+        "title": "Tokyos stadsmotorvägar",
+        "description": "Motorvägarna i centrala Tokyo löper rakt ovanför floder och slingrar sig fram mellan husen. De drogs där man slapp köpa mark. Inför OS i Tokyo 1964 måste vägarna bli klara snabbt, och det fanns ingen tid att köpa in tomter i det tätbebyggda centrumet. I stället utnyttjades floder, gamla vallgravar och utrymmet ovanför befintliga gator. Till och med den historiska bro som räknas som startpunkten för Japans vägnät hamnade under en upphöjd väg, men nu pågår arbetet med att flytta den sträckan under jord."
       },
-      "tip19": {
-        "title": "Framsynthet",
-        "description": "Långa tåg kan bara användas om de får plats vid plattformarna på linjens alla stationer. Tänk på plattformslängden redan när du bygger stationerna, så att det finns marginal när resenärerna blir fler. Att förlänga en enda station hjälper inte om de andra är för korta."
+      "houston": {
+        "title": "Houston",
+        "description": "I Houston, en storstad i södra USA, kan det stå ett högt lägenhetshus bredvid en enplansvilla. Staden saknar regler som skiljer bostadsområden från affärsområden, något som är mycket ovanligt för en amerikansk storstad. Invånarna har flera gånger fått rösta om att införa sådana regler, men nejsidan har vunnit varje gång. Många ville inte att staden skulle bestämma hur de fick använda sin egen mark. I rikare bostadsområden kommer grannarna i stället överens i avtal om att inte bygga butiker eller flerbostadshus."
       },
-      "tip20": {
-        "title": "Sopa under mattan",
-        "description": "Vägar under jord ger varken buller eller luftföroreningar och kan därför skydda boendemiljön i bostadsområden. Vissa problem går faktiskt att gräva ner."
+      "usDowntownParking": {
+        "title": "Parkeringar i amerikanska stadskärnor",
+        "description": "I många amerikanska städer ute i landet upptas stora delar av centrum av parkeringsplatser. Den som byggde nytt har länge varit skyldig att ordna ett visst antal platser. Kravet spreds över landet i mitten av 1900-talet, när bilen snabbt blev vanlig. Samtidigt flyttade invånare och butiker ut till förorterna, och hus som inte längre användes fick ge plats åt parkering. När det blir glesare mellan husen blir det opraktiskt att gå, och då behövs bilen ännu mer. På senare år har allt fler städer slopat kravet."
       },
-      "tip21": {
-        "title": "I skuggan av framstegen",
-        "description": "Höga hus kastar skugga norrut och försämrar boendemiljön i grannskapet. Tänk på byggnadernas höjd och avstånden mellan dem. Även terräng som berg ger skugga. Stadens framtid kan vara ljus, men vid husfoten kan det vara becksvart."
+      "tverskayaStreet": {
+        "title": "Tverskajagatan i Moskva",
+        "description": "Längs Tverskajagatan, som går genom centrala Moskva, står stenhus som en gång har flyttats bakåt. På 1930-talet gjordes gatan mer än dubbelt så bred. Den dåvarande regimen ville göra om Moskva till en värdig huvudstad för socialismen. Många hus längs gatan revs, men några skars loss från grunden, ställdes på räls och rullades bakåt. Vatten och el var inkopplade under flytten, och i vissa hus bodde folk kvar medan det pågick."
       },
-      "tip22": {
-        "title": "Busskort framför bilnycklar",
-        "description": "När kollektivtrafiken gör det lätt att ta sig till jobbet, skolan och affärerna väljer hushållen oftare ett liv utan bil. Pengarna som sparas på att inte äga en bil kan läggas på annan konsumtion."
+      "fez": {
+        "title": "Gamla stan i Fez",
+        "description": "Gamla stan i Fez, en tidigare huvudstad i norra Marocko, är en labyrint av gränder, enligt vissa uppgifter över 9 000, där inga bilar kommer fram. Staden byggdes före bilens tid och har bevarats som den var. Varor bars av människor, åsnor och mulor, så gränderna behövde bara vara breda nog för dem. Smala gränder mellan höga väggar ger dessutom skugga i sommarhettan. Än i dag används åsnor och mulor för att hämta sopor och leverera varor till butikerna. Det sägs vara ett av världens största bilfria stadsområden."
       },
-      "tip23": {
-        "title": "Frakt av luft",
-        "description": "Bussar ökar trafiken på vägarna även när de går tomma. Kör du för många turer kan åtgärderna mot köer få motsatt effekt. Titta på antalet passagerare och avgångsintervallet och fundera på hur många turer som behövs."
+      "hanoi": {
+        "title": "Gamla stan i Hanoi",
+        "description": "I gamla stan i Vietnams huvudstad Hanoi säljer butikerna på samma gata samma sorts varor: järnvaror på en, leksaker på en annan, läkeörter på en tredje. Förr i tiden bosatte sig hantverkare med samma yrke på samma gata. De kom från byarna runt omkring och bildade ett skrå för varje yrke. Gatorna bär fortfarande namn efter varorna, till exempel Silver, Papper och Socker. Alla butiker ville ligga mot gatan, så husen är smala framtill och sträcker sig långt inåt. På allt fler gator säljs numera något annat än vad namnet säger."
       },
-      "tip24": {
-        "title": "Mullvadar betalar ingen markhyra",
-        "description": "Tunnlar som ligger tillräckligt djupt kan dras utan att marken ovanför behöver förvärvas. På grunda delsträckor krävs markförvärv, så kontrollera djupet och kostnadsberäkningen. Om förhandlingarna går trögt kan du gräva lite djupare."
+      "hoChiMinhCity": {
+        "title": "Ho Chi Minh-staden",
+        "description": "Morgon och kväll fylls gatorna i Ho Chi Minh-staden, Vietnams största stad, av svärmar av motorcyklar. Många kan inte köra bil ända fram till sin dörr. När staden växte hastigt hann vägbygget inte med, och hus efter hus byggdes längst in i smala gränder. Gränderna löper genom hela staden, och många bor långt från närmaste busshållplats. Här finns över 7 miljoner motorcyklar, nästan tio gånger så många som bilarna. Den första stadsbanan öppnade först i slutet av 2024, och vardagen kretsar fortfarande kring motorcykeln."
       },
-      "tip25": {
-        "title": "Pendling i luften",
-        "description": "Även där berg och branta sluttningar gör det svårt att dra vägar kan du ordna kollektivtrafik med linbana. Ordna också vägar till stationerna och byten till annan trafik. Är det för krångligt att färdas på marken kan du alltid låta medborgarna hänga i luften."
+      "shenzhen": {
+        "title": "Shenzhen",
+        "description": "I Shenzhen, en mångmiljonstad i södra Kina intill Hongkong, ligger skyskraporna alldeles bredvid kvarter där hyreshusen står så tätt att man når grannens fönster med handen. Kvarteren var en gång bondbyar som staden växte runt. I Kina tillhör marken i städerna staten, medan marken på landsbygden tillhör byarna. När staden snabbt bredde ut sig på 1980-talet köpte myndigheterna främst upp åkermark och lät själva byarna vara. Byborna ersatte sina hus med högre hyreshus och hyrde ut billigt till inflyttade arbetare. Än i dag bor många här."
       },
-      "tip26": {
-        "title": "Köer på elnätet",
-        "description": "Även om det finns produktionskapacitet över kommer elen inte fram om kraftledningarna har för liten kapacitet. Innan du bygger fler kraftverk bör du kontrollera anslutningarna och överföringskapaciteten fram till stadsdelen med brist. En klen ledning på vägen kan begränsa försörjningen för hela staden."
+      "chinaHousingEstates": {
+        "title": "Bostadsområden i Kina",
+        "description": "I kinesiska städer står likadana höghus på rad inne i stora, muromgärdade bostadsområden. Städerna har sålt rätten att använda marken till byggbolagen i mycket stora stycken. Det är enklare än att dela upp marken och anlägga gator, och försäljningen ger staden stora inkomster. Husen är till och med vända åt samma håll, eftersom byggreglerna kräver att varje lägenhet får en viss mängd solljus även på vintern. Men det går inte att köra genom områdena, så trafiken samlas på de stora gatorna runt omkring och bidrar till köerna."
       },
-      "tip27": {
-        "title": "En olyckshändelse",
-        "description": "Du kan spränga en byggnad som står i vägen för utvecklingen och få det att se ut som en olycka. Men medborgarnas stämning blir avsevärt sämre. När du vill frigöra mark bör du väga kostnaden för att förvärva och riva mot de spår som ett hårdhänt tillvägagångssätt lämnar i staden."
+      "singapore": {
+        "title": "Singapore",
+        "description": "I Singapore bor omkring 80 % av medborgarna i höghusområden som staten har byggt. Syftet var att lösa en svår bostadsbrist i ett enda svep. Fram till omkring 1960 bodde många trångt, i tätt packade hus utan vatten och avlopp. År 1961 gjorde en storbrand ungefär 16 000 människor hemlösa. Regeringen införde en lag som lät den köpa mark billigt, byggde det ena området efter det andra och sålde lägenheterna till invånarna. Än i dag köper många unga gifta par en statligt byggd lägenhet som sitt första hem."
       },
-      "tip28": {
-        "title": "Ut på havet",
-        "description": "Räcker inte marken till kan du skapa ny mark genom utfyllnad. Där det finns resurser under havsbotten kan du också bygga oljeplattformar."
+      "gangnam": {
+        "title": "Gangnam i Seoul",
+        "description": "Gangnam i södra Seoul är ett område med höga lägenhetshus och hör till de bostadsområden i Sydkorea där marken är dyrast. För ungefär 50 år sedan var det åkermark. Staten byggde ut det planmässigt för att få folk att flytta dit. På den tiden bodde alltför många norr om floden som delar staden, och närheten till Nordkorea väckte också oro. Söder om floden byggdes broar, vägar och bostäder, och när folk ändå inte kom flyttade staten dit ansedda gymnasieskolor. Familjer som värdesatte utbildning följde efter, och markpriserna steg."
       },
-      "tip29": {
-        "title": "Rödljushelvetet",
-        "description": "Ju fler korsningar med trafikljus, desto mer väntetid vid rödljus läggs på varje resa. Undvik för många korsningar på huvudleder. Korsar du gatorna alltför noggrant kan solen gå ner innan någon har sett grönt."
+      "sovietHousing": {
+        "title": "Sovjetiska bostadsområden",
+        "description": "I Ryssland, Ukraina och andra före detta sovjetrepubliker har nästan varje stad rader av snarlika femvåningshus. Från slutet av 1950-talet massproducerades bostäder efter samma ritningar i hela landet. Efter andra världskriget rådde bostadsbrist, och flera familjer fick ofta dela på en lägenhet. För att bygga snabbare tillverkade man väggar och golv i fabrik och monterade ihop dem på plats. Fem våningar var vanligt eftersom högre hus krävde hiss, vilket kostade både pengar och tid. Nu är husen slitna, och i Moskva ersätts de med nya."
       },
-      "tip30": {
-        "title": "Fri sikt",
-        "description": "Ju högre en radiomast står och ju högre den är, desto större område kan den täcka. Kontrollera om berg eller andra hinder ligger mellan masten och platserna utan täckning. En blockerad signal tar sig inte igenom berget hur mycket du än vill öka effekten."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "I Rio de Janeiro ligger små hus staplade uppför kullarna, alldeles bakom lyxhusen vid stranden. Människor som inte hade råd att hyra bosatte sig på de tomma branterna nära sina jobb. När slaveriet avskaffades i slutet av 1800-talet sökte sig arbetssökande till staden. I början av 1900-talet revs mängder av billiga hyreshus för att ge plats åt en paradgata i centrum. De som blev utan bostad byggde egna hus på kullarna, där det var svårt att bygga. Områdena kallas favelor, och i dag bor ungefär 20 % av stadens invånare i dem."
       },
-      "tip31": {
-        "title": "Havets gåvor",
-        "description": "Även en stad utan vattentäkter i närheten kan få vatten från en avsaltningsanläggning vid kusten. Men den behöver el för att gå. Efter jakten på vatten kommer jakten på el."
+      "istanbul": {
+        "title": "Istanbul",
+        "description": "I Istanbuls utkanter står lägenhetshusen tätt ihop längs slingrande gator. Från början var det här klungor av hus som hade byggts utan tillstånd. Från 1950-talet kom många från landsbygden för att söka arbete, men bostäderna räckte inte till. De byggde då egna hus på ledig statlig mark. När väl väggar och tak var på plats krävdes en lång rättsprocess för att få huset rivet, så en del byggde sitt på en enda natt. Senare erkände staten ägandet, och husen ersattes efter hand med högre lägenhetshus."
       },
-      "tip32": {
-        "title": "Brottsförebyggande på annat sätt",
-        "description": "Arbetslöshet är en av orsakerna till sämre trygghet. Det räcker inte med mer polis – medborgarna behöver också arbetsplatser. När arbetslösheten är hög bör du kontrollera antalet lediga jobb, vilken kompetens som krävs och om invånarna kan ta sig till arbetsplatserna."
+      "ulaanbaatar": {
+        "title": "Ulan Bator",
+        "description": "I Mongoliets huvudstad Ulan Bator är kullarna runt centrum täckta av flyttbara tält, så kallade ger. De tillhör nomader från stäppen som har tagit med sig tälten till huvudstaden. Den som förlorar sin boskap under en hård vinter kan inte längre försörja sig på stäppen. Huvudstadens invånare kan få en bit mark gratis, så de nyinflyttade sätter upp ett staket på sluttningen och reser sin ger. Mer än hälften av stadens invånare bor i dag i sådana områden. Centralvärme saknas, och på vintern eldar man med bland annat kol, vilket gör luftföroreningarna till ett stort problem."
       },
-      "tip33": {
-        "title": "Räkningen till framtiden",
-        "description": "Både byggnader och vägar fortsätter att kosta i reparationer efter att de är färdiga. Bygger du ut för mycket bara för att du har råd med byggkostnaden kan framtidens budget slukas av underhåll. Framtidens borgmästare är också du."
+      "kibera": {
+        "title": "Kibera i Nairobi",
+        "description": "Kibera i Kenyas huvudstad Nairobi är ett av Afrikas största slumområden, ett hav av tätt packade hus med plåttak. Trots läget nära centrum är vatten och avlopp bristfälliga, för under lång tid räknades Kibera inte som ett riktigt bostadsområde. Det började under den brittiska kolonialtiden i början av 1900-talet, då nubiska soldater som hade tjänat i armén fick bosätta sig här. Några papper på rätten till marken fick de aldrig. Efter självständigheten räknades den som statens, men folk fortsatte att flytta hit, eftersom hyrorna var låga och jobben låg nära."
       },
-      "tip34": {
-        "title": "Pumpa inte för mycket",
-        "description": "Vattentäkter fylls på med tiden, men om du pumpar mer än vad som fylls på sjunker mängden som finns kvar. Säkra fler vattentäkter innan efterfrågan växer. Fler pumpar ger inte mer vatten."
+      "chongqing": {
+        "title": "Chongqing",
+        "description": "I Chongqing, en mångmiljonstad i Kinas inland, kan torget man går över visa sig vara taket på ett högt hus. Staden är byggd på branta sluttningar, och i ett och samma hus kan de övre och de nedre våningarna ha utgång mot olika gator. Den ligger på ett berg mellan två stora floder, nästan helt utan plan mark. Därför har gatorna lagts i flera lager med broar och tunnlar. Även tågen är anpassade: staden valde enskensbana, som klarar branta backar och skarpa kurvor, och den slingrar sig fram mellan husen."
       },
-      "tip35": {
-        "title": "Ett bittert misstag",
-        "description": "Vägar och byggnader är inte lätta att flytta när bygget väl har börjat. Kontrollera riktning, anslutningar och marken som blir över runt omkring innan du bekräftar bygget. Fast en väg som råkade bli krokig kan med tiden bli en del av stadens karaktär."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "I La Paz i Bolivia bor de rikare längre ner och de fattigare högre upp. Staden ligger i en dal på mer än 3 000 m höjd, och ju lägre man bor, desto varmare är det och desto lättare är det att andas. Centrum ligger på omkring 3 600 m, medan högplatån ovanför dalen når över 4 000 m. Där uppe är det kallt och marken billig, så inflyttade från landsbygden byggde sina hus där. En omkring 400 m hög brant skiljer den övre staden från den nedre. Nu går flera linbanor mellan dem, och många tar dem till jobbet varje dag."
       },
-      "tip36": {
-        "title": "Övervakningssamhället",
-        "description": "Klicka på en fotgängare eller en bil för att lägga till medborgaren i din bevakningslista. Använd den när du vill följa livet för en invånare som väcker ditt intresse. Utöver statistiken för hela staden kan du också se staden genom en enda människas vardag."
+      "mexicoCity": {
+        "title": "Mexico City",
+        "description": "I gamla stan i Mexico City lutar kyrkor och gamla hus åt olika håll. Staden är byggd på en före detta sjö, och marken fortsätter att sjunka. Den ursprungliga huvudstaden låg på en ö i sjön, och efter den spanska erövringen tömdes sjön på vatten och staden bredde ut sig. Under marken ligger ett tjockt lager mjuk, vattenfylld lera. När grundvatten pumpas upp som dricksvatten krymper leran och marken sjunker. På vissa ställen har den sjunkit mer än 10 m på mindre än 100 år, och eftersom takten varierar från plats till plats börjar husen luta."
       },
-      "tip37": {
-        "title": "Baskraft",
-        "description": "Hur mycket el sol- och vindkraften ger beror på vädret. Om du bara utgår från vad som levereras en solig dag kan det bli brist när vädret slår om. Kombinera med kraftkällor som är mindre väderberoende, som värmekraft eller kärnkraft."
+      "amsterdam": {
+        "title": "Amsterdam",
+        "description": "Längs Amsterdams kanaler står smala, djupa hus vägg i vägg. På 1600-talet var marken vid kanalerna mycket dyr. Staden blomstrade tack vare handeln, och köpmännen ville bo där varorna kunde lastas in direkt från båten. Att skatten berodde på husets bredd mot gatan sägs vara en annan orsak. I smala hus blir trapporna branta, så stora föremål hissas upp med ett rep från en krok under taket och tas in genom fönstret. Så gör man fortfarande när man flyttar."
       },
-      "tip38": {
-        "title": "Hellre för stort än för litet",
-        "description": "Vissa byggnader går inte att bygga på små tomter. Har du en anläggning du vill bygga bör du kontrollera hur mycket yta den behöver innan du delar upp tomterna. Även om det finns mark över får en stor byggnad inte plats om allt är småtomter."
+      "chicago": {
+        "title": "Chicago",
+        "description": "I äldre bostadskvarter i Chicago ligger en del trädgårdar och ytterdörrar mer än 1 m under gatan. På 1800-talet höjde staden nämligen alla sina gator. Chicago byggdes på sankmark knappt högre än sjön, så avloppsvattnet blev stående och sjukdomar som kolera spreds. Det gick inte att få tillräckligt fall på ledningarna genom att gräva, så man lade jord ovanpå rören och höjde gatorna i stället. Stora byggnader i centrum lyftes med tusentals domkrafter till den nya nivån. Hus som inte lyftes blev kvar där nere."
       },
-      "tip39": {
-        "title": "Den tjänsten kostar",
-        "description": "Offentlig service som avloppsrening, avfallshantering, telekommunikation och sjukvård kan vara gratis från början. Om du sätter en avgift får användarna stå för en del av driftkostnaderna. Om priset ska vara snällt mot medborgarna eller rejält tilltaget är upp till borgmästaren."
+      "tehran": {
+        "title": "Teheran",
+        "description": "Irans huvudstad Teheran ligger på en sluttning vid bergens fot, och ju längre norrut och högre upp man kommer, desto finare blir bostadsområdena. På höjden är det svalare och luften renare. Mellan norr och söder skiljer det flera hundra meter i höjd, och det märks i sommarvärmen. Förr byggde kungar och rika familjer sommarhus vid bergen i norr. Vattnet från bergen rann söderut i underjordiska kanaler, så i norr, närmast källan, sägs man ha haft det renaste vattnet. I dag samlas bilavgaserna lätt i de lägre södra delarna, och skillnaderna består."
       },
-      "tip40": {
-        "title": "Klipp och klistra-staden",
-        "description": "När borgmästaren bygger kan befintliga byggnader kopieras. Om du behåller typ och antal våningar och bygger på en tomt där originalet får plats blir byggkostnaden lägre. Stadsbilden blir enformig, men plånboken gillar utsikten."
+      "shibam": {
+        "title": "Shibam",
+        "description": "Shibam i Jemens öken är en gammal stad med omkring 500 tornhus av soltorkat tegel. Några har fler än sju våningar, och staden kallas ”öknens Manhattan”. Att den växte på höjden mitt i den vidsträckta öknen beror på att det fanns ont om mark där man kunde bo tryggt. Dalen runt omkring översvämmas vid kraftiga regn, så staden kunde bara byggas på en plats som låg lite högre. Den måste också omges av en mur som skydd mot angrepp. Regnet tär på lerväggarna, och invånarna har hållit husen i skick genom att putsa om dem gång på gång."
       },
-      "tip41": {
-        "title": "Är hyran allt som räknas?",
-        "description": "När invånarna väljer var de ska flytta jämför de hyran, hur besvärligt det blir att pendla till jobb och skola och att handla, bostadens kvalitet och boendemiljön. Buller, luftföroreningar, trygghet och solljus spelar också roll. Billiga men opraktiska bostäder väljs sällan, och även praktiska bostäder behöver en hyra som hushållet har råd med och tillräckligt med utrymme för att kunna flytta in."
+      "yazd": {
+        "title": "Yazd",
+        "description": "I ökenstaden Yazd i centrala Iran sticker torn som liknar skorstenar upp över hustaken. De leder in vinden i husen under den heta sommaren. Även när det är nästan vindstilla vid marken blåser det högre upp. Tornen fångar vinden och leder ner den i rummen, medan den varma luften släpps ut. Staden har också underjordiska kanaler som för hit vatten från bergen, och i vissa hus kyls luften av det kalla vattnet. Den här sortens luftkonditionering är från tiden före elektriciteten, och omkring 700 torn finns kvar i staden."
       },
-      "tip42": {
-        "title": "Grundstött är för sent",
-        "description": "Stora hamnar som containerhamnar, bulkhamnar och tankerhamnar behöver tillräckligt vattendjup. Kuster där havsbotten sluttar brant har nära till djupt vatten och passar bra för hamnar. Även vid en flack kust med långgrunt vatten kan du bygga en hamn om du fyller ut land ända ut till det djupa vattnet."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "Den berömda boulevarden med kasinohotell i Las Vegas ligger till största delen utanför staden Las Vegas. Hotellägarna ville slippa stadens skatter. Det första hotellet längs gatan byggdes på 1940-talet, strax utanför stadsgränsen. När staden 1950 ville införliva området fick ägarna countyt att bilda en egen ort där. Därför står till och med den kända skylten ”Välkommen till Las Vegas” utanför staden. Än i dag är det countyt, inte staden, som förvaltar boulevarden."
       },
-      "tip43": {
-        "title": "Bara en liten stund",
-        "description": "När gatuparkeringen ökar sjunker hastigheten för passerande bilar, och trafikolyckor blir vanligare. Bygg parkeringar så att bilarna som svämmar över på gatorna får någonstans att stå. Tanken ”bara en liten stund” kan få hela staden att stå still."
+      "berlin": {
+        "title": "Berlin",
+        "description": "Sett från rymden om natten lyser östra Berlin orange och västra Berlin vitaktigt. Så länge staden var delad använde de två sidorna olika sorters gatlampor. Efter andra världskriget var Berlin delat mellan två länder i omkring 40 år, och gator och trafik byggdes ut var för sig. I öst användes många natriumlampor, som ger ett orange sken. Spårvagnarna försvann också i väst men blev kvar i öst. Mer än 30 år efter återföreningen syns skillnaderna fortfarande."
       },
-      "tip44": {
-        "title": "Avskuren från omvärlden",
-        "description": "Du kan bygga även på platser långt från vägar, men ju längre det är till vägen, desto sämre blir tillgängligheten. Fabriker och butiker behöver längre tid för att skaffa varor, och för bostäder blir pendling och inköp mer betungande. Bygg längs vägarna eller dra en väg ända fram till byggnaden."
+      "londonGreenBelt": {
+        "title": "Londons gröna bälte",
+        "description": "Tar man tåget ut från London upphör villorna plötsligt, och betesmarker och skog tar vid. Staden är omgiven av en grön zon som ska hindra den från att växa vidare. Under första halvan av 1900-talet spred sig bostadsområdena längs järnvägarna och slukade landsbygden. Därför begränsades nybyggandet runt staden hårt. Det gröna bältet är ungefär tre gånger så stort som London självt. Kritiker påpekar att det begränsar marken för bostäder och är en av orsakerna till att det är så dyrt att bo."
+      },
+      "japanUtilityPoles": {
+        "title": "Elstolpar i Japan",
+        "description": "I japanska städer kantas gatorna av stolpar, och ovanför huvudet löper mängder av ledningar. Det är mycket billigare och snabbare att dra dem så än att gräva ner dem. Under andra halvan av 1900-talet, när ekonomin växte snabbt, restes stolpe efter stolpe för att hinna med efterfrågan på el och telefon. Att gräva ner ledningarna sägs kosta omkring 500 miljoner yen per kilometer. Dessutom måste man undvika vatten- och gasrör, så det går långsamt. Inte ens i de centrala delarna av huvudstaden Tokyo har 10 % av gatorna ledningarna under jord."
+      },
+      "districtSix": {
+        "title": "District Six i Kapstaden",
+        "description": "I Kapstaden i Sydafrika finns en stor tom yta alldeles intill centrum. Stadsdelen som en gång låg där jämnades helt med marken av staten. Den kallades District Six och var hem för omkring 60 000 människor med olika hudfärg. År 1966, under politiken att dela upp bostadsområden efter ras, reserverade regeringen marken för vita och flyttade invånarna till utkanterna. Kritiken var hård, och det blev inte mycket byggt på marken. Nu byggs hus som lämnas tillbaka till de tidigare invånarna, men arbetet är försenat."
+      },
+      "bucharest": {
+        "title": "Kyrkorna i Bukarest",
+        "description": "I Rumäniens huvudstad Bukarest står gamla kyrkor som gömda bakom stora lägenhetshus. På 1980-talet flyttades hela kyrkor för att räddas från rivning. Dåtidens diktator Ceaușescu lät jämna stora delar av den gamla staden med marken för att bygga ett gigantiskt palats och en paradgata. Över 20 kyrkor gick förlorade, men en ingenjör kom på hur man kunde ställa en kyrka på räls med grund och allt och rulla bort den. Ett dussintal räddades, men de flesta hamnade bakom nya lägenhetshus, utom synhåll från paradgatan."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "Vancouver House i kanadensiska Vancouver är ett bostadstorn som börjar som en smal triangel och blir bredare uppåt. Nära bron måste byggnader hålla ett avstånd på omkring 30 m till den. Tomten ligger inklämd där bron delar sig, och när avståndet räknats bort återstår bara en liten triangel. Men regeln gällde bara upp till omkring 30 m höjd, där bron är nära. Högre upp skjuter våningarna därför ut mot bron och blir rektangulära. En tomt som inte ansågs löna sig gav till slut plats åt många bostäder."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "I Whittier, en liten hamnort i Alaska, bor mer än 80 % av invånarna i ett och samma hus med 14 våningar. Orten var en gång ett militärsamhälle, och huset där soldater och deras familjer bodde samlade finns kvar. Havet fryser inte ens på vintern, så USA:s militär byggde en hamn här under andra världskriget. Hård vind och mycket snö gör det svårt att gå ut på vintern, och därför samlade militären bostäderna i stora byggnader. När den lämnade orten köpte de kvarvarande invånarna huset. Där finns även butiker och postkontor, och en gångtunnel leder till skolan."
+      },
+      "gateTower": {
+        "title": "Gate Tower Building",
+        "description": "Genom femte till sjunde våningen i Gate Tower Building i japanska Osaka går en motorväg. Både huset och vägen skulle byggas på samma plats. På 1980-talet ville markägarna bygga ett hus där det också planerades en avfart från motorvägen. De vägrade sälja, och förhandlingarna drog ut på tiden. Vid samma tid infördes ett nytt system som gjorde det tillåtet att bygga i utrymmet ovanför och under vägar. Tack vare det kunde de två byggas på varandra. Vägen bärs upp av egna pelare, skilda från huset."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "Citigroup Center i New York har 59 våningar och vilar på pelare som är ungefär nio våningar höga. I ett hörn av tomten låg en kyrka som huset måste ta hänsyn till. Kyrkan sålde marken och rätten till luftrummet på villkor att en ny kyrka byggdes i samma hörn. Husets pelare placerades därför mitt på varje sida i stället för i hörnen. Men året efter att huset stod klart upptäcktes det att det var känsligt för stark vind snett från sidan, och det förstärktes nattetid. Allmänheten fick inte veta detta förrän nästan 20 år senare."
+      },
+      "lizibaStation": {
+        "title": "Liziba station",
+        "description": "Vid stationen Liziba i kinesiska Chongqing går enskensbanan rakt igenom ett bostadshus med 19 våningar. Banan och huset skulle ligga på samma plats. Chongqing är inklämt mellan berg och floder, och det är mycket ont om användbar mark. Där stationen skulle ligga planerades också ett bostadshus. Inget av dem gick att flytta, så de ritades tillsammans och byggdes samtidigt. Stationen ligger på våning 6 till 8, med bostäder ovanför. Banan och huset står på skilda pelare, så att vibrationerna inte sprids lika lätt."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "På Leinster Gardens, en bostadsgata i London, finns två hus som bara består av en fasad utan något bakom. De döljer tunnelbanespåret på baksidan från gatan. På 1860-talet drogs tunnelbanetågen av ånglok, och det behövdes öppna sträckor där röken kunde släppas ut. Därför revs två hus som stod här. För att den fina gatan inte skulle få ett hål byggdes väggar som ser likadana ut som grannhusen. Går man runt till baksidan kan man fortfarande se tågen gå förbi."
+      },
+      "torontoSubstations": {
+        "title": "Transformatorstationerna i Toronto",
+        "description": "I bostadskvarteren i Toronto, Kanadas största stad, finns byggnader som ser ut som vanliga villor men som bara innehåller elutrustning. Det är transformatorstationer som har byggts för att likna husen runt omkring. Elen skickas med hög spänning och måste transformeras ner nära platsen där den används. När staden växte behövdes stationer även bland bostäderna, men ingen ville ha synliga maskiner som granne. Elbolaget gav därför byggnaderna fönster och till och med ytterdörrar, så att de smälte in. Många byggdes under 1900-talet."
+      },
+      "sembaCenter": {
+        "title": "Semba Center Building",
+        "description": "Semba Center Building i centrala Osaka i Japan är en smal byggnad som sträcker sig omkring 1 km, med en motorväg på taket. Butiker som måste flytta för att ge plats åt vägen fick rum under den. Inför världsutställningen 1970 ville staden bygga en stor väg tvärs igenom Osaka från öster till väster. Men sträckningen gick genom ett gammalt affärskvarter fullt av grossister i tyg och kläder. Därför byggdes den upphöjda vägen och huset ihop, och butikerna flyttade in. Pengarna från försäljningen av lokalerna bidrog också till bygget. Än i dag finns omkring 800 butiker här."
+      },
+      "newShimbashi": {
+        "title": "New Shimbashi Building",
+        "description": "I New Shimbashi Building, framför en station i centrala Tokyo, ligger små restauranger, biljetthandlare, massagesalonger och andra småbutiker som i en labyrint. Det var de gamla butikerna runt stationen som alla fick flytta in här. Efter andra världskriget växte en stor svart marknad fram på platsen, där varor såldes utan tillstånd, och med tiden blev den ett kvarter av småbutiker. När Tokyos myndigheter ersatte kvarteret med en enda byggnad fick de gamla butikerna följa med in. Huset stod klart 1971 och har kvar stämningen från den tiden. På senare år har planerna på att ersätta det tagit form."
+      },
+      "shirahigeHigashi": {
+        "title": "Shirahige-Higashi",
+        "description": "Bostadsområdet Shirahige-Higashi i östra Tokyo består av omkring 40 m höga huskroppar som står som en mur i mer än 1 km. Det byggdes som en brandmur för att skydda människor mot bränder efter en jordbävning. I trakten trängdes trähus och fabriker, och man befarade att folk inte skulle ha någonstans att fly om elden spred sig efter ett stort skalv. Tokyos myndigheter byggde därför området på gammal fabriksmark och anlade en omkring 9 ha stor evakueringsplats bakom det, längs floden. Vid brand stängs gluggarna mellan husen med portar som håller lågor och hetta ute."
+      },
+      "ohashiJunction": {
+        "title": "Trafikplats Ohashi",
+        "description": "I trafikplats Ohashi, nära centrala Tokyo, går motorvägen i spiral inne i en rund byggnad som liknar en arena. Den binder ihop två motorvägar med omkring 70 m höjdskillnad på en liten yta. Den ena går på en bro omkring 35 m ovanför marken, den andra i en tunnel omkring 35 m under den. För att lutningen ska bli lagom krävs en lång vägsträcka, men området runt omkring är tätbebyggt. Lösningen blev att låta vägen gå runt, varv efter varv, på samma plats. Allt är inbyggt med väggar och tak för att stänga inne buller och avgaser, och ovanpå ligger en park."
+      },
+      "tokyoStation": {
+        "title": "Tokyo station",
+        "description": "Den röda tegelbyggnaden vid Tokyo station har tre våningar och är mycket lägre än skyskraporna runt omkring. Den kunde förbli låg tack vare att höjden som inte utnyttjades såldes till grannfastigheterna. På en så attraktiv tomt får man egentligen bygga mycket större. I början av 2000-talet infördes ett system där rätten att bygga en viss golvyta kan flyttas till mark i närheten. Järnvägsbolaget sålde sin rätt och använde pengarna till restaureringen, som sägs ha kostat omkring 50 miljarder yen. Husen som köpte rätten är större i motsvarande grad."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "Tokyo Skytree är 634 m högt och Japans högsta tv-torn. Det är nästan dubbelt så högt som Tokyo Tower från 1958, för att signalerna inte ska skymmas av de allt fler skyskraporna. Tokyo Tower är 333 m högt, och när husen på över 200 m blev fler i centrum uppstod platser med dålig mottagning. Tv- och radiobolagen ville därför ha ett nytt torn på omkring 600 m. Tillräckligt med mark fanns på en före detta godsbangård en bit från centrum. Tornet öppnade 2012, och området runt det har blivit ett turistmål."
+      },
+      "hessTriangle": {
+        "title": "Hess-triangeln",
+        "description": "I en trottoar i New York finns en privatägd triangel med sidor som är kortare än 70 cm. Den lilla biten mark blev över på grund av ett misstag vid uppmätningen. I början av 1900-talet rev staden mer än 250 byggnader för att anlägga en bred gata och en tunnelbana. En av dem var ett hyreshus som ägdes av familjen Hess, men själva hörnet av tomten hade inte övergått till staden. Staden bad att få det som gåva. Familjen vägrade och lade in en mosaik med texten att marken ”aldrig har upplåtits för allmänna ändamål”. Den finns kvar än i dag."
+      },
+      "berlinWallTreehouse": {
+        "title": "Kojan vid Berlinmuren",
+        "description": "I centrala Berlin finns en koja i två våningar, byggd av skrot och gammalt virke, med en köksträdgård intill. När muren stod här var det mark som inget av de två länderna tog hand om. Muren följde inte gränsen exakt, och en del östtysk mark hamnade på den västra sidan. Västs myndigheter hade inget att säga till om där, och från öst var den avskuren av muren. I början av 1980-talet började en man som hade invandrat från Turkiet odla grönsaker på den tomma marken och byggde en koja. Den fick stå kvar när muren försvann, och familjen tar fortfarande hand om den."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "I Baarle, en stad i södra Nederländerna, går gränsen mot Belgien rakt genom hus och butiker. Fler än 20 belgiska enklaver ligger utspridda i staden. Det började på medeltiden, då två feodalherrar delade upp marken här i små bitar mellan sig. Senare hamnade bitarna i olika länder, och de krångliga gränserna blev kvar. Ett hus som ligger på gränsen hör till det land där ytterdörren sitter. Skatter och regler skiljer sig åt, så en del ägare har flyttat ytterdörren till den sida som passade dem bäst."
+      },
+      "kowloonWalledCity": {
+        "title": "Kowloon Walled City",
+        "description": "Fram till 1990-talet fanns det i Hongkong en enda sammanvuxen massa av hus, Kowloon Walled City, där över 30 000 människor bodde på omkring 2,6 ha. Svartbyggena kunde bli så många eftersom varken Storbritannien eller Kina hade ordentlig kontroll över platsen. När britterna arrenderade marken runt omkring i slutet av 1800-talet undantogs just den här fläcken, som var ett kinesiskt fort. Vem som styrde där förblev oklart. Efter kriget samlades flyktingar här, och det ena huset efter det andra byggdes utan ritningar och bygglov. På 1990-talet revs allt, och nu är platsen en park."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "Ponte City i Johannesburg, Sydafrikas största stad, är ett cylinderformat bostadshus med 54 våningar och en ihålig mitt. På 1990-talet låg soporna flera våningar högt där inne. Hyresgästerna hade bytts ut, och ingen skötte huset längre. När det stod klart 1975 var det ett lyxhus där bara vita fick bo. När de vita flyttade till förorterna slutade bankerna låna ut pengar i området, och stadens service blev bristfällig. I dag är huset renoverat, och där bor kontorsanställda och studenter."
+      },
+      "torreDavid": {
+        "title": "Torre David",
+        "description": "I Venezuelas huvudstad Caracas bosatte sig en gång omkring 3 000 människor i ett halvfärdigt höghus med 45 våningar. Kontorshuset hade lämnats åt sitt öde, samtidigt som många i staden saknade bostad. Det skulle ha blivit huvudkontor för ett finansbolag, men i mitten av 1990-talet stoppades bygget av byggherrens död och en finanskris. År 2007 började folk flytta in. De drog själva in el och vatten och öppnade butiker. Hiss fanns inte, så man gick i trapporna ända upp till våning 28. Från 2014 flyttades de boende till andra orter."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "I centrum av Thailands huvudstad Bangkok står ett övergivet höghus med 49 våningar. Bygget var nästan klart när det stoppades av den ekonomiska krisen 1997. Thailand hade dittills haft högkonjunktur, och det ena lyxiga bostadshuset efter det andra restes. Det här var klart till ungefär 80 % när valutan plötsligt föll i värde och byggbolaget fick problem. Hundratals andra byggen i landet avstannade ungefär samtidigt. De flesta blev senare färdiga eller revs, men här löstes aldrig frågorna om pengar och ägande, så huset står kvar som det var."
+      },
+      "johannesburg": {
+        "title": "Johannesburg",
+        "description": "I centrum av Johannesburg, Sydafrikas största stad, finns många olagligt ockuperade hus utan el och vatten. Företag och invånare flyttade till förorterna, och ägarna slutade sköta husen. Fram till början av 1990-talet var folk i landet tvungna att bo åtskilda efter ras, och centrum var de vitas stad. När reglerna började luckras upp tog hyresvärdar ut höga hyror av svarta hyresgäster, som hade svårt att hävda sig, och slutade reparera. Vita och företag flyttade till förorterna i norr, och kriminella gäng tog över de övergivna husen. Arbetet med att få liv i området pågår än."
+      },
+      "lasVegasTunnels": {
+        "title": "Tunnlarna under Las Vegas",
+        "description": "Under kasinona i Las Vegas finns dagvattentunnlar där det sägs bo mer än 1 000 människor. För det mesta är de torra och ger skydd mot ökenhettan. Den hårda ökenmarken har svårt att suga upp regn, så även en kort skur kan sätta staden under vatten. Därför byggdes långa avrinningskanaler under gatorna. Människor som hade förlorat sina hem på grund av höjda hyror eller arbetslöshet började bo i dem. Men när det regnar forsar vattnet in i tunnlarna på en gång, och det har hänt att människor inte hunnit ut och omkommit."
+      },
+      "seoulBanjiha": {
+        "title": "Halvkällarna i Seoul",
+        "description": "I Seoul finns många lägenheter i halvkällare, med fönster nästan i höjd med gatan. Källare som byggdes som skyddsrum började användas som bostäder. På 1970-talet, när spänningen mot Nordkorea ökade, blev det krav på källare i bostadshus. Samtidigt strömmade folk till Seoul från resten av landet, och rummen räckte inte till. Hyresvärdar började hyra ut sina källare, och senare godkände staten det. Hyrorna är låga, men rummen översvämmas lätt vid skyfall, och 2022 omkom människor. Staden tänker minska antalet sådana bostäder."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "I Detroit, en gång den amerikanska bilindustrins centrum, breder gräset ut sig där övergivna hus har rivits. Befolkningen har krympt till ungefär en tredjedel av de omkring 1,85 miljoner som bodde här 1950. Biltillverkarna behövde mer plats och byggde nya fabriker i förorterna och i andra delstater. Statliga bostadslån och nya motorvägar lockade också vita familjer till förorterna. Svarta nekades att köpa hus där och blev kvar i en stad med allt färre jobb. Skatteintäkterna sjönk, och 2013 gick staden i konkurs. På senare år har företag börjat återvända till centrum."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "Pruitt-Igoe, ett jättelikt bostadsområde i St. Louis i mellersta USA, sprängdes bara omkring 20 år efter att det stod klart. Pengarna räckte inte till underhållet, och husen förföll. På 1950-talet byggdes 33 huskroppar med 11 våningar vardera. Staten betalade bygget, men driften skulle täckas av de boendes hyror. När staden tappade invånare och allt fler lägenheter stod tomma sinade hyresintäkterna. Reparationerna uteblev, brottsligheten ökade och ännu fler flyttade därifrån. På 1970-talet revs alla husen."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "Bijlmermeer i utkanten av Amsterdam byggdes som framtidens stad, men många av husen har rivits. Lägenheter stod tomma och området blev otryggt. Från slutet av 1960-talet restes höghus i ett bikakemönster, med bilvägarna upphöjda och gångvägarna nere i grönskan. Men tunnelbanan till centrum och butikerna blev klara för sent, och medelklassen valde hellre hus med trädgård. I de tomma lägenheterna flyttade många invandrare från tidigare kolonier in, utan tillräckligt stöd. Nu ersätts höghusen av lägre hus, och området har förändrats mycket."
+      },
+      "parisBanlieue": {
+        "title": "Förorterna runt Paris",
+        "description": "Runt Paris ligger stora bostadsområden utspridda, en skarp kontrast till de vackra gatorna i centrum. De var ett försök att lösa bostadsbristen efter andra världskriget genom att bygga enorma mängder bostäder på billig mark. Från 1950-talet till 1970-talet flyttade fabriksarbetare och invandrarfamiljer in. Sedan försvann fabriker och arbetslösheten steg. En del planerade vägar och järnvägar blev aldrig av, och från vissa områden tar det över en timme till centrum. År 2005 spred sig ungdomsupplopp härifrån över hela landet. Nu byggs husen om och nya järnvägslinjer anläggs."
+      },
+      "southBronx": {
+        "title": "South Bronx",
+        "description": "I South Bronx i norra New York avlöste bränderna varandra på 1970-talet, och många kvarter låg i ruiner. I många fall var det husägarna själva som tände på för försäkringspengarnas skull. När invånarna flyttade föll husen i värde, och bankerna undvek att låna ut till området. Det lönade sig inte längre att reparera, och allt fler hus var försäkrade för mer än de kunde säljas för. Staden hade dessutom ont om pengar och lade ner flera brandstationer där. Senare tog de boendes egna föreningar ledningen i återuppbyggnaden."
+      },
+      "mumbai": {
+        "title": "Mumbais gamla hyreshus",
+        "description": "I Mumbai, Indiens största stad, händer det att gamla hyreshus rasar under regnperioden. Hyrorna har varit frysta i årtionden, och ägarna har slutat reparera. En lag från 1947 låste hyrorna i gamla hus på ungefär 1940 års nivå. Den skulle skydda de boende, men medan priserna steg rörde sig hyrorna knappt. Ägarna har varken pengar till eller anledning att rusta upp, och de boende stannar för att inte förlora en billig bostad. För att bygga nytt krävs deras samtycke, och förhandlingarna tar lång tid."
+      },
+      "cairoCityOfTheDead": {
+        "title": "De dödas stad i Kairo",
+        "description": "I Egyptens huvudstad Kairo finns De dödas stad, en gammal begravningsplats där många människor bor. Hyrorna i centrum är höga, och allt fler har gjort byggnaderna bland gravarna till sitt hem. Många gravar här har rum och gårdar där familjerna kan vara när de kommer på besök, så man kan bo under tak. Från början var det mest gravvaktare som bodde här, men när folk flyttade in från landsbygden på 1900-talet och bostäderna inte räckte till kom fler. Nu finns både el och butiker. Samtidigt rivs delar av området för att ge plats åt vägar."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Hongkongs uppdelade lägenheter",
+        "description": "I Hongkong finns omkring 110 000 bostäder som är små rum på bara några kvadratmeter, avdelade i en och samma lägenhet. Hyran för en vanlig lägenhet är för hög för många. Kommunala bostäder är billiga, men kön är flera år lång. Ägare i gamla hus tjänar också mer på att dela upp en lägenhet och hyra ut till många än på att hyra ut till en familj. I en del rum ligger köket alldeles intill toaletten, och vissa saknar fönster. Från 2026 gäller nya krav, bland annat ett förbud mot rum under 8 kvadratmeter."
+      },
+      "jakarta": {
+        "title": "Jakarta",
+        "description": "I norra Jakarta, Indonesiens största stad, skyddar en betongmur bostadsområden som i dag ligger under havsytan. Marken sjunker hela tiden för att alltför mycket grundvatten har pumpats upp. Många områden saknar vattenledning, och både hem och fabriker har använt brunnar. När vattnet försvinner trycks jorden ihop och marken sjunker. Delar av norra Jakarta har sjunkit mer än 2 m på tio år. En moské som dränktes av havsvatten och övergavs står fortfarande kvar. Den sjunkande staden var ett av skälen till att regeringen beslutade att bygga en ny huvudstad på en annan ö."
+      },
+      "newOrleans": {
+        "title": "New Orleans",
+        "description": "Stora delar av New Orleans i södra USA ligger under havsytan, och regnvattnet måste pumpas ut. Staden växte genom att våtmarker torrlades, och sedan sjönk marken. Från början fanns det bara bebyggelse på den något högre marken längs floden. När kraftiga pumpar kom i början av 1900-talet blev även våtmarkerna runt omkring bostadsområden. Men den dränerade jorden krympte, och marken blev låg som botten på en skål. Vid orkanen 2005 brast kanalernas skyddsvallar, och större delen av staden översvämmades. De gamla kvarteren längs floden klarade sig förhållandevis lindrigt."
+      },
+      "venice": {
+        "title": "Venedig",
+        "description": "Antalet invånare i Venedigs gamla stad har sjunkit från omkring 170 000 på 1950-talet till under 50 000. När turisterna blev fler blev det svårare att bo här. Det lönar sig bättre att hyra ut till resenärer än till invånare, så hyrorna steg och bostäderna att hyra blev färre. Butiker med mat och vardagsvaror blev souvenirbutiker. De livligaste dagarna kommer över 80 000 turister, och i dag finns det fler turistbäddar än invånare. Sedan 2024 tar staden ut en inträdesavgift av dagsbesökare under dagar med stor trängsel."
+      },
+      "ordos": {
+        "title": "Den nya staden i Ordos",
+        "description": "Den nya stadsdelen i Ordos, i Inre Mongoliet i norra Kina, blev som nybyggd känd som staden där nästan ingen bodde. Allt byggdes i ett svep innan invånarna hade kommit. Ordos hade blivit rikt på kol och anlade på 2000-talet breda gator och ett museum för en planerad befolkning på en miljon. Lägenheterna såldes, men många köptes av folk som hoppades på stigande priser och lät dem stå tomma. Senare flyttade stadshuset och populära gymnasieskolor hit, och barnfamiljerna blev fler. I dag bor här över 100 000 människor, men det är långt färre än planerat."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "Forest City, på konstgjorda öar i södra Malaysia, planerades för 700 000 invånare, men de flesta lägenheterna i höghusen står tomma. De kinesiska köpare som staden byggdes för kunde inte längre köpa. Ett kinesiskt byggbolag uppförde den nära grannlandet Singapore och sålde främst till investerare i Kina. Då införde den kinesiska regeringen stränga gränser för hur mycket pengar som fick föras ut ur landet. Det finns få jobb i närheten, och de flesta som köpte bor inte här. Byggbolaget har också enorma skulder, och 2024 hade staden omkring 9 000 invånare."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "I California City, i öknen i västra USA, är ett nät av gator inristat i ödemarken, utan några hus. Vägarna byggdes först, i tron att det skulle bli en storstad. År 1958 köpte en exploatör ett stort markområde, gjorde reklam för det som en stad i klass med Los Angeles och sålde tomter. Tiotusentals såldes till folk som hoppades att priserna skulle stiga. Men det låg långt från storstaden och hade få jobb, så nästan ingen byggde något hus. Till ytan är det delstatens tredje största stad, men den har bara omkring 15 000 invånare."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "I Centralia, en gruvort i östra USA, har det brunnit under marken i mer än 60 år, och nästan alla invånare har flyttat. Elden har fått fäste i kolet under orten. Man tror att en brand på soptippen 1962 spred sig till ett kollager. Gamla gruvgångar gick kors och tvärs, så elden spred sig under jord, och alla försök att släcka den misslyckades. Marken rasade in och giftig gas trängde upp, och myndigheterna flyttade därför invånarna. Från att ha varit omkring 1 000 var de bara fem kvar 2020."
+      },
+      "moynaq": {
+        "title": "Moynaq",
+        "description": "I Moynaq i Uzbekistan i Centralasien står rostiga fiskebåtar mitt i öknen. Orten var en gång en hamnstad, men Aralsjön som den låg vid har torkat ut. Aralsjön var tidigare världens fjärde största sjö. Från 1960-talet ledde Sovjetunionen vattnet från de två floder som rann ut i sjön till bomullsfälten. Utan nytt vatten krympte sjön allt mer, och stranden drog sig mer än 100 km bort. Fisket blev omöjligt, och konservfabriken stängde. Båtarna som blev kvar är i dag en sevärdhet."
+      },
+      "mirabel": {
+        "title": "Mirabels flygplats",
+        "description": "Mirabels flygplats utanför storstaden Montréal i östra Kanada har en av världens största flygplatsytor, men inte ett enda passagerarflyg. Den låg långt från staden och var besvärlig för den som skulle byta plan, så resenärerna försvann. Den öppnade 1975 för att ersätta en äldre flygplats. Men inrikesflyget blev kvar på den gamla, och den som skulle vidare fick åka buss länge. Någon järnväg till staden byggdes aldrig. Passagerarflygen flyttade efter hand tillbaka, och 2004 gick det sista. I dag används Mirabel för frakt och flygplanstillverkning."
+      },
+      "hopewell": {
+        "title": "Pelarna i Bangkok",
+        "description": "Längs en järnväg i Thailands huvudstad Bangkok stod länge betongpelare på rad i flera kilometer, utan att bära upp någonting. En jättelik plan på motorväg och järnväg ovanpå varandra hade stoppats halvvägs. Projektet började 1990, men för varje ny regering ändrades inriktningen, och bygget kom knappt framåt. Sedan kom en valutakris, och 1998 lades allt ner. Pelarna som blev kvar fick smeknamnet ”Bangkoks Stonehenge” efter fornlämningen i Storbritannien. De flesta revs senare, och 2021 öppnade en annan järnväg."
+      },
+      "yuzawa": {
+        "title": "Yuzawa",
+        "description": "I Yuzawa, i bergen i mellersta Japan, står långt fler höghus än man väntar sig i en ort med omkring 8 000 invånare. De byggdes i stort antal på 1980-talet och i början av 1990-talet som fritidsbostäder åt skidåkare. Med snabbtåget tog det plötsligt bara drygt en timme från Tokyo, och högkonjunkturen sammanföll med en skidboom. När boomen var över ville allt fler sälja, eftersom avgifter och skatt måste betalas även om lägenheten står oanvänd. En del lägenheter långt från stationen har bjudits ut för 100 000 yen. På senare år har fler flyttat hit, och vissa lägenheter har stigit i pris."
+      },
+      "yubari": {
+        "title": "Yubari",
+        "description": "Yubari i norra Japan blomstrade en gång på kolgruvor, men 2007 gick staden i konkurs. När gruvorna hade stängt en efter en satsade den alltför mycket pengar på turism. Befolkningen har minskat stadigt från toppen på omkring 120 000 runt 1960. För att skapa jobb investerade staden i bland annat ett nöjesfält och en skidanläggning, men besökarna blev inte så många som man hoppats. För att betala skulderna skars bland annat skolor och sjukvård ner. Nu försöker staden krympa bebyggelsen genom att de några tusen som är kvar får flytta till bostäder i centrum."
+      },
+      "sakishima": {
+        "title": "Sakishima i Osaka",
+        "description": "På Sakishima, ett utfyllt område vid havet i japanska Osaka, reser sig en 256 m hög skyskrapa långt över allt annat. Planen på ett nytt centrum här gick inte som tänkt. På 1980-talet ville staden locka företag inom handel och informationsteknik till området. Skyskrapan stod klar 1995, men då var högkonjunkturen redan över, och få företag ville hit, så långt från centrum. Driftbolaget gick i konkurs, och huset, som hade kostat omkring 120 miljarder yen, köptes av Osaka prefektur för omkring 8,5 miljarder. I dag rymmer det myndigheter och ett hotell."
+      },
+      "odaiba": {
+        "title": "Odaiba i Tokyo",
+        "description": "Odaiba, på utfylld mark vid havet i Tokyo, är känt som turistmål men skulle egentligen ha blivit ett kontorsområde. Mitt under arbetet vände konjunkturen, och företagen uteblev. I slutet av 1980-talet var det ont om kontor i Tokyo, och stadens myndigheter beslutade att bygga ett nytt affärsdistrikt här. Det skulle invigas med en stor utställning 1996. Men företag efter företag drog sig ur, och utställningen ställdes in när en guvernör som hade lovat just det vann valet. På den tomma marken byggdes köpcentrum och nöjesparker, och turisterna började komma."
+      },
+      "naypyidaw": {
+        "title": "Naypyidaw",
+        "description": "Naypyidaw i mellersta Myanmar har varit landets huvudstad sedan flytten 2005. Här finns en väg med tio filer i varje riktning, men knappt några bilar. Regeringen planerade och byggde staden från grunden på tom mark, med vägar som är alldeles för stora för antalet invånare. Som skäl till flytten angav den att den tidigare huvudstaden Yangon var överbelastad och låg för nära landets utkant. Men affärslivet och jobben blev kvar i Yangon, och de som flyttade var mest tjänstemän och deras familjer. Kontor och bostäder ligger dessutom långt ifrån varandra, och man ser få människor till fots."
+      },
+      "canberra": {
+        "title": "Canberra",
+        "description": "I Australiens huvudstad Canberra finns stora skogar och gräsmarker kvar mellan stadsdelarna, och vilda kängurur är en vanlig syn. Staden är planerad för att växa utan att naturen försvinner. Både Sydney och Melbourne ville bli huvudstad, så man byggde en ny mellan dem. När befolkningen ökade lät man inte en enda stadskärna breda ut sig, utan byggde flera mindre städer en bit ifrån varandra och lämnade kullarna emellan orörda. Än i dag bor nästan hälften av invånarna inom 500 m från ett naturreservat."
+      },
+      "brasilia": {
+        "title": "Brasília",
+        "description": "Brasiliens huvudstad Brasília är en planerad stad, byggd från grunden på en högplatå i inlandet. Från luften har den formen av ett flygplan, men många av dem som arbetar i huvudstaden bor i städer utanför den formen. I de centrala delarna fanns det aldrig plats för alla som arbetar där. I slutet av 1950-talet kom tiotusentals arbetare från hela landet för att bygga staden, men ingen hade riktigt tänkt på var de skulle bo efteråt. Runt omkring växte den ena satellitstaden efter den andra upp. Hyrorna i centrum är höga, och än i dag pendlar många långt."
+      },
+      "chandigarh": {
+        "title": "Chandigarh",
+        "description": "Den populäraste sevärdheten i Chandigarh, en planerad stad i norra Indien, är en skulpturträdgård av skrot. Den ingick inte i planen, utan en väginspektör började bygga den i hemlighet, helt på egen hand. På 1950-talet byggdes en ny delstatshuvudstad här, och från de rivna husen blev det stora mängder rivningsavfall. Han samlade ihop det och gjorde skulpturer i 18 år i en skog där man inte fick bygga. När trädgården upptäcktes 1975 var den nära att rivas, men den räddades av invånarnas stöd. I dag är den en offentlig park."
+      },
+      "astana": {
+        "title": "Astana",
+        "description": "Kazakstans huvudstad Astana i Centralasien ligger på en stäpp där det kan bli kallare än 30 minusgrader på vintern. Huvudstaden flyttades till detta hårda klimat eftersom den förra låg i landets sydöstra hörn och dessutom riskerade att drabbas av jordbävningar. År 1997 flyttade regeringen från Almaty i söder hit, närmare landets mitt. Ett annat syfte sägs ha varit att knyta de norra delarna, där många etniska ryssar bor, närmare resten av landet. Sedan reste sig skyskrapor och myndighetshus på stäppen. För de kalla vintrarna finns till och med ett jättelikt tältformat köpcentrum med pool och sandstrand."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "Nigerias huvudstad Abuja i Västafrika är en ny stad nästan mitt i landet. Platsen valdes för att den inte var centrum för någon viss folkgrupp eller religion. I Nigeria bor över 250 folkgrupper, med många muslimer i norr och många kristna i söder. Den förra huvudstaden Lagos ligger i landets sydvästra hörn, och dess befolkning hade blivit för stor. Flytten beslutades 1976, och 1991 blev Abuja officiellt huvudstad. I centrum står både en stor moské och en stor kyrka."
+      },
+      "sejong": {
+        "title": "Sejong",
+        "description": "Sejong i mellersta Sydkorea är en förvaltningsstad med många departement, men den är inte huvudstad. En plan på att flytta huvudstaden stoppades av en domstol. I början av 2000-talet ville regeringen bygga en ny huvudstad för att lätta på trycket i Seoul. Men 2004 slog författningsdomstolen fast att Seouls ställning som huvudstad är en sedvana med samma tyngd som själva grundlagen. Därför flyttades bara en del av departementen. Parlamentet blev kvar i Seoul, och många tjänstemän reser de omkring 120 km dit varje gång det är möte."
+      },
+      "egyptNewCapital": {
+        "title": "Egyptens nya administrativa huvudstad",
+        "description": "I öknen öster om Egyptens huvudstad Kairo byggs en ny stad med Afrikas högsta hus och en gigantisk moské. Syftet är att flytta myndigheter och människor från Storkairo, där nästan 20 miljoner bor. Egypten är nästan helt täckt av öken, och de flesta bor på den smala remsan längs Nilen. Regeringen har byggt ökenstäder förut, men jobben var få och de växte inte som man hoppats. Den här gången flyttar myndigheterna först, och sedan 2023 har många departement flyttat in. Enligt planen ska omkring 6,5 miljoner människor bo här."
+      },
+      "saintPetersburg": {
+        "title": "Sankt Petersburg",
+        "description": "I centrum av Sankt Petersburg, Rysslands gamla huvudstad, är husen ungefär lika höga, och bara kyrktornen sticker upp. På 1800-talet var det förbjudet att bygga högre än kejsarens palats. Staden grundades i början av 1700-talet av Peter den store på sankmarken vid en flodmynning, som Rysslands port mot Europa. En enhetlig stadsbild ansågs viktig, och det var noga reglerat hur man fick bygga. År 1844 blev palatsets höjd gränsen för vanliga hus. Regeln gällde fram till början av 1900-talet och lade grunden till dagens stadsbild."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "Från luften har staden Palmanova i nordöstra Italien formen av en perfekt stjärna. Den ritades som en fästning där en fiende, varifrån han än kom, kunde beskjutas från en annan del av muren. Republiken Venedig byggde den i slutet av 1500-talet för att försvara sin gräns. Det skulle också bli en idealstad med många invånare, men ingen ville självmant bo i en gränsstad där det kunde bli strid. År 1622 benådade republiken därför brottslingar och gav dem mark och byggmaterial för att bosätta sig här. Den stjärnformade muren står kvar och är ett världsarv."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "I Karlsruhe i sydvästra Tyskland strålar 32 vägar ut från slottet. Staden byggdes mitt i en tom skog med slottet som medelpunkt. I början av 1700-talet kom den lokala fursten i konflikt med invånarna i staden där han bodde, och han flyttade till ett nytt slott. Från slottstornet kan man se längs alla vägarna. För att locka folk till skogen fick nybyggarna mark och slapp skatt. Bebyggelsen lades söder om slottet, så staden ser ut som en utfälld solfjäder."
+      },
+      "jaipur": {
+        "title": "Jaipur",
+        "description": "I gamla stan i Jaipur i nordvästra Indien har alla hus samma rödaktigt rosa färg. Hela staden målades 1876 inför ett besök av en brittisk prins. Indien styrdes då av Storbritannien, och den lokala kungen sägs ha valt rosa som en välkomnande färg. Efteråt blev det en regel att husen i gamla stan ska målas i den färgen. Jaipur är en planerad stad från 1700-talet, med breda gator i rutnät. De välordnade kvarteren är upptagna på världsarvslistan."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "När man går genom gamla stan i Savannah i södra USA kommer man med några minuters mellanrum till ett torg i skuggan av träd. Staden byggdes i enheter som var och en består av ett torg och marken runt det. Den grundades på 1700-talet av nybyggare från Storbritannien, och varje familj fick lika mycket mark. Torgen användes till marknader, möten och militärövningar. När staden växte lade man till nya likadana enheter bredvid de gamla, och torgen blev fler. När ett av dem blev parkering på 1950-talet väcktes en rörelse för att bevara stadsmiljön. I dag finns 22 torg kvar."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "I centrum av Salt Lake City i västra USA är gatorna omkring 40 m breda, och det tar tid att gå över dem. De följer en stadsplan som ritades innan det fanns bilar. Staden grundades av medlemmar i ett kristet samfund, och redan innan de kom hit 1847 hade de kyrkans plan för en idealstad. Även kvarteren är stora, omkring 200 m långa på varje sida, så att varje hus kunde ha en egen odling. En populär historia säger att gatorna gjordes breda för att oxkärror skulle kunna vända, men den tros ha uppstått i efterhand."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "Milton Keynes, nordväst om London, har väldigt få trafikljus men i stället över 100 rondeller. Staden planerades så att bilarna skulle behöva stanna så lite som möjligt. Den började byggas på jordbruksmark i slutet av 1960-talet för att lindra bostadsbristen i London. De stora vägarna bildar ett rutnät med ungefär 1 km emellan, och nästan överallt där de möts ligger en rondell. Gående och cyklister har egna banor som går under eller över de stora vägarna. Men omgivningarna är så lika att ovana besökare sägs ha lätt att köra vilse."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "Nowa Huta, öster om den gamla staden Kraków i södra Polen, planerades som en stad utan kyrka. Kommunistregimen ville bygga en idealstad för arbetare som inte stödde sig på religionen. År 1949 började bygget, tillsammans med ett jättelikt stålverk. Men många av arbetarna kom från landsbygden och var katoliker, och de ville ha en kyrka. År 1960 blev det våldsamma sammanstötningar när myndigheterna försökte ta bort ett kors som invånarna hade rest. Invånarna byggde själva en kyrka under omkring tio år, och den stod klar 1977."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "La Grande-Motte, vid Frankrikes medelhavskust, är en badort med rader av bostadshus som liknar pyramider. För att skapa ett nytt turistmål lät staten en enda arkitekt rita hela staden. På 1960-talet reste allt fler till Spaniens kust på sommarsemestern, och regeringen ville ha turistorter även vid landets egna stränder. Man valde en sumpmark full av mygg där nästan ingen bodde. Myggen bekämpades, träd planterades och staden byggdes från grunden. Den trappformade arkitekturen ger många lägenheter sol och dämpar havsvinden."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Masdar City i Förenade Arabemiraten planerades som en bilfri framtidsstad, men i dag kör vanliga bilar där. Systemet som skulle göra bilarna överflödiga blev för dyrt. Planeringen började 2006, med målet att staden bara skulle drivas med förnybar energi. Hela staden skulle höjas upp omkring 7 m, och under den skulle små förarlösa elbilar köra. Men den globala finanskrisen tvingade fram besparingar, och planen på att höja upp staden ströks. De förarlösa bilarna går bara på en sträcka på omkring 800 m."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "Djupt inne i Amazonas i Brasilien ligger Fordlândia, en ort där amerikanska villor och ett vattentorn står kvar. Den amerikanska biltillverkaren Ford byggde orten i slutet av 1920-talet för att framställa gummi till däck. Företaget högg ner skogen, planterade gummiträd och krävde att arbetarna skulle äta och leva på amerikanskt vis. År 1930 gjorde missnöjda arbetare uppror i matsalen. Träden stod dessutom så tätt att sjukdomar spreds snabbt. Det blev aldrig tillräckligt med gummi för bilarna, och 1945 gav Ford upp orten."
       }
     }
   }

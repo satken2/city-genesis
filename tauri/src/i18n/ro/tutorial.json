@@ -235,180 +235,449 @@
     "startGame": "Începe jocul",
     "nowLoading": "Se încarcă…",
     "startError": "Jocul nu a putut porni. Încearcă din nou.",
-    "todaysTips": "Sfatul zilei",
+    "heading": "Urbanismul în lume",
+    "showAnother": "Arată alt exemplu",
     "gotIt": "Închide",
     "items": {
-      "tip1": {
-        "title": "Banii circulă",
-        "description": "Cheltuielile orașului pentru lucrări și salariile din facilitățile publice devin venituri pentru firme și gospodării și susțin cumpărăturile și producția următoare. Doar din strânsul impozitelor economia nu se pune în mișcare. Alocă buget serviciilor necesare și reparațiilor și întoarce banii în oraș."
+      "hongKong": {
+        "title": "Hong Kong",
+        "description": "În Hong Kong, chiar în spatele șirurilor de turnuri de locuințe înalte și zvelte se ridică munți verzi, neconstruiți. Orașul crește pe înălțime în loc să taie munții, fiindcă terenul pe care se poate construi este puțin. Cei mai mulți munți sunt abrupți, circa 40% din teritoriu este protejat ca parc sau în alt mod și doar vreun sfert este urbanizat. În plus, aproape tot terenul aparține guvernului, care scoate treptat la licitație dreptul de folosință, așa că prețurile rămân mari. Ca să încapă destule locuințe pe un teren atât de scump, trebuie construit în sus."
       },
-      "tip2": {
-        "title": "O bătălie de durată",
-        "description": "Cetățenii care cresc într-un mediu nesigur păstrează și ca adulți o înclinație mai mare spre infracțiuni. Continuă să combați infracționalitatea prin poliție și să îmbunătățești mediul în care cresc copiii. Ca să îmbunătățești siguranța publică din temelii, ai nevoie de cel puțin o generație."
+      "kowloon": {
+        "title": "Kowloon",
+        "description": "În cartierele vechi din peninsula Kowloon, în Hong Kong, blocurile cu ceva peste zece etaje par retezate la aceeași înălțime. Până în 1998, chiar lângă oraș se afla un aeroport, iar înălțimea clădirilor era limitată pentru siguranța avioanelor. La aterizare, acestea treceau foarte jos, chiar deasupra blocurilor. Cererea de locuințe era mare, așa că fiecare bloc s-a ridicat până la limita permisă, iar acoperișurile s-au aliniat. După mutarea aeroportului în afara orașului, limita a dispărut, iar acum, acolo unde se reconstruiește, apar tot mai mulți zgârie-nori."
       },
-      "tip3": {
-        "title": "Faceți loc!",
-        "description": "Pompierii sunt de folos doar dacă ajung la fața locului. Chiar dacă ai o stație de pompieri, dacă e prea departe sau drumurile până acolo sunt aglomerate, pagubele se extind. Pe lângă buget, verifică și amplasarea stațiilor și drumurile de acces."
+      "paris": {
+        "title": "Paris",
+        "description": "În centrul Parisului, clădirile au cam aceeași înălțime, iar zgârie-norii sunt grupați imediat dincolo de limita orașului. În Paris, construcțiile înalte sunt strict limitate. Totul a pornit de la Turnul Montparnasse, înalt de circa 210 m și terminat în 1973. A fost criticat aspru pentru că strica imaginea orașului, iar în 1977 înălțimea clădirilor a fost plafonată la 37 m în cea mai mare parte a Parisului. Cererea de birouri a rămas însă mare, așa că turnurile s-au adunat în La Défense, imediat la vest, unde limita nu se aplică."
       },
-      "tip5": {
-        "title": "Un drum anevoios",
-        "description": "Drumurile pe pante abrupte cer lucrări mai grele decât pe teren plat. Cea mai scurtă distanță de pe hartă nu e neapărat traseul cel mai ieftin. Compară relieful cu devizul de construcție și ia în calcul și un mic ocol."
+      "london": {
+        "title": "Londra",
+        "description": "Zgârie-norii Londrei stau în câteva grupuri separate, cu străzi cu clădiri joase între ele. Astfel, Catedrala Sfântul Paul rămâne vizibilă de pe dealuri și poduri îndepărtate. Protejarea acestor priveliști a început în anii 1930, iar astăzi clădirile înalte sunt limitate de-a lungul liniilor care leagă anumite puncte de catedrală. Unul dintre ele este un deal dintr-un parc aflat la circa 16 km. De aceea, zgârie-norii se grupează în locurile pe care liniile nu le traversează."
       },
-      "tip6": {
-        "title": "Planifică din timp",
-        "description": "Mai mulți locuitori și mai multe fabrici înseamnă o cerere mai mare de curent și apă. Dacă începi să construiești abia după ce apare lipsa, va trebui să aștepți până la finalizare. Înainte să dezvolți un cartier nou, verifică și rezerva de capacitate."
+      "newYork": {
+        "title": "New York",
+        "description": "În Manhattan, la New York, multe clădiri vechi se îngustează spre vârf, în trepte. O regulă din 1916 cerea ca etajele de sus să fie retrase față de stradă. Cu un an înainte fusese terminată o clădire uriașă care ocupa tot terenul și lăsa în umbră străzile și clădirile din jur. Clădirile noi trebuiau deci să aibă o formă care să lase lumina și aerul să ajungă în stradă. Regula s-a schimbat în 1961, iar multe dintre construcțiile de după aceea sunt simple paralelipipede, la fel de late de jos până sus."
       },
-      "tip7": {
-        "title": "Graba strică treaba",
-        "description": "Dacă ridici limita de viteză, deplasările devin mai rapide, dar crește și riscul de accidente. Ai grijă și la curbele strânse. Acolo unde se produc multe accidente, revizuiește forma drumului și limita de viteză."
+      "washingtonDc": {
+        "title": "Washington",
+        "description": "În centrul Washingtonului, capitala Statelor Unite, nu există zgârie-nori. Prin lege, înălțimea unei clădiri este limitată în funcție de lățimea străzii din fața ei. În 1894, când s-a ridicat un bloc de circa 50 m, vecinii s-au temut că, în caz de incendiu, scările pompierilor nu vor ajunge până sus, și a urmat o lege care limita înălțimile. Astăzi, maximul este lățimea străzii plus circa 6 m. Legea nu se aplică în afara capitalei, așa că pe celălalt mal al fluviului, în statul vecin, se înșiră clădiri înalte."
       },
-      "tip8": {
-        "title": "Investiție în viitor",
-        "description": "Lipsa de personal din spitale și din fabricile avansate nu se rezolvă doar prin creșterea populației. Organizează la universitate specializările și locurile necesare pentru a forma specialiști în domeniile căutate și ține cont în plan de timpul până la absolvire."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "La Vancouver, pe coasta de vest a Canadei, munții de peste apă se văd printre turnurile de locuințe din centru. Ca să păstreze priveliștea, orașul a stabilit zone în care nu se pot ridica clădiri înalte. În 1989 a delimitat culoarele prin care munții se văd din parcuri, de pe poduri și din alte puncte, și a limitat înălțimea clădirilor care intră în ele. Turnurile de locuințe sunt și ele subțiri și distanțate. Locuințele sunt însă puține, iar în 2024 unele limite au fost relaxate."
       },
-      "tip9": {
-        "title": "Făcut să dureze",
-        "description": "Dacă neglijezi reparațiile, clădirile și drumurile se degradează și pot ajunge să se prăbușească. Incendiile și prăbușirile strică și starea de spirit a cetățenilor, așa că e riscant să cheltui tot bugetul pe construcții noi. Păstrează bani și pentru repararea facilităților existente și pentru pompieri."
+      "kyoto": {
+        "title": "Kyoto",
+        "description": "Kyoto, vechea capitală a Japoniei, are cam 1,4 milioane de locuitori, dar în centru nu are niciun zgârie-nori. Orașul limitează înălțimea clădirilor ca să protejeze priveliștea spre temple și munți. Încă din anii 1960, fiecare turn sau hotel înalt a stârnit dispute despre peisajul urban. În 2007, înălțimea maximă din centru a coborât de la 45 la 31 m, iar panourile publicitare de pe acoperișuri au fost interzise. Din această cauză se adaugă greu locuințe și birouri, iar unii spun că și de aceea tinerii se mută din oraș. În ultimii ani, regulile au fost relaxate în unele zone."
       },
-      "tip10": {
-        "title": "Marele incendiu",
-        "description": "Când clădirile sunt înghesuite, focul de la una se întinde ușor la vecine. Pe lângă pompieri, și distanța dintre clădiri împiedică focul să se întindă."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "Fukuoka, în sud-vestul Japoniei, are peste 1,6 milioane de locuitori, dar aproape niciun zgârie-nori în centru. Aeroportul este chiar lângă centru, iar înălțimea clădirilor este limitată pentru siguranța avioanelor. Cu metroul se ajunge în circa 10 minute, ceea ce este foarte comod, dar în schimb clădirile nu puteau fi înalte. Din 2014, o derogare națională relaxează limitele acolo unde siguranța o permite. Așa a început în centru un val de înlocuire a clădirilor vechi."
       },
-      "tip11": {
-        "title": "Sapă, sapă, sapă",
-        "description": "Alege amplasamentul minelor și al exploatărilor de petrol după ce verifici distribuția resurselor. Cu cât extragi mai mult, cu atât rezervele scad. Un oraș care trăiește din minerit trebuie să se gândească și la locurile de muncă și la veniturile din impozite de după epuizarea zăcămintelor."
+      "shanghai": {
+        "title": "Shanghai",
+        "description": "La Shanghai, pe malul vestic al râului care traversează orașul se înșiră clădiri vechi în stil occidental, iar pe cel estic, zgârie-nori. Până în 1990, când s-a hotărât dezvoltarea zonei, partea estică, Pudong, era acoperită mai ales de ogoare și fabrici. Râul se trecea în principal cu barca, iar locul era atât de incomod, încât se spunea: „Mai bine un pat în vest decât o cameră în Pudong”. Din 1991 s-au deschis pe rând poduri mari, iar pe terenurile libere s-a putut construi de la zero un cartier financiar. Contrastul cu vechiul mal vestic este izbitor."
       },
-      "tip12": {
-        "title": "Găina cu ouă de aur",
-        "description": "Dacă primarul construiește clădiri de locuințe sau comerciale, încasează chirie de la chiriași. Spațiile goale nu aduc venit, așa că verifică ce destinații sunt căutate, câte spații libere sunt în jur și cum e amplasamentul."
+      "frankfurt": {
+        "title": "Frankfurt",
+        "description": "Frankfurt, în vestul Germaniei, are un grup de zgârie-nori, lucru rar în această țară. Băncile s-au adunat aici după al Doilea Război Mondial. Înainte de război, centrul financiar era Berlinul, dar odată cu împărțirea țării orașul a rămas înconjurat de Germania de Est. Banca centrală a Germaniei de Vest și-a avut deci sediul la Frankfurt, iar marile bănci au urmat-o. Bombardamentele distruseseră centrul, iar asta a ușurat și construirea clădirilor înalte. Și astăzi, cei mai mulți zgârie-nori ai Germaniei se află în acest oraș."
       },
-      "tip13": {
-        "title": "Stoarce-i bine",
-        "description": "Nivelul impozitelor influențează nu doar veniturile orașului, ci și costurile și rentabilitatea firmelor. Îl poți folosi și ca politică industrială, de exemplu reducând impozitele pentru ramurile pe care vrei să le dezvolți. Chiar și când veniturile din impozite nu ajung, uită-te la situația fiecărei ramuri înainte să crești impozitele tuturor la fel."
+      "auckland": {
+        "title": "Auckland",
+        "description": "La Auckland, cel mai mare oraș din Noua Zeelandă, printre clădirile înalte se zăresc vulcani mici, cât niște dealuri. Înălțimea construcțiilor este limitată ca priveliștea să se păstreze. Orașul este așezat pe un câmp cu circa 50 de vulcani, care sunt importanți și pentru maori, populația băștinașă, ca locuri de legătură cu strămoșii. De aceea, din anii 1970 nu se mai pot ridica clădiri înalte pe liniile dintre anumite puncte și vulcani. Unii spun că fără limite s-ar putea construi mult mai multe locuințe, iar discuția continuă."
       },
-      "tip14": {
-        "title": "Plan de rezervă",
-        "description": "Când un accident sau un dezastru oprește o centrală sau o linie electrică, efectele se extind la fabricile care folosesc curent și la viața cetățenilor. Pentru infrastructura importantă, pregătește rezerve atât pentru facilitățile care produc, cât și pentru traseele de distribuție, ca o singură avarie să nu oprească tot orașul."
+      "barcelona": {
+        "title": "Barcelona",
+        "description": "Văzute de sus, cartierele noi ale Barcelonei sunt pline de cvartale pătrate cu colțurile tăiate. Un plan urbanistic din secolul al XIX-lea a dat tuturor cvartalelor aceeași formă. Colțurile au fost tăiate pentru o vizibilitate mai bună în intersecții și pentru ca vehiculele să vireze mai ușor. Inginerul care a făcut planul voia grădini în interiorul cvartalelor. Proprietarii au vrut însă să ridice cât mai multe clădiri, iar acestea și atelierele au ocupat multe dintre grădini. Astăzi, orașul transformă treptat unele dintre aceste spații înapoi în parcuri."
       },
-      "tip15": {
-        "title": "În căutarea unui cămin",
-        "description": "Dacă lași terenuri virane în centrul orașului, oamenii rămași fără locuință se adună acolo și se formează ușor o mahala. Dacă oferi locuințe cu chirii accesibile, locuitorii se mută treptat acolo, iar mahalaua se micșorează de la sine."
+      "sanFrancisco": {
+        "title": "San Francisco",
+        "description": "La San Francisco, străzile urcă drept chiar și pe cele mai abrupte dealuri, fără nicio curbă. Au fost trasate în tablă de șah, fără să se țină seama de relief. La mijlocul secolului al XIX-lea, oamenii veneau în valuri și terenurile se vindeau repede, iar loturile dreptunghiulare identice erau ușor de măsurat și de vândut. Topograful a propus și străzi adaptate la relief, dar cei care aveau deja terenuri s-au opus. Trăsurile cu cai nu puteau urca asemenea pante, așa că mai târziu s-au construit tramvaiele pe cablu."
       },
-      "tip16": {
-        "title": "Clustere industriale",
-        "description": "Când industriile de același fel sau cele care le produc materiile prime se grupează, locul devine avantajos pentru producție. În loc să împrăștii fabricile prin tot orașul, gândește-te să grupezi industriile înrudite. Totuși, lângă zonele de locuințe, ai grijă la zgomot și la poluarea aerului."
+      "tokyoMainRoads": {
+        "title": "Marile bulevarde din Tokyo",
+        "description": "De-a lungul marilor bulevarde din Tokyo, clădirile înalte stau ca un zid, iar imediat în spate se întind case cu un singur etaj. Mărimea permisă a unei clădiri depinde de strada din fața ei. Terenurile de la bulevard sunt destinate clădirilor mari, iar cele din spate, locuințelor joase. În plus, cu cât strada din față e mai îngustă, cu atât suprafața construită permisă e mai mică. De la clădirile de pe bulevarde se așteaptă și să oprească incendiile care s-ar putea extinde după un cutremur."
       },
-      "tip17": {
-        "title": "Muncă 24 din 24",
-        "description": "Dacă prelungești programul de lucru din panoul „Reglementări”, același număr de oameni poate susține o producție mai mare. În schimb, sănătatea și timpul liber au de suferit, iar consumul pentru divertisment scade. Dacă petreci prea mult timp câștigând bani, nu mai ai timp să-i cheltui."
+      "tokyoWoodenDistricts": {
+        "title": "Cartierele de case din lemn din Tokyo",
+        "description": "În jurul centrului orașului Tokyo există încă zone unde casele din lemn se înghesuie pe străduțe prea înguste pentru mașini. Au fost construite în grabă, înainte de amenajarea străzilor. După marele cutremur din 1923, cei rămași fără casă în centru s-au mutat în satele din jur, iar locuințele s-au ridicat de-a lungul potecilor dintre ogoare. După al Doilea Război Mondial s-au adăugat blocuri mici din lemn pentru cei veniți din provincie. Pericolul de incendiu la cutremur este cunoscut, dar regulile îngreunează reconstruirea pe loturile de la străzi înguste, așa că locuințele vechi rămân."
       },
-      "tip18": {
-        "title": "Iadul navetei",
-        "description": "O navetă lungă reduce timpul liber și consumul pentru divertisment. Verifică distanța dintre locuințe și locurile de muncă și aglomerația de pe drum. Pentru cetățenii care ajung acasă doar ca să doarmă, centrul tău plin de viață e doar un peisaj văzut pe geam."
+      "shutoExpressway": {
+        "title": "Autostrăzile urbane din Tokyo",
+        "description": "În centrul orașului Tokyo, autostrăzile trec pe deasupra râurilor și șerpuiesc printre clădiri. Traseele au fost alese acolo unde nu trebuia cumpărat teren. Era nevoie de autostrăzi repede, înainte de Jocurile Olimpice din 1964, iar într-un centru atât de aglomerat nu era timp pentru achiziții de terenuri. S-au folosit așadar râurile, vechile șanțuri de apărare și spațiul de deasupra străzilor existente. Chiar și podul istoric considerat punctul de plecare al drumurilor din Japonia a ajuns sub un viaduct, dar acum se lucrează la mutarea acelui tronson în subteran."
       },
-      "tip19": {
-        "title": "Viziune de viitor",
-        "description": "Trenurile lungi pot circula doar dacă încap la peroanele tuturor stațiilor de pe linie. Ca să fii pregătit pentru mai mulți călători, gândește-te la lungimea peroanelor încă de la construcția stațiilor. Dacă lungești o singură stație, iar celelalte rămân scurte, limitarea rămâne."
+      "houston": {
+        "title": "Houston",
+        "description": "La Houston, oraș mare din sudul Statelor Unite, lângă o casă fără etaj poate sta un turn de locuințe. Orașul nu are reguli de zonare care să separe cartierele de locuințe de zonele comerciale. Este un caz foarte rar pentru un oraș american mare. Introducerea zonării a fost supusă la vot de mai multe ori, dar a fost respinsă de fiecare dată, pentru că mulți nu voiau ca orașul să decidă cum își folosesc terenul. În schimb, în cartierele bogate, locuitorii se obligă între ei prin contract să nu construiască magazine sau blocuri."
       },
-      "tip20": {
-        "title": "Sub preș",
-        "description": "Drumurile subterane nu produc zgomot și nici poluare a aerului, așa că sunt o soluție pentru a proteja condițiile de locuire din cartierele rezidențiale. Unele probleme chiar se rezolvă dacă le îngropi."
+      "usDowntownParking": {
+        "title": "Parcările din centrele orașelor americane",
+        "description": "În multe orașe de provincie din Statele Unite, parcările ocupă o mare parte din centru. Zeci de ani, oricine ridica o clădire nouă era obligat să asigure un număr fix de locuri de parcare. Regula s-a răspândit în toată țara la mijlocul secolului al XX-lea, când automobilul lua avânt. Tot atunci, locuitorii și magazinele s-au mutat în suburbii, iar clădirile rămase goale în centru au făcut loc parcărilor. Când clădirile se răresc, mersul pe jos devine incomod și mașina e și mai necesară. În ultimii ani, tot mai multe orașe renunță la această obligație."
       },
-      "tip21": {
-        "title": "La umbra zgârie-norilor",
-        "description": "Clădirile înalte aruncă umbră spre nord și înrăutățesc condițiile de locuire din vecinătate. Ai grijă și la înălțimea clădirilor și la distanța dintre ele. Și relieful, de pildă munții, face umbră. Viitorul orașului poate fi luminos, dar la picioarele lui poate fi beznă."
+      "tverskayaStreet": {
+        "title": "Strada Tverskaia din Moscova",
+        "description": "Pe strada Tverskaia, care trece prin centrul Moscovei, unele clădiri din piatră au fost mutate mai în spate față de locul inițial. În anii 1930, strada a fost lărgită la mai mult decât dublu. Conducerea de atunci voia să facă din Moscova o capitală demnă de socialism. Multe clădiri de pe stradă au fost demolate, dar unele au fost desprinse de fundație, așezate pe șine și trase înapoi. Apa și curentul rămâneau conectate în timpul mutării, iar în unele clădiri locatarii au continuat să trăiască înăuntru."
       },
-      "tip22": {
-        "title": "Abonamentul în locul mașinii",
-        "description": "Când transportul public face ușor accesibile locurile de muncă, școlile și magazinele, gospodăriile aleg mai ușor o viață fără mașină. Banii economisiți pe întreținerea mașinii pot merge spre alte cumpărături."
+      "fez": {
+        "title": "Medina din Fès",
+        "description": "Medina din Fès, fostă capitală din nordul Marocului, este un labirint de ulițe, peste 9.000 după unii, în care mașinile nu pot intra. Orașul a fost construit înainte de epoca automobilului și a rămas așa cum era. Mărfurile erau cărate de oameni, măgari și catâri, deci era de ajuns ca ulițele să fie destul de largi pentru ei. Înguste și mărginite de ziduri înalte, ele țin și umbră în arșița verii. Și astăzi, măgarii și catârii sunt folosiți la strânsul gunoiului și la aprovizionarea magazinelor. Se spune că este una dintre cele mai mari zone urbane fără mașini din lume."
       },
-      "tip23": {
-        "title": "Transport de aer",
-        "description": "Autobuzele contribuie la trafic chiar și fără niciun pasager. Dacă mărești prea mult frecvența, măsurile anti-aglomerație pot avea efectul opus. Uită-te la numărul de pasageri și la intervalul între curse ca să stabilești câte curse sunt necesare."
+      "hanoi": {
+        "title": "Orașul vechi din Hanoi",
+        "description": "În orașul vechi din Hanoi, capitala Vietnamului, fiecare stradă adună magazine de același fel: feronerie, jucării, plante medicinale și altele. Pe vremuri, meșterii cu aceeași meserie se stabileau pe aceeași stradă. Veneau din satele din jur și formau câte o breaslă pentru fiecare meserie. Și azi străzile poartă numele mărfurilor vândute, cum ar fi argintul, hârtia sau zahărul. Toți voiau să aibă ieșire la stradă, de aceea clădirile au fațada îngustă și se întind mult în adâncime. Astăzi, pe tot mai multe străzi se vinde altceva decât spune numele."
       },
-      "tip24": {
-        "title": "Cârtițele nu plătesc chirie",
-        "description": "Tunelurile suficient de adânci pot trece fără să cumperi terenul de deasupra. Pe tronsoanele de mică adâncime e nevoie de achiziție, așa că verifică adâncimea și devizul. Dacă negocierile se complică, sapă mai adânc."
+      "hoChiMinhCity": {
+        "title": "Ho Și Min",
+        "description": "Dimineața și seara, străzile din Ho Și Min, cel mai mare oraș din Vietnam, se umplu de roiuri de motociclete. Mulți oameni nu pot ajunge cu mașina până la ușa casei. Când orașul s-a extins brusc, construcția drumurilor nu a ținut pasul, iar casele au apărut una după alta în fundul unor străduțe înguste. Ele împânzesc tot orașul, iar multe locuințe sunt departe de o stație de autobuz. Sunt peste 7 milioane de motociclete, de aproape zece ori mai multe decât mașinile. Prima linie de metrou s-a deschis abia la sfârșitul lui 2024, iar viața de zi cu zi se învârte tot în jurul motocicletei."
       },
-      "tip25": {
-        "title": "Navetă suspendată",
-        "description": "Chiar și acolo unde munții sau pantele abrupte fac dificilă construcția drumurilor, o telecabină poate asigura transportul public. Amenajează și drumurile până la stații și corespondențele. Dacă deplasarea pe sol e prea grea, îți poți lăsa oricând cetățenii atârnați în aer."
+      "shenzhen": {
+        "title": "Shenzhen",
+        "description": "La Shenzhen, metropolă din sudul Chinei, vecină cu Hong Kongul, zgârie-norii stau lângă cartiere de blocuri atât de înghesuite, încât ai putea atinge geamul vecinului. Sunt foste sate de agricultori pe care orașul le-a înconjurat. În China, terenul urban aparține statului, iar cel rural, satelor. Când orașul s-a extins brusc în anii 1980, guvernul a cumpărat mai ales terenurile agricole și a lăsat vetrele satelor așa cum erau. Sătenii și-au înlocuit casele cu blocuri mai înalte și le-au închiriat ieftin celor veniți la muncă. Mulți oameni locuiesc și azi acolo."
       },
-      "tip26": {
-        "title": "Ambuteiaj electric",
-        "description": "Chiar dacă ai rezervă de producție, curentul nu ajunge dacă liniile electrice nu au destulă capacitate. Înainte să construiești alte centrale, verifică legăturile și capacitatea de transport până la cartierul unde lipsește curentul. O linie subțire de pe traseu poate limita alimentarea întregului oraș."
+      "chinaHousingEstates": {
+        "title": "Ansamblurile de locuințe din China",
+        "description": "În orașele chineze, turnuri de locuințe identice se înșiră în interiorul unor ansambluri mari, împrejmuite cu ziduri. Orașele au vândut dezvoltatorilor dreptul de folosință a terenului în parcele foarte mari. E mai simplu decât să împarți terenul și să faci străzi, iar încasările sunt o sursă importantă de venit. Turnurile au chiar și aceeași orientare, fiindcă normele cer ca fiecare locuință să primească un anumit timp de soare iarna. Prin ansambluri nu se poate însă trece, așa că mașinile se adună pe marile bulevarde din jur, ceea ce contribuie la ambuteiaje."
       },
-      "tip27": {
-        "title": "Accident nefericit",
-        "description": "Poți arunca în aer o clădire care îți stă în calea dezvoltării, mascând totul drept accident. Însă starea de spirit a cetățenilor se va înrăutăți serios. Când vrei să eliberezi un teren, cântărește costul cumpărării și demolării față de urmele pe care le lasă în oraș metodele forțate."
+      "singapore": {
+        "title": "Singapore",
+        "description": "În Singapore, circa 80% dintre cetățeni locuiesc în ansambluri de blocuri înalte construite de stat. Guvernul voia să rezolve dintr-odată o criză gravă de locuințe. Până prin 1960, mulți trăiau în case înghesuite, fără apă curentă și canalizare. În 1961, un incendiu mare a lăsat fără adăpost circa 16.000 de oameni. Guvernul a adoptat o lege care îi permitea să cumpere terenuri ieftin, a construit ansamblu după ansamblu și a vândut apartamentele locuitorilor. Și azi, multe cupluri tinere căsătorite își cumpără aici prima locuință."
       },
-      "tip28": {
-        "title": "Spre larg!",
-        "description": "Dacă nu ai destul uscat, poți crea terenuri noi umplând marea. Acolo unde există resurse pe fundul mării, poți construi și platforme petroliere."
+      "gangnam": {
+        "title": "Gangnam, Seul",
+        "description": "Gangnam, în sudul Seulului, este un cartier de turnuri de locuințe, cu unele dintre cele mai scumpe terenuri rezidențiale din Coreea de Sud. Acum circa 50 de ani era încă zonă agricolă. Guvernul a dezvoltat-o planificat, ca să mute oameni aici. Pe atunci, populația era prea concentrată la nord de râul care traversează orașul, iar apropierea de Coreea de Nord îngrijora și ea. La sud de râu s-au construit poduri, drumuri și blocuri, dar cum lumea tot nu se muta, au fost transferate aici licee de prestigiu. Au venit atunci familiile preocupate de educația copiilor, iar prețul terenurilor a crescut."
       },
-      "tip29": {
-        "title": "Infernul semafoarelor",
-        "description": "Cu cât sunt mai multe intersecții cu semafor, cu atât se adună mai mult timp de așteptare la roșu. Pe drumurile principale, evită să înmulțești intersecțiile. Dacă îți încrucișezi drumurile prea meticulos, se poate lăsa seara fără ca locuitorii să fi prins vreodată verdele."
+      "sovietHousing": {
+        "title": "Blocurile din era sovietică",
+        "description": "În Rusia, Ucraina și alte țări din fosta Uniune Sovietică, aproape fiecare oraș are șiruri de blocuri cu cinci niveluri, foarte asemănătoare. De la sfârșitul anilor 1950, în toată țara s-au construit în serie locuințe după aceleași proiecte. După al Doilea Război Mondial, locuințele lipseau, iar mai multe familii împărțeau același apartament. Ca lucrările să meargă repede, pereții și planșeele se făceau în fabrică și se montau pe șantier. Multe blocuri s-au oprit la cinci niveluri pentru că mai sus ar fi fost nevoie de lift, deci de mai mulți bani și mai mult timp. Astăzi blocurile sunt îmbătrânite, iar la Moscova sunt înlocuite."
       },
-      "tip30": {
-        "title": "Vizibilitate excelentă",
-        "description": "Un turn de radiocomunicații acoperă mai ușor o zonă largă dacă e înalt și construit pe un loc înalt. Verifică dacă între turn și locurile fără semnal nu se află munți sau alte obstacole. Undele blocate nu trec prin munte doar pentru că pui mai mult suflet în putere."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "La Rio de Janeiro, pe dealurile din spatele blocurilor de lux de pe malul mării, căsuțele se îngrămădesc unele peste altele. Oamenii care nu își permiteau o chirie s-au așezat pe pantele abrupte și libere, aproape de locul de muncă. După sfârșitul sclaviei, la finalul secolului al XIX-lea, mulți au venit în oraș să caute de lucru. La începutul secolului al XX-lea, pentru a deschide un bulevard mare în centru, au fost dărâmate numeroase locuințe ieftine. Cei rămași fără casă și-au construit singuri una pe dealuri, unde se construiește greu. Aceste cartiere se numesc favele, iar azi în ele trăiesc circa 20% dintre locuitori."
       },
-      "tip31": {
-        "title": "Darul mării",
-        "description": "Chiar și un oraș fără surse de apă în apropiere poate fi alimentat cu apă de o stație de desalinizare de pe coastă. Însă pentru funcționare are nevoie de curent. După ce ai găsit apă, urmează să cauți curent."
+      "istanbul": {
+        "title": "Istanbul",
+        "description": "La periferia Istanbulului, blocurile stau lipite unele de altele de-a lungul unor străzi întortocheate. La origine, aceste cartiere erau grupuri de case ridicate fără autorizație. Din anii 1950, mulți oameni au venit de la sat să caute de lucru, dar locuințele nu ajungeau. Și-au construit singuri case pe terenuri libere ale statului. Odată ce casa avea pereți și acoperiș, demolarea ei cerea un proces lung, așa că unii o ridicau într-o singură noapte. Mai târziu, statul le-a recunoscut proprietatea, iar casele au fost înlocuite treptat cu blocuri mai înalte."
       },
-      "tip32": {
-        "title": "Altă cale împotriva infracțiunilor",
-        "description": "Șomajul este unul dintre factorii care înrăutățesc siguranța publică. Pe lângă mai mulți polițiști, cetățenii au nevoie și de locuri de muncă. Când sunt mulți șomeri, verifică numărul de posturi libere, calificările cerute și dacă oamenii pot ajunge la locul de muncă."
+      "ulaanbaatar": {
+        "title": "Ulan Bator",
+        "description": "În Ulan Bator, capitala Mongoliei, dealurile din jurul centrului cu blocuri sunt acoperite de iurte, corturi demontabile numite „ger” în mongolă. Crescătorii nomazi din stepă s-au mutat în capitală și și-au adus iurtele cu ei. Când o iarnă grea omoară animalele, în stepă nu se mai poate trăi. Locuitorii capitalei pot primi gratuit un teren de o anumită mărime, așa că noii-veniți împrejmuiesc o bucată de deal și își ridică acolo iurta. Peste jumătate dintre locuitori trăiesc acum în astfel de cartiere. Fără încălzire centralizată, iarna se ard cărbune și alți combustibili, iar poluarea aerului este o problemă gravă."
       },
-      "tip33": {
-        "title": "Problema primarului de mâine",
-        "description": "Atât clădirile, cât și drumurile necesită reparații și după finalizare. Dacă te extinzi prea mult doar pentru că îți permiți costul construcției, bugetele viitoare vor fi înghițite de întreținere. Primarul de mâine tot tu ești."
+      "kibera": {
+        "title": "Kibera, Nairobi",
+        "description": "Kibera, în Nairobi, capitala Kenyei, este una dintre cele mai mari mahalale sărace din Africa, o îngrămădire de case cu acoperiș de tablă. Deși e aproape de centru, nu are destulă apă curentă și canalizare, fiindcă mult timp nu a fost recunoscută oficial ca zonă de locuințe. Povestea pornește la începutul secolului al XX-lea, sub stăpânire britanică, când soldaților nubieni din armată li s-a permis să locuiască aici. Nu li s-au dat însă acte care să dovedească dreptul asupra terenului. După independență, pământul a fost socotit al statului, dar chiriile mici și apropierea de locurile de muncă au atras mereu oameni."
       },
-      "tip34": {
-        "title": "Nu pompa prea mult",
-        "description": "Sursele de apă se refac în timp, dar dacă pompezi mai mult decât se refac, rezerva scade. Asigură-ți și alte surse înainte să crească cererea. Mai multe pompe nu înseamnă mai multă apă."
+      "chongqing": {
+        "title": "Chongqing",
+        "description": "La Chongqing, metropolă din interiorul Chinei, piața în care crezi că mergi la nivelul solului poate fi de fapt acoperișul unei clădiri înalte. Orașul este construit pe pante abrupte, iar etajele de sus și cele de jos ale aceleiași clădiri dau spre străzi diferite. Se află pe un munte dintre două râuri mari și nu are aproape deloc teren plat. De aceea, drumurile au fost suprapuse pe mai multe niveluri, cu poduri și tuneluri. Pentru trenuri s-a ales monoraiul, potrivit pentru pante mari și curbe strânse, care se strecoară printre clădiri."
       },
-      "tip35": {
-        "title": "Gafă de neiertat",
-        "description": "Drumurile și clădirile nu se mută ușor după ce începe construcția. Înainte să confirmi, verifică orientarea, legăturile și terenul care rămâne în jur. Dar și un drum strâmb din neatenție devine, cu timpul, parte din personalitatea orașului."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "În La Paz, Bolivia, cu cât ești mai bogat, cu atât locuiești mai jos, iar cu cât ești mai sărac, cu atât mai sus. Orașul se află într-o vale la peste 3.000 m altitudine, iar în zonele de jos e mai cald și se respiră mai ușor. Centrul este la circa 3.600 m, iar platoul de deasupra văii trece de 4.000 m. Acolo, sus, e frig și terenul e ieftin, așa că oamenii veniți de la țară și-au construit case pe platou. Un perete abrupt de circa 400 m desparte orașul de sus de cel de jos. Astăzi, mai multe linii de telecabină le leagă și îi duc zilnic pe oameni la muncă."
       },
-      "tip36": {
-        "title": "Societatea supravegherii",
-        "description": "Dacă dai clic pe un pieton sau pe o mașină, poți adăuga cetățeanul în lista de urmărire. Folosește-o când vrei să vezi viața unui locuitor care te interesează. Pe lângă statisticile întregului oraș, poți privi orașul și prin viața unui singur om."
+      "mexicoCity": {
+        "title": "Ciudad de México",
+        "description": "În centrul istoric din Ciudad de México, bisericile și clădirile vechi se înclină fiecare în altă direcție. Orașul este construit pe un fost lac, iar terenul continuă să se lase. Vechea capitală se afla pe o insulă; după cucerirea spaniolă, lacul a fost secat, iar orașul s-a extins. Dedesubt se află un strat gros de argilă moale, plină de apă. Când se pompează apa subterană pentru băut, argila se strânge și solul coboară. Unele locuri s-au scufundat cu peste 10 m în mai puțin de 100 de ani și, cum viteza diferă de la un loc la altul, clădirile se înclină."
       },
-      "tip37": {
-        "title": "Energie de bază",
-        "description": "Producția centralelor solare și eoliene depinde de vreme. Dacă te bazezi doar pe producția din zilele cu vreme bună, poți rămâne fără curent când se schimbă vremea. Combină-le cu surse mai puțin dependente de vreme, cum ar fi centralele termice sau nucleare."
+      "amsterdam": {
+        "title": "Amsterdam",
+        "description": "De-a lungul canalelor din Amsterdam, case înguste și adânci stau lipite una de alta. În secolul al XVII-lea, terenul de la canal era foarte scump. Orașul prospera din comerț, iar negustorii voiau case în care marfa să poată fi descărcată direct din barcă. Se spune că a contat și un impozit calculat după lățimea fațadei. Într-o casă îngustă și scările sunt abrupte, așa că obiectele mari se trag în sus cu o frânghie prinsă de un cârlig de sub acoperiș și se bagă pe fereastră. Metoda se folosește și azi la mutări."
       },
-      "tip38": {
-        "title": "Ce e mare ține loc și de mic",
-        "description": "Unele clădiri nu se pot construi pe parcele mici. Dacă vrei să construiești o anumită facilitate, verifică suprafața necesară înainte să împarți parcelele. Chiar dacă ai teren din belșug, clădirile mari nu încap dacă e numai în parcele mici."
+      "chicago": {
+        "title": "Chicago",
+        "description": "În cartierele vechi din Chicago au rămas grădini și intrări aflate cu peste 1 m mai jos decât strada. În secolul al XIX-lea, orașul și-a înălțat străzile. Chicago a fost construit pe o mlaștină aproape la nivelul lacului, apele murdare nu aveau unde să se scurgă și se răspândeau boli precum holera. Nici săpând nu se obținea panta necesară, așa că peste canalele de scurgere s-a pus pământ, iar străzile au fost ridicate. Clădirile mari din centru au fost săltate cu mii de cricuri până la noul nivel. Casele care nu au fost ridicate au rămas jos."
       },
-      "tip39": {
-        "title": "Serviciul ăsta costă",
-        "description": "Serviciile publice precum epurarea apelor uzate, gestionarea deșeurilor, comunicațiile și asistența medicală pot fi gratuite în mod implicit. Dacă stabilești tarife, utilizatorii vor suporta o parte din costurile de funcționare. Prețuri prietenoase cu cetățenii sau etichete îndrăznețe? Decizia e a primarului."
+      "tehran": {
+        "title": "Teheran",
+        "description": "Teheran, capitala Iranului, se întinde pe o pantă de la poalele munților, iar cartierele scumpe sunt în nord, mai sus. La înălțime e mai răcoare și aerul e mai curat. Între nord și sud este o diferență de altitudine de câteva sute de metri, iar căldura verii diferă și ea. Odinioară, regii și familiile bogate își făceau reședințe de vară la poalele munților din nord. Apa cobora spre sud prin canale subterane, iar nordul, aflat în amonte, avea, se spune, apa cea mai curată. Astăzi, gazele de eșapament se adună mai ușor în sud, care e mai jos, iar diferența dintre zone se păstrează."
       },
-      "tip40": {
-        "title": "Oraș copy-paste",
-        "description": "Când construiești o clădire ca primar, poți copia una existentă. Dacă nu schimbi tipul și numărul de etaje și o construiești pe o parcelă în care încape clădirea originală, costul construcției scade. Străzile vor arăta uniform, dar portofelul tău se va bucura."
+      "shibam": {
+        "title": "Shibam",
+        "description": "Shibam, în deșertul din Yemen, este un oraș vechi cu circa 500 de case-turn din cărămidă nearsă. Unele depășesc șapte niveluri, iar orașului i se spune „Manhattanul deșertului”. A crescut pe înălțime în mijlocul unui deșert întins fiindcă locurile sigure erau puține. La ploi mari, valea din jur se inundă, așa că nu se putea construi decât pe o porțiune puțin mai ridicată. Tot orașul trebuia și împrejmuit cu un zid, ca apărare împotriva atacurilor. Ploaia strică pereții de lut, iar locuitorii îi întrețin tencuindu-i mereu din nou."
       },
-      "tip41": {
-        "title": "Doar chiria contează la alegerea locuinței?",
-        "description": "Când aleg unde să se mute, locuitorii compară chiria, efortul de a ajunge la muncă, la școală și la cumpărături, calitatea locuinței și condițiile de locuire. Contează și zgomotul, poluarea aerului, siguranța publică și lumina naturală. O locuință ieftină, dar incomodă, e aleasă mai rar, iar una comodă trebuie să aibă și o chirie pe măsura bugetului familiei și destul spațiu pentru gospodărie."
+      "yazd": {
+        "title": "Yazd",
+        "description": "La Yazd, oraș din deșertul Iranului central, deasupra acoperișurilor se înalță turnuri care seamănă cu niște hornuri. Ele aduc vântul în casă în timpul verilor fierbinți. Chiar dacă jos aerul abia se mișcă, mai sus bate vântul. Turnurile îl prind și îl trimit în camere, iar aerul cald iese afară. Orașul are și canale subterane care aduc apa de la munte, iar unele case folosesc această apă rece ca să răcorească vântul. Este un fel de aer condiționat de dinainte de electricitate, iar în oraș s-au păstrat circa 700 de turnuri."
       },
-      "tip42": {
-        "title": "După eșuare e prea târziu",
-        "description": "Porturile mari, cum ar fi cele de containere, de mărfuri în vrac sau pentru petroliere, au nevoie de ape suficient de adânci. Coastele unde fundul mării coboară abrupt sunt aproape de ape adânci și se potrivesc pentru porturi. Chiar și pe o coastă plată, cu ape puțin adânci până departe în larg, poți construi un port dacă extinzi uscatul prin umplere până la ape adânci."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "Bulevardul cu hoteluri-cazinou din Las Vegas se află aproape în întregime în afara orașului Las Vegas. Proprietarii hotelurilor voiau să evite taxele orașului. Primul hotel de pe bulevard a fost construit în anii 1940, imediat dincolo de limita orașului. În 1950, când orașul a încercat să înglobeze zona, proprietarii au convins comitatul să înființeze o localitate separată. Așa se face că și celebrul panou „Bun venit la Las Vegas” se află în afara orașului. Și astăzi, bulevardul este administrat de comitat, nu de oraș."
       },
-      "tip43": {
-        "title": "Doar un minut…",
-        "description": "Când parcarea pe stradă se înmulțește, viteza traficului scade și accidentele se produc mai ușor. Construiește parcări, ca mașinile revărsate pe stradă să aibă unde sta. Un singur „doar un minut…” poate bloca tot orașul."
+      "berlin": {
+        "title": "Berlin",
+        "description": "Văzut noaptea din spațiu, estul Berlinului luminează portocaliu, iar vestul, albicios. Cât timp orașul a fost împărțit, cele două părți foloseau tipuri diferite de felinare. După al Doilea Război Mondial, Berlinul a fost împărțit între două țări timp de circa 40 de ani, iar străzile și transportul s-au dezvoltat separat. În est s-au folosit mult lămpile cu sodiu, cu lumină portocalie. Și tramvaiele au dispărut în vest, dar au rămas în est. La peste 30 de ani de la reunificare, diferențele încă se văd."
       },
-      "tip44": {
-        "title": "Izolat pe uscat",
-        "description": "Poți construi și departe de drum, dar cu cât distanța până la drum e mai mare, cu atât accesul e mai dezavantajos. Fabricile și magazinele se aprovizionează mai greu, iar pentru locuințe crește efortul navetei și al cumpărăturilor. Construiește clădirile de-a lungul drumurilor sau prelungește drumul până lângă ele."
+      "londonGreenBelt": {
+        "title": "Centura verde a Londrei",
+        "description": "Dacă pleci cu trenul din Londra, casele se opresc dintr-odată și încep pășuni și păduri. Orașul este înconjurat de verdeață ca să nu se mai extindă. În prima jumătate a secolului al XX-lea, cartierele de locuințe se întindeau tot mai mult de-a lungul căilor ferate și înghițeau satele. Atunci s-au limitat strict construcțiile noi din jurul orașului. Centura verde are o suprafață de circa trei ori mai mare decât Londra. Unii atrag însă atenția că reduce terenul pentru locuințe și că este una dintre cauzele prețurilor mari."
+      },
+      "japanUtilityPoles": {
+        "title": "Stâlpii de electricitate din Japonia",
+        "description": "În orașele japoneze, stâlpii se înșiră de-a lungul străzilor, iar deasupra capului trec nenumărate fire. Cablurile aeriene costă mult mai puțin și se montează mult mai repede decât cele îngropate. În a doua jumătate a secolului al XX-lea, când economia creștea rapid, stâlpii s-au înmulțit ca să țină pasul cu cererea de electricitate și telefonie. Îngroparea firelor ar costa circa 500 de milioane de yeni pe kilometru. Trebuie ocolite și conductele de apă și gaz, așa că lucrările înaintează greu. Chiar și în zona centrală din Tokyo, sub 10% dintre străzi au cabluri subterane."
+      },
+      "districtSix": {
+        "title": "District Six din Cape Town",
+        "description": "La Cape Town, în Africa de Sud, chiar lângă centru există un teren gol foarte mare. Cartierul de acolo a fost demolat în întregime de guvern. Se numea District Six și avea cam 60.000 de locuitori de origini diferite. În 1966, în cadrul politicii care despărțea zonele de locuit după rasă, guvernul l-a declarat rezervat albilor și i-a mutat pe locuitori la periferie. Din cauza criticilor puternice, terenul a fost puțin reconstruit. Astăzi se construiesc locuințe care sunt date înapoi foștilor locuitori, dar lucrările sunt în întârziere."
+      },
+      "bucharest": {
+        "title": "Bisericile din București",
+        "description": "La București, biserici vechi stau parcă ascunse în spatele unor blocuri mari. În anii 1980, câteva au fost mutate în întregime ca să scape de demolare. Dictatorul Ceaușescu dărâma atunci o mare parte din orașul vechi ca să ridice un palat uriaș și un bulevard larg. Peste 20 de biserici au dispărut, dar un inginer a găsit soluția de a le așeza pe șine, cu tot cu fundație, și de a le trage în altă parte. Au fost salvate circa 12, însă multe au ajuns în spatele noilor blocuri, unde nu se văd din bulevard."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "Vancouver House, din orașul canadian Vancouver, este un turn de locuințe care pornește de jos ca un triunghi îngust și se lărgește spre vârf. Față de podul de alături trebuia păstrată o distanță de circa 30 m. Terenul este prins între bretelele podului și, fără această fâșie, rămânea doar un triunghi mic. Regula era însă valabilă numai până la circa 30 m înălțime, în apropierea podului. De aceea, etajele de mai sus ies în consolă spre pod și formează camere dreptunghiulare. Pe un teren considerat nerentabil au apărut astfel multe locuințe."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "La Whittier, un mic port din Alaska, peste 80% dintre locuitori stau în aceeași clădire cu 14 etaje. Era un oraș militar, iar clădirea în care locuiau împreună soldații și familiile lor a rămas în folosință. Marea nu îngheață aici nici iarna, așa că armata americană a construit un port în al Doilea Război Mondial. Iarna, vântul puternic și zăpada fac ieșirile dificile, de aceea armata a adunat locuințele în clădiri mari. După plecarea ei, cei rămași au cumpărat clădirea. Înăuntru sunt și magazine și un oficiu poștal, iar la școală se ajunge printr-un pasaj subteran."
+      },
+      "gateTower": {
+        "title": "Gate Tower Building",
+        "description": "La Osaka, în Japonia, o autostradă trece prin clădirea Gate Tower, între nivelurile 5 și 7. Clădirea și autostrada trebuiau construite în același loc. În anii 1980, pe terenul unde proprietarii voiau să construiască era prevăzută și o ieșire de autostradă. Ei nu au vrut să vândă, iar negocierile s-au lungit. Cam în aceeași vreme, o reglementare nouă a permis construirea de clădiri deasupra și dedesubtul drumurilor. Pe baza ei, cele două au fost suprapuse. Autostrada se sprijină pe stâlpi proprii, separați de clădire."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "Citigroup Center din New York este o clădire de 59 de etaje așezată pe stâlpi înalți cât vreo nouă etaje. Într-un colț al terenului era o biserică, iar clădirea trebuia să o ocolească. Biserica și-a vândut terenul și dreptul asupra spațiului de deasupra cu condiția să se ridice o biserică nouă în același colț. Stâlpii au fost puși deci la mijlocul fiecărei laturi, nu în colțuri. La un an după finalizare s-a descoperit însă că turnul era vulnerabil la vânturile puternice din diagonală, iar lucrările de consolidare s-au făcut noaptea. Faptul a fost făcut public abia după aproape 20 de ani."
+      },
+      "lizibaStation": {
+        "title": "Stația Liziba",
+        "description": "La stația Liziba din Chongqing, în China, monoraiul trece printr-un bloc de 19 etaje. Linia și blocul trebuiau să ocupe același loc. Chongqing este strâns între munți și râuri, iar terenul utilizabil e foarte puțin. Pe locul prevăzut pentru stație era plănuit și un bloc. Cum niciunul nu putea fi mutat, au fost proiectate împreună și construite în același timp. Stația se află la nivelurile 6–8, iar deasupra sunt locuințe. Linia și blocul stau pe stâlpi separați, ceea ce reduce vibrațiile."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "Pe Leinster Gardens, o stradă de locuințe din Londra, două case au doar fațada, iar în spate nu e nimic. Ele ascund de privirile trecătorilor o linie de metrou. În anii 1860, trenurile erau trase de locomotive cu aburi și era nevoie de porțiuni descoperite pe unde să iasă fumul. Cele două case care se aflau aici au fost demolate din acest motiv. Ca strada elegantă să nu rămână cu un gol, s-au ridicat pereți identici cu fațadele vecine. Dacă ocolești prin spate, vezi și azi cum trec trenurile."
+      },
+      "torontoSubstations": {
+        "title": "Stațiile electrice din Toronto",
+        "description": "Pe străzile rezidențiale din Toronto, cel mai mare oraș al Canadei, unele clădiri arată ca niște case obișnuite, dar conțin doar echipamente electrice. Sunt stații de transformare construite după modelul caselor din jur. Electricitatea se transportă la tensiune înaltă, care trebuie coborâtă aproape de locul de consum. Când orașul a crescut, a fost nevoie de stații și în cartierele de locuințe. Oamenii nu voiau însă utilaje la vedere. De aceea, compania de electricitate le-a pus ferestre și chiar uși de intrare, ca la casele vecine. În secolul al XX-lea s-au construit multe."
+      },
+      "sembaCenter": {
+        "title": "Semba Center Building",
+        "description": "În centrul orașului Osaka, în Japonia, Semba Center Building este o clădire lungă și îngustă, de circa 1 km, cu o autostradă pe acoperiș. Magazinele care trebuiau să facă loc drumului au fost așezate sub el. Înainte de Expoziția Mondială din 1970, orașul voia un drum mare care să îl străbată de la est la vest. Traseul trecea însă printr-un vechi cartier comercial plin de angrosiști de țesături și haine. Drumul suspendat și clădirea au fost deci unite, iar magazinele s-au mutat înăuntru. Banii din vânzarea spațiilor au ajutat și la plata lucrărilor. Și azi funcționează aici circa 800 de magazine."
+      },
+      "newShimbashi": {
+        "title": "New Shimbashi Building",
+        "description": "În fața unei gări din centrul orașului Tokyo, New Shimbashi Building este un labirint de prăvălii mici: restaurante, revânzători de bilete, saloane de masaj și altele. Vechile magazine care se înghesuiau în fața gării au fost mutate cu totul înăuntru. După al Doilea Război Mondial, aici apăruse o mare piață neagră, devenită apoi un pâlc de prăvălioare. Când guvernul metropolitan din Tokyo a înlocuit-o cu o clădire, a ales să îi primească în ea pe vechii negustori. Clădirea a fost terminată în 1971 și păstrează atmosfera de atunci. Acum se pregătește reconstruirea ei."
+      },
+      "shirahigeHigashi": {
+        "title": "Ansamblul Shirahige-Higashi",
+        "description": "În estul orașului Tokyo, blocurile ansamblului Shirahige-Higashi, înalte de circa 40 m, se înșiră ca un zid pe mai mult de 1 km. Au fost construite ca barieră care să apere oamenii de incendiile de după un cutremur. Zona era plină de case din lemn și fabrici și exista temerea că, dacă focul s-ar întinde după un cutremur puternic, oamenii nu ar avea pe unde să scape. Autoritățile au ridicat blocurile pe foste terenuri industriale, iar în spatele lor, pe malul râului, au amenajat o zonă de evacuare de circa 9 ha. În caz de incendiu, spațiile dintre blocuri se închid cu porți care opresc flăcările și căldura."
+      },
+      "ohashiJunction": {
+        "title": "Nodul rutier Ohashi",
+        "description": "La nodul rutier Ohashi, aproape de centrul orașului Tokyo, o autostradă se rotește în spirală într-o clădire rotundă care seamănă cu un stadion. Nodul leagă, pe un teren mic, două autostrăzi cu o diferență de nivel de circa 70 m. Una trece pe un viaduct la circa 35 m deasupra solului, cealaltă printr-un tunel la circa 35 m adâncime. O pantă lină cere un drum lung, dar împrejurimile sunt dens construite. De aceea, drumul se învârte de mai multe ori pe același loc. Totul este închis cu pereți și acoperiș, pentru a opri zgomotul și gazele de eșapament, iar deasupra este un parc."
+      },
+      "tokyoStation": {
+        "title": "Gara Tokyo",
+        "description": "Clădirea din cărămidă roșie a gării Tokyo are trei niveluri și e mult mai joasă decât zgârie-norii din jur. A putut rămâne așa pentru că înălțimea nefolosită a fost vândută clădirilor vecine. Într-un loc atât de bun s-ar putea construi în mod normal mult mai mult. La începutul anilor 2000, o reglementare nouă a permis transferarea către un teren apropiat a dreptului de a construi suprafață. Compania feroviară l-a vândut și a folosit banii pentru restaurare, care ar fi costat circa 50 de miliarde de yeni. Clădirile care l-au cumpărat sunt mai mari tocmai cu atât."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "Cu 634 m, Tokyo Skytree este cel mai înalt turn de emisie din Japonia. E aproape de două ori mai înalt decât Turnul Tokyo, construit în 1958, pentru ca semnalul să nu fie blocat de zgârie-norii tot mai numeroși. Turnul Tokyo are 333 m, iar când în centru s-au înmulțit clădirile de peste 200 m, în unele locuri semnalul a început să ajungă prost. Posturile de radio și televiziune au cerut atunci un turn nou de circa 600 m. Teren suficient exista pe locul unei foste gări de marfă, puțin mai departe de centru. Turnul s-a deschis în 2012, iar zona din jur a devenit turistică."
+      },
+      "hessTriangle": {
+        "title": "Triunghiul Hess",
+        "description": "Într-un trotuar din New York se află un triunghi de teren privat cu laturile sub 70 cm. O scăpare la măsurători a lăsat pe dinafară această bucățică. La începutul secolului al XX-lea, orașul a demolat peste 250 de clădiri ca să facă un bulevard și o linie de metrou. Printre ele era și blocul familiei Hess, dar un colț al terenului nu trecuse în proprietatea orașului. Acesta l-a cerut ca donație. Familia a refuzat și a încastrat acolo plăcuțe pe care scrie că terenul „nu a fost niciodată cedat pentru uz public”. Plăcuțele se păstrează și azi."
+      },
+      "berlinWallTreehouse": {
+        "title": "Căsuța de lângă Zidul Berlinului",
+        "description": "În centrul Berlinului există o căsuță cu etaj, făcută din materiale refolosite, și o grădină de legume. Pe vremea Zidului, de acest teren nu se ocupa niciuna dintre cele două țări. Zidul nu urma exact granița, iar unele bucăți din Germania de Est rămăseseră pe partea de vest. Autoritățile din Vest nu puteau interveni, iar dinspre Est accesul era tăiat de Zid. La începutul anilor 1980, un bărbat venit din Turcia a plantat legume pe locul gol și și-a ridicat o căsuță. După căderea Zidului nu a fost demolată, iar familia are și azi grijă de ea."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "La Baarle, în sudul Țărilor de Jos, granița cu Belgia trece prin case și magazine. În localitate sunt presărate peste 20 de enclave belgiene. Povestea începe în Evul Mediu, când doi seniori și-au împărțit pământurile de aici în bucăți mici. Acestea au ajuns apoi în țări diferite, iar hotarele complicate au rămas. O casă aflată pe graniță aparține țării în care se găsește ușa de la intrare. Impozitele și regulile diferă, așa că unii și-au mutat ușa pe partea mai avantajoasă."
+      },
+      "kowloonWalledCity": {
+        "title": "Orașul fortificat Kowloon",
+        "description": "Până în anii 1990, în Hong Kong a existat orașul fortificat Kowloon, o masă compactă de clădiri în care peste 30.000 de oameni trăiau pe circa 2,6 ha. Construcțiile ilegale s-au îngrămădit acolo fiindcă nici Marea Britanie, nici China nu puteau controla cu adevărat locul. La sfârșitul secolului al XIX-lea, când britanicii au luat în arendă terenurile din jur, acest punct, un fort chinezesc, a rămas în afara înțelegerii. Apoi nu a mai fost clar cine îl conduce. După război s-au adunat aici refugiați, iar blocurile au răsărit unul după altul, fără proiecte și autorizații. A fost demolat în anii 1990, iar azi este un parc."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "Ponte City, din Johannesburg, cel mai mare oraș al Africii de Sud, este un bloc cilindric cu 54 de etaje, gol în mijloc. În anii 1990, în acest gol gunoiul se adunase până la înălțimea câtorva etaje. Locatarii se schimbaseră, iar clădirea nu mai era administrată. Când a fost terminată, în 1975, era un bloc de lux în care puteau locui doar albii. Cu timpul, aceștia s-au mutat în suburbii, băncile nu au mai dat credite în zonă, iar serviciile orașului s-au înrăutățit. Între timp a fost reparată, iar azi locuiesc aici angajați și studenți."
+      },
+      "torreDavid": {
+        "title": "Torre David",
+        "description": "La Caracas, capitala Venezuelei, circa 3.000 de oameni au locuit într-o clădire neterminată de 45 de etaje. Șantierul acestui turn de birouri fusese abandonat, în timp ce mulți oameni din oraș nu aveau locuință. Trebuia să fie sediul unui grup financiar, dar la mijlocul anilor 1990 moartea dezvoltatorului și o criză financiară au oprit lucrările. În 2007, oamenii au început să se mute în clădire, și-au tras singuri apă și curent și au deschis magazine. Nu existau lifturi, așa că urcau pe scări până la etajul 28. Din 2014, locuitorii au fost mutați în alte orașe."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "În centrul Bangkokului, capitala Thailandei, se află o clădire părăsită de 49 de etaje. Criza economică din 1997 a oprit lucrările cu puțin înainte de final. Până atunci Thailanda era în plin avânt, iar blocurile de lux apăreau unul după altul. Acesta era gata în proporție de circa 80% când moneda s-a prăbușit și dezvoltatorul a intrat în dificultate. Tot atunci s-au oprit în țară sute de șantiere. Cele mai multe au fost terminate ori demolate mai târziu, dar aici problemele legate de bani și de drepturi nu s-au rezolvat niciodată, iar clădirea a rămas așa."
+      },
+      "johannesburg": {
+        "title": "Johannesburg",
+        "description": "În centrul orașului Johannesburg, cel mai mare din Africa de Sud, multe clădiri sunt ocupate ilegal și nu au apă și curent. Firmele și locuitorii s-au mutat în suburbii, iar proprietarii nu s-au mai îngrijit de ele. Până la începutul anilor 1990, zonele de locuit din țară erau despărțite după rasă, iar centrul era al albilor. Când regulile au început să slăbească, proprietarii le-au cerut chirii mari chiriașilor negri, care aveau puține drepturi, și nu au mai făcut reparații. Albii și firmele au plecat în suburbiile din nord, iar bande criminale au pus stăpânire pe clădirile abandonate. Eforturile de refacere continuă."
+      },
+      "lasVegasTunnels": {
+        "title": "Tunelurile din Las Vegas",
+        "description": "Sub cazinourile din Las Vegas se află tuneluri pentru apa de ploaie în care, după unele estimări, trăiesc peste 1.000 de oameni. De obicei sunt uscate și feresc de căldura deșertului. Solul tare absoarbe puțină apă și chiar o ploaie scurtă poate inunda orașul. De aceea, sub oraș s-au construit canale lungi de scurgere. Oameni rămași fără casă din cauza scumpirii chiriilor sau a șomajului au început să locuiască în ele. Dar când plouă, apa năvălește dintr-odată, iar unii au murit pentru că nu au reușit să iasă la timp."
+      },
+      "seoulBanjiha": {
+        "title": "Demisolurile din Seul",
+        "description": "La Seul există multe locuințe la demisol, cu ferestrele aproape la nivelul străzii. Sunt subsoluri construite ca adăposturi pentru situații de urgență, folosite apoi ca locuințe. În anii 1970, tensiunea cu Coreea de Nord creștea, iar casele trebuiau să aibă subsol. Tot atunci veneau la Seul oameni din toată țara, iar camerele nu mai ajungeau. Proprietarii au început să își închirieze subsolurile, iar mai târziu statul a permis acest lucru. Chiriile sunt mici, dar la ploi puternice demisolurile se inundă ușor, iar în 2022 au murit oameni. Orașul vrea să le reducă numărul."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "La Detroit, cândva inima industriei auto americane, acolo unde au fost demolate casele goale se întind acum pajiști. Populația, de circa 1,85 milioane de locuitori în 1950, a scăzut la aproximativ o treime. În căutare de spațiu, companiile auto și-au construit fabricile noi în suburbii sau în alte state. Creditele ipotecare de stat și autostrăzile au atras în suburbii și familiile albe. Afro-americanilor li s-a refuzat însă vânzarea de case acolo, iar ei au rămas într-un oraș cu tot mai puține locuri de muncă. Cu încasări tot mai mici din impozite, orașul a intrat în faliment în 2013. În ultimii ani, firmele au început să revină în centru."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "La St. Louis, în centrul Statelor Unite, uriașul ansamblu de blocuri Pruitt-Igoe a fost aruncat în aer la circa 20 de ani după finalizare. Nu erau bani pentru întreținere, iar clădirile ajunseseră o ruină. În anii 1950 se construiseră 33 de blocuri cu câte 11 niveluri. Statul federal a plătit construcția, dar întreținerea trebuia acoperită din chirii. Orașul a pierdut însă locuitori, apartamentele goale s-au înmulțit, iar banii din chirii nu au mai ajuns. Fără reparații, infracțiunile au crescut, iar alți locatari au plecat. Toate blocurile au fost demolate în anii 1970."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "Bijlmermeer, la marginea Amsterdamului, a fost construit ca un oraș al viitorului, dar multe dintre clădirile lui au fost demolate. Apartamentele goale se înmulțeau, iar zona devenise nesigură. De la sfârșitul anilor 1960 s-au ridicat aici blocuri înalte așezate în fagure, cu drumuri suspendate pentru mașini și alei prin verdeață pentru pietoni. Metroul spre centru și magazinele au fost însă gata târziu, iar clasa de mijloc a preferat casele cu grădină. În apartamentele goale s-au mutat mulți imigranți din fostele colonii, dar fără sprijin suficient. Acum blocurile sunt înlocuite cu clădiri mai joase, iar cartierul s-a schimbat mult."
+      },
+      "parisBanlieue": {
+        "title": "Marile ansambluri din jurul Parisului",
+        "description": "În jurul Parisului sunt risipite ansambluri mari de blocuri, în contrast cu străzile frumoase din centru. Ele trebuiau să rezolve criza de locuințe de după al Doilea Război Mondial prin construcții masive pe teren ieftin. Din anii 1950 până în anii 1970 s-au mutat aici muncitori din fabrici și familii de imigranți. Apoi însă fabricile s-au împuținat și a crescut șomajul. Unele drumuri și căi ferate plănuite nu s-au mai făcut, iar din anumite ansambluri drumul până în centru durează peste o oră. În 2005, aici au izbucnit revolte ale tinerilor, care s-au extins în toată țara. Acum se reconstruiesc blocuri și se fac noi linii de tren."
+      },
+      "southBronx": {
+        "title": "South Bronx",
+        "description": "În South Bronx, în nordul New Yorkului, incendiile repetate din anii 1970 au lăsat în urmă multe cvartale arse. În multe cazuri, proprietarii dădeau foc clădirilor ca să ia banii de asigurare. Locuitorii plecau, clădirile se ieftineau, iar băncile evitau să dea credite în zonă. Reparațiile nu mai aduceau niciun câștig, iar tot mai multe clădiri erau asigurate pentru mai mult decât prețul de vânzare. În plus, orașul, rămas fără bani, a desființat mai multe echipe de pompieri de aici. Mai târziu, asociațiile de locuitori au condus reconstrucția locuințelor."
+      },
+      "mumbai": {
+        "title": "Blocurile vechi din Mumbai",
+        "description": "La Mumbai, cel mai mare oraș din India, în sezonul ploios se întâmplă să se prăbușească blocuri vechi. Chiriile sunt înghețate de zeci de ani, iar proprietarii nu mai fac reparații. O lege din 1947 a fixat chiriile din clădirile vechi cam la nivelul anului 1940. Legea trebuia să îi apere pe chiriași, dar prețurile au crescut, iar chiriile aproape deloc. Proprietarii nu au nici bani, nici motive să repare, iar chiriașii nu pleacă, pentru că nu vor să piardă o locuință ieftină. Reconstrucția cere acordul locatarilor, iar discuțiile durează mult."
+      },
+      "cairoCityOfTheDead": {
+        "title": "Orașul Morților din Cairo",
+        "description": "La Cairo, capitala Egiptului, mulți oameni trăiesc într-un cimitir vechi, numit „Orașul Morților”. Chiriile din centru sunt mari, iar tot mai mulți și-au făcut casă în clădirile dintre morminte. Multe morminte au camere și curți în care familiile stau când vin în vizită, deci se poate locui sub un acoperiș. La început stăteau aici mai ales îngrijitorii, dar în secolul al XX-lea, când au venit mulți oameni de la sat și locuințele nu mai ajungeau, s-au mutat și alții. Acum există curent electric și magazine. O parte este însă în curs de demolare, pentru lucrări la drumuri."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Apartamentele împărțite din Hong Kong",
+        "description": "În Hong Kong, circa 110.000 de locuințe sunt cămăruțe de câțiva metri pătrați, obținute prin împărțirea unui singur apartament. Pentru mulți oameni, chiria unei locuințe obișnuite este prea mare. Locuințele publice sunt ieftine, dar se așteaptă ani de zile pentru una. Și proprietarii din blocurile vechi câștigă mai mult dacă închiriază pe bucăți mai multor oameni decât unei singure familii. În unele camere, bucătăria e lipită de toaletă, iar altele nu au fereastră. Din 2026 se aplică norme noi, care interzic, printre altele, camerele sub 8 m²."
+      },
+      "jakarta": {
+        "title": "Jakarta",
+        "description": "În nordul orașului Jakarta, cel mai mare din Indonezia, un zid de beton apără de mare cartiere care au coborât sub nivelul ei. Se pompează prea multă apă din subteran, iar terenul continuă să se lase. În multe zone nu ajunge apa de la rețea, iar gospodăriile și fabricile folosesc puțuri. Când apa din subteran scade, pământul se tasează și suprafața coboară. Unele locuri din nord s-au lăsat cu peste 2 m în 10 ani. O moschee inundată de mare și devenită inutilizabilă se vede și azi. Scufundarea orașului este unul dintre motivele pentru care guvernul a decis să construiască o nouă capitală pe altă insulă."
+      },
+      "newOrleans": {
+        "title": "New Orleans",
+        "description": "La New Orleans, în sudul Statelor Unite, o mare parte din oraș este sub nivelul mării, iar apa de ploaie trebuie scoasă cu pompe. Orașul s-a extins prin secarea mlaștinilor, iar apoi terenul s-a lăsat. La început ocupa doar terenul puțin mai înalt de lângă fluviu. Când au apărut pompe puternice, la începutul secolului al XX-lea, și mlaștinile din jur au devenit cartiere. Pământul rămas fără apă s-a strâns însă, iar terenul a ajuns jos, ca fundul unui castron. La uraganul din 2005, digurile canalelor au cedat și cea mai mare parte a orașului a fost inundată. Cartierele vechi de lângă fluviu au avut pagube relativ mici."
+      },
+      "venice": {
+        "title": "Veneția",
+        "description": "Centrul istoric al Veneției avea circa 170.000 de locuitori în anii 1950, iar acum are sub 50.000. Odată cu creșterea turismului, aici a devenit mai greu de trăit. Închirierea către turiști aduce mai mulți bani decât cea către localnici, de aceea chiriile au crescut, iar locuințele disponibile s-au împuținat. Magazinele de alimente și de obiecte de uz zilnic au devenit magazine de suveniruri. În zilele de vârf vin peste 80.000 de turiști, iar acum există mai multe paturi pentru ei decât localnici. Din 2024, în zilele aglomerate, orașul cere o taxă de intrare vizitatorilor de o zi."
+      },
+      "ordos": {
+        "title": "Orașul nou Ordos",
+        "description": "În Mongolia Interioară, în nordul Chinei, orașul nou Ordos a devenit cunoscut, la finalizare, ca un oraș aproape fără locuitori. Fusese construit dintr-odată, înainte să vină oamenii. Îmbogățit de pe urma cărbunelui, Ordos a făcut în anii 2000 bulevarde largi și un muzeu, pentru un milion de locuitori prevăzuți. Apartamentele s-au vândut, dar multe au fost luate de cei care sperau la creșterea prețurilor și au rămas goale. Apoi s-au mutat aici primăria și licee căutate, iar după ele au venit familii. Azi trăiesc aici peste 100.000 de oameni, mult mai puțini decât se plănuise."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "Forest City, pe o insulă artificială din sudul Malaysiei, a fost gândit pentru 700.000 de locuitori, dar aproape toate apartamentele din turnurile sale sunt goale. Chinezii cărora le erau destinate nu au mai putut să le cumpere. Un dezvoltator chinez a construit orașul aproape de Singapore și l-a vândut mai ales investitorilor din China. Guvernul chinez a limitat însă strict scoaterea banilor din țară. În apropiere sunt puține locuri de muncă, iar cei mai mulți cumpărători nu stau aici. Și dezvoltatorul are datorii uriașe, iar în 2024 orașul avea circa 9.000 de locuitori."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "La California City, în deșertul din vestul Statelor Unite, o rețea de străzi brăzdează un teren arid, fără case. Drumurile au fost construite dinainte, în ideea că va deveni un oraș mare. În 1958, un dezvoltator a cumpărat un teren imens, l-a prezentat drept viitor rival al orașului Los Angeles și a vândut loturi. Zeci de mii au fost luate de oameni care sperau că prețul va crește. Locul era însă departe de orașele mari și avea puține locuri de muncă, așa că aproape nimeni nu și-a construit casă. Ca suprafață este al treilea oraș din stat, dar are doar aproximativ 15.000 de locuitori."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "La Centralia, un orășel minier din estul Statelor Unite, sub pământ arde un foc de peste 60 de ani, iar aproape toți locuitorii au plecat. S-a aprins cărbunele din subsol. Se crede că focul izbucnit în 1962 la groapa de gunoi a orașului a ajuns la un strat de cărbune. Vechile galerii de mină formau o rețea, așa că focul s-a întins în subteran, iar toate încercările de a-l stinge au eșuat. Terenul se surpa și ieșeau gaze otrăvitoare, de aceea autoritățile i-au mutat pe locuitori. Din circa 1.000 de oameni, în 2020 mai rămăseseră cinci."
+      },
+      "moynaq": {
+        "title": "Moynaq",
+        "description": "La Moynaq, în Uzbekistan, în Asia Centrală, vase de pescuit ruginite stau în mijlocul deșertului. Era port, dar Marea Aral, pe malul căreia se afla, a secat. Odinioară, Aral era al patrulea lac din lume ca mărime. Din anii 1960, Uniunea Sovietică a dus apa celor două fluvii care îl alimentau pe câmpurile de bumbac. Fără apă, lacul s-a tot micșorat, iar malul s-a îndepărtat cu peste 100 km. Pescuitul a devenit imposibil, iar fabrica de conserve de pește s-a închis. Vasele rămase atrag acum turiști."
+      },
+      "mirabel": {
+        "title": "Aeroportul Mirabel",
+        "description": "Lângă Montréal, în estul Canadei, aeroportul Mirabel ocupă unul dintre cele mai mari terenuri aeroportuare din lume, dar nu are niciun zbor de pasageri. Era departe de oraș și incomod pentru escale, iar călătorii l-au ocolit. S-a deschis în 1975, ca să înlocuiască un aeroport mai vechi. Zborurile interne au rămas însă la cel vechi, iar cei în tranzit aveau de făcut un drum lung cu autobuzul. Nici calea ferată spre oraș nu s-a construit. Treptat, zborurile de pasageri s-au întors la vechiul aeroport, iar în 2004 au încetat de tot. Astăzi, Mirabel servește pentru marfă și pentru fabricarea de avioane."
+      },
+      "hopewell": {
+        "title": "Stâlpii din Bangkok",
+        "description": "De-a lungul unei căi ferate din Bangkok, capitala Thailandei, se înșirau pe kilometri întregi stâlpi de beton pe care nu se sprijinea nimic. Un proiect uriaș, care suprapunea o autostradă și căi ferate, se oprise la jumătate. Început în 1990, își schimba direcția la fiecare guvern nou, iar lucrările nu avansau. A urmat o criză valutară, iar în 1998 s-a decis anularea. Stâlpii rămași au fost porecliți „Stonehenge-ul Bangkokului”, după monumentul din Anglia. Mulți au fost apoi demolați, iar în 2021 s-a deschis o altă cale ferată."
+      },
+      "yuzawa": {
+        "title": "Yuzawa",
+        "description": "În munții din centrul Japoniei, Yuzawa are surprinzător de multe turnuri de locuințe pentru o localitate cu circa 8.000 de locuitori. În anii 1980 și la începutul anilor 1990 s-au construit în număr mare, ca locuințe de vacanță pentru schiori. Cu trenul de mare viteză, Tokyo era la ceva mai mult de o oră, iar avântul economic s-a suprapus cu moda schiului. Când moda a trecut, tot mai mulți au vrut să vândă, căci și o locuință nefolosită înseamnă cheltuieli de administrare și impozite. Departe de gară, unele au fost scoase la vânzare cu 100.000 de yeni. În ultimii ani vin locuitori noi, iar unele prețuri au crescut."
+      },
+      "yubari": {
+        "title": "Yubari",
+        "description": "Yubari, în nordul Japoniei, a prosperat cândva datorită cărbunelui, dar în 2007 orașul a intrat în faliment. După ce minele s-au închis una câte una, cheltuise prea mulți bani pe turism. Populația a scăzut continuu de la maximul de circa 120.000, atins în jurul anului 1960. Ca să creeze locuri de muncă, orașul a investit într-un parc de distracții, pârtii de schi și altele, dar vizitatorii au fost prea puțini. Pentru plata datoriilor s-au redus școlile, serviciile spitalicești și altele. Acum, cei câteva mii de locuitori rămași sunt îndemnați să se mute în locuințe din centru, ca orașul să devină mai compact."
+      },
+      "sakishima": {
+        "title": "Sakishima, Osaka",
+        "description": "Pe Sakishima, un teren câștigat din mare la Osaka, în Japonia, un zgârie-nori de 256 m se înalță mult peste tot ce îl înconjoară. Planul de a crea aici un nou centru nu a mers cum se spera. În anii 1980, orașul voia să adune aici firme de comerț internațional și de informatică. Turnul a fost terminat în 1995, dar avântul economic trecuse deja și, atât de departe de centru, firmele nu au venit. Compania care îl administra a dat faliment, iar clădirea, care costase circa 120 de miliarde de yeni, a fost cumpărată de prefectură cu vreo 8,5 miliarde. Astăzi găzduiește birouri ale administrației și un hotel."
+      },
+      "odaiba": {
+        "title": "Odaiba, Tokyo",
+        "description": "Odaiba, un teren câștigat din mare la Tokyo, e cunoscut ca loc turistic, dar trebuia să fie un cartier de birouri. Pe parcurs, economia s-a înrăutățit și firmele nu au venit. La sfârșitul anilor 1980, în Tokyo lipseau birourile, iar guvernul metropolitan a decis să creeze aici un nou cartier de afaceri. O mare expoziție trebuia să îl lanseze în 1996. Firmele s-au retras însă una după alta, iar un guvernator ales cu promisiunea de a anula expoziția chiar a anulat-o. Pe terenurile goale au apărut centre comerciale și parcuri de distracții, iar turiștii au început să vină."
+      },
+      "naypyidaw": {
+        "title": "Naypyidaw",
+        "description": "Naypyidaw, în centrul Myanmarului, este capitala țării de la mutarea din 2005. Are un drum cu 10 benzi pe sens, dar aproape nicio mașină. Guvernul a construit orașul de la zero, pe un teren gol, cu drumuri mult prea mari pentru numărul de locuitori. A explicat mutarea spunând că fosta capitală, Yangon, era aglomerată și prea aproape de marginea țării. Comerțul și locurile de muncă au rămas însă la Yangon, iar cei care s-au mutat au fost mai ales funcționarii cu familiile lor. Zonele de birouri și cele de locuințe sunt departe unele de altele, iar pe străzi se văd puțini pietoni."
+      },
+      "canberra": {
+        "title": "Canberra",
+        "description": "La Canberra, capitala Australiei, între cartiere au rămas păduri și pajiști întinse, iar cangurii sălbatici se văd des. Orașul a fost gândit să crească păstrând natura. Sydney și Melbourne își disputau rolul de capitală, așa că s-a hotărât construirea uneia noi între ele. Când populația a crescut, nu s-a extins la nesfârșit o singură zonă urbană, ci s-au construit mai multe orășele la distanță unul de altul, iar dealurile dintre ele au fost lăsate în stare naturală. Și azi, aproape jumătate dintre locuitori stau la mai puțin de 500 m de o rezervație naturală."
+      },
+      "brasilia": {
+        "title": "Brasília",
+        "description": "Brasília, capitala Braziliei, este un oraș planificat, construit de la zero pe un platou din interiorul țării. Văzut de sus are forma unui avion, dar mulți dintre cei care lucrează în capitală locuiesc în orașe din afara lui. În zona centrală nu s-a prevăzut destul loc pentru toți cei care muncesc aici. La sfârșitul anilor 1950 au venit din toată țara zeci de mii de muncitori ca să îl construiască, dar nimeni nu s-a gândit prea mult unde vor locui apoi. Așa au apărut, unul după altul, orașele-satelit din jur. Chiriile din centru sunt mari, iar mulți oameni fac și azi naveta de departe."
+      },
+      "chandigarh": {
+        "title": "Chandigarh",
+        "description": "La Chandigarh, oraș planificat din nordul Indiei, cea mai populară atracție turistică este o grădină cu sculpturi făcute din deșeuri. Nu apărea în planul orașului: un inspector de drumuri a început-o singur, pe ascuns. În anii 1950 se construia aici o nouă capitală de stat, iar din clădirile demolate rezulta mult moloz. El l-a adunat și, într-o pădure unde era interzis să construiești, a făcut sculpturi timp de 18 ani. Descoperită în 1975, grădina era să fie distrusă, dar a scăpat datorită sprijinului localnicilor. Astăzi este un parc oficial, deschis publicului."
+      },
+      "astana": {
+        "title": "Astana",
+        "description": "Astana, capitala Kazahstanului, din Asia Centrală, se află într-o stepă unde iarna temperatura poate coborî sub −30 °C. Capitala a fost adusă într-un climat atât de aspru pentru că cea veche se afla la marginea de sud-est a țării și avea un risc mare de cutremur. În 1997, guvernul s-a mutat de la Almatî, din sud, în acest oraș mai apropiat de centrul țării. Se spune că s-a urmărit și întărirea legăturilor cu nordul, unde trăiesc mulți etnici ruși. În stepă s-au ridicat apoi zgârie-nori și ministere. Pentru iernile reci există chiar și un mall uriaș în formă de cort, cu piscină și plajă cu nisip."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "Abuja, capitala Nigeriei, din Africa de Vest, este un oraș nou, construit aproape în mijlocul țării. Locul a fost ales pentru că nu era centrul niciunei etnii sau religii anume. În Nigeria trăiesc peste 250 de grupuri etnice, cu mulți musulmani în nord și mulți creștini în sud. Fosta capitală, Lagos, se află în colțul de sud-vest, iar populația ei crescuse prea mult. Mutarea a fost hotărâtă în 1976, iar Abuja a devenit oficial capitală în 1991. În centru se găsesc atât o moschee mare, cât și o biserică mare."
+      },
+      "sejong": {
+        "title": "Sejong",
+        "description": "Sejong, în centrul Coreei de Sud, este un oraș administrativ unde se află multe ministere, dar nu este capitala. Planul de mutare a capitalei a fost oprit de justiție. La începutul anilor 2000, guvernul voia să construiască o capitală nouă, ca să reducă aglomerarea din Seul. În 2004 însă, Curtea Constituțională a hotărât că statutul de capitală al Seulului este o cutumă cu aceeași greutate ca și Constituția. S-a mutat deci doar o parte dintre ministere. Parlamentul a rămas la Seul, iar mulți funcționari fac drumul de circa 120 km până acolo la fiecare ședință."
+      },
+      "egyptNewCapital": {
+        "title": "Noua capitală administrativă a Egiptului",
+        "description": "În deșertul de la est de Cairo, capitala Egiptului, se construiește un oraș nou, cu cea mai înaltă clădire din Africa și o moschee uriașă. Scopul este mutarea instituțiilor și a oamenilor din zona metropolitană Cairo, unde trăiesc aproape 20 de milioane de locuitori. Egiptul este aproape în întregime deșert, iar cea mai mare parte a populației e înghesuită pe fâșia îngustă de pământ de-a lungul Nilului. Statul a mai construit orașe în deșert, dar aveau puține locuri de muncă și nu au crescut cum se spera. De data aceasta se mută întâi instituțiile: din 2023 s-au transferat multe ministere. Sunt prevăzuți circa 6,5 milioane de locuitori."
+      },
+      "saintPetersburg": {
+        "title": "Sankt Petersburg",
+        "description": "În centrul orașului Sankt Petersburg, fosta capitală a Rusiei, clădirile au aceeași înălțime și doar turlele bisericilor le depășesc. În secolul al XIX-lea era interzis să se construiască mai sus de palatul împăratului. Petru cel Mare a întemeiat orașul la începutul secolului al XVIII-lea, pe mlaștinile de la gura unui râu, ca poartă spre Europa. Se punea mare preț pe străzi ordonate, iar construcțiile erau reglementate în detaliu. În 1844, înălțimea palatului a devenit limita pentru clădirile obișnuite. Regula a rămas în vigoare până la începutul secolului al XX-lea și stă la baza imaginii de azi."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "Văzut de sus, orașul Palmanova, din nord-estul Italiei, are forma unei stele perfecte. A fost proiectat ca fortăreață: din orice parte ar fi venit inamicul, putea fi lovit dintr-un alt punct al zidurilor. Republica Venețiană l-a construit la sfârșitul secolului al XVI-lea ca să-și apere granița. Trebuia să fie și un oraș ideal, cu mulți locuitori, dar nimeni nu se grăbea să trăiască într-un oraș de graniță unde se putea ajunge la lupte. De aceea, în 1622, Republica a grațiat niște condamnați și le-a dat pământ și materiale de construcție ca să se stabilească aici. Zidurile în formă de stea se păstrează și fac parte din patrimoniul mondial."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "La Karlsruhe, în sud-vestul Germaniei, 32 de drumuri pornesc ca niște raze de la palat. Orașul a fost construit într-o pădure unde nu era nimic, cu palatul în centru. La începutul secolului al XVIII-lea, conducătorul ținutului s-a certat cu locuitorii orașului în care trăia și s-a mutat într-un palat nou. Din turnul lui se văd toate drumurile. Ca să atragă oameni în pădure, celor care veneau li se dădea pământ și erau scutiți de impozite. Orașul s-a construit la sud de palat, de aceea are forma unui evantai deschis."
+      },
+      "jaipur": {
+        "title": "Jaipur",
+        "description": "În orașul vechi din Jaipur, în nord-vestul Indiei, toate clădirile au aceeași nuanță de roz-roșiatic. Tot orașul a fost vopsit în 1876 pentru a primi un prinț britanic. India era atunci sub stăpânire britanică, iar suveranul local ar fi ales rozul ca semn de bun venit. De atunci a rămas regula ca în orașul vechi clădirile să fie vopsite în această culoare. Jaipur este un oraș planificat din secolul al XVIII-lea, cu străzi largi în tablă de șah. Ansamblul său ordonat face parte din patrimoniul mondial."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "În centrul istoric din Savannah, în sudul Statelor Unite, la fiecare câteva minute de mers dai de o piață umbrită de copaci. Orașul a fost construit din module, fiecare format dintr-o piață și terenurile din jurul ei. L-au întemeiat coloniști veniți din Marea Britanie în secolul al XVIII-lea, iar fiecare familie a primit un lot de aceeași mărime. Piețele serveau pentru târguri, adunări și instrucția soldaților. Când orașul creștea, se adăuga alături încă un modul, deci creștea și numărul piețelor. În anii 1950, una dintre ele a devenit parcare, iar atunci a apărut o mișcare de protejare a centrului vechi. Astăzi există 22 de piețe."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "În centrul orașului Salt Lake City, în vestul Statelor Unite, străzile au circa 40 m lățime și durează ceva să le traversezi pe jos. Ele urmează un plan făcut înainte de apariția mașinilor. Fondatorii făceau parte dintr-un cult creștin și, încă dinainte de a ajunge aici, în 1847, aveau un plan de oraș ideal întocmit de biserica lor. Și cvartalele au circa 200 m pe latură, destul cât fiecare casă să aibă grădină de legume. O poveste cunoscută spune că străzile au fost făcute late ca să poată întoarce carele cu boi, dar se crede că a apărut mai târziu."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "Milton Keynes, la nord-vest de Londra, are foarte puține semafoare și, în locul lor, peste 100 de sensuri giratorii. A fost proiectat astfel încât mașinile să aibă cât mai puține opriri. Construcția a început pe terenuri agricole la sfârșitul anilor 1960, pentru a ușura criza de locuințe din Londra. Drumurile principale formează o rețea cu ochiuri de circa 1 km și se întâlnesc aproape mereu în sensuri giratorii. Pietonii și bicicliștii au căi separate, care trec pe sub drumurile principale sau pe deasupra lor. Peisajul este însă asemănător peste tot, iar cei nou-veniți, se spune, se rătăcesc ușor."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "Nowa Huta, la est de orașul istoric Cracovia, în sudul Poloniei, a fost plănuită ca oraș fără biserici. Guvernul comunist voia un oraș ideal pentru muncitori, care să nu aibă nevoie de religie. Construcția a început în 1949, odată cu cea a unui combinat siderurgic uriaș. Mulți muncitori veneau însă de la sat, erau catolici și cereau o biserică. În 1960 au izbucnit ciocniri violente când autoritățile au încercat să îndepărteze o cruce ridicată de locuitori. Aceștia și-au construit singuri o biserică, în circa 10 ani, și au terminat-o în 1977."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "La Grande-Motte, pe coasta mediteraneeană a Franței, este o stațiune cu șiruri de blocuri în formă de piramidă. Pentru a crea o nouă destinație turistică, statul i-a încredințat unui singur arhitect proiectul întregului oraș. În anii 1960, tot mai mulți oameni își petreceau vara pe coastele Spaniei, iar guvernul voia stațiuni și pe litoralul propriu. A fost ales un ținut mlăștinos plin de țânțari, unde nu locuia aproape nimeni. Țânțarii au fost stârpiți, s-au plantat copaci, iar orașul s-a construit de la zero. Forma în trepte aduce soare în multe apartamente și domolește vântul dinspre mare."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Masdar City, din Emiratele Arabe Unite, a fost plănuit ca oraș al viitorului fără mașini, dar azi circulă aici mașini obișnuite. Sistemul care trebuia să le înlocuiască era prea scump. Proiectul a început în 2006 și își propunea un oraș alimentat numai cu energie regenerabilă. Tot orașul trebuia ridicat cu circa 7 m, iar dedesubt urmau să circule mici mașini electrice fără șofer. Criza financiară mondială a impus însă reducerea costurilor, iar ideea ridicării orașului a fost abandonată. Mașinile fără șofer circulă doar pe o porțiune de circa 800 m."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "În adâncul Amazoniei braziliene, orașul Fordlândia păstrează case în stil american și un turn de apă. Compania auto americană Ford l-a construit la sfârșitul anilor 1920 ca să obțină cauciuc pentru anvelope. A defrișat pădurea, a plantat arbori de cauciuc și le-a cerut muncitorilor să mănânce și să trăiască în stil american. În 1930, muncitorii nemulțumiți s-au răsculat în sala de mese. Copacii fuseseră plantați prea des, așa că boala s-a răspândit repede. Orașul nu a dat niciodată destul cauciuc pentru mașini, iar în 1945 Ford a renunțat la el."
       }
     }
   }

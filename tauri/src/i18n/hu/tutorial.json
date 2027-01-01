@@ -235,180 +235,449 @@
     "startGame": "Játék indítása",
     "nowLoading": "Now Loading...",
     "startError": "Nem sikerült elindítani. Próbáld újra.",
-    "todaysTips": "Today's Tips",
+    "heading": "Várostervezés a világban",
+    "showAnother": "Másik érdekesség mutatása",
     "gotIt": "Bezárás",
     "items": {
-      "tip1": {
-        "title": "A pénz körbejár",
-        "description": "A város építkezési kiadásai és a közlétesítmények bérköltségei a vállalatok és a háztartások bevételévé válnak, ami a vásárlásokat és a további termelést is táplálja. Pusztán az adók beszedésével nem pörög a gazdaság. Juttass költségvetést a szükséges szolgáltatásokra és felújításokra, és forgasd vissza a pénzt a városba!"
+      "hongKong": {
+        "title": "Hongkong",
+        "description": "Hongkongban közvetlenül a karcsú lakótornyok sorai mögött zöld, beépítetlen hegyek emelkednek. A város nem a hegyekbe vág utat magának, hanem felfelé épít, mert kevés a beépíthető föld. A hegyoldalak többsége meredek, a terület mintegy 40%-a parkként vagy más módon védett, és csak nagyjából a negyede van beépítve. Ráadásul szinte minden föld a kormányzaté, amely apránként árverezi el a használati jogát, ezért magasak az árak. Ahhoz, hogy egy ilyen drága telken elég lakás férjen el, a magasba kell építkezni."
       },
-      "tip2": {
-        "title": "Hosszú harc a közbiztonságért",
-        "description": "Azok a polgárok, akik rossz közbiztonságú környezetben nőnek fel, felnőttként is hajlamosabbak a bűnözésre. Folytasd a rendőri fellépést, és közben javítsd a környezetet, amelyben a gyerekek felnőnek. A közbiztonság gyökeres javításához legalább egy nemzedéknyi idő kell."
+      "kowloon": {
+        "title": "Kowloon",
+        "description": "Hongkong Kowloon-félszigetének régebbi negyedeiben a tizenegynéhány szintes házak olyan egyforma magasak, mintha levágták volna a tetejüket. 1998-ig közvetlenül a város mellett működött egy repülőtér, és a gépek biztonsága miatt korlátozták az épületek magasságát. A leszálló repülőgépek alacsonyan húztak el a lakóházak felett. Nagy volt a kereslet a lakások iránt, ezért minden házat a megengedett határig építettek, így a tetők egy vonalba kerültek. Amikor a repülőtér kiköltözött a városból, a korlátozást eltörölték, és a régi házak helyén ma egyre több felhőkarcoló épül."
       },
-      "tip3": {
-        "title": "Utat a tűzoltóknak!",
-        "description": "A tűzoltóság csak akkor segít, ha ki is ér a helyszínre. Hiába van tűzoltóállomás, ha túl messze van, vagy dugó van az odavezető úton, a kár csak nő. A költségvetés mellett a létesítmények elhelyezését és a helyszínre vezető utakat is gondold át."
+      "paris": {
+        "title": "Párizs",
+        "description": "Párizs belvárosában nagyjából egyforma magasak az épületek, a felhőkarcolók pedig közvetlenül a városhatáron túl tömörülnek. A városon belül ugyanis szigorúan korlátozzák a magas épületeket. Az előzmény az 1973-ban elkészült, mintegy 210 méteres Montparnasse-torony volt. Hevesen bírálták, mert elrontotta a városképet, és 1977-ben a város nagy részén 37 méterben szabták meg a legnagyobb magasságot. Irodákra viszont továbbra is nagy szükség volt, ezért a tornyok a nyugati szomszédban, a korlátozás alá nem eső La Défense negyedben gyűltek össze."
       },
-      "tip5": {
-        "title": "Rögös út",
-        "description": "A meredek lejtőkön átvezető utak megépítése sokkal megterhelőbb, mint a sík terepen. A térképen legrövidebb út nem mindig a legolcsóbb. Vesd össze a domborzatot és az építési költségbecslést, és fontold meg egy kis kerülő lehetőségét is."
+      "london": {
+        "title": "London",
+        "description": "London felhőkarcolói néhány csoportban állnak, közöttük megmaradtak az alacsony utcák. Így a távoli dombokról és hidakról is látszik a Szent Pál-székesegyház. A rá nyíló kilátást az 1930-as évek óta igyekeznek megóvni, és ma korlátozzák a magas épületeket a kijelölt pontokat a székesegyházzal összekötő vonalakon. Az egyik ilyen pont egy körülbelül 16 kilométerre lévő park dombja. A felhőkarcolókat ezért egymás közelében, olyan helyekre építik, amelyeket ezek a vonalak nem érintenek."
       },
-      "tip6": {
-        "title": "Tervezz előre!",
-        "description": "Ahogy nő a lakosság és a gyárak száma, úgy nő az áram- és a vízigény is. Ha csak a hiány jelentkezésekor kezdesz építkezni, várnod kell, amíg elkészül. Új kerület fejlesztése előtt ellenőrizd, van-e tartalék az ellátásban."
+      "newYork": {
+        "title": "New York",
+        "description": "New York Manhattan nevű részén sok régi épület lépcsőszerűen keskenyedik felfelé. Egy 1916-os szabály írta elő, hogy a felső szinteket az utcától hátrébb kell építeni. Egy évvel korábban elkészült egy hatalmas, az egész telket kitöltő épület, amely elvette a napfényt a környező házaktól és utcáktól. Az új épületeket ezért úgy kellett kialakítani, hogy az utcára fény és levegő jusson. A szabály 1961-ben megváltozott, és a későbbi épületek közül sok már egyszerű doboz, amely alul és felül ugyanolyan széles."
       },
-      "tip7": {
-        "title": "Lassan járj, tovább érsz",
-        "description": "Magasabb sebességkorláttal gyorsabb a közlekedés, de nő a balesetveszély. Az éles kanyarokra is figyelni kell. Ahol sok a baleset, gondold át az út vonalvezetését és a sebességkorlátot."
+      "washingtonDc": {
+        "title": "Washington",
+        "description": "Az Egyesült Államok fővárosának, Washingtonnak a központjában nincsenek felhőkarcolók. Törvény korlátozza az épületek magasságát az előttük lévő utca szélessége szerint. Amikor 1894-ben felépült egy mintegy 50 méteres lakóház, a környékbeliek attól tartottak, hogy tűz esetén nem érnek fel a tűzoltók létrái, és törvény született a magasság korlátozásáról. A mai törvény szerint a felső határ az utca szélessége plusz körülbelül 6 méter. Ez a fővároson kívül nem érvényes, ezért a folyó túlpartján, a szomszédos államban magas épületek sorakoznak."
       },
-      "tip8": {
-        "title": "Befektetés a jövőbe",
-        "description": "A kórházak és a fejlett gyárak munkaerőhiányát nem oldja meg pusztán a népesség növekedése. Alakítsd ki az egyetemi szakokat és a felvételi keretszámokat úgy, hogy a szükséges területeken képzett szakembereket neveljenek, és a tervezésnél számolj a diplomáig tartó idővel is."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "A Kanada nyugati partján fekvő Vancouverben a belvárosi lakótornyok között kilátni a víz túloldalán emelkedő hegyekre. A kilátás védelmében a város kijelölte, hol nem szabad magasra építeni. 1989-ben meghatározták, hogy egyes parkokból, hidakról és más pontokról merre kell látszaniuk a hegyeknek, és korlátozták az ezekbe a sávokba eső épületek magasságát. A lakóházak is karcsú tornyok, amelyek között helyet hagynak. Mivel kevés a lakás, 2024-ben a korlátozások egy részét enyhítették."
       },
-      "tip9": {
-        "title": "Hosszú életre tervezve",
-        "description": "Ha elhanyagolod a felújítást, az épületek és az utak egyre jobban romlanak, végül összeomlanak. A tűzesetek és az összeomlások a polgárok hangulatát is rontják, ezért veszélyes csak új építkezésekre költeni. Hagyj pénzt a meglévő létesítmények felújítására és a tűzoltóságra is."
+      "kyoto": {
+        "title": "Kiotó",
+        "description": "Kiotó, Japán egykori fővárosa nagyjából 1,4 milliós város, a központjában mégsincsenek felhőkarcolók. A város korlátozza az épületek magasságát, hogy megőrizze a templomokra és a környező hegyekre nyíló kilátást. Az 1960-as évek óta minden új torony és magas szálloda vitát váltott ki a városképről. 2007-ben a belvárosi határt 45-ről 31 méterre csökkentették, a tetőkön pedig megtiltották a reklámtáblákat. A szabályok miatt viszont nehéz új lakásokat és irodákat építeni, állítólag részben ezért is költöznek el a fiatalok, így az utóbbi időben néhol enyhítettek rajtuk."
       },
-      "tip10": {
-        "title": "Nagy tűzvész",
-        "description": "Ha az épületek túl sűrűn állnak, egyetlen épület tüze könnyen átterjed a szomszédokra. A tűzoltóság mellett az épületek közötti távolság is segít megakadályozni, hogy a tűz továbbterjedjen."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "A Japán délnyugati részén fekvő Fukuoka több mint 1,6 milliós nagyváros, a belvárosában mégis alig van felhőkarcoló. A repülőtér közvetlenül a központ mellett van, és a gépek biztonsága miatt korlátozták az épületek magasságát. Onnan metróval csak körülbelül 10 perc a belváros, ami nagyon kényelmes, cserébe viszont nem lehetett magasra építeni. 2014 óta egy különleges állami engedély alapján enyhítik a korlátozást ott, ahol a biztonság megengedi. A belvárosban erre egymás után kezdték lecserélni a régi épületeket."
       },
-      "tip11": {
-        "title": "Ásni, ásni, ásni",
-        "description": "A bányák és olajkutak helyét a nyersanyagok eloszlásának ellenőrzése után válaszd ki. A folyamatos kitermeléssel a készlet fogy. A bányászatra épülő városnak arra is gondolnia kell, miből lesz munka és adóbevétel, ha a lelőhelyek kimerülnek."
+      "shanghai": {
+        "title": "Sanghaj",
+        "description": "Sanghajban a várost átszelő folyó nyugati partján régi, európai stílusú épületek, a keletin felhőkarcolók sorakoznak. A keleti oldalt, Putungot főleg szántóföldek és gyárak foglalták el egészen 1990-ig, amikor döntöttek a beépítéséről. A folyón többnyire hajóval lehetett átkelni, és a környék annyira kiesett mindenből, hogy azt mondogatták: „Inkább egy ágy a nyugati parton, mint egy szoba Putungban.” 1991-től sorra készültek el a nagy hidak, és a tágas, üres területen a semmiből épülhetett fel a pénzügyi negyed, amely éles ellentétben áll a régi nyugati oldallal."
       },
-      "tip12": {
-        "title": "A város fejőstehene",
-        "description": "Ha a polgármester lakó- vagy kereskedelmi épületet épít, bérleti díjat szedhet a bérlőktől. Az üres helyiség nem hoz bevételt, ezért ellenőrizd, milyen funkcióra van kereslet, mennyi az üres helyiség a környéken, és milyen a helyszín."
+      "frankfurt": {
+        "title": "Frankfurt",
+        "description": "A Németország nyugati részén fekvő Frankfurtban az országban ritkaságnak számító felhőkarcoló-negyed áll. A második világháború után itt gyűltek össze a bankok. A háború előtt Berlin volt a pénzügyi központ, de az ország kettéosztása után Kelet-Németország vette körül. Nyugat-Németország központi bankja ezért Frankfurtba került, és a nagy kereskedelmi bankok követték. Az is megkönnyítette a magas épületek emelését, hogy a központ leégett a bombázásokban. A német felhőkarcolók többsége ma is ebben a városban áll."
       },
-      "tip13": {
-        "title": "Fejjük meg őket",
-        "description": "Az adókulcsok nemcsak a város bevételét befolyásolják, hanem a vállalatok terheit és jövedelmezőségét is. Iparpolitikai eszközként is használhatod őket, például a fejleszteni kívánt iparág adóterheinek csökkentésével. Ha kevés az adóbevétel, mielőtt mindenhol egyformán emelnél, nézd meg az egyes ágazatok helyzetét."
+      "auckland": {
+        "title": "Auckland",
+        "description": "Aucklandben, Új-Zéland legnagyobb városában a magas épületek között dombnak látszó kis vulkánok tűnnek fel. Hogy a kilátás megmaradjon, korlátozzák az épületek magasságát. A város ott épült, ahol körülbelül 50 vulkán áll egymás közelében, és ezek az őslakos maoriknak is fontosak, mert az őseikhez kötik őket. Az 1970-es évek óta ezért nem szabad magasra építeni a kijelölt pontokat és a vulkánokat összekötő vonalakon. Vannak, akik szerint a korlátozás nélkül sokkal több lakás épülhetne, és a vita ma is tart."
       },
-      "tip14": {
-        "title": "Mindig legyen B-terv",
-        "description": "Ha baleset vagy katasztrófa miatt leáll egy erőmű vagy távvezeték, a hatás átterjed az áramot használó gyárakra és a polgárok mindennapjaira is. A fontos infrastruktúránál az ellátó létesítményekből és a szállítási útvonalakból is legyen tartalék, hogy egyetlen meghibásodás ne bénítsa meg az egész várost."
+      "barcelona": {
+        "title": "Barcelona",
+        "description": "Barcelona újabb negyedeiben felülről nézve szorosan egymás mellett sorakoznak a levágott sarkú, négyzet alakú háztömbök. Egy 19. századi terv minden tömbnek ugyanazt a formát adta. A sarkokat azért vágták le, hogy a kereszteződések jobban beláthatók legyenek, és a járművek könnyebben kanyarodjanak. A tervet készítő mérnök kertet képzelt a tömbök belsejébe. A telektulajdonosok azonban minél többet akartak beépíteni, és sok kert helyét házak és műhelyek foglalták el. A város ma fokozatosan parkokká alakítja vissza a tömbök belsejét."
       },
-      "tip15": {
-        "title": "Otthont keresve",
-        "description": "Ha a belvárosban parlagon hagysz egy üres területet, az otthonukat elvesztett emberek odagyűlhetnek, és könnyen nyomornegyed alakulhat ki. Ha megfizethető lakbérű lakásokat biztosítasz, a lakók fokozatosan átköltöznek, és a nyomornegyed magától zsugorodni kezd."
+      "sanFrancisco": {
+        "title": "San Francisco",
+        "description": "San Francisco utcái a meredek dombokra is egyenesen, kanyar nélkül kapaszkodnak fel. Szabályos rácsban jelölték ki őket, a domborzatot figyelmen kívül hagyva. A 19. század közepén özönlöttek az emberek a városba, és gyorsan keltek el a telkek. Az egyforma téglalapokat könnyű volt kimérni és eladni. A földmérő a terephez igazodó utcákat is javasolt, de akiknek már volt földjük, tiltakoztak. Az így született emelkedőkre a lovas kocsik nem tudtak felmenni, ezért később kötélvontatású villamosokat építettek."
       },
-      "tip16": {
-        "title": "Ipari klaszterek",
-        "description": "Ha az azonos iparágak és az alapanyagaikat előállító iparágak egymás közelében vannak, az kedvező telephelyet teremt a termeléshez. Ahelyett, hogy szétszórnád a gyárakat a városban, gondold meg a kapcsolódó iparágak összevonását. A lakóövezetek közelében azonban ügyelj a zajra és a légszennyezésre is."
+      "tokyoMainRoads": {
+        "title": "Tokió főútjai",
+        "description": "Tokió főútjai mentén falként állnak a magas épületek, közvetlenül mögöttük pedig egyemeletes házak terülnek el. Azt, hogy mekkora ház épülhet, az előtte futó út is befolyásolja. A főutak mentét nagy épületeknek, a mögöttük lévő részt alacsony lakóházaknak jelölték ki. Az is szabály, hogy minél keskenyebb az út, annál kisebb alapterületű ház épülhet mellette. A főutak menti épületektől azt is várják, hogy földrengés után falként állítsák meg a terjedő tüzet."
       },
-      "tip17": {
-        "title": "Éjjel-nappal robotolva",
-        "description": "Ha a Szabályozás panelen meghosszabbítod a munkaidőt, ugyanannyi ember több termelést tud fenntartani. Ugyanakkor romlik az egészség, csökken a szabadidő, és visszaesik a szórakozásra fordított költés. Ha túl sok idő megy el a pénzkeresésre, nem marad idő elkölteni."
+      "tokyoWoodenDistricts": {
+        "title": "Tokió faházas negyedei",
+        "description": "Tokió belvárosa körül máig vannak olyan negyedek, ahol a faházak autóval járhatatlan, szűk sikátorokban zsúfolódnak. Sietve épültek, még mielőtt rendes utcákat alakítottak volna ki. Az 1923-as nagy földrengés után azok, akik a belvárosban elvesztették az otthonukat, a környező falvakba költöztek, és a földek közti keskeny utak mentén építkeztek. A háború után a vidékről érkezőknek fából épült bérházak is kerültek ide. Tudják, hogy egy földrengés utáni tűzben veszélyesek, de a szabályok megnehezítik az újjáépítést a szűk utcák mentén, ezért a régi házak megmaradtak."
       },
-      "tip18": {
-        "title": "Ingázási pokol",
-        "description": "A hosszú ingázás csökkenti a szabadidőt, és vele a szórakozásra fordított költést is. Gondold át a lakások és a munkahelyek közötti távolságot, valamint az ingázási útvonalak dugóit. A legpezsgőbb belváros is csak a vonatablakból látott táj annak, aki csak aludni jár haza."
+      "shutoExpressway": {
+        "title": "A tokiói Suto autópálya",
+        "description": "Tokió belvárosában az autópályák folyók fölött futnak, és újra meg újra kanyarognak az épületek között. Olyan helyeken vezették őket, ahol nem kellett földet venni. Az 1964-es tokiói olimpia előtt gyorsan kellettek az autópályák, és a sűrűn beépített központban nem volt idő telkeket felvásárolni. Így a folyók, a régi várárkok és a meglévő utak fölötti helyet használták fel. Még azt a történelmi hidat is eltakarta a magasút, amelyet a japán úthálózat kezdőpontjának tartanak, de ezt a szakaszt most a föld alá helyezik."
       },
-      "tip19": {
-        "title": "Gondolj a jövőre!",
-        "description": "A hosszú vonatok csak akkor közlekedhetnek, ha a vonal minden állomásának peronjára elférnek. A jövőbeli utasszám-növekedésre készülve már az állomások építésekor gondolj a peronok hosszára. Ha csak egy állomást hosszabbítasz meg, a rövidebb állomások továbbra is korlátot jelentenek."
+      "houston": {
+        "title": "Houston",
+        "description": "Az Egyesült Államok déli részén fekvő nagyvárosban, Houstonban egy földszintes ház mellett akár lakótorony is állhat. Nincs olyan szabály, amely elválasztaná a lakóövezeteket az üzleti területektől. Az amerikai nagyvárosok között ez nagy ritkaság. A bevezetéséről többször is szavaztak, de mindig az ellenzők győztek, mert sokan nem akarták, hogy a város szabja meg, mire használják a földjüket. A tehetősebb negyedekben ehelyett a lakók egymás közti szerződésben vállalják, hogy nem építenek üzletet vagy társasházat."
       },
-      "tip20": {
-        "title": "Szőnyeg alá söpörve",
-        "description": "A föld alá süllyesztett utak nem okoznak zajt és légszennyezést, így jó választást jelentenek a lakóövezetek lakókörnyezetének védelmére. Van, amit tényleg el lehet ásni."
+      "usDowntownParking": {
+        "title": "Parkolók az amerikai belvárosokban",
+        "description": "Sok vidéki amerikai nagyvárosban a belváros jókora részét parkolók foglalják el. Aki új épületet emelt, annak évtizedeken át meghatározott számú parkolóhelyet is kellett létesítenie. Ez a szabály a 20. század közepén terjedt el az országban, amikor rohamosan nőtt az autók száma. Ugyanekkor a lakók és az üzletek a kertvárosokba költöztek, a használaton kívüli belvárosi épületek helyén pedig parkolók lettek. Ahol ritkul a beépítés, ott kényelmetlenebb gyalog járni, és még inkább kell az autó. Az utóbbi években egyre több város törli el ezt a kötelezettséget."
       },
-      "tip21": {
-        "title": "Felhőkarcolók árnyékában",
-        "description": "A magas épületek északi irányba árnyékot vetnek, és rontják a környék lakókörnyezetét. Figyelj az épületek magasságára és a köztük lévő távolságra is. A hegyek és más domborzati formák szintén árnyékot vetnek. Lehet, hogy a város jövője fényes, de a lába alatt koromsötét is lehet."
+      "tverskayaStreet": {
+        "title": "A moszkvai Tverszkaja utca",
+        "description": "A Moszkva központján átvezető Tverszkaja utcában több kőépület nem az eredeti helyén, hanem hátrébb áll. Az 1930-as években ugyanis több mint kétszeresére szélesítették az utcát. Az akkori vezetés a szocializmushoz méltó fővárossá akarta átépíteni Moszkvát. Az utca menti házak közül sokat lebontottak, néhányat viszont elválasztottak az alapjától, sínekre tettek, és hátratoltak. A víz és az áram közben bekötve maradt, így volt olyan ház, amelyben a lakók az áthelyezés alatt is bent éltek."
       },
-      "tip22": {
-        "title": "Bérlet a kocsi helyett",
-        "description": "Ha a tömegközlekedéssel könnyen elérhetők a munkahelyek, az iskolák és az üzletek, a háztartások szívesebben választják az autó nélküli életet. Az autótartáson megspórolt pénzt pedig másra költhetik."
+      "fez": {
+        "title": "Fez óvárosa",
+        "description": "Az észak-marokkói Fez egykori főváros, óvárosa pedig sikátorok útvesztője: egyesek szerint több mint 9000 van belőlük, és autóval nem lehet behajtani. Az autók előtti korban épült, és úgy is maradt fenn. Az árut emberek, szamarak és öszvérek hordták, így elég volt akkora utca, amelyen ők elfértek. A magas falak közti szűk utcák árnyékot is adnak a nyári hőségben. A szemetet ma is szamarak és öszvérek viszik el, és a boltokba is ők hordják az árut. Azt mondják, a világ egyik legnagyobb autómentes városi területe."
       },
-      "tip23": {
-        "title": "Levegőt szállítunk",
-        "description": "A busz utasok nélkül is növeli az utak forgalmát. Ha túl sok járatot indítasz, a dugók elleni küzdelem visszafelé sülhet el. Az utasszám és a követési idő alapján gondold át, hány járatra van valóban szükség."
+      "hanoi": {
+        "title": "Hanoi óvárosa",
+        "description": "Vietnám fővárosának, Hanoinak az óvárosában minden utcában egyféle boltok sorakoznak: az egyikben vasárut, a másikban játékot, a harmadikban gyógynövényt árulnak. Régen az azonos mesterséget űzők ugyanabban az utcában telepedtek le. A környező falvakból jöttek, és mesterségenként céheket alapítottak. Az utcák is az árukról kapták a nevüket, például az ezüstről, a papírról vagy a cukorról. Minden bolt az utcára akart nézni, ezért a házak elölről keskenyek, és hosszan nyúlnak hátra. Ma már egyre több utcában mást árulnak, mint amit a neve jelez."
       },
-      "tip24": {
-        "title": "A vakond nem fizet telekárat",
-        "description": "Egy bizonyos mélység alatt az alagút a fölötte lévő telkek megvásárlása nélkül is átvezethető. A sekély szakaszokon telekvásárlásra van szükség, ezért ellenőrizd a mélységet és a költségbecslést. Ha nehezek a tárgyalások, áss mélyebbre!"
+      "hoChiMinhCity": {
+        "title": "Ho Si Minh-város",
+        "description": "Vietnám legnagyobb városának, Ho Si Minh-városnak az utcáit reggel és este motorosok hada lepi el. Sokan ugyanis autóval nem jutnak el a házukig. Amikor a város hirtelen megnőtt, az útépítés nem tartott lépést, és a házak egymás után épültek a szűk sikátorok mélyén. Ezek az egész várost behálózzák, és sok ház a buszmegállótól is messze van. Több mint 7 millió motor van a városban, majdnem tízszer annyi, mint autó. Az első városi vasútvonal csak 2024 végén nyílt meg, és az élet továbbra is a motorok körül forog."
       },
-      "tip25": {
-        "title": "Ingázás a levegőben",
-        "description": "Hegyekben és meredek lejtőkön, ahol nehéz utat építeni, kötélpályával is kiépítheted a tömegközlekedést. Gondoskodj a beszállóhelyekhez vezető utakról és az átszállási kapcsolatokról is. Ha a földön túl nehéz a közlekedés, a polgárokat a levegőben is lógathatod."
+      "shenzhen": {
+        "title": "Sencsen",
+        "description": "A Hongkonggal szomszédos dél-kínai nagyvárosban, Sencsenben a felhőkarcolók mellett olyan sűrűn állnak a bérházak, hogy kézzel elérni a szomszéd ablakát. Ezek egykori falvak, amelyeket körbenőtt a város. Kínában a városi föld az államé, a vidéki a falvaké. Amikor a város az 1980-as években gyorsan terjeszkedett, az állam főleg a szántókat vásárolta fel, magukat a falvakat pedig békén hagyta. A falusiak magasabb bérházakra cserélték a házaikat, és olcsón adták ki őket a munkát keresőknek. Ma is sokan laknak itt."
       },
-      "tip26": {
-        "title": "Dugó az áramhálózaton",
-        "description": "Hiába van tartalék termelési kapacitás, ha a távvezetékek kapacitása kevés, az áram nem jut el a fogyasztókhoz. Mielőtt újabb erőművet építenél, ellenőrizd a hiányt szenvedő kerület bekötését és az átviteli kapacitást. Lehet, hogy egy útközbeni gyenge távvezeték korlátozza az egész város ellátását."
+      "chinaHousingEstates": {
+        "title": "Lakótelepek Kínában",
+        "description": "A kínai városokban nagy, fallal körülvett lakótelepeken egyforma toronyházak sorakoznak. A városok óriási tömbökben adják el a fejlesztőknek a földhasználati jogot. Ez kevesebb munka, mint felosztani a földet és utcákat építeni, a bevétel pedig a városi költségvetés fontos része. A házak még ugyanabba az irányba is néznek, mert az előírások szerint télen is minden lakásnak meghatározott ideig napfényt kell kapnia. A lakótelepeken viszont nem lehet áthajtani, így az autók a környező nagy utakon torlódnak össze, és ez is hozzájárul a dugókhoz."
       },
-      "tip27": {
-        "title": "Sajnálatos baleset",
-        "description": "A fejlesztés útjában álló épületet balesetnek álcázva fel is robbanthatod. A polgárok hangulata azonban erősen romlik. Ha telket akarsz felszabadítani, mérlegeld a megvásárlás és a lebontás költségét, valamint azt, milyen nyomot hagy a városban az erőszakos megoldás."
+      "singapore": {
+        "title": "Szingapúr",
+        "description": "Szingapúrban az állampolgárok mintegy 80%-a az állam által épített magas lakótelepi házakban él. A kormány egy csapásra akarta megoldani a súlyos lakáshiányt. Körülbelül 1960-ig sokan laktak zsúfolt, vezetékes víz és csatorna nélküli házakban. 1961-ben egy nagy tűzvész mintegy 16 000 embert tett hajléktalanná. A kormány törvényt hozott, amellyel olcsón vásárolhatott földet, sorra építette a lakótelepeket, és eladta a lakásokat a lakóknak. A fiatal házasok közül ma is sokan ilyen lakást vesznek első otthonuknak."
       },
-      "tip28": {
-        "title": "Irány a tenger!",
-        "description": "Ha kevés a szárazföld, feltöltéssel új területet nyerhetsz. Ahol a tengerfenék alatt nyersanyag rejlik, olajfúró platformot is építhetsz."
+      "gangnam": {
+        "title": "Gangnam, Szöul",
+        "description": "A Szöul déli részén fekvő Gangnam toronyházas negyed, ahol a lakótelkek Dél-Korea legdrágábbjai közé tartoznak. Úgy 50 éve még szántóföldek voltak itt, de az állam tervszerűen beépítette a környéket, hogy embereket költöztessen ide. Akkoriban túl sokan éltek a várost kettészelő folyótól északra, és Észak-Korea közelsége is aggodalmat keltett. A kormány a déli parton hidakat, utakat és lakótelepeket épített, és mivel az emberek így sem költöztek, neves gimnáziumokat helyezett át ide. Jöttek is a családok, amelyeknek fontos volt a gyerekeik taníttatása, és a telekárak emelkedni kezdtek."
       },
-      "tip29": {
-        "title": "Pirosjelzés-pokol",
-        "description": "Minél több a jelzőlámpás kereszteződés, annál több várakozási idő gyűlik össze a közlekedésben. A főutakon ne építs túl sok kereszteződést. Ha túl pedánsan rajzolod sűrűre az utcahálózatot, előbb megy le a nap, mint hogy egyszer is zöldet kapnál."
+      "sovietHousing": {
+        "title": "Szovjet kori lakótelepek",
+        "description": "Oroszországban, Ukrajnában és a volt Szovjetunió más országaiban szinte minden városban nagyon hasonló, ötszintes házak sorakoznak. Az 1950-es évek második felétől országszerte tömegesen építettek ugyanazon tervek alapján. A második világháború után kevés volt a lakás, és egy lakáson gyakran több család osztozott. Hogy gyorsabban haladjanak, a falakat és a födémeket gyárban készítették, és a helyszínen szerelték össze. Azért álltak meg sokszor öt szintnél, mert magasabb házba már lift kellett volna, ami több pénz és idő. Az épületek mára elöregedtek, Moszkvában újakra cserélik őket."
       },
-      "tip30": {
-        "title": "Szép kilátás",
-        "description": "Minél magasabb ponton és minél magasabbra épül egy adótorony, annál nagyobb területet fed le. Ellenőrizd, nincs-e hegy vagy más akadály az adótorony és a lefedetlen területek között. A hegyen akkor sem hatol át a jel, ha lelkesen feltekered a teljesítményt."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "Rio de Janeiróban a tengerparti luxuslakások mögötti dombokon egymás hegyén-hátán állnak a kis házak. Akik nem tudtak lakást bérelni, a munkahelyükhöz közeli, üres, meredek hegyoldalakon telepedtek le. A rabszolgaság 19. század végi eltörlése után sok munkát kereső ember jött a városba. A 20. század elején egy belvárosi sugárút kedvéért rengeteg olcsó bérházat lebontottak. Akik elvesztették a lakásukat, maguk építettek házat a nehezen beépíthető dombokon. Ezeket a negyedeket favelának hívják, és ma is a városlakók mintegy 20%-a él bennük."
       },
-      "tip31": {
-        "title": "A tenger ajándéka",
-        "description": "Ha nincs a közelben vízforrás, a part menti tengervíz-sótalanító üzem is elláthatja vízzel a várost. Működéséhez azonban áram kell. A vízforrás után jöhet az áramforrás felkutatása."
+      "istanbul": {
+        "title": "Isztambul",
+        "description": "Isztambul külső részein kanyargós utcák mentén, szorosan egymás mellett állnak a bérházak. E negyedek közül sok engedély nélkül épült házak csoportjaként indult. Az 1950-es évektől tömegesen érkeztek vidékről munkát keresni, de kevés volt a lakás. Az emberek maguk építettek házat az üres állami földeken. Ha már álltak a falak és a tető, a bontáshoz hosszú per kellett, ezért volt, aki egyetlen éjszaka alatt húzta fel a házát. Később az állam elismerte a tulajdonjogukat, és a házakat lassanként magasabb bérházak váltották fel."
       },
-      "tip32": {
-        "title": "A bűnmegelőzés másik útja",
-        "description": "A munkanélküliség a közbiztonságot rontó tényezők egyike. Nemcsak több rendőrre van szükség, hanem munkahelyekre is, ahol a polgárok dolgozhatnak. Ha sok a munkanélküli, ellenőrizd az álláshelyek számát, a megkövetelt képzettséget, és azt is, hogy el lehet-e jutni a munkahelyekre."
+      "ulaanbaatar": {
+        "title": "Ulánbátor",
+        "description": "Mongólia fővárosában, Ulánbátorban a beépített központot övező dombokat jurták (mongolul: ger), vagyis hordozható sátrak borítják. A sztyeppei nomádok jurtástul költöztek a fővárosba. Aki egy kemény télen elveszíti az állatait, a sztyeppén már nem tud megélni. A főváros lakóinak ingyen jár egy meghatározott méretű telek, ezért az érkezők bekerítenek egy darabot a domboldalból, és ott állítják fel a jurtát. Ma a lakosság több mint fele ilyen negyedben él. Nincs kiépített fűtés, télen szenet és mást égetnek, és ez súlyos légszennyezést okoz."
       },
-      "tip33": {
-        "title": "Majd a jövőbeli énem megoldja",
-        "description": "Az épületek és az utak az elkészülésük után is folyamatos felújítást igényelnek. Ha csak azért terjeszkedsz, mert ki tudod fizetni az építést, a jövőbeli költségvetést felemészti a fenntartás. A jövő polgármestere is te leszel."
+      "kibera": {
+        "title": "Kibera, Nairobi",
+        "description": "A kenyai főváros, Nairobi Kibera nevű része Afrika egyik legnagyobb nyomornegyede, ahol sűrűn állnak a bádogtetős házak. Közel van a belvároshoz, mégsincs elég vezetékes víz és csatorna, mert sokáig nem ismerték el hivatalos lakóterületnek. A 20. század elején, a brit uralom idején jött létre, amikor a hadseregben szolgált núbiai katonák engedélyt kaptak, hogy itt lakjanak. A földhöz való jogukról azonban nem kaptak papírt. A függetlenség után állami földnek tekintették, de az emberek egyre csak jöttek, mert alacsony volt a lakbér, és közel volt a munka."
       },
-      "tip34": {
-        "title": "Vigyázat, túlszivattyúzás!",
-        "description": "A vízforrások idővel feltöltődnek, de ha a pótlódásnál többet szivattyúzol ki, a készlet fogy. Mielőtt nő a kereslet, gondoskodj más vízforrásokról is. Attól, hogy több a szivattyú, nem lesz több a víz."
+      "chongqing": {
+        "title": "Csungking",
+        "description": "A Kína belsejében fekvő nagyvárosban, Csungkingban előfordul, hogy a tér, amelyen sétálsz, valójában egy magas épület teteje. A város meredek domboldalakra épült, és ugyanannak a háznak a felső és az alsó szintje más-más utcára nyílik. Két nagy folyó közötti hegyen fekszik, sík terület alig van. Az utakat ezért hidakon és alagutakban, több rétegben vezették egymás fölött. A városi vasút is egysínű lett, mert az jól bírja a meredek emelkedőket és az éles kanyarokat, és ma az épületek között kanyarog."
       },
-      "tip35": {
-        "title": "Ez nem hiba, hanem funkció",
-        "description": "Az utakat és az épületeket az építés megkezdése után nem lehet egykönnyen áthelyezni. Az építés jóváhagyása előtt ellenőrizd a tájolást, a csatlakozásokat és a körülöttük megmaradó területet. Bár a véletlenül görbére sikerült út is a város egyéniségévé válhat, ha megszokod."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "A bolíviai La Pazban minél gazdagabb valaki, annál lejjebb lakik, és minél szegényebb, annál feljebb. A város 3000 méternél magasabban fekvő völgyben terül el, és lejjebb melegebb van, a légzés is könnyebb. A központ nagyjából 3600 méteren van, a völgy fölötti fennsík pedig 4000 méter fölött. Odafent hideg van, és olcsó a föld, ezért a vidékről érkezők ott építettek házat. A felső és az alsó várost körülbelül 400 méter magas sziklafal választja el. Ma több kötélpálya köti össze őket, és naponta ezekkel járnak dolgozni az emberek."
       },
-      "tip36": {
-        "title": "A polgármester mindent lát",
-        "description": "Ha egy gyalogosra vagy autóra kattintasz, felveheted a polgárt a követési listára. Akkor hasznos, ha kíváncsi vagy egy lakó életére. Nemcsak a városi statisztikákon keresztül, hanem egyetlen ember mindennapjain át is szemlélheted a várost."
+      "mexicoCity": {
+        "title": "Mexikóváros",
+        "description": "Mexikóváros óvárosában a templomok és a régi épületek más-más irányba dőlnek. A város egy egykori tó helyén épült, és a talaj folyamatosan süllyed. Az eredeti főváros a tó egyik szigetén állt, majd a spanyol hódítás után lecsapolták a vizet, és a város kiterjedt. A mélyben vastag, vízzel telített, puha agyagréteg van. Amikor ivóvíznek kiszivattyúzzák a talajvizet, az agyag összezsugorodik, és a felszín lesüllyed. Van, ahol nem egészen 100 év alatt több mint 10 métert süllyedt, és mivel ez helyenként más ütemben történik, az épületek megdőlnek."
       },
-      "tip37": {
-        "title": "Alaperőművek",
-        "description": "A nap- és a szélerőművek termelése az időjárástól függ. Ha csak a jó időben elérhető ellátással számolsz, időjárás-változáskor hiány léphet fel. Kombináld őket az időjárástól kevésbé függő energiaforrásokkal, például hő- vagy atomerőművekkel."
+      "amsterdam": {
+        "title": "Amszterdam",
+        "description": "Amszterdam csatornái mentén hézag nélkül sorakoznak az elölről keskeny, hátrafelé hosszan elnyúló házak. A 17. században rendkívül drága volt a csatornára néző telek. A város a kereskedelemből gazdagodott, és a kereskedők olyan helyen akartak házat, ahová a hajóról egyenesen be lehetett vinni az árut. Állítólag az is közrejátszott, hogy a homlokzat szélessége után adót szedtek. A keskeny házban meredek a lépcső, ezért a nagy tárgyakat a tető alatti kampóra akasztott kötéllel húzzák fel, és az ablakon viszik be. Költözéskor ma is így csinálják."
       },
-      "tip38": {
-        "title": "Jobb a nagyobb",
-        "description": "Vannak épületek, amelyek nem férnek el kis telken. Ha meg akarsz építeni egy létesítményt, a telkek felosztása előtt ellenőrizd, mekkora terület kell hozzá. Hiába van bőven szabad terület, ha csupa kis telekből áll, nagy épület nem fér el rajta."
+      "chicago": {
+        "title": "Chicago",
+        "description": "Chicago régi lakónegyedeiben egyes kertek és bejáratok több mint 1 méterrel az utca szintje alatt vannak. A 19. században ugyanis a város összes utcáját megemelték. Chicago a tóval szinte egy szinten fekvő mocsaras területre épült, a szennyvíz nem tudott lefolyni, és olyan betegségek terjedtek, mint a kolera. Lefelé ásva nem lett volna elég lejtése a csatornának, ezért földdel takarták be a csöveket, és az utcákat emelték meg. A nagy belvárosi épületeket emelők ezreivel igazították az új szinthez. Amelyik házat nem emelték meg, az lent maradt."
       },
-      "tip39": {
-        "title": "Ez a szolgáltatás nem ingyenes",
-        "description": "Az olyan közszolgáltatások, mint a szennyvízkezelés, a hulladékkezelés, a távközlés és az egészségügy, alapértelmezésként ingyenesek lehetnek. Díj megállapításával a működési költségek egy részét a felhasználókra háríthatod. Hogy barátságos árat szabsz, vagy borsos árcédulát, az a polgármesteren múlik."
+      "tehran": {
+        "title": "Teherán",
+        "description": "Irán fővárosa, Teherán hegyek lábánál, lejtőn fekszik, és a magasabban lévő északi részeken vannak a drágább lakónegyedek. Feljebb hűvösebb van, és tisztább a levegő. Észak és dél között több száz méter a szintkülönbség, és a nyári hőség is más. Régen a királyok és a gazdagok az északi hegyek lábánál építettek nyári villát. A hegyi víz föld alatti csatornákon folyt dél felé, ezért állítólag északon, a forráshoz közelebb volt a legtisztább. Ma a kipufogógáz az alacsonyabb déli részen gyűlik meg, és a városrészek közti különbség megmaradt."
       },
-      "tip40": {
-        "title": "Másold, illeszd be, spórolj",
-        "description": "Ha a polgármester épületet épít, egy meglévő épületet is lemásolhat. Ha a típust és a szintek számát nem változtatod, és olyan telekre építed, amelyre az eredeti elfér, csökkentheted az építési költséget. Az utcakép egyhangú lesz, de a pénztárcádnak jót tesz."
+      "shibam": {
+        "title": "Sibám",
+        "description": "A jemeni sivatagban fekvő Sibám régi város, ahol mintegy 500 vályogtéglából épült toronyház áll. Némelyik hétszintesnél is magasabb, ezért a várost „a sivatag Manhattanjének” is hívják. A nagy sivatagban azért építkeztek felfelé, mert kevés volt az a hely, ahol biztonságban lehetett élni. A környező völgyet nagy esőkor elönti a víz, így csak egy kissé kiemelkedő részre lehetett várost építeni. A támadások miatt fallal is körül kellett venni az egészet. Az agyagfalakat megrongálja az eső, ezért a lakók újra meg újra betapasztják őket."
       },
-      "tip41": {
-        "title": "Csak a lakbér számít?",
-        "description": "A lakók új otthon választásakor összevetik a lakbért, a munkába és iskolába járás, valamint a bevásárlás terheit, a lakás minőségét és a lakókörnyezetet. A zaj, a légszennyezés, a közbiztonság és a napfény is számít. Az olcsó, de kényelmetlen lakást ritkán választják, a kényelmesnél pedig a háztartás költségvetéséhez illő lakbér és elegendő alapterület is kell."
+      "yazd": {
+        "title": "Jazd",
+        "description": "A Közép-Irán sivatagában fekvő Jazdban kéményre emlékeztető tornyok állnak a házak tetején. A forró nyárban ezek vezetik be a szelet a lakásba. Ha a föld közelében áll is a levegő, feljebb fúj a szél. A tornyok befogják, és levezetik a szobákba, a forró levegőt pedig kiengedik. A városban föld alatti csatornák is hozzák a vizet a hegyekből, és van olyan ház, ahol ezzel a hideg vízzel hűtik a levegőt. Ezt a légkondicionálást már jóval az áram előtt is használták, és a városban ma is mintegy 700 torony áll."
       },
-      "tip42": {
-        "title": "Zátonyra futni már késő",
-        "description": "A nagy kikötőknek, például a konténer-, az ömlesztettáru- és a tartályhajó-kikötőknek elegendő vízmélység kell. Az olyan partok, ahol a tengerfenék meredeken lejt, közel vannak a mély vízhez, így alkalmasak kikötőnek. Lapos, sekély partszakaszon is építhetsz kikötőt, ha feltöltéssel a mély vízig nyújtod a szárazföldet."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "A kaszinószállodáiról híres Las Vegas-i sugárút nagy része Las Vegas városán kívül fekszik. A szállodatulajdonosok el akarták kerülni a városi adókat. Az út első szállodája az 1940-es években épült, közvetlenül a városhatáron túl. Amikor a város 1950-ben magához akarta csatolni a területet, a tulajdonosok rávették a megyét, hogy hozzon létre külön települést. Így még a híres „Üdvözöljük Las Vegasban” tábla is a városon kívül áll. A sugárutat ma is a megye, nem a város kezeli."
       },
-      "tip43": {
-        "title": "Csak egy percre…",
-        "description": "Ha elszaporodik az utcai parkolás, lelassul a forgalom, és nő a balesetveszély. Építs parkolókat, hogy az utcára kiszoruló autóknak legyen helyük. A „csak egy percre” megállás végül az egész várost megállíthatja."
+      "berlin": {
+        "title": "Berlin",
+        "description": "Az űrből nézve Berlin éjjel keleten narancsszínben, nyugaton fehéresen világít. A megosztottság idején a két oldal másfajta utcai lámpákat használt. A második világháború után Berlin körülbelül 40 évig két ország között volt megosztva, és az utakat meg a közlekedést is külön fejlesztették. Keleten sok narancsszínű fényt adó nátriumlámpát szereltek fel. A villamos is eltűnt nyugaton, keleten viszont megmaradt. Több mint 30 évvel az egyesítés után a különbségek máig látszanak."
       },
-      "tip44": {
-        "title": "Isten háta mögött",
-        "description": "Úttól távol is lehet építeni, de minél messzebb van egy épület az úttól, annál rosszabb a megközelíthetősége. A gyárak és az üzletek lassabban jutnak alapanyaghoz, a lakóházak lakóinak pedig megnő az ingázás és a bevásárlás terhe. Az épületeket út mentén építsd, vagy vezess utat egészen a közelükig."
+      "londonGreenBelt": {
+        "title": "A londoni zöld öv",
+        "description": "Ha Londonból vonattal indulsz kifelé, a házak egyszer csak véget érnek, és legelők, erdők következnek. A várost zöldterülettel vették körül, hogy ne terjeszkedjen tovább. A 20. század első felében a lakónegyedek a vasutak mentén egyre nőttek, és elnyelték a falvakat. A város körül ezért szigorúan korlátozták az új építkezéseket. A zöld öv nagyjából háromszor akkora, mint maga London. Kritikusai viszont rámutatnak, hogy miatta kevés a beépíthető föld, és részben emiatt ilyen drágák a lakások."
+      },
+      "japanUtilityPoles": {
+        "title": "Villanyoszlopok Japánban",
+        "description": "A japán városokban oszlopok szegélyezik az utcákat, és a járókelők feje felett vezetékek tömege húzódik. A légvezeték sokkal olcsóbb és gyorsabban megépül, mint a földkábel. A 20. század második felében, a gyors gazdasági növekedés idején sorra állították az oszlopokat, hogy lépést tartsanak az áram és a telefon iránti igénnyel. A vezetékek föld alá helyezése állítólag körülbelül 500 millió jenbe kerül kilométerenként. A víz- és gázcsöveket is ki kell kerülni, ezért lassan halad a munka. Még Tokió központi kerületeiben is az utak kevesebb mint 10%-ánál vannak a föld alatt a vezetékek."
+      },
+      "districtSix": {
+        "title": "District Six, Fokváros",
+        "description": "A dél-afrikai Fokvárosban közvetlenül a belváros mellett nagy üres terület húzódik. Az egykor itt álló városrészt az állam teljes egészében leromboltatta. District Sixnek, vagyis Hatodik Kerületnek hívták, és mintegy 60 000, különböző rasszhoz tartozó ember lakott benne. 1966-ban, a faji elkülönítés politikája jegyében csak fehéreknek fenntartott területté nyilvánították, és a lakókat a város szélére költöztették. Az erős bírálatok miatt aztán alig épült itt valami. Ma házakat építenek és adnak vissza az egykori lakóknak, de a munka késésben van."
+      },
+      "bucharest": {
+        "title": "Bukarest templomai",
+        "description": "Románia fővárosában, Bukarestben nagy panelházak mögött, szinte elrejtve állnak régi templomok. Az 1980-as években egész templomokat toltak odébb, hogy megmentsék őket a bontástól. Az akkori diktátor, Ceaușescu egy óriási palota és egy sugárút kedvéért a régi város nagy részét leromboltatta. Több mint 20 templom odaveszett, de egy mérnök kitalálta, hogyan lehet egy templomot alapostul sínre tenni és elvinni. Körülbelül 12 megmenekült, a többségük viszont új panelházak mögé került, ahol a sugárútról nem látszik."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "A kanadai Vancouverben álló Vancouver House olyan lakótorony, amely alul keskeny háromszög, felfelé pedig egyre szélesebb. A híd közelében nagyjából 30 méter távolságot kellett tartani tőle. A telek a híd elágazó lehajtói közé szorult, és ha ezt a sávot levonjuk, csak egy kis háromszög marad. A szabály azonban csak körülbelül 30 méteres magasságig, a híd közelében volt érvényes. A fölötte lévő szinteket ezért kinyújtották a híd felé, és szögletes helyiségeket alakítottak ki bennük. A veszteségesnek hitt telken így rengeteg lakás született."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "Az alaszkai Whittier kikötővárosában a lakók több mint 80%-a ugyanabban a 14 szintes házban él. A hely egykor katonaváros volt, és megmaradt az az épület, amelyben együtt szállásolták el a katonákat és a családjukat. A tenger itt télen sem fagy be, ezért a második világháború alatt az amerikai hadsereg kikötőt épített. Télen az erős szél és a sok hó miatt nehéz kimenni, így a hadsereg nagy épületekbe gyűjtötte a lakásokat. Amikor kivonult, az itt maradtak megvették a házat. Bolt és posta is van benne, az iskolába pedig föld alatti folyosó vezet."
+      },
+      "gateTower": {
+        "title": "Gate Tower Building",
+        "description": "A japán Oszakában álló Gate Tower Buildingen az ötödik szinttől a hetedikig autópálya halad át. Ugyanott kellett megépülnie a háznak és az útnak is. Az 1980-as években a telek tulajdonosai ott akartak magas épületet emelni, ahová az autópálya lehajtóját tervezték. Nem adták el a földet, és a tárgyalás elhúzódott. Ekkoriban született egy új szabályozás, amely megengedte, hogy az utak fölé és alá is építsenek. Ezt kihasználva a kettőt egymásra építették. Az utat az épülettől független, saját oszlopok tartják."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "A New York-i Citigroup Center 59 szintes épület, amely körülbelül kilenc emelet magas oszlopokon áll. A telek sarkán templom volt, és ki kellett kerülni. A gyülekezet azzal a feltétellel adta el a földet és a fölötte lévő tér jogát, hogy ugyanazon a sarkon új templomot építenek neki. Az oszlopok ezért nem a sarkokra, hanem az oldalak közepére kerültek. Az átadás utáni évben azonban kiderült, hogy az épület érzékeny az átlós irányú erős szélre, és éjszakánként megerősítették. Erről közel 20 évig nem tájékoztatták a nyilvánosságot."
+      },
+      "lizibaStation": {
+        "title": "Liziba állomás",
+        "description": "A kínai Csungking Liziba állomásán az egysínű vasút egy 19 szintes lakóházon halad át. A pályának és a háznak ugyanott kellett megépülnie. Csungking hegyek és folyók közé szorult, ezért nagyon kevés a használható föld. Az állomásnak kijelölt telekre lakóházat is terveztek. Egyiket sem lehetett odébb tenni, ezért együtt tervezték meg, és egyszerre építették fel őket. Az állomás a hatodiktól a nyolcadik szintig tart, fölötte lakások vannak. A pálya és a ház külön oszlopokon áll, így kevésbé adódik át a rezgés."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "A Leinster Gardens nevű londoni lakóutcában két ház csak homlokzatból áll, mögötte nincs semmi. A hátuk mögött futó metróvonalat takarják el az utca felől. Az 1860-as években a metrót gőzmozdony húzta, és fedetlen szakaszokra volt szükség, ahol a füst távozhatott. Az itt álló két házat emiatt lebontották. Hogy az elegáns utcában ne maradjon lyuk, olyan falakat emeltek, amelyek pontosan úgy néznek ki, mint a szomszéd házak. Hátulról ma is látni az elhaladó szerelvényeket."
+      },
+      "torontoSubstations": {
+        "title": "Transzformátorállomások Torontóban",
+        "description": "Kanada legnagyobb városának, Torontónak a lakónegyedeiben egyes épületek közönséges háznak látszanak, de csak elektromos berendezések vannak bennük. Ezek transzformátorállomások, amelyeket a környező házakhoz hasonlóra építettek. Az áramot nagyfeszültségen szállítják, és a felhasználás helyéhez közel kell csökkenteni a feszültséget. Ahogy a város nőtt, a lakónegyedekben is szükség lett állomásokra. A lakók viszont nem örültek volna a csupasz gépeknek. Az áramszolgáltató ezért ablakot, sőt bejárati ajtót is tett rájuk, hogy illeszkedjenek a szomszédokhoz. A 20. század során sok ilyen épült."
+      },
+      "sembaCenter": {
+        "title": "Semba Center Building",
+        "description": "A japán Oszaka belvárosában álló Semba Center Building körülbelül 1 kilométer hosszú, keskeny épület, amelynek a tetején autópálya fut. Az út miatt költözni kényszerülő boltokat alatta helyezték el. Az 1970-es világkiállítás előtt a város széles, kelet–nyugati irányú utat akart építeni. A nyomvonal azonban egy régi kereskedőnegyeden vezetett át, amely tele volt textil- és ruhanagykereskedésekkel. A magasutat ezért egybeépítették az épülettel, és oda költöztették a boltokat. Az építkezés költségeit részben az eladott alapterület árából fedezték. Ma is mintegy 800 üzlet működik itt."
+      },
+      "newShimbashi": {
+        "title": "New Shimbashi Building",
+        "description": "A tokiói belváros egyik állomása előtt álló New Shimbashi Building olyan, mint egy útvesztő: éttermek, jegyviszonteladók, masszázsszalonok és más apró üzletek zsúfolódnak benne. Az állomás előtti régi boltok együtt költöztek be ide. A második világháború után nagy feketepiac alakult ki itt, amelyből idővel kis boltok sora lett. Amikor a fővárosi önkormányzat a helyükre épületet emelt, úgy döntött, hogy az eredeti boltosokat költözteti be. A ház 1971-ben készült el, és máig őrzi az akkori hangulatot. Az utóbbi években már azt tervezik, hogy új épületre cserélik."
+      },
+      "shirahigeHigashi": {
+        "title": "Sirahige-Higasi lakótelep",
+        "description": "A Tokió keleti részén fekvő Sirahige-Higasi lakótelep nagyjából 40 méter magas házai falként húzódnak több mint 1 kilométer hosszan. Tűzfalnak épültek, hogy megvédjék az embereket a földrengés utáni tüzektől. A környéken sűrűn álltak a faházak és a gyárak, és attól tartottak, hogy ha egy nagy rengés után terjedni kezd a tűz, nem lesz hová menekülni. A fővárosi önkormányzat egykori gyártelepre építette a lakótelepet, mögötte, a folyóparton pedig mintegy 9 hektáros menekülőterületet alakított ki. Tűz esetén a házak közti réseket kapukkal zárják le, hogy a láng és a hő ne érjen oda."
+      },
+      "ohashiJunction": {
+        "title": "Óhasi csomópont",
+        "description": "A Tokió belvárosához közeli Óhasi csomópontban az autópálya egy stadionra emlékeztető, kerek épületben csavarodik körbe-körbe. Kis területen köt össze két autópályát, amelyek között mintegy 70 méter a szintkülönbség. Az egyik körülbelül 35 méterrel a föld felett, magasúton, a másik körülbelül 35 méterrel a föld alatt, alagútban fut. Az enyhe lejtőhöz hosszú út kell, a környék viszont sűrűn beépített. Ezért ugyanazon a helyen vezették többször körbe. A zaj és a kipufogógáz miatt az egészet fal és tető borítja, a tetején pedig park van."
+      },
+      "tokyoStation": {
+        "title": "A tokiói pályaudvar",
+        "description": "A tokiói pályaudvar vörös téglás épülete háromszintes, jóval alacsonyabb a körülötte álló felhőkarcolóknál. Azért maradhatott ilyen alacsony, mert a kihasználatlan magasságot eladták a szomszédos épületeknek. Egy ilyen kiváló helyen rendesen sokkal nagyobb ház is épülhetne. A 2000-es évek elején bevezettek egy rendszert, amellyel a beépíthető alapterület joga átvihető a közeli telkekre. A vasúttársaság ezt a jogot adta el, és ebből fizette a felújítást, amely állítólag mintegy 50 milliárd jenbe került. A vevők épületei ennyivel nagyobbak lettek."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "A 634 méteres Tokyo Skytree Japán legmagasabb adótornya. Majdnem kétszer olyan magas, mint az 1958-ban épült Tokiói torony, hogy az egyre több felhőkarcoló ne árnyékolja le az adását. A Tokiói torony 333 méteres, és ahogy a belvárosban szaporodtak a 200 méternél magasabb épületek, egyes helyeken romlott a vétel. A műsorszóró társaságok ezért új, 600 méter körüli tornyot kértek. Elég nagy terület egy egykori teherpályaudvar helyén akadt, kicsit távolabb a központtól. A torony 2012-ben nyílt meg, a környéke pedig turistacélpont lett."
+      },
+      "hessTriangle": {
+        "title": "A Hess-háromszög",
+        "description": "Egy New York-i járdában háromszög alakú magánterület van, amelynek oldalai 70 centiméternél is rövidebbek. Egy felmérési mulasztás miatt maradt meg ez az apró darab. A 20. század elején a város több mint 250 épületet bontott le egy sugárút és egy metróvonal miatt. Köztük volt a Hess család bérháza is, de a telek sarka nem került a város tulajdonába. A város azt kérte, hogy ajándékozzák neki. A család nemet mondott, és csempét rakatott le azzal a felirattal, hogy a területet „soha nem ajánlották fel közcélra”. A csempe ma is ott van."
+      },
+      "berlinWallTreehouse": {
+        "title": "Kunyhó a berlini falnál",
+        "description": "Berlin központjában egy hulladékanyagból épült, emeletes kunyhó áll, mellette veteményessel. A berlini fal idején ez olyan föld volt, amellyel egyik ország sem törődött. A fal nem pontosan a határon futott, és maradt olyan keletnémet terület, amely a nyugati oldalára esett. A nyugati hatóságok nem nyúlhattak hozzá, kelet felől pedig a fal zárta el. Az 1980-as évek elején egy Törökországból bevándorolt férfi zöldséget ültetett az üres telken, és kunyhót épített. A fal leomlása után sem bontották le, ma is a családja gondozza."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "A dél-hollandiai Baarléban a belga határ házakon és boltokon halad keresztül. A városban több mint 20 belga enklávé van szétszórva. A középkorban kezdődött, amikor két földesúr apró darabokra osztotta fel egymás között az itteni földet. Ezek később más-más országhoz kerültek, és a bonyolult határ megmaradt. A határra eső ház ahhoz az országhoz tartozik, amelyiknek az oldalán a bejárata van. Az adók és a szabályok eltérnek, ezért volt, aki a kedvezőbb oldalra helyezte át az ajtaját."
+      },
+      "kowloonWalledCity": {
+        "title": "Kowloon fallal körülvett városa",
+        "description": "Hongkongban az 1990-es évekig állt egy összefüggő háztömeg, a Kowloon Walled City, azaz a fallal körülvett város, ahol mintegy 2,6 hektáron több mint 30 000 ember élt. Az engedély nélküli házak azért zsúfolódhattak össze, mert sem Nagy-Britannia, sem Kína nem tudta rendesen ellenőrizni a helyet. Amikor a britek a 19. század végén bérbe vették a környéket, csak ez a kínai erőd maradt ki a megállapodásból. Ezután tisztázatlan volt, kihez tartozik. A háború után menekültek jöttek, és sorra épültek a házak terv és engedély nélkül. Az 1990-es években lebontották, ma park van a helyén."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "A Dél-afrikai Köztársaság legnagyobb városában, Johannesburgban álló Ponte City 54 szintes, henger alakú lakóház, amelynek üres a közepe. Az 1990-es években több emelet magasan állt benne a szemét. Kicserélődtek a lakók, és az épületet senki sem kezelte. Amikor 1975-ben elkészült, luxusház volt, ahol csak fehérek lakhattak. Később a fehérek a kertvárosokba költöztek, a bankok nem adtak többé hitelt a környéken, és a városi szolgáltatások is akadoztak. Az épületet azóta felújították, ma irodai dolgozók és egyetemisták laknak benne."
+      },
+      "torreDavid": {
+        "title": "Torre David",
+        "description": "Venezuela fővárosában, Caracasban egy félbemaradt, 45 szintes toronyházban egykor mintegy 3000 ember lakott. Az irodaház építése leállt, az épület gazdátlanul állt, miközben a városban sokaknak nem volt hol lakniuk. Egy pénzügyi cég székházának szánták, de az 1990-es évek közepén a beruházó halála és a bankválság miatt abbamaradt a munka. 2007-ben kezdtek beköltözni az emberek, maguk vezették be az áramot és a vizet, és boltokat is nyitottak. Lift nem volt, a 28. szintig lépcsőn jártak. 2014-től a lakókat más városokba költöztették."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "Thaiföld fővárosának, Bangkoknak a központjában egy 49 szintes, elhagyott toronyház áll. Az 1997-es gazdasági válság miatt közvetlenül a befejezés előtt állt le az építése. Thaiföldön addig fellendülés volt, és egymás után épültek a luxuslakótornyok. Ez is körülbelül 80%-ban kész volt, amikor a fizetőeszköz hirtelen elértéktelenedett, és a beruházó bajba került. Ugyanekkor országszerte több száz építkezés állt le. A többségüket később befejezték vagy lebontották, itt viszont a pénz és a tulajdonjog kérdése nem rendeződött, így az épület úgy maradt."
+      },
+      "johannesburg": {
+        "title": "Johannesburg",
+        "description": "A Dél-afrikai Köztársaság legnagyobb városának, Johannesburgnak a központjában sok illegálisan elfoglalt épület áll, áram és víz nélkül. A cégek és a lakók a kertvárosokba költöztek, a tulajdonosok pedig nem törődtek többé a házakkal. Az 1990-es évek elejéig az embereknek rasszok szerint elkülönítve kellett lakniuk, és a központ a fehéreké volt. Amikor a szabályok lazulni kezdtek, a háztulajdonosok magas lakbért kértek a kiszolgáltatott fekete bérlőktől, a javításokat viszont abbahagyták. A fehérek és a vállalatok az északi kertvárosokba mentek, az elhagyott házakat bűnbandák vették át. A környék felélesztésén ma is dolgoznak."
+      },
+      "lasVegasTunnels": {
+        "title": "Las Vegas alagútjai",
+        "description": "Las Vegas kaszinói alatt esővíz-elvezető alagutak húzódnak, ahol egyes becslések szerint több mint 1000 ember él. Általában szárazak, és védenek a sivatagi hőségtől. A kemény sivatagi talaj alig szívja be az esőt, ezért egy rövid zápor is eláraszthatja a várost. Emiatt építettek alá hosszú csatornákat. Olyanok kezdtek beköltözni, akik a növekvő lakbér vagy a munkanélküliség miatt elvesztették az otthonukat. Ha viszont esik, a víz egyszerre zúdul az alagutakba, és volt, aki meghalt, mert nem ért ki időben."
+      },
+      "seoulBanjiha": {
+        "title": "Szuterénlakások Szöulban",
+        "description": "Szöulban sok olyan szuterénlakás van, amelynek az ablaka szinte az utca szintjén nyílik. Eredetileg óvóhelynek épített pincéket kezdtek lakásként használni. Az 1970-es években, az Észak-Koreával fokozódó feszültség miatt előírták, hogy a házaknak legyen pincéjük. Ekkoriban özönlöttek vidékről Szöulba az emberek, és kevés volt a szoba. A háztulajdonosok kiadták a pincét, és ezt később az állam is engedélyezte. A lakbér alacsony, de nagy esőben könnyen bejön a víz, és 2022-ben halálos áldozatok is voltak. A város csökkenteni akarja az ilyen lakások számát."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "Az amerikai autógyártás egykori központjában, Detroitban füves térségek terülnek el a lebontott üres házak helyén. A lakosság az 1950-es mintegy 1,85 millióról nagyjából a harmadára csökkent. Az autógyárak nagyobb helyet kerestek, és a kertvárosokban meg más államokban építettek új üzemeket. Az állami lakáshitelek és az új autópályák a fehér családokat is a kertvárosokba vonzották. A fekete családoknak ott nem adtak el házat, így a városban maradtak, ahol egyre kevesebb volt a munka. A csökkenő adóbevételek miatt a város 2013-ban csődbe ment. Az utóbbi években a cégek kezdenek visszatérni a központba."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "Az Egyesült Államok középső részén, St. Louisban állt a hatalmas Pruitt-Igoe lakótelep, amelyet nagyjából 20 évvel az elkészülte után felrobbantottak. Nem volt elég pénz a házak fenntartására, és teljesen leromlottak. Az 1950-es években 33 darab 11 szintes ház épült. Az építést az állam fizette, a fenntartást viszont a lakók lakbéréből kellett volna fedezni. Ahogy fogyott a város lakossága, és nőtt az üres lakások száma, a bevétel is elapadt. A javítások elmaradtak, nőtt a bűnözés, és még többen költöztek el. Az 1970-es években az összes házat lebontották."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "Az Amszterdam szélén fekvő Bijlmermeer a jövő városának épült, de a házai közül sokat lebontottak. Egyre több lakás állt üresen, és romlott a közbiztonság. Az 1960-as évek végétől méhsejtmintában emelkedtek a toronyházak, az autók magasított utakon, a gyalogosok zöldterületen jártak. A belvárosba vezető metró és az üzletek azonban késve készültek el, és a középosztály inkább kertes házat választott. Az üres lakásokba sok bevándorló költözött az egykori gyarmatokról, de kevés támogatást kaptak. Ma alacsonyabb házak váltják fel a tornyokat, és a környék sokat változott."
+      },
+      "parisBanlieue": {
+        "title": "Lakótelepek Párizs körül",
+        "description": "Párizs körül nagy lakótelepek vannak szétszórva, amelyek éles ellentétben állnak a belváros szép utcáival. A második világháború utáni lakáshiányt úgy próbálták megoldani, hogy olcsó földön tömegesen építettek lakásokat. Az 1950-es évektől az 1970-es évekig gyári munkások és bevándorló családok költöztek be. Később fogytak a gyárak, és nőtt a munkanélküliség. Egyes tervezett utak és vasutak nem épültek meg, és van olyan telep, ahonnan több mint egy óra az út a belvárosba. 2005-ben itt törtek ki a fiatalok zavargásai, amelyek az egész országra átterjedtek. Most átépítés folyik, és új vasútvonalak készülnek."
+      },
+      "southBronx": {
+        "title": "Dél-Bronx",
+        "description": "A New York északi részén fekvő Dél-Bronxban az 1970-es években egymást érték a tüzek, és sok háztömb leégett. Az épületek közül sokat maguk a tulajdonosok gyújtottak fel a biztosítási pénzért. A lakosság fogyott, az épületek ára esett, és a bankok sem adtak szívesen hitelt a környéken. A felújítás nem térült meg, és egyre több házra szólt nagyobb tűzbiztosítás, mint amennyiért el lehetett volna adni. A pénzszűkében lévő város ráadásul több tűzoltóegységet is megszüntetett itt. Később a lakók szervezetei álltak az újjáépítés élére."
+      },
+      "mumbai": {
+        "title": "Mumbai régi bérházai",
+        "description": "India legnagyobb városában, Mumbaiban az esős évszakban előfordul, hogy összedől egy-egy régi bérház. A lakbérek évtizedek óta változatlanok, és a tulajdonosok felhagytak a javításokkal. Egy 1947-es törvény a régi házak lakbérét nagyjából az 1940-es szinten rögzítette. A bérlőket akarta védeni, de miközben az árak nőttek, ezek a lakbérek alig változtak. A tulajdonosoknak sem pénzük, sem okuk nincs a javításra, a bérlők pedig nem költöznek el, mert nem akarják elveszíteni az olcsó lakást. Az újjáépítéshez a lakók beleegyezése kell, és a tárgyalások sokáig tartanak."
+      },
+      "cairoCityOfTheDead": {
+        "title": "A Halottak Városa Kairóban",
+        "description": "Egyiptom fővárosában, Kairóban van egy régi temető, a „Halottak Városa”, ahol sok ember él. A belvárosban magasak a lakbérek, ezért egyre többen rendezkedtek be a sírok közötti épületekben. Sok itteni síremlékhez szoba és udvar is tartozik, ahol a család a látogatáskor időzik, így fedél alatt lehet lakni. Eleinte főleg a sírok gondnokai éltek itt, de a 20. században, amikor vidékről jöttek az emberek, és kevés lett a lakás, mások is beköltöztek. Ma már van áram, és vannak boltok. Egyes részeit viszont útépítés miatt bontják."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Feldarabolt lakások Hongkongban",
+        "description": "Hongkongban körülbelül 110 000 olyan, alig néhány négyzetméteres lakrész van, amelyet egy-egy lakás felosztásával alakítottak ki. Egy rendes lakás bére sokaknak túl magas. Az állami bérlakás olcsó, de éveket kell várni rá. A régi házakban a tulajdonosnak is jobban megéri sok embernek kiadni egy feldarabolt lakást, mint egyetlen családnak. Van, ahol a konyha közvetlenül a vécé mellett van, és akad ablaktalan szoba is. 2026-ban új előírások léptek életbe, amelyek egyebek mellett megtiltják a 8 négyzetméternél kisebb szobákat."
+      },
+      "jakarta": {
+        "title": "Jakarta",
+        "description": "Indonézia legnagyobb városának, Jakartának az északi részén betonfal védi azokat a lakónegyedeket, amelyek már a tengerszint alatt fekszenek. A talaj folyamatosan süllyed, mert túl sok talajvizet szivattyúznak ki. Sok helyre nem jut el a vezetékes víz, a háztartások és a gyárak is kutakra támaszkodtak. Ha fogy a víz a mélyben, a talaj összenyomódik, és a felszín lesüllyed. Északon van olyan hely, amely 10 év alatt több mint 2 métert süllyedt. Áll itt egy tengervízzel elöntött, elhagyott mecset is. Részben a süllyedő város miatt döntött úgy a kormány, hogy új fővárost épít egy másik szigeten."
+      },
+      "newOrleans": {
+        "title": "New Orleans",
+        "description": "Az Egyesült Államok déli részén fekvő New Orleans nagy része a tengerszint alatt van, az esővizet szivattyúzni kell. A város a mocsarak lecsapolásával terjeszkedett, és a talaj aztán megsüllyedt. Eleinte csak a folyó menti, kissé magasabb földön állt a város. Amikor a 20. század elején megjelentek a nagy teljesítményű szivattyúk, a környező mocsarakból is lakónegyedek lettek. A kiszárított talaj azonban összezsugorodott, és a terep olyan mélyre került, mint egy tál alja. A 2005-ös hurrikán idején átszakadtak a csatornák gátjai, és a város nagy részét elöntötte a víz. A folyó menti régi városrész viszonylag kevés kárt szenvedett."
+      },
+      "venice": {
+        "title": "Velence",
+        "description": "Velence történelmi központjának lakossága az 1950-es évek óta mintegy 170 000-ről 50 000 alá csökkent. Ahogy nőtt a turisták száma, a helyieknek egyre nehezebb lett itt élni. Turistáknak kiadni jobban megéri, mint helyieknek, ezért nőttek a lakbérek, és fogyott a kiadó lakás. Az élelmiszer- és háztartási boltokból ajándékboltok lettek. A legforgalmasabb napokon több mint 80 000 turista érkezik, és ma már több a turistaágy, mint a lakó. 2024 óta a zsúfolt napokon a város belépődíjat kér az egynapos látogatóktól."
+      },
+      "ordos": {
+        "title": "Ordosz új városrésze",
+        "description": "A Kína északi részén, Belső-Mongóliában fekvő Ordosz új városrésze az elkészülte után olyan városként lett ismert, ahol szinte senki sem lakik. Egyszerre épült fel az egész, még mielőtt megérkeztek volna a lakók. A szénből meggazdagodott Ordosz a 2000-es években széles utakat és múzeumot épített, egymillió emberre tervezve. A lakások elkeltek, de sokat áremelkedésre számító vevők vettek meg, és üresen álltak. Később ide költözött a városháza és néhány népszerű középiskola, és jöttek a családok is. Ma több mint 100 000-en élnek itt, de ez még mindig jóval kevesebb a tervezettnél."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "A Malajzia déli részén, mesterséges szigeteken fekvő Forest Cityt 700 000 lakosra tervezték, de a toronyházak lakásainak többsége üres. A kínaiak, akiknek szánták, már nem tudták megvenni őket. Egy kínai fejlesztő építette a várost a szomszédos Szingapúr közelében, és főleg kínai befektetőknek kínálta. A kínai kormány azonban szigorúan korlátozta, mennyi pénzt lehet kivinni az országból. A környéken kevés a munkahely, és a vevők többsége sem lakik itt. A fejlesztőnek is óriási adósságai vannak, 2024-ben pedig körülbelül 9000 lakosa volt a városnak."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "Az Egyesült Államok nyugati részén, a sivatagban fekvő California Cityben utcák hálózzák be a házak nélküli pusztaságot. Az utak előre megépültek, mert azt várták, hogy nagyváros lesz itt. 1958-ban egy ingatlanfejlesztő hatalmas területet vett, Los Angeles jövőbeli riválisaként hirdette, és telkeket árult. Áremelkedést remélve több tízezer telket vettek meg. A hely azonban messze volt a nagyvárosoktól, és kevés volt a munka, ezért szinte senki sem épített házat. Területre az állam harmadik legnagyobb városa, de csak nagyjából 15 000-en lakják."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "Az Egyesült Államok keleti részén fekvő bányászvárosban, Centraliában több mint 60 éve ég a tűz a föld alatt, és szinte mindenki elköltözött. A mélyben a szén gyulladt meg. Úgy gondolják, hogy 1962-ben a városi szemétlerakó tüze terjedt át egy széntelepre. A régi bányajáratok behálózták a mélyet, így a tűz továbbterjedt, és minden oltási kísérlet kudarcba fulladt. A talaj beszakadt, mérgező gáz szivárgott, ezért az állam elköltöztette a lakókat. A nagyjából 1000 lakosból 2020-ra 5 maradt."
+      },
+      "moynaq": {
+        "title": "Mujnak",
+        "description": "A közép-ázsiai Üzbegisztánban, Mujnakban rozsdás halászhajók állnak a sivatag közepén. Egykor kikötőváros volt, de a mellette fekvő Aral-tó kiszáradt. Az Aral-tó valaha a világ negyedik legnagyobb tava volt. Az 1960-as évektől a Szovjetunió a gyapotföldekre vezette a tavat tápláló két folyó vizét. Utánpótlás nélkül a tó egyre zsugorodott, és a part több mint 100 kilométerrel odébb húzódott. A halászat megszűnt, a halkonzervgyár is bezárt. Az itt maradt hajókat ma turisták látogatják."
+      },
+      "mirabel": {
+        "title": "Mirabel repülőtér",
+        "description": "A Kanada keleti részén, Montréal mellett fekvő Mirabel a világ egyik legnagyobb területű repülőtere, mégsem indul róla egyetlen utasszállító járat sem. Messze volt a várostól, és kényelmetlen volt az átszállás, ezért elpártoltak tőle az utasok. 1975-ben nyílt meg, hogy felváltsa a régi repülőteret. A belföldi járatok azonban a régin maradtak, és az átszállóknak sokáig kellett buszozniuk. A belvárosba vezető vasút sem épült meg. Az utasjáratok fokozatosan visszatértek a régi repülőtérre, és 2004-ben teljesen megszűntek. Ma áruszállításra és repülőgépgyártásra használják."
+      },
+      "hopewell": {
+        "title": "A bangkoki oszlopok",
+        "description": "Thaiföld fővárosában, Bangkokban a vasút mentén kilométereken át olyan betonoszlopok álltak, amelyek semmit sem tartottak. Félbemaradt egy nagy terv, amely autópályát és vasutat épített volna egymás fölé. 1990-ben kezdődött, de minden kormányváltással változott az irány, és a munka nem haladt. Aztán jött a valutaválság, és 1998-ban leállították. A megmaradt oszlopokat az ősi angliai építmény után „bangkoki Stonehenge-nek” nevezték. A többségüket később lebontották, és 2021-ben egy másik vasút nyílt meg."
+      },
+      "yuzawa": {
+        "title": "Juzava",
+        "description": "A Közép-Japán hegyei között fekvő Juzava nagyjából 8000 lakosú városka, mégis feltűnően sok lakótorony áll benne. Az 1980-as években és az 1990-es évek elején tömegesen épültek, síelők üdülőlakásainak. Tokióból a sinkanszennel alig több mint egy óra alatt oda lehetett érni, és a gazdasági fellendülés egybeesett a síőrülettel. Amikor a láz elmúlt, egyre többen adták volna el a lakásukat, mert a közös költséget és az adót akkor is fizetni kell, ha nem használják. Az állomástól távoli lakások közt olyan is volt, amelyet 100 000 jenért kínáltak. Az utóbbi években egyre többen költöznek ide, és egyes lakások ára emelkedett."
+      },
+      "yubari": {
+        "title": "Júbari",
+        "description": "Az észak-japán Júbari egykor a szénbányászatból élt jól, de 2007-ben a város fizetésképtelenné vált. Miután sorra bezártak a bányák, túl sok pénzt költött az idegenforgalomra. A lakosság az 1960 körüli, mintegy 120 000 fős csúcs óta folyamatosan fogy. A város munkahelyeket akart teremteni, ezért vidámparkba, sípályákba és más látványosságokba fektetett, de nem jött elég vendég. Az adósság törlesztéséhez megnyirbálták az iskolákat, a kórházi ellátást és egyebeket. Most arra kérik a megmaradt néhány ezer lakost, hogy költözzenek a központi lakásokba, és így próbálják kisebb területre összevonni a várost."
+      },
+      "sakishima": {
+        "title": "Sakisima, Oszaka",
+        "description": "A japán Oszaka partvidékének feltöltött területén, Sakisimán egy 256 méteres felhőkarcoló magasodik a környék fölé. Nem a remélt módon alakult a terv, hogy itt új városközpont legyen. Az 1980-as években a város kereskedelmi és informatikai cégeket akart idevonzani. A torony 1995-ben készült el, de a fellendülésnek már vége volt, és a központtól való távolság miatt kevés cég jött. Az üzemeltető csődbe ment, és a körülbelül 120 milliárd jenből felépült épületet a prefektúra nagyjából 8,5 milliárdért vette meg. Ma hivatalok és egy szálloda működik benne."
+      },
+      "odaiba": {
+        "title": "Odaiba, Tokió",
+        "description": "A tokiói partvidék feltöltött területe, Odaiba turistacélpontként ismert, de eredetileg irodanegyednek szánták. Menet közben romlott a gazdasági helyzet, és a cégek nem jöttek. Az 1980-as évek végén Tokióban kevés volt az iroda, ezért a főváros úgy döntött, hogy új üzleti negyedet épít ide. A kezdetet 1996-ban egy nagy kiállítás jelentette volna. A cégek azonban sorra visszaléptek, és olyan kormányzót választottak, aki a kiállítás lemondását ígérte, és be is tartotta. Az üres telkeken bevásárlóközpontok és szórakoztató létesítmények épültek, és elkezdtek jönni a turisták."
+      },
+      "naypyidaw": {
+        "title": "Nepjida",
+        "description": "A Mianmar középső részén fekvő Nepjida 2005 óta főváros, ekkor költözött ide a kormány. Van egy irányonként tízsávos útja, de alig jár rajta autó. Az állam a semmiből, üres területen tervezte és építette fel, a lakosság számához képest túlméretezett utakkal. A költözést azzal indokolta, hogy az előző főváros, Rangun zsúfolt, és túlságosan az ország szélén van. Az üzleti élet és a munkahelyek azonban Rangunban maradtak, és főleg a hivatalnokok költöztek át a családjukkal. A hivatalok és a lakónegyedek is messze vannak egymástól, gyalogost alig látni."
+      },
+      "canberra": {
+        "title": "Canberra",
+        "description": "Ausztrália fővárosában, Canberrában a beépített részek között nagy erdők és füves területek maradtak meg, és gyakran látni vadon élő kengurut. A várost úgy tervezték, hogy a természetet megőrizve növekedjen. Sydney és Melbourne is főváros akart lenni, ezért a kettő között építettek újat. A népesség növekedésével nem egyetlen városi területet nyújtottak tovább, hanem egymástól távolabb több kisebb várost építettek, a köztük lévő dombokat pedig természetes állapotban hagyták. Ma a lakosok közel fele 500 méteren belül lakik egy természetvédelmi területtől."
+      },
+      "brasilia": {
+        "title": "Brazíliaváros",
+        "description": "Brazília fővárosa, Brazíliaváros a semmiből épült tervezett város egy belső fennsíkon. Felülről repülőgép alakú, de az itt dolgozók közül sokan ezen kívül, más városokban laknak. A központban nem terveztek elég helyet mindenkinek, aki ott dolgozik. Az 1950-es évek végén az ország minden részéből több tízezer munkás jött az építkezésre, de nem gondolták át rendesen, hol fognak lakni utána. Így a város körül sorra épültek a szatellitvárosok. A központban magasak a lakbérek, és sokan ma is messziről járnak be."
+      },
+      "chandigarh": {
+        "title": "Csandígarh",
+        "description": "Az észak-indiai tervezett város, Csandígarh legnépszerűbb látványossága egy hulladékból készült szoborkert. A városterv nem tartalmazta: egy útellenőr kezdte titokban, egyedül építeni. Az 1950-es években itt épült az új tagállami főváros, és a lebontott házakból rengeteg törmelék maradt. A férfi ezt gyűjtötte össze, és egy erdőben, ahol tilos volt építkezni, 18 éven át készítette belőle a szobrokat. Amikor 1975-ben felfedezték, majdnem lebontották, de a lakosság kiállt mellette, így megmaradt. Ma hivatalos, látogatható park."
+      },
+      "astana": {
+        "title": "Asztana",
+        "description": "A közép-ázsiai Kazahsztán fővárosa, Asztana a sztyeppén fekszik, ahol télen −30 °C alá is süllyedhet a hőmérséklet. Azért került ilyen zord éghajlatú helyre a főváros, mert az előző az ország délkeleti szélén volt, és nagy volt a földrengésveszély. 1997-ben a kormány a déli Almatiból ebbe az ország közepéhez közelebbi városba költözött. Állítólag az is cél volt, hogy szorosabbra fűzzék a kapcsolatot az északi országrésszel, ahol sok orosz él. Ezután sorra épültek a sztyeppén a felhőkarcolók és a minisztériumok. A hideg télre egy óriási, sátor alakú bevásárlóközpont is készült, homokos strandú medencével."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "A nyugat-afrikai Nigéria fővárosa, Abuja új város, amely nagyjából az ország közepén épült. Azért ezt a helyet választották, mert egyetlen népcsoportnak vagy vallásnak sem volt a központja. Nigériában több mint 250 népcsoport él, északon sok a muszlim, délen sok a keresztény. Az előző főváros, Lagos a délnyugati szélen fekszik, és túl népes lett. A költözésről 1976-ban döntöttek, és Abuja 1991-ben lett hivatalosan főváros. A központjában egy nagy mecset és egy nagy keresztény templom is áll."
+      },
+      "sejong": {
+        "title": "Szedzsong",
+        "description": "A Dél-Korea középső részén fekvő Szedzsong közigazgatási város, ahol sok minisztérium működik, de nem főváros. A főváros áthelyezését bíróság állította meg. A 2000-es évek elején a kormány új fővárost akart építeni, hogy enyhítse Szöul túlzsúfoltságát. 2004-ben azonban az alkotmánybíróság kimondta, hogy Szöul fővárosi rangja az alkotmánnyal egyenértékű szokás. Ezért csak a minisztériumok egy részét költöztették át. A parlament Szöulban maradt, és sok tisztviselő minden ülésre mintegy 120 kilométert utazik oda."
+      },
+      "egyptNewCapital": {
+        "title": "Egyiptom új közigazgatási fővárosa",
+        "description": "Egyiptom fővárosától, Kairótól keletre, a sivatagban új város épül Afrika legmagasabb épületével és egy hatalmas mecsettel. A cél az, hogy hivatalokat és embereket költöztessenek ki a közel 20 milliós kairói agglomerációból. Egyiptom szinte teljes egészében sivatag, és a lakosság nagy része a Nílus menti keskeny földsávon él. Korábban is építettek városokat a sivatagban, de kevés volt a munkahely, és nem nőttek úgy, ahogy remélték. Most a hivatalok mennek előre, és 2023 óta sok minisztérium már átköltözött. A tervek szerint mintegy 6,5 millióan fognak itt élni."
+      },
+      "saintPetersburg": {
+        "title": "Szentpétervár",
+        "description": "Oroszország egykori fővárosának, Szentpétervárnak a központjában hasonló magasak az épületek, és csak a templomtornyok nyúlnak föléjük. A 19. században tilos volt a cári palotánál magasabbra építeni. A várost I. Péter cár alapította a 18. század elején, egy folyótorkolat mocsarain, Oroszország Európára nyíló kapujának. Fontosnak tartották a rendezett városképet, és az építkezést részletesen szabályozták. 1844-ben a palota magassága lett a közönséges épületek felső határa. A szabály a 20. század elejéig élt, és megalapozta a mai látképet."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "Az északkelet-olaszországi Palmanova felülről nézve szabályos csillag. Erődnek tervezték, hogy bármerről jön is az ellenség, a falak egy másik pontjáról lőni lehessen. A 16. század végén a Velencei Köztársaság építette a határai védelmére. Egyúttal sok lakosú, ideális várost is akartak, de senki sem vágyott egy határvárosba, ahol harcok fenyegettek. A köztársaság ezért 1622-ben megkegyelmezett a bűnözőknek, és földet meg építőanyagot adott nekik, hogy itt telepedjenek le. A csillag alakú falak ma is állnak, és a világörökség részei."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "A délnyugat-németországi Karlsruhéban 32 út indul sugárirányban a kastélytól. A várost egy üres erdő közepén, a kastély köré építették. A 18. század elején a helyi uralkodó összekülönbözött annak a városnak a lakóival, ahol addig élt, ezért új kastélyt épített, és odaköltözött. A kastély tornyából mindegyik út belátható. Hogy embereket csábítsanak az erdőbe, az új lakóknak földet adtak, és elengedték az adójukat. A város a kastély déli oldalán épült ki, ezért kinyitott legyezőre hasonlít."
+      },
+      "jaipur": {
+        "title": "Dzsaipur",
+        "description": "Az északnyugat-indiai Dzsaipur óvárosában minden épület egyforma vöröses rózsaszín. 1876-ban az egész várost átfestették egy brit herceg fogadására. India akkor brit uralom alatt állt, és a helyi uralkodó állítólag azért választotta a rózsaszínt, mert az üdvözlést fejezte ki. A szabály azóta is megmaradt, hogy az óváros házait erre a színre kell festeni. Dzsaipur a 18. században épült tervezett város, széles, rácsban futó utcákkal. Rendezett városképe a világörökség része."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "Az Egyesült Államok déli részén, Savannah történelmi negyedében sétálva néhány percenként egy-egy árnyas, fás térre érsz. A várost egységekből építették, és mindegyik egy térből és a körülötte lévő földből állt. A 18. században brit telepesek alapították, és minden család egyforma méretű telket kapott. A tereken vásárt, gyűlést és katonai gyakorlatot tartottak. Ahogy a város nőtt, ugyanilyen egységeket illesztettek mellé, így a terek is szaporodtak. Amikor az 1950-es években az egyik térből parkoló lett, mozgalom indult a városkép védelmére. Ma 22 tér van meg."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "Az Egyesült Államok nyugati részén, Salt Lake City belvárosában körülbelül 40 méter szélesek az utcák, gyalog sokáig tart átkelni rajtuk. Egy még az autók kora előtt készült várostervet követnek. A várost egy keresztény felekezet hívei alapították, akiknek már az 1847-es érkezésük előtt megvolt az egyházuk terve az ideális városról. Egy háztömb oldala is mintegy 200 méter, hogy minden ház mellett elférjen egy veteményes. Ismert történet, hogy azért ilyen szélesek az utcák, hogy az ökrösszekerek meg tudjanak fordulni, de ezt valószínűleg csak később kezdték mesélni."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "A Londontól északnyugatra fekvő Milton Keynesben nagyon kevés a közlekedési lámpa, van viszont több mint 100 körforgalom. Úgy tervezték, hogy az autóknak minél ritkábban kelljen megállniuk. Az 1960-as évek végén kezdték építeni szántóföldeken, hogy enyhítsék a londoni lakáshiányt. A főutak nagyjából 1 kilométerenként rácsot alkotnak, és szinte mindenhol körforgalomban keresztezik egymást. A gyalogosoknak és a kerékpárosoknak külön útjuk van a főutak alatt vagy fölött. A környék viszont mindenütt annyira hasonló, hogy aki nem ismeri, állítólag könnyen eltéved."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "A dél-lengyelországi Krakkó történelmi városától keletre fekvő Nowa Hutát templom nélküli városnak tervezték. A kommunista kormány ideális várost akart olyan munkásoknak, akik nem szorulnak a vallásra. Az építkezés 1949-ben kezdődött egy óriási acélművel együtt. Sok munkás azonban vidékről jött, katolikus volt, és templomot akart. 1960-ban heves összecsapások törtek ki, amikor a hatóságok el akartak távolítani egy keresztet, amelyet a lakók állítottak. A lakók körülbelül 10 éven át maguk építették a templomot, és 1977-ben fejezték be."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "A franciaországi La Grande-Motte földközi-tengeri üdülőváros, ahol piramis alakú lakóházak sorakoznak. Az állam új turistacélpontot akart, és az egész város tervezését egyetlen építészre bízta. Az 1960-as években egyre többen nyaraltak a spanyol tengerparton, és a kormány a saját partján is üdülőhelyeket szeretett volna. A kiválasztott hely szúnyogos, szinte lakatlan mocsár volt. Kiirtották a szúnyogokat, fákat ültettek, és a semmiből építették fel a várost. A lépcsőzetes formának köszönhetően sok lakást ér a nap, és a tengeri szél is enyhébb."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Az Egyesült Arab Emírségekben fekvő Masdar Cityt a jövő autómentes városának tervezték, ma mégis közönséges autók is járnak benne. A rendszer, amely kiváltotta volna őket, túl drága lett. A tervezés 2006-ban indult, a cél egy csak megújuló energiából élő város volt. Az egészet körülbelül 7 méterrel megemelték volna, hogy alatta kis, vezető nélküli elektromos autók járjanak. A világméretű pénzügyi válság miatt azonban takarékoskodni kellett, és a megemelésről lemondtak. A vezető nélküli autók csak egy nagyjából 800 méteres szakaszon járnak."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "Mélyen a brazil Amazóniában fekszik Fordlândia, ahol máig állnak az amerikai stílusú házak és egy víztorony. Az 1920-as évek végén az amerikai Ford autógyár alapította, hogy gumit termeljen az abroncsokhoz. A cég kivágta az erdőt, gumifákat ültetett, és elvárta a munkásoktól, hogy amerikai módra egyenek és éljenek. 1930-ban az elégedetlen munkások az étkezőben lázadásba kezdtek. A fákat túl sűrűn ültették, ezért egy betegség is gyorsan elterjedt. Autókhoz használható gumit sosem sikerült termelni, és 1945-ben a Ford megvált a várostól."
       }
     }
   }

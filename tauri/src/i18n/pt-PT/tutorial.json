@@ -235,180 +235,449 @@
     "startGame": "Iniciar jogo",
     "nowLoading": "A carregar…",
     "startError": "Não foi possível iniciar. Tente novamente.",
-    "todaysTips": "Dica do dia",
+    "heading": "Planeamento urbano pelo mundo",
+    "showAnother": "Mostrar outra curiosidade",
     "gotIt": "Fechar",
     "items": {
-      "tip1": {
-        "title": "O dinheiro circula",
-        "description": "As despesas municipais com obras e com o pessoal dos equipamentos públicos tornam-se rendimento de empresas e agregados familiares, sustentando as compras e a produção seguinte. Cobrar impostos, por si só, não põe a economia a girar. Distribua orçamento pelos serviços e reparações necessários e devolva o dinheiro à cidade."
+      "hongKong": {
+        "title": "Hong Kong",
+        "description": "Em Hong Kong, montanhas verdes e sem construções erguem-se mesmo atrás de filas de torres de habitação altas e esguias. Há pouco terreno onde se possa construir, e por isso a cidade cresce em altura em vez de avançar pelas encostas. A maior parte das montanhas é íngreme, cerca de 40% do território está protegido como parque ou área semelhante e só cerca de um quarto está urbanizado. Além disso, quase todo o solo pertence ao governo, que vai leiloando aos poucos o direito de o usar, o que mantém os preços altos. Para rentabilizar terrenos tão caros, é preciso empilhar muitos apartamentos."
       },
-      "tip2": {
-        "title": "A longa luta pela segurança",
-        "description": "Os cidadãos que crescem num ambiente inseguro mantêm, já adultos, uma maior tendência para cometer crimes. Continue a apostar no policiamento e na melhoria do ambiente em que as crianças crescem. Melhorar a segurança pública pela raiz exige, pelo menos, uma geração."
+      "kowloon": {
+        "title": "Kowloon",
+        "description": "Nos bairros antigos da península de Kowloon, em Hong Kong, os prédios de pouco mais de dez andares parecem ter sido aparados todos à mesma altura. Até 1998 havia um aeroporto encostado à cidade, e a altura das construções estava limitada por razões de segurança aérea. Ao aterrar, os aviões passavam muito baixo, mesmo por cima das casas. Como a procura de habitação era grande, todos os prédios subiam até ao máximo permitido, e os telhados ficaram alinhados. Quando o aeroporto se mudou para fora da cidade, o limite desapareceu, e hoje vão surgindo arranha-céus no lugar dos prédios antigos."
       },
-      "tip3": {
-        "title": "Abram alas!",
-        "description": "Os bombeiros só são úteis quando conseguem chegar ao local. Mesmo havendo um quartel de bombeiros, se estiver longe demais ou as estradas pelo caminho estiverem congestionadas, os danos alastram. Além do orçamento, reveja a localização dos quartéis e os acessos aos locais."
+      "paris": {
+        "title": "Paris",
+        "description": "No centro de Paris, os edifícios têm quase todos a mesma altura, e os arranha-céus concentram-se logo a seguir aos limites da cidade. Dentro deles, a construção em altura está sujeita a fortes restrições. Tudo começou com a Torre Montparnasse, com cerca de 210 m, concluída em 1973. Foi muito criticada por estragar a paisagem e, em 1977, a altura dos edifícios ficou limitada a 37 m na maior parte da cidade. A procura de escritórios, no entanto, continuou elevada, e as torres juntaram-se em La Défense, logo a oeste, onde o limite não se aplica."
       },
-      "tip5": {
-        "title": "A subida sai cara",
-        "description": "As estradas em encostas íngremes exigem mais trabalho de construção do que em terreno plano. O caminho mais curto no mapa nem sempre é o percurso mais barato. Compare o terreno com as estimativas de custo de construção e considere também um pequeno desvio."
+      "london": {
+        "title": "Londres",
+        "description": "Os arranha-céus de Londres formam vários núcleos separados, com ruas de edifícios baixos pelo meio. Pretende-se assim que a Catedral de São Paulo continue visível a partir de colinas e pontes distantes. A proteção destas vistas começou na década de 1930, e hoje a construção em altura está condicionada nas linhas que unem determinados pontos à catedral. Um desses pontos é a colina de um parque a cerca de 16 km. É por isso que os arranha-céus se agrupam nos locais que essas linhas não atravessam."
       },
-      "tip6": {
-        "title": "Planear é preciso",
-        "description": "Mais população e mais fábricas significam mais procura de eletricidade e água. Se só começar a construir quando já houver escassez, terá de esperar pela conclusão. Antes de desenvolver um bairro novo, verifique também se há margem no abastecimento."
+      "newYork": {
+        "title": "Nova Iorque",
+        "description": "Manhattan, em Nova Iorque, tem muitos edifícios antigos que vão estreitando até ao topo, como uma escada. Em 1916, uma norma passou a exigir que os andares mais altos recuassem em relação à rua. No ano anterior, um edifício gigantesco, que ocupava o terreno todo, tinha deixado à sombra as ruas e os prédios vizinhos. As novas construções passaram, por isso, a ter de deixar chegar luz e vento à rua. A norma mudou em 1961, e muitos dos edifícios posteriores são simples caixas, com a mesma largura de alto a baixo."
       },
-      "tip7": {
-        "title": "Devagar se vai ao longe",
-        "description": "Aumentar o limite de velocidade torna as deslocações mais rápidas, mas também aumenta o risco de acidentes. As curvas apertadas também exigem cuidado. Onde houver muitos acidentes, reveja o desenho da estrada e o limite de velocidade."
+      "washingtonDc": {
+        "title": "Washington, D.C.",
+        "description": "O centro de Washington, a capital dos Estados Unidos, não tem arranha-céus. A lei limita a altura dos edifícios em função da largura da rua em frente. Em 1894, quando ali se construiu um prédio de habitação com cerca de 50 m, os vizinhos recearam que, num incêndio, as escadas dos bombeiros não chegassem ao topo, e a altura passou a estar limitada por lei. Hoje, o máximo é a largura da rua mais cerca de 6 m. Como a lei não se aplica fora da capital, do outro lado do rio, no estado vizinho, alinham-se torres."
       },
-      "tip8": {
-        "title": "Investir no futuro",
-        "description": "A falta de pessoal em hospitais e fábricas avançadas não se resolve só com mais população. Defina os cursos universitários e as vagas para formar os profissionais altamente qualificados de que precisa, e planeie contando com o tempo até à conclusão dos cursos."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "Em Vancouver, na costa oeste do Canadá, avistam-se por entre as torres de habitação do centro as montanhas do outro lado do mar. Para proteger esta vista, o município definiu zonas onde não se pode construir em altura. Em 1989, delimitou-se o campo de visão das montanhas a partir de parques, pontes e outros pontos, e restringiu-se a altura dos edifícios que nele entrassem. As próprias torres são esguias e estão afastadas umas das outras. Como faltam casas, parte das restrições foi aliviada em 2024."
       },
-      "tip9": {
-        "title": "Feito para durar",
-        "description": "Descurar as reparações acelera o desgaste de edifícios e estradas e pode levar à sua derrocada. Incêndios e derrocadas também pioram o sentimento dos cidadãos, por isso gastar o orçamento só em obras novas é arriscado. Reserve orçamento para reparar o que já existe e para os bombeiros."
+      "kyoto": {
+        "title": "Quioto",
+        "description": "Quioto, antiga capital do Japão, tem cerca de 1,4 milhões de habitantes, mas nenhum arranha-céus no centro. O município limita a altura dos edifícios para preservar a vista dos templos e das montanhas. Desde a década de 1960, cada nova torre ou hotel alto tem gerado polémica sobre a paisagem. Em 2007, o limite no centro desceu de 45 m para 31 m, e os painéis publicitários nas coberturas foram proibidos. As regras, porém, dificultam a construção de casas e escritórios, e diz-se que são uma das razões para a saída dos mais jovens. Nos últimos anos, foram aliviadas em algumas zonas."
       },
-      "tip10": {
-        "title": "Grande incêndio",
-        "description": "Com os edifícios muito juntos, o incêndio num só edifício alastra facilmente aos vizinhos. Além de reforçar os meios de combate a incêndios, manter espaço entre os edifícios impede que o fogo alastre."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "Fukuoka, no sudoeste do Japão, tem mais de 1,6 milhões de habitantes, mas quase não há arranha-céus no centro. O aeroporto fica mesmo ao lado, e a altura dos edifícios tem sido limitada por razões de segurança aérea. Chega-se de lá ao centro em cerca de 10 minutos de metro, o que é muito cómodo, mas impedia os prédios de crescer. Desde 2014, um regime especial do Estado permite aliviar os limites onde a segurança não fica em causa. Foi o impulso para uma vaga de substituição dos prédios antigos do centro."
       },
-      "tip11": {
-        "title": "Escavar sem parar",
-        "description": "Antes de escolher o local de minas e poços de petróleo, verifique a distribuição dos recursos. Quanto mais se extrai, mais diminuem as reservas. Uma cidade que depende da exploração mineira tem de pensar nos empregos e nas receitas fiscais para depois do esgotamento."
+      "shanghai": {
+        "title": "Xangai",
+        "description": "Em Xangai, antigos edifícios de estilo ocidental alinham-se na margem oeste do rio que atravessa a cidade, enquanto a margem leste está cheia de arranha-céus. Este lado, chamado Pudong, era quase só campos e fábricas até 1990, ano em que se decidiu urbanizá-lo. A travessia fazia-se sobretudo de barco, e o sítio era tão fora de mão que se dizia: «Mais vale uma cama a oeste do que um quarto em Pudong.» A partir de 1991 foram abrindo grandes pontes, e pôde criar-se de raiz um centro financeiro nos vastos terrenos livres, em claro contraste com as ruas antigas da outra margem."
       },
-      "tip12": {
-        "title": "A galinha dos ovos de ouro",
-        "description": "Se o presidente da câmara construir edifícios residenciais ou comerciais, recebe as rendas dos inquilinos. Espaços vazios não dão rendimento, por isso verifique os usos procurados, os espaços desocupados nas redondezas e a localização."
+      "frankfurt": {
+        "title": "Frankfurt",
+        "description": "Frankfurt, no oeste da Alemanha, tem um conjunto de arranha-céus pouco habitual no país. Foi aqui que os bancos se juntaram depois da Segunda Guerra Mundial. Antes da guerra, o centro financeiro era Berlim, mas, com a divisão do país, a cidade ficou rodeada pela Alemanha de Leste. O banco central da Alemanha Ocidental foi então instalado em Frankfurt, e os grandes bancos seguiram-lhe o exemplo. Os bombardeamentos tinham destruído o centro, o que também facilitou a construção em altura. Ainda hoje, a maioria dos arranha-céus alemães fica nesta cidade."
       },
-      "tip13": {
-        "title": "Espremer até à última gota",
-        "description": "As taxas de imposto afetam não só as receitas da cidade, mas também os encargos e a rentabilidade das empresas. Também servem de política industrial, por exemplo aliviando a carga fiscal das indústrias que quer desenvolver. Mesmo quando as receitas não chegam, veja a situação de cada setor antes de aumentar os impostos de forma generalizada."
+      "auckland": {
+        "title": "Auckland",
+        "description": "Em Auckland, a maior cidade da Nova Zelândia, veem-se por entre os prédios altos pequenos vulcões que parecem colinas. É para proteger esta vista que a altura das construções está limitada. A cidade nasceu numa zona com cerca de 50 vulcões, que são também lugares importantes para os maoris, o povo indígena, por os ligarem aos antepassados. Desde a década de 1970, não se pode construir em altura nas linhas entre determinados pontos e os vulcões. Há quem defenda que, sem este limite, se poderiam construir muito mais casas, e o debate continua."
       },
-      "tip14": {
-        "title": "Plano B",
-        "description": "Quando um acidente ou uma catástrofe para uma central elétrica ou uma linha elétrica, o impacto alastra às fábricas que usam eletricidade e ao dia a dia dos cidadãos. Nas infraestruturas essenciais, prepare reservas tanto nas instalações que produzem como nos percursos de distribuição, para que uma única avaria não pare a cidade inteira."
+      "barcelona": {
+        "title": "Barcelona",
+        "description": "Vista do ar, a parte nova de Barcelona é uma sucessão compacta de quarteirões quadrados com os cantos cortados. Um plano do século XIX deu a todos a mesma forma. Os cantos foram cortados para melhorar a visibilidade nos cruzamentos e permitir que os veículos virassem com mais facilidade. O engenheiro que concebeu o plano queria jardins no interior dos quarteirões. Os proprietários, porém, preferiram construir o mais possível, e muitos desses jardins acabaram ocupados por prédios e fábricas. Hoje, a câmara municipal vai devolvendo alguns destes interiores a parques."
       },
-      "tip15": {
-        "title": "À procura de casa",
-        "description": "Se deixar terrenos vazios ao abandono no centro da cidade, as pessoas que perderam a casa tendem a juntar-se lá e é fácil surgir um bairro de lata. Se disponibilizar habitação com rendas acessíveis, os moradores vão-se mudando aos poucos e o bairro de lata encolhe naturalmente."
+      "sanFrancisco": {
+        "title": "São Francisco",
+        "description": "Em São Francisco, as ruas sobem a direito mesmo nas colinas mais íngremes, sem uma curva. Foram traçadas em quadrícula, sem atender ao relevo. Em meados do século XIX, chegava gente em massa e os terrenos vendiam-se depressa; lotes retangulares, todos iguais, eram fáceis de medir e de vender. O agrimensor ainda propôs ruas adaptadas ao terreno, mas quem já tinha propriedades opôs-se. As carruagens não conseguiam subir ladeiras tão inclinadas, e mais tarde criaram-se os elétricos puxados por cabo."
       },
-      "tip16": {
-        "title": "Polos industriais",
-        "description": "Quando indústrias do mesmo setor, ou as que produzem as suas matérias-primas, se concentram perto umas das outras, a localização torna-se mais favorável à produção. Em vez de espalhar fábricas por toda a cidade, pense em agrupar as indústrias relacionadas. Junto às zonas residenciais, porém, tenha atenção ao ruído e à poluição do ar."
+      "tokyoMainRoads": {
+        "title": "Grandes avenidas de Tóquio",
+        "description": "Nas grandes avenidas de Tóquio, os prédios altos formam uma espécie de muralha e, logo atrás, estendem-se casas de dois pisos. O tamanho permitido para cada edifício depende da rua que tem em frente. Os terrenos junto às avenidas estão destinados a grandes edifícios, e os de trás, a habitação baixa. Há ainda uma regra segundo a qual, quanto mais estreita for a rua, menor é a área que se pode construir. Espera-se também que os edifícios das avenidas travem o fogo, caso um incêndio alastre depois de um sismo."
       },
-      "tip17": {
-        "title": "Trabalhar até cair",
-        "description": "Prolongar o horário de trabalho no painel de regulamentos permite sustentar mais produção com o mesmo número de pessoas. Por outro lado, a saúde e o lazer saem prejudicados e o consumo de entretenimento diminui. Quem passa o tempo todo a ganhar dinheiro não tem tempo para o gastar."
+      "tokyoWoodenDistricts": {
+        "title": "Bairros de madeira de Tóquio",
+        "description": "À volta do centro de Tóquio ainda há bairros onde as casas de madeira se apertam em ruelas em que não cabe um carro. Foram construídas à pressa, antes de se abrirem ruas em condições. Depois do grande sismo de 1923, quem perdeu a casa no centro mudou-se para as aldeias em redor, e as habitações foram surgindo ao longo dos caminhos entre os campos. No pós-guerra, juntaram-se prédios de madeira para quem vinha da província. O perigo de incêndio em caso de sismo é conhecido, mas as regras dificultam a reconstrução em terrenos virados para ruas estreitas, e as casas antigas lá continuam."
       },
-      "tip18": {
-        "title": "Casa, trabalho, casa",
-        "description": "Deslocações longas para o trabalho reduzem o tempo livre e fazem cair o consumo de entretenimento e afins. Reveja a distância entre casas e empregos e o congestionamento nos percursos. Para quem só chega a casa para dormir, a animada zona comercial da cidade não passa de paisagem vista da janela."
+      "shutoExpressway": {
+        "title": "Via Rápida Shuto",
+        "description": "No centro de Tóquio, as vias rápidas da rede Shuto correm por cima dos rios e serpenteiam entre os prédios. O traçado aproveitou os locais onde não era preciso comprar terrenos. Era urgente ter vias rápidas a tempo dos Jogos Olímpicos de 1964, e não havia tempo para adquirir terrenos num centro tão denso. Recorreu-se, por isso, ao espaço por cima de rios, antigos fossos e ruas existentes. Até a ponte histórica considerada o ponto de partida das estradas japonesas ficou tapada por um viaduto, mas já decorrem obras para passar esse troço para o subsolo."
       },
-      "tip19": {
-        "title": "Visão de futuro",
-        "description": "Os comboios compridos só podem circular se couberem nas plataformas de todas as estações da linha. Para preparar o aumento futuro de passageiros, pense no comprimento das plataformas logo ao construir as estações. Alongar uma só estação não resolve nada se as outras continuarem curtas."
+      "houston": {
+        "title": "Houston",
+        "description": "Em Houston, grande cidade do sul dos Estados Unidos, pode haver uma torre de apartamentos ao lado de uma casa térrea. A cidade não tem regras de uso do solo que separem zonas de habitação e de comércio, algo muito raro numa grande cidade americana. A criação dessas regras já foi várias vezes a votos, e o «não» ganhou sempre, porque muita gente não queria que a autarquia decidisse o que fazer com os seus terrenos. Nos bairros mais ricos, são os próprios moradores que se comprometem, por contrato, a não construir lojas nem prédios."
       },
-      "tip20": {
-        "title": "Longe da vista, longe do coração",
-        "description": "As estradas subterrâneas não produzem ruído nem poluição do ar, o que as torna uma opção para proteger o ambiente residencial das zonas habitacionais. Há problemas que se resolvem enterrando-os."
+      "usDowntownParking": {
+        "title": "Estacionamento nos centros urbanos dos EUA",
+        "description": "Em muitas cidades de província dos Estados Unidos, boa parte do centro é ocupada por parques de estacionamento. Durante décadas, quem construía um edifício era obrigado a criar um determinado número de lugares. A regra espalhou-se pelo país em meados do século XX, quando o automóvel se popularizava rapidamente. Na mesma altura, moradores e lojas mudaram-se para os subúrbios, e os prédios sem uso do centro deram lugar a estacionamento. Com os edifícios mais dispersos, torna-se incómodo andar a pé, e o carro faz ainda mais falta. Nos últimos anos, são cada vez mais as cidades que acabam com esta obrigação."
       },
-      "tip21": {
-        "title": "À sombra dos arranha-céus",
-        "description": "Os edifícios altos fazem sombra para norte e pioram o ambiente residencial da vizinhança. Tenha atenção à altura e ao espaçamento dos edifícios. O relevo, como as montanhas, também cria sombra. O futuro da cidade pode ser brilhante, mas o chão pode estar às escuras."
+      "tverskayaStreet": {
+        "title": "Rua Tverskaya, Moscovo",
+        "description": "Na Rua Tverskaya, que atravessa o centro de Moscovo, há edifícios de pedra que foram empurrados para trás do sítio original. Na década de 1930, a rua foi alargada para mais do dobro. O governo da época queria fazer de Moscovo uma capital à altura do socialismo. Muitos dos edifícios foram demolidos, mas alguns foram separados das fundações, assentes em carris e deslocados para trás. A água e a eletricidade mantiveram-se ligadas durante a mudança, e nalguns deles os moradores nem tiveram de sair."
       },
-      "tip22": {
-        "title": "Troque o carro pelo passe",
-        "description": "Quando os transportes públicos facilitam o acesso ao trabalho, à escola e às compras, os agregados familiares optam mais facilmente por viver sem carro. O que poupam em custos com o automóvel pode ir para outros consumos."
+      "fez": {
+        "title": "Medina de Fez",
+        "description": "A medina de Fez, antiga capital no norte de Marrocos, é um labirinto de ruelas, mais de 9000 segundo algumas contagens, onde os carros não entram. Foi construída antes do automóvel e manteve-se tal como era. As cargas eram levadas por pessoas, burros e mulas, e bastava que as ruas tivessem largura para eles. As ruelas estreitas entre paredes altas têm ainda a vantagem de dar sombra no calor do verão. Burros e mulas continuam a servir para recolher o lixo e abastecer as lojas. Diz-se que é uma das maiores zonas urbanas sem carros do mundo."
       },
-      "tip23": {
-        "title": "Autocarros fantasma",
-        "description": "Mesmo sem passageiros, os autocarros contam para o tráfego rodoviário. Aumentar demasiado a frequência pode tornar as medidas contra o congestionamento contraproducentes. Veja o número de passageiros e o intervalo entre passagens e pense na frequência necessária."
+      "hanoi": {
+        "title": "Bairro antigo de Hanói",
+        "description": "No bairro antigo de Hanói, a capital do Vietname, cada rua junta lojas do mesmo ramo: ferragens, brinquedos, ervas medicinais, e assim por diante. Antigamente, os artesãos do mesmo ofício viviam na mesma rua. Vinham das aldeias em redor e organizavam-se em corporações, uma por ofício. As ruas ainda têm nomes de mercadorias, como Prata, Papel e Açúcar. Como todas as lojas queriam ter porta para a rua, os edifícios são estreitos na frente e muito compridos para trás. Hoje, já há muitas ruas que vendem coisas diferentes das que o nome indica."
       },
-      "tip24": {
-        "title": "As toupeiras não pagam renda",
-        "description": "A partir de uma certa profundidade, os túneis passam sem ser preciso comprar o terreno por cima. Nos troços pouco profundos é necessária a aquisição de terrenos, por isso verifique a profundidade e a estimativa. Se as negociações forem difíceis, escave mais fundo."
+      "hoChiMinhCity": {
+        "title": "Cidade de Ho Chi Minh",
+        "description": "Na Cidade de Ho Chi Minh, a maior do Vietname, as ruas enchem-se de enxames de motas de manhã e ao fim da tarde. Muita gente não consegue chegar de carro à porta de casa. Quando a cidade cresceu de repente, as obras nas ruas não acompanharam o ritmo, e as casas foram surgindo no fundo de ruelas estreitas. Estas ruelas, onde os carros não entram, estendem-se por toda a cidade, e muitas casas ficam longe de uma paragem de autocarro. As motas são mais de 7 milhões, quase dez vezes o número de carros. A primeira linha de metro só abriu no final de 2024, e a vida continua a fazer-se de mota."
       },
-      "tip25": {
-        "title": "Ir para o trabalho pelos ares",
-        "description": "Mesmo onde montanhas e encostas íngremes dificultam a construção de estradas, um teleférico permite ter transportes públicos. Prepare também os acessos às estações e as ligações a outros transportes. Se andar pelo chão é complicado, pode sempre deixar os cidadãos pendurados."
+      "shenzhen": {
+        "title": "Shenzhen",
+        "description": "Em Shenzhen, grande metrópole do sul da China, vizinha de Hong Kong, há, ao lado dos arranha-céus, bairros de prédios tão encostados que quase se toca na janela do vizinho. São antigas povoações rurais que ficaram cercadas pela cidade. Na China, o solo urbano pertence ao Estado e o rural às aldeias. Quando a cidade se expandiu, na década de 1980, o governo comprou sobretudo os terrenos agrícolas e deixou as povoações como estavam. Os habitantes trocaram as suas casas por prédios mais altos e arrendaram-nos a preços baixos a quem chegava para trabalhar. Ainda hoje lá vive muita gente."
       },
-      "tip26": {
-        "title": "Engarrafamento elétrico",
-        "description": "Mesmo com margem na produção, se as linhas elétricas não tiverem capacidade suficiente, a eletricidade não chega ao destino. Antes de construir mais centrais, verifique as ligações e a capacidade de transporte até ao bairro onde falta energia. Uma linha elétrica fraca a meio do caminho pode estar a limitar o abastecimento de toda a cidade."
+      "chinaHousingEstates": {
+        "title": "Urbanizações na China",
+        "description": "Nas cidades chinesas, torres de apartamentos todas iguais alinham-se dentro de grandes urbanizações muradas. Os municípios vendem aos promotores imobiliários o direito de uso do solo em parcelas enormes. Dá menos trabalho do que dividir o terreno e abrir ruas, e as vendas são uma importante fonte de receita. Até a orientação das torres é a mesma, porque as normas exigem que cada apartamento receba sol durante um certo tempo no inverno. Mas, como não se pode atravessar as urbanizações, os carros concentram-se nas grandes avenidas em volta, o que agrava os engarrafamentos."
       },
-      "tip27": {
-        "title": "Um infeliz acidente",
-        "description": "Pode mandar pelos ares um edifício que estorve o desenvolvimento e fazê-lo passar por um acidente. No entanto, o sentimento dos cidadãos piora muito. Quando quiser libertar terreno, pondere o custo de o comprar e demolir face às marcas que os métodos à força deixam na cidade."
+      "singapore": {
+        "title": "Singapura",
+        "description": "Em Singapura, cerca de 80% dos cidadãos vivem em bairros de prédios altos construídos pelo Estado. Foi assim que o governo procurou resolver de uma só vez a grave falta de habitação. Até por volta de 1960, muita gente vivia em casas amontoadas, sem água canalizada nem esgotos. Em 1961, um grande incêndio deixou cerca de 16 000 pessoas sem casa. O governo fez uma lei que lhe permitia comprar terrenos a baixo preço, construiu bairro atrás de bairro e vendeu os apartamentos aos moradores. Ainda hoje, muitos casais jovens compram ali a primeira casa."
       },
-      "tip28": {
-        "title": "Ao mar!",
-        "description": "Se faltar terra, pode criar novos terrenos com aterros. Onde houver recursos no fundo do mar, também pode construir plataformas petrolíferas."
+      "gangnam": {
+        "title": "Gangnam, Seul",
+        "description": "Gangnam, no sul de Seul, é um bairro de prédios altos e uma das zonas residenciais mais caras da Coreia do Sul. Há uns 50 anos ainda eram campos de cultivo, mas o governo urbanizou a zona de forma planeada, para deslocar população. Na altura, havia demasiada gente a norte do rio que atravessa a cidade, e a proximidade da Coreia do Norte também preocupava. O governo construiu pontes, ruas e bairros residenciais a sul do rio e, como nem assim as pessoas se mudavam, transferiu para lá escolas secundárias de prestígio. Vieram então as famílias que davam valor à educação, e o preço dos terrenos foi subindo."
       },
-      "tip29": {
-        "title": "O inferno dos semáforos",
-        "description": "Quanto mais cruzamentos com semáforos houver, mais tempo de espera se acumula nas deslocações. Nas estradas principais, evite multiplicar os cruzamentos. Com ruas cruzadas de forma meticulosa, o dia pode acabar sem que ninguém chegue a ver um sinal verde."
+      "sovietHousing": {
+        "title": "Bairros habitacionais soviéticos",
+        "description": "Na Rússia, na Ucrânia e noutros países da antiga União Soviética, não há cidade sem filas de prédios de cinco andares muito parecidos. A partir do final da década de 1950, construíram-se em massa, por todo o país, casas com o mesmo projeto. Depois da Segunda Guerra Mundial faltava habitação, e várias famílias partilhavam um só apartamento. Para acelerar as obras, as paredes e os pavimentos eram feitos em fábricas e montados no local. Muitos prédios têm cinco andares porque, acima disso, seria preciso um elevador, com mais custos e mais demora. Hoje estão envelhecidos, e Moscovo tem vindo a substituir os seus."
       },
-      "tip30": {
-        "title": "Vista desimpedida",
-        "description": "Quanto mais alto for o local e mais alta for a torre de telecomunicações, maior é a área que cobre. Verifique se há montanhas ou outros obstáculos entre a torre e os locais sem cobertura. Um sinal bloqueado não se resolve com força de vontade."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "No Rio de Janeiro, pequenas casas amontoam-se nas encostas mesmo atrás dos prédios de luxo à beira-mar. Quem não podia pagar uma renda foi ocupando as encostas íngremes e vazias perto do trabalho. Com o fim da escravatura, no final do século XIX, muita gente veio para a cidade à procura de emprego. No início do século XX, demoliu-se um grande número de prédios de habitação barata para abrir uma grande avenida no centro. Quem ficou sem teto construiu a sua própria casa nos morros, onde era difícil edificar. Estes bairros chamam-se favelas, e neles vivem hoje cerca de 20% dos habitantes da cidade."
       },
-      "tip31": {
-        "title": "As dádivas do mar",
-        "description": "Mesmo uma cidade sem fontes de água por perto pode ser abastecida por uma central de dessalinização costeira. No entanto, esta precisa de eletricidade para funcionar. Depois de procurar água, é preciso procurar energia."
+      "istanbul": {
+        "title": "Istambul",
+        "description": "Nos arredores de Istambul, os prédios encostam-se uns aos outros ao longo de ruas cheias de curvas. Muitos destes bairros começaram como aglomerados de casas construídas sem licença. A partir da década de 1950, muita gente veio do campo à procura de trabalho, mas não havia habitação suficiente. As pessoas construíram então as suas casas em terrenos vazios do Estado. Desde que a casa tivesse paredes e telhado, demoli-la exigia um longo processo em tribunal, e por isso havia quem a erguesse numa só noite. Mais tarde, o governo reconheceu a propriedade, e as casas foram dando lugar a prédios mais altos."
       },
-      "tip32": {
-        "title": "Outra forma de combater o crime",
-        "description": "O desemprego é um dos fatores que pioram a segurança pública. Não basta ter mais polícia: os cidadãos também precisam de sítios onde trabalhar. Quando houver muitos desempregados, verifique o número de ofertas de emprego, as qualificações exigidas e se é possível chegar aos locais de trabalho."
+      "ulaanbaatar": {
+        "title": "Ulan Bator",
+        "description": "Em Ulan Bator, a capital da Mongólia, as colinas em redor do centro estão cobertas de tendas portáteis chamadas «ger». Os nómadas que viviam na estepe mudaram-se para a capital e trouxeram-nas consigo. Quando um inverno rigoroso lhes mata o gado, deixa de ser possível viver na estepe. Os habitantes da capital podem receber gratuitamente um terreno de certa dimensão, e por isso os recém-chegados vedam um pedaço da encosta e montam lá a sua tenda. Mais de metade da população vive hoje nestas zonas. Sem sistema de aquecimento, queimam-se carvão e outros combustíveis no inverno, e a poluição do ar é um problema grave."
       },
-      "tip33": {
-        "title": "A fatura fica para o futuro",
-        "description": "Tanto os edifícios como as estradas continuam a gerar custos de reparação depois de concluídos. Se expandir demasiado só porque consegue pagar a construção, o orçamento futuro será engolido pela manutenção. Afinal, o futuro presidente da câmara é o atual."
+      "kibera": {
+        "title": "Kibera, Nairobi",
+        "description": "Kibera, em Nairobi, a capital do Quénia, é um dos maiores bairros de lata de África, com casas de telhado de zinco muito encostadas umas às outras. Fica perto do centro, mas não tem água nem esgotos suficientes, porque durante muito tempo não foi reconhecido como zona residencial oficial. Tudo começou no início do século XX, sob domínio britânico, quando soldados núbios que tinham servido no exército foram autorizados a viver ali. Nunca receberam, porém, documentos que provassem o direito à terra. Depois da independência, o terreno passou a ser considerado do Estado, mas as rendas baixas e a proximidade do trabalho continuaram a atrair gente."
       },
-      "tip34": {
-        "title": "Não bombeie demais",
-        "description": "As fontes de água recuperam com o tempo, mas, se continuar a captar mais do que recuperam, as reservas diminuem. Garanta outras fontes antes de a procura aumentar. Mais bombas não trazem mais água."
+      "chongqing": {
+        "title": "Chongqing",
+        "description": "Em Chongqing, grande metrópole do interior da China, a praça que se está a atravessar pode ser, afinal, a cobertura de um prédio alto. A cidade foi construída em encostas íngremes, e os andares de cima e de baixo do mesmo edifício dão para ruas diferentes. Fica numa montanha entre dois grandes rios e quase não tem terreno plano. As estradas sobrepõem-se, por isso, em várias camadas, com pontes e túneis. Para os comboios, escolheu-se o monocarril, que lida bem com subidas e curvas apertadas e vai serpenteando por entre os prédios."
       },
-      "tip35": {
-        "title": "Um erro imperdoável",
-        "description": "Depois de iniciada a construção, estradas e edifícios não se mudam facilmente de sítio. Antes de confirmar a construção, verifique a orientação, as ligações e o terreno que sobra à volta. Mas uma estrada que ficou torta por descuido, quando o olhar se habitua, passa a fazer parte da personalidade da cidade."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "Em La Paz, na Bolívia, quanto mais rica é uma pessoa, mais baixo vive; quanto mais pobre, mais alto. A cidade fica num vale a mais de 3000 m de altitude, onde as zonas baixas são mais quentes e se respira melhor. O centro está a cerca de 3600 m, e o planalto por cima do vale ultrapassa os 4000 m. Lá em cima faz frio e os terrenos são baratos, e foi ali que quem vinha do campo construiu casa. Escarpas com cerca de 400 m separam a cidade alta da baixa. Hoje, várias linhas de teleférico ligam as duas e são usadas todos os dias para ir trabalhar."
       },
-      "tip36": {
-        "title": "Sociedade vigiada",
-        "description": "Ao clicar num peão ou num automóvel, pode adicionar o cidadão à lista de seguimento. Use-a quando quiser acompanhar a vida de um morador que lhe interesse. Além das estatísticas da cidade inteira, pode observar a cidade a partir da vida de uma só pessoa."
+      "mexicoCity": {
+        "title": "Cidade do México",
+        "description": "No centro histórico da Cidade do México, as igrejas e os edifícios antigos inclinam-se cada um para seu lado. A cidade assenta sobre um antigo lago, e o solo não para de se afundar. A capital original ficava numa ilha e, depois da conquista espanhola, o lago foi drenado para a cidade crescer. No subsolo há uma camada espessa de argila mole, cheia de água. Quando se extrai água subterrânea para beber, a argila encolhe e a superfície desce. Alguns locais afundaram-se mais de 10 m em menos de cem anos e, como a velocidade varia de sítio para sítio, os edifícios vão-se inclinando."
       },
-      "tip37": {
-        "title": "Energia de base",
-        "description": "A produção das centrais solares e eólicas varia com o estado do tempo. Se se basear apenas no abastecimento dos dias de bom tempo, pode faltar energia quando o tempo mudar. Combine-as com fontes menos dependentes do tempo, como as centrais térmicas ou nucleares."
+      "amsterdam": {
+        "title": "Amesterdão",
+        "description": "Ao longo dos canais de Amesterdão, casas de fachada estreita e muito compridas para trás alinham-se sem qualquer intervalo. No século XVII, os terrenos virados para os canais eram caríssimos. A cidade prosperava com o comércio, e os mercadores queriam casas onde a carga pudesse entrar diretamente do barco. O imposto calculado pela largura da fachada é também apontado como uma das razões. Em casas tão estreitas, as escadas são íngremes, pelo que os objetos grandes sobem por uma corda presa a um gancho sob o telhado e entram pela janela. Ainda hoje as mudanças se fazem assim."
       },
-      "tip38": {
-        "title": "Quem pode o mais pode o menos",
-        "description": "Há edifícios que não podem ser construídos em lotes pequenos. Se tiver um equipamento em mente, verifique a área necessária antes de dividir os lotes. Mesmo com terreno de sobra, se só houver lotes pequenos, os edifícios grandes não cabem."
+      "chicago": {
+        "title": "Chicago",
+        "description": "Nos bairros antigos de Chicago, grande cidade do centro dos Estados Unidos, ainda há jardins e portas de entrada mais de 1 m abaixo da rua. No século XIX, a cidade subiu o nível de todas as ruas. Chicago nasceu num terreno pantanoso quase à altura do lago; os esgotos não escoavam, e doenças como a cólera alastravam. Como escavar não bastava para dar inclinação aos canos, estes foram cobertos de terra, e as ruas ficaram mais altas. Os grandes edifícios do centro foram erguidos até ao novo nível com milhares de macacos mecânicos. As casas que não foram levantadas ficaram lá em baixo."
       },
-      "tip39": {
-        "title": "Este serviço é pago",
-        "description": "Serviços públicos como o tratamento de esgotos e de resíduos, as comunicações e os cuidados de saúde podem ser gratuitos por predefinição. Se definir tarifas, os utilizadores suportam parte dos custos de funcionamento. Preços amigos dos cidadãos ou etiquetas ousadas? A decisão é do presidente da câmara."
+      "tehran": {
+        "title": "Teerão",
+        "description": "Teerão, a capital do Irão, fica numa encosta no sopé das montanhas, e as zonas mais caras estão a norte, na parte mais alta. Lá é mais fresco e o ar é mais limpo. Entre o norte e o sul há várias centenas de metros de desnível, e o calor do verão também não é igual. Antigamente, os reis e as famílias ricas construíam casas de verão no sopé das montanhas, a norte. A água da serra corria para sul por canais subterrâneos, e diz-se que era mais limpa a norte, mais perto da origem. Hoje, os gases dos automóveis tendem a acumular-se no sul, mais baixo, e a diferença entre as zonas mantém-se."
       },
-      "tip40": {
-        "title": "Cidade copiar-colar",
-        "description": "Quando o presidente da câmara constrói um edifício, pode copiar um edifício existente. Mantendo o tipo e o número de pisos e construindo num lote onde caiba o original, reduz os custos de construção. A paisagem urbana fica uniforme, mas a carteira agradece."
+      "shibam": {
+        "title": "Shibam",
+        "description": "Shibam, no deserto do Iémen, é uma cidade antiga com cerca de 500 casas-torre de tijolo de barro seco ao sol. Algumas têm mais de sete andares, e o lugar é conhecido como a «Manhattan do Deserto». Apesar da imensidão em volta, cresceu em altura, porque era pouco o terreno onde se podia viver em segurança. O vale em redor inunda-se quando chove muito, e só se podia construir num ponto um pouco mais elevado. Era também preciso cercar tudo com uma muralha, por causa dos ataques. A chuva estraga as paredes de barro, e os moradores vão-nas conservando com novas camadas."
       },
-      "tip41": {
-        "title": "Escolher casa é só pela renda?",
-        "description": "Ao mudar de casa, os moradores comparam a renda, o esforço das deslocações para o trabalho, para a escola e para as compras, a qualidade da habitação e o ambiente residencial. O ruído, a poluição do ar, a segurança pública e a exposição solar também contam. Uma casa barata mas pouco prática dificilmente é escolhida, e mesmo uma casa prática precisa de uma renda à medida do orçamento familiar e de espaço suficiente para lá morar."
+      "yazd": {
+        "title": "Yazd",
+        "description": "Em Yazd, cidade do deserto no centro do Irão, torres que parecem chaminés erguem-se por cima dos telhados das casas. Servem para levar o vento para dentro de casa no calor do verão. Mesmo quando o ar está parado junto ao chão, corre vento lá em cima. As torres captam-no e conduzem-no até às divisões, enquanto o ar quente sai. A cidade tem também canais subterrâneos que trazem água das montanhas, e algumas casas usam essa água fria para refrescar o vento. É uma forma de climatização anterior à eletricidade, e na cidade ainda existem cerca de 700 torres."
       },
-      "tip42": {
-        "title": "Depois de encalhar, já é tarde",
-        "description": "Os portos grandes, como os portos de contentores, de granéis e de petroleiros, precisam de profundidade suficiente. As costas com o fundo marinho muito inclinado ficam perto de águas profundas e são boas para portos. Mesmo numa costa plana e de águas baixas, pode construir um porto se estender a terra com aterros até águas profundas."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "A maior parte da avenida dos hotéis-casino de Las Vegas fica fora da cidade de Las Vegas. Os donos dos hotéis queriam fugir aos impostos municipais. O primeiro hotel da avenida foi construído na década de 1940, logo a seguir aos limites da cidade. Em 1950, quando o município tentou anexar a zona, os proprietários convenceram o condado a criar ali uma localidade à parte. É por isso que até o célebre letreiro «Bem-vindo a Las Vegas» está fora da cidade. Ainda hoje é o condado, e não o município, que gere a avenida."
       },
-      "tip43": {
-        "title": "É só um minuto…",
-        "description": "Quando o estacionamento na via pública aumenta, o trânsito abranda e os acidentes tornam-se mais prováveis. Construa parques de estacionamento para arrumar os carros que transbordam para a rua. Aquele «É só um minuto…» acaba por parar a cidade inteira."
+      "berlin": {
+        "title": "Berlim",
+        "description": "Vista do espaço à noite, Berlim brilha em tons de laranja a leste e esbranquiçados a oeste. Quando a cidade estava dividida, cada lado usava um tipo diferente de candeeiros de rua. Depois da Segunda Guerra Mundial, Berlim esteve cerca de 40 anos repartida entre dois países, e as ruas e os transportes desenvolveram-se em separado. No leste usavam-se muito as lâmpadas de sódio, de luz alaranjada. Também os elétricos desapareceram a oeste, mas mantiveram-se a leste. Mais de 30 anos depois da reunificação, estas diferenças continuam visíveis."
       },
-      "tip44": {
-        "title": "Isolado em terra firme",
-        "description": "Também é possível construir longe das estradas, mas quanto maior a distância até à estrada, pior é o acesso. Fábricas e lojas demoram mais a abastecer-se, e as habitações ficam com deslocações para o trabalho e para as compras mais penosas. Construa os edifícios junto às estradas ou leve a estrada até junto deles."
+      "londonGreenBelt": {
+        "title": "Cintura verde de Londres",
+        "description": "Quem sai de Londres de comboio vê as casas acabarem de repente e darem lugar a pastagens e bosques. A cidade está rodeada por uma faixa verde para não se estender ainda mais. Na primeira metade do século XX, os bairros não paravam de crescer ao longo das linhas férreas e iam engolindo o campo. A construção em redor da cidade passou então a ter fortes restrições. Esta cintura verde tem cerca de três vezes a área de Londres. Há, no entanto, quem aponte que limita os terrenos disponíveis e é uma das razões do elevado preço das casas."
+      },
+      "japanUtilityPoles": {
+        "title": "Postes do Japão",
+        "description": "Nas cidades japonesas, as ruas estão ladeadas de postes, e por cima da cabeça dos peões passam inúmeros cabos. É muito mais barato e rápido instalá-los assim do que enterrá-los. Na segunda metade do século XX, com a economia a crescer depressa, os postes multiplicaram-se para acompanhar a procura de eletricidade e telefone. Estima-se que enterrar os cabos custe cerca de 500 milhões de ienes por quilómetro. É preciso ainda desviar a obra dos canos de água e de gás, pelo que os trabalhos avançam devagar. Mesmo nos bairros centrais de Tóquio, menos de 10% das ruas têm os cabos enterrados."
+      },
+      "districtSix": {
+        "title": "Distrito Seis, Cidade do Cabo",
+        "description": "Na Cidade do Cabo, na África do Sul, há um grande terreno vazio mesmo ao lado do centro. O bairro que ali existia foi totalmente demolido pelo governo. Chamava-se Distrito Seis e nele viviam cerca de 60 000 pessoas de várias raças. Em 1966, no quadro da política que separava as zonas de residência por raça, o governo reservou-o aos brancos e transferiu os moradores para os arredores. Perante fortes críticas, pouco se construiu no local. Decorre agora um programa para construir casas e devolvê-las aos antigos moradores, mas as obras estão atrasadas."
+      },
+      "bucharest": {
+        "title": "Igrejas de Bucareste",
+        "description": "Em Bucareste, a capital da Roménia, há igrejas antigas que parecem escondidas atrás de grandes blocos de apartamentos. Na década de 1980, foram deslocadas inteiras para escaparem à demolição. O ditador da época, Ceaușescu, arrasou boa parte da cidade antiga para construir um palácio gigantesco e uma grande avenida. Perderam-se mais de 20 igrejas, mas um engenheiro arranjou maneira de as assentar sobre carris, com fundações e tudo, e de as levar para outro sítio. Salvaram-se cerca de 12, embora a maioria tenha ficado atrás de prédios novos, fora da vista de quem passa na avenida."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "A Vancouver House, em Vancouver, no Canadá, é uma torre de apartamentos que começa num triângulo estreito e vai alargando à medida que sobe. Junto à ponte, os edifícios tinham de ficar a cerca de 30 m de distância. O terreno está entalado entre os ramais de acesso à ponte e, descontada essa distância, só sobra um pequeno triângulo. Mas a regra só se aplicava até cerca de 30 m de altura, ao nível da ponte. A partir daí, os andares avançam na direção dela e formam divisões retangulares. De um terreno que se julgava pouco rentável nasceram, assim, muitos apartamentos."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "Em Whittier, pequena vila portuária do Alasca, mais de 80% dos habitantes vivem no mesmo prédio de 14 andares. Era uma povoação militar, e o edifício que alojava os soldados e as famílias continua a ser usado. Como ali o mar não gela nem no inverno, as forças armadas dos Estados Unidos construíram um porto durante a Segunda Guerra Mundial. No inverno, o vento forte e os nevões tornam difícil sair à rua, e por isso concentraram-se os alojamentos em grandes edifícios. Quando os militares partiram, os habitantes que ficaram compraram o prédio. Lá dentro há lojas e correios, e uma passagem subterrânea leva à escola."
+      },
+      "gateTower": {
+        "title": "Edifício Gate Tower",
+        "description": "No Edifício Gate Tower, em Osaca, no Japão, uma via rápida atravessa o prédio do quinto ao sétimo andar. O edifício e a estrada tinham de ser construídos no mesmo sítio. Na década de 1980, o terreno onde os donos queriam erguer um prédio estava também reservado para uma saída da via rápida. Recusaram-se a vender, e as negociações arrastaram-se. Por essa altura, um novo regime passou a permitir edifícios no espaço por cima e por baixo das estradas. Foi assim que se puderam sobrepor as duas obras. A estrada apoia-se em pilares próprios, separados dos do edifício."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "O Citigroup Center, em Nova Iorque, é um edifício de 59 andares assente em pilares com a altura de cerca de nove andares. Num dos cantos do terreno havia uma igreja, e era preciso contorná-la. A igreja vendeu o terreno e os direitos sobre o espaço por cima, com a condição de se construir uma nova no mesmo canto. Os pilares ficaram, por isso, a meio de cada lado, e não nos cantos. No ano seguinte à conclusão, porém, descobriu-se que o edifício era vulnerável a ventos fortes na diagonal, e fizeram-se obras de reforço durante a noite. O caso só se tornou público quase 20 anos depois."
+      },
+      "lizibaStation": {
+        "title": "Estação de Liziba",
+        "description": "Na estação de Liziba, em Chongqing, na China, o monocarril passa por dentro de um prédio de habitação de 19 andares. A linha e o prédio tinham de partilhar o mesmo terreno. Chongqing está apertada entre montanhas e rios, e o espaço utilizável é muito pouco. No local previsto para a estação estava também projetado um prédio de habitação. Como não havia margem para mudar nenhum dos dois, foram projetados em conjunto e construídos ao mesmo tempo. A estação ocupa do sexto ao oitavo andar, com apartamentos por cima. A linha e o prédio têm pilares independentes, o que atenua a transmissão das vibrações."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "Em Leinster Gardens, uma rua residencial de Londres, há duas casas que são só fachada, sem nada por trás. Escondem de quem passa na rua uma linha de metro. Na década de 1860, o metro andava com locomotivas a vapor e precisava de troços a céu aberto para libertar o fumo. As duas casas que ali existiam foram demolidas para esse fim. Para não deixar um buraco numa rua tão elegante, ergueram-se paredes exatamente iguais às das casas do lado. Quem der a volta até às traseiras ainda vê passar os comboios."
+      },
+      "torontoSubstations": {
+        "title": "Subestações de Toronto",
+        "description": "Nas zonas residenciais de Toronto, a maior cidade do Canadá, há edifícios que parecem casas normais, mas lá dentro só têm equipamento elétrico. São subestações feitas à imagem das casas vizinhas. A eletricidade é transportada em alta tensão, e é preciso baixá-la perto do local de consumo. Com o crescimento da cidade, tornaram-se necessárias subestações também no meio das habitações. Mas ninguém gosta de ter máquinas à vista ao pé de casa. A companhia elétrica deu-lhes, por isso, janelas e até portas de entrada, para ficarem parecidas com as casas em redor. Construíram-se muitas ao longo do século XX."
+      },
+      "sembaCenter": {
+        "title": "Edifício Semba Center",
+        "description": "O Edifício Semba Center, no centro de Osaca, no Japão, é uma construção comprida e estreita, com cerca de 1 km, e uma via rápida no topo. As lojas que tinham de sair para dar lugar à estrada foram instaladas por baixo dela. Antes da Exposição Mundial de 1970, o município queria abrir uma grande via que atravessasse a cidade de leste a oeste. Mas o traçado passava por um antigo centro de comércio, cheio de armazenistas de tecidos e vestuário. A solução foi juntar o viaduto e o edifício e mudar para lá as lojas. A venda dos espaços ajudou também a pagar a obra. Ainda hoje funcionam ali cerca de 800 lojas."
+      },
+      "newShimbashi": {
+        "title": "Edifício New Shimbashi",
+        "description": "No Edifício New Shimbashi, em frente a uma estação no centro de Tóquio, restaurantes, lojas de revenda de vales e bilhetes, casas de massagens e outros pequenos negócios formam um labirinto. As velhas lojas que se apinhavam junto à estação foram todas lá para dentro. Depois da Segunda Guerra Mundial, surgiu ali um grande mercado negro, que mais tarde se tornou um aglomerado de pequenas lojas. Quando o substituiu por um edifício, o governo de Tóquio optou por instalar nele os comerciantes que já lá estavam. O prédio ficou concluído em 1971 e mantém o ambiente da época. Nos últimos anos, tem avançado o plano para o reconstruir."
+      },
+      "shirahigeHigashi": {
+        "title": "Bairro Shirahige-Higashi",
+        "description": "O Bairro Shirahige-Higashi, no leste de Tóquio, é um conjunto de blocos com cerca de 40 m de altura que se prolongam como uma muralha por mais de 1 km. Foi construído como barreira corta-fogo, para proteger as pessoas dos incêndios depois de um sismo. A zona estava cheia de casas de madeira e fábricas, e receava-se que não houvesse para onde fugir se o fogo alastrasse. O governo de Tóquio construiu o bairro em antigos terrenos industriais e criou atrás dele, junto ao rio, uma área de refúgio com cerca de 9 ha. Em caso de incêndio, portas fecham os intervalos entre os blocos e travam as chamas e o calor."
+      },
+      "ohashiJunction": {
+        "title": "Nó de Ohashi",
+        "description": "No nó de Ohashi, perto do centro de Tóquio, uma via rápida sobe em espiral dentro de um edifício redondo que parece um estádio. Num terreno pequeno, liga duas vias rápidas com cerca de 70 m de desnível. Uma corre num viaduto a cerca de 35 m do chão, e a outra, num túnel a cerca de 35 m de profundidade. Para as unir com uma inclinação suave é preciso um percurso longo, mas a zona em volta está densamente construída. A solução foi pôr a estrada às voltas no mesmo sítio. Paredes e cobertura envolvem toda a estrutura para conter o ruído e os gases de escape, e no topo há um parque."
+      },
+      "tokyoStation": {
+        "title": "Estação de Tóquio",
+        "description": "O edifício de tijolo vermelho da Estação de Tóquio tem três pisos e é muito mais baixo do que os arranha-céus em redor. Pôde continuar assim porque a altura que não usava foi vendida aos edifícios vizinhos. Num local tão valioso, seria normal poder construir algo bem maior. No início da década de 2000, foi criado um regime que permite transferir para terrenos próximos o direito de construir. A empresa ferroviária vendeu esse direito e usou o dinheiro no restauro, que terá custado cerca de 50 mil milhões de ienes. Os edifícios que o compraram são maiores na mesma proporção."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "A Tokyo Skytree, com 634 m, é a torre de telecomunicações mais alta do Japão. Tem quase o dobro da altura da Torre de Tóquio, de 1958, para que o sinal não seja tapado pelos arranha-céus, cada vez mais numerosos. A Torre de Tóquio mede 333 m e, com a multiplicação de edifícios de mais de 200 m no centro, o sinal passou a chegar mal a alguns locais. As estações de televisão e rádio pediram então uma nova torre na ordem dos 600 m. Havia espaço numa antiga estação de mercadorias, um pouco afastada do centro. A torre abriu em 2012, e a zona em redor tornou-se um destino turístico."
+      },
+      "hessTriangle": {
+        "title": "Triângulo de Hess",
+        "description": "Num passeio de Nova Iorque há um triângulo de terreno privado cujos lados não chegam a 70 cm. Uma falha no levantamento topográfico deixou para trás este pedacinho de terra. No início do século XX, o município demoliu mais de 250 edifícios para abrir uma avenida e construir o metro. Um deles era o prédio de apartamentos da família Hess, mas a ponta do terreno não tinha passado para a cidade. O município pediu que lha doassem. A família recusou e colocou ali um painel de mosaicos que diz que o terreno «nunca foi destinado a fins públicos». Ainda lá está."
+      },
+      "berlinWallTreehouse": {
+        "title": "Cabana junto ao Muro de Berlim",
+        "description": "No centro de Berlim há uma cabana de dois pisos feita de sucata, com uma horta. No tempo do Muro, este era um terreno de que nenhum dos dois países cuidava. O Muro não seguia exatamente a fronteira, e alguns pedaços da Alemanha de Leste ficaram do lado ocidental. As autoridades ocidentais não podiam intervir ali, e o Muro impedia o acesso a partir de leste. No início da década de 1980, um imigrante turco plantou legumes no terreno vazio e construiu a cabana. Não foi demolida depois da queda do Muro, e é a família que continua a cuidar dela."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "Em Baarle, uma vila no sul dos Países Baixos, a fronteira com a Bélgica passa por dentro de casas e lojas. Há mais de 20 pedaços de território belga espalhados pela vila. A história vem da Idade Média, quando dois senhores feudais repartiram entre si as terras da região em pequenas parcelas. Mais tarde, essas parcelas ficaram em países diferentes, e os limites complicados mantiveram-se. Uma casa sobre a fronteira pertence ao país onde tem a porta de entrada. Como os impostos e as regras variam, alguns donos mudaram a porta para o lado que mais lhes convinha."
+      },
+      "kowloonWalledCity": {
+        "title": "Cidade Murada de Kowloon",
+        "description": "Até à década de 1990, existiu em Hong Kong um bloco maciço de prédios chamado Cidade Murada de Kowloon, onde mais de 30 000 pessoas viviam em cerca de 2,6 ha. Os prédios sem licença amontoaram-se porque nem o Reino Unido nem a China conseguiam fiscalizar o local como deve ser. No final do século XIX, quando os britânicos arrendaram os terrenos em volta, só este ponto, um forte chinês, ficou de fora. Nunca ficou claro quem o governava. No pós-guerra juntaram-se ali refugiados, e os prédios foram surgindo sem projeto nem autorização. Foi tudo demolido na década de 1990, e hoje é um parque."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "A Ponte City, em Joanesburgo, a maior cidade da África do Sul, é uma torre de habitação cilíndrica de 54 andares, oca no centro. Na década de 1990, o lixo acumulava-se nesse vazio até à altura de vários andares. Os moradores tinham mudado, e já ninguém cuidava do edifício. Quando ficou pronta, em 1975, era uma torre de luxo onde só os brancos podiam viver. À medida que estes foram para os subúrbios, os bancos deixaram de conceder crédito na zona e os serviços municipais começaram a falhar. Entretanto recuperada, a torre é hoje a casa de empregados de escritório e estudantes."
+      },
+      "torreDavid": {
+        "title": "Torre de David",
+        "description": "Em Caracas, a capital da Venezuela, cerca de 3000 pessoas chegaram a viver num edifício inacabado de 45 andares. As obras da torre de escritórios tinham parado e o prédio estava ao abandono, enquanto muita gente na cidade não tinha casa. Destinava-se a ser a sede de um grupo financeiro, mas, em meados da década de 1990, a morte do promotor e uma crise financeira interromperam a construção. As pessoas começaram a instalar-se em 2007, puxaram elas próprias a água e a luz e abriram lojas. Sem elevador, subiam a pé até ao 28.º andar. A partir de 2014, os moradores foram realojados noutras localidades."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "No centro de Banguecoque, a capital da Tailândia, ergue-se um prédio abandonado de 49 andares. As obras pararam pouco antes do fim, com a crise económica de 1997. A Tailândia vivia um período de prosperidade, e os prédios de luxo sucediam-se. Este estava cerca de 80% concluído quando a moeda se desvalorizou de repente e a promotora ficou sem saída. Por essa altura, pararam no país centenas de outras obras. A maioria acabou por ser concluída ou demolida, mas aqui os problemas de dinheiro e de propriedade nunca se resolveram, e o edifício ficou tal como estava."
+      },
+      "johannesburg": {
+        "title": "Joanesburgo",
+        "description": "No centro de Joanesburgo, a maior cidade da África do Sul, há vários prédios ocupados ilegalmente, sem água nem eletricidade. Empresas e moradores mudaram-se para os subúrbios, e os proprietários deixaram de cuidar dos edifícios. Até ao início da década de 1990, as zonas de residência eram separadas por raça, e o centro era dos brancos. Quando as regras começaram a abrandar, os senhorios cobravam rendas altas a inquilinos negros, que tinham pouca proteção, e deixavam de fazer reparações. Os brancos e as empresas foram para os subúrbios do norte, e grupos criminosos apoderaram-se dos prédios abandonados. Os esforços de reabilitação continuam."
+      },
+      "lasVegasTunnels": {
+        "title": "Túneis de Las Vegas",
+        "description": "Por baixo dos casinos de Las Vegas há túneis para as águas da chuva onde vivem, segundo algumas estimativas, mais de 1000 pessoas. Costumam estar secos e protegem do calor do deserto. O solo duro do deserto absorve pouca água, e basta uma chuvada curta para inundar a cidade. Foi por isso que se construíram longas condutas de drenagem no subsolo. Quem perdeu a casa por causa do desemprego ou da subida das rendas passou a viver ali. Mas, quando chove, a água entra nos túneis de rompante, e há quem morra por não conseguir sair a tempo."
+      },
+      "seoulBanjiha": {
+        "title": "Semicaves de Seul",
+        "description": "Em Seul há muitos apartamentos em semicave, com janelas quase ao nível da rua. São caves construídas como abrigos de emergência que acabaram por servir de habitação. Na década de 1970, com o aumento da tensão com a Coreia do Norte, as casas passaram a ter de incluir uma cave. Na mesma altura chegava a Seul muita gente da província, e faltavam quartos. Os senhorios começaram a arrendar as caves, e mais tarde o Estado veio a permiti-lo. As rendas são baixas, mas as casas inundam-se com facilidade, e em 2022 houve mortes. A cidade pretende reduzir o número destas habitações."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "Em Detroit, outrora o coração da indústria automóvel americana, estendem-se relvados onde antes havia casas que ficaram vazias e foram demolidas. Dos cerca de 1,85 milhões de habitantes de 1950, resta aproximadamente um terço. À procura de mais espaço, os fabricantes de automóveis abriram novas fábricas nos subúrbios e noutros estados. O crédito à habitação do Estado e as novas autoestradas levaram também as famílias brancas para os subúrbios. Já as negras, impedidas de lá comprar casa, ficaram numa cidade com cada vez menos emprego. Com a quebra das receitas fiscais, o município faliu em 2013. Nos últimos anos, as empresas começaram a voltar ao centro."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "Pruitt-Igoe, um enorme bairro de habitação social em St. Louis, no centro dos Estados Unidos, foi demolido com explosivos apenas uns 20 anos depois de concluído. Não havia dinheiro para a manutenção, e os edifícios degradaram-se. Na década de 1950, construíram-se 33 blocos de 11 andares. O governo federal pagou a obra, mas a manutenção devia ser coberta pelas rendas dos moradores. Com a perda de população da cidade, os apartamentos foram ficando vazios e o dinheiro das rendas deixou de chegar. Sem reparações, a criminalidade aumentou, e mais gente se foi embora. Na década de 1970, foram todos demolidos."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "Bijlmermeer, nos arredores de Amesterdão, foi construído como bairro do futuro, mas grande parte dos prédios já foi demolida. Os apartamentos vazios foram aumentando, e a zona tornou-se insegura. A partir do final da década de 1960, ergueram-se blocos altos dispostos em favo de mel, com os carros em vias elevadas e os peões em caminhos no meio do verde. Mas o metro para o centro e as lojas atrasaram-se, e as famílias da classe média preferiram casas com jardim. Nos apartamentos vazios instalaram-se muitos imigrantes das antigas colónias, sem apoio suficiente. Hoje, habitação mais baixa vai substituindo os blocos, e o bairro está muito diferente."
+      },
+      "parisBanlieue": {
+        "title": "Bairros sociais dos arredores de Paris",
+        "description": "À volta de Paris há grandes bairros de habitação social, em contraste com as belas ruas do centro. Com eles procurou-se resolver a falta de casas depois da Segunda Guerra Mundial, construindo em grande número em terrenos baratos. Entre as décadas de 1950 e 1970, instalaram-se ali operários e famílias de imigrantes. Depois, as fábricas foram diminuindo, e o desemprego aumentou. Algumas das estradas e linhas férreas previstas nunca saíram do papel, e há bairros a mais de uma hora do centro. Em 2005, tumultos de jovens nestas zonas alastraram a todo o país. Hoje, estão em curso a reconstrução dos prédios e novas linhas de comboio."
+      },
+      "southBronx": {
+        "title": "South Bronx",
+        "description": "No South Bronx, no norte de Nova Iorque, sucessivos incêndios destruíram muitos quarteirões na década de 1970. Em muitos casos, eram os próprios senhorios que deitavam fogo aos prédios para receber o dinheiro do seguro. Com a saída dos moradores, os imóveis perderam valor, e os bancos evitavam conceder crédito na zona. Reparar já não compensava, e eram cada vez mais os prédios que valiam menos no mercado do que no seguro contra incêndios. Além disso, o município, em dificuldades financeiras, extinguiu várias companhias de bombeiros da zona. Mais tarde, foram as associações de moradores que lideraram a reconstrução das casas."
+      },
+      "mumbai": {
+        "title": "Prédios antigos de Bombaim",
+        "description": "Em Bombaim, a maior cidade da Índia, há prédios antigos que desabam na época das chuvas. Com as rendas congeladas há décadas, os senhorios deixaram de fazer reparações. Uma lei de 1947 fixou as rendas dos prédios antigos mais ou menos ao nível de 1940. O objetivo era proteger os inquilinos, mas o custo de vida subiu e as rendas quase não mexeram. Os senhorios não têm dinheiro nem motivo para fazer obras, e os inquilinos não saem porque não querem perder uma casa barata. Para reconstruir é preciso o acordo de quem lá vive, e as negociações levam muito tempo."
+      },
+      "cairoCityOfTheDead": {
+        "title": "Cidade dos Mortos, Cairo",
+        "description": "No Cairo, a capital do Egito, existe a chamada Cidade dos Mortos, onde muita gente vive no meio de antigos cemitérios. As rendas no centro são altas, e cada vez mais pessoas fizeram casa nas construções que há entre as sepulturas. Muitos dos túmulos têm quartos e pátios onde as famílias passam o tempo quando os visitam, o que permite viver ali debaixo de um teto. De início moravam lá sobretudo os guardas, mas, no século XX, com a chegada de gente do campo e a falta de habitação, outros se lhes juntaram. Hoje há eletricidade e lojas. Por outro lado, parte da zona está a ser demolida para a construção de estradas."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Apartamentos subdivididos de Hong Kong",
+        "description": "Em Hong Kong há cerca de 110 000 habitações minúsculas, de poucos metros quadrados, que resultam da divisão de apartamentos normais. Para muita gente, a renda de um apartamento inteiro é demasiado alta. A habitação pública é barata, mas a espera é de vários anos. Aos senhorios dos prédios antigos também rende mais dividir o apartamento e arrendá-lo a várias pessoas do que a uma só família. Nalguns casos, a cozinha fica encostada à sanita, e há quartos sem janela. Em 2026 entraram em vigor novas normas, que proíbem, por exemplo, habitações com menos de 8 m²."
+      },
+      "jakarta": {
+        "title": "Jacarta",
+        "description": "No norte de Jacarta, a maior cidade da Indonésia, um muro de betão protege do mar bairros que ficaram abaixo do nível da água. O solo não para de se afundar por causa da extração excessiva de água subterrânea. Muitas zonas não têm água canalizada, e tanto as casas como as fábricas dependem de poços. À medida que essa água diminui, a terra comprime-se e a superfície desce. Há locais no norte que se afundaram mais de 2 m em dez anos. Ainda lá está uma mesquita que o mar inundou e que deixou de ser usada. O problema foi uma das razões que levaram o governo a construir uma nova capital noutra ilha."
+      },
+      "newOrleans": {
+        "title": "Nova Orleães",
+        "description": "Boa parte de Nova Orleães, no sul dos Estados Unidos, está abaixo do nível do mar, e a água da chuva tem de ser retirada com bombas. A cidade cresceu drenando pântanos, e depois o solo abateu. No início só havia casas nos terrenos um pouco mais altos junto ao rio. No começo do século XX, com o aparecimento de bombas potentes, os pântanos em redor também se transformaram em bairros. Mas a terra drenada encolheu e ficou baixa como o fundo de uma tigela. No furacão de 2005, os diques dos canais cederam, e a maior parte da cidade ficou inundada. O centro antigo, junto ao rio, sofreu relativamente pouco."
+      },
+      "venice": {
+        "title": "Veneza",
+        "description": "O número de habitantes do centro histórico de Veneza desceu de cerca de 170 000, na década de 1950, para menos de 50 000. Com o aumento do turismo, tornou-se mais difícil viver ali. Arrendar a visitantes rende mais do que arrendar a moradores, e por isso as rendas subiram e a oferta diminuiu. As mercearias e as lojas de artigos do dia a dia foram dando lugar a lojas de recordações. Nos dias de maior afluência chegam mais de 80 000 turistas, e hoje há mais camas para eles do que habitantes. Desde 2024, a cidade cobra entrada a quem a visita só por um dia em datas concorridas."
+      },
+      "ordos": {
+        "title": "Cidade nova de Ordos",
+        "description": "A cidade nova de Ordos, na Mongólia Interior, no norte da China, ficou conhecida, quando foi concluída, como um lugar onde quase ninguém vivia. Construiu-se tudo de uma só vez, antes de haver habitantes. Enriquecida pelo carvão, Ordos abriu na década de 2000 avenidas largas e um museu, a contar com um milhão de pessoas. Os apartamentos venderam-se, mas muitos a quem esperava que os preços subissem, e ficaram vazios. Mais tarde, os serviços municipais e escolas secundárias muito procuradas mudaram-se para lá, e as famílias foram atrás. Hoje vivem ali mais de 100 000 pessoas, bastante menos do que o previsto."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "Forest City, em ilhas artificiais no sul da Malásia, foi planeada para 700 000 pessoas, mas quase todos os apartamentos das suas torres estão vazios. Os chineses a quem se destinavam deixaram de os poder comprar. Uma promotora chinesa construiu a cidade perto da vizinha Singapura e pô-la à venda sobretudo para investidores da China. Acontece que o governo chinês passou a limitar fortemente a saída de dinheiro do país. Há poucos empregos por perto, e quase nenhum dos compradores lá vive. A promotora acumulou também dívidas enormes, e em 2024 a cidade tinha cerca de 9000 habitantes."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "Em California City, no deserto do oeste dos Estados Unidos, uma malha de ruas recorta um terreno árido e sem casas. As ruas foram abertas primeiro, na expectativa de que ali nascesse uma grande cidade. Em 1958, um promotor comprou uma vasta área, anunciou que viria a rivalizar com Los Angeles e vendeu-a em lotes. Dezenas de milhares foram comprados por quem esperava que o preço subisse. Mas ficava longe dos grandes centros e havia pouco trabalho, e quase ninguém construiu casa. É a terceira maior cidade do estado em área, mas tem apenas cerca de 15 000 habitantes."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "Em Centralia, uma vila mineira do leste dos Estados Unidos, há mais de 60 anos que arde um fogo debaixo da terra, e quase todos os habitantes se foram embora. O que arde é o carvão do subsolo. Pensa-se que, em 1962, um incêndio na lixeira da vila tenha passado para uma camada de carvão. As antigas galerias da mina estendiam-se em todas as direções, pelo que o fogo foi alastrando no subsolo, e todas as tentativas de o apagar falharam. O chão abateu e libertaram-se gases tóxicos, e o governo realojou a população. Dos cerca de 1000 habitantes, em 2020 restavam cinco."
+      },
+      "moynaq": {
+        "title": "Moynaq",
+        "description": "Em Moynaq, no Usbequistão, na Ásia Central, há barcos de pesca enferrujados no meio do deserto. Era uma cidade portuária, mas o mar de Aral, que a banhava, secou. O Aral chegou a ser o quarto maior lago do mundo. A partir da década de 1960, a União Soviética desviou para os campos de algodão a água dos dois rios que o alimentavam. Sem ela, o lago foi encolhendo, e a margem recuou mais de 100 km. A pesca acabou, e a fábrica de conservas de peixe fechou. Os barcos que lá ficaram são hoje uma atração turística."
+      },
+      "mirabel": {
+        "title": "Aeroporto de Mirabel",
+        "description": "O Aeroporto de Mirabel, nos arredores de Montreal, no leste do Canadá, tem um dos maiores recintos aeroportuários do mundo, mas nem um voo de passageiros. Ficava longe da cidade e era incómodo para quem fazia escala, e os passageiros deixaram de o usar. Abriu em 1975 para substituir um aeroporto mais antigo. Os voos domésticos, porém, ficaram no antigo, e quem fazia ligação tinha pela frente uma longa viagem de autocarro. A ligação ferroviária ao centro também nunca foi construída. Os voos de passageiros foram regressando ao aeroporto antigo, e o último saiu em 2004. Hoje, Mirabel serve para carga e para o fabrico de aviões."
+      },
+      "hopewell": {
+        "title": "Pilares de Banguecoque",
+        "description": "Ao longo de uma linha férrea de Banguecoque, a capital da Tailândia, alinhavam-se durante quilómetros pilares de betão sem nada em cima. Um grande projeto para sobrepor uma autoestrada e uma linha de comboio tinha ficado a meio. Arrancou em 1990, mas cada novo governo mudava de rumo, e as obras pouco avançaram. Veio depois uma crise cambial, e em 1998 o projeto foi cancelado. Os pilares ganharam a alcunha de «Stonehenge de Banguecoque», numa alusão ao antigo monumento inglês. Entretanto, a maioria foi demolida, e em 2021 abriu no local outra linha de comboio."
+      },
+      "yuzawa": {
+        "title": "Yuzawa",
+        "description": "Yuzawa, nas montanhas do centro do Japão, tem muito mais torres de apartamentos do que seria de esperar numa vila com cerca de 8000 habitantes. Na década de 1980 e no início da de 1990, construíram-se em grande número como casas de férias para esquiadores. O comboio-bala passou a ligar a vila a Tóquio em pouco mais de uma hora, numa altura em que a economia estava em alta e o esqui na moda. Passada a febre, mais donos quiseram vender, porque o condomínio e os impostos se pagam mesmo sem usar a casa. Longe da estação, houve apartamentos à venda por 100 000 ienes. Nos últimos anos, tem-se mudado para lá mais gente, e alguns preços subiram."
+      },
+      "yubari": {
+        "title": "Yubari",
+        "description": "Yubari, no norte do Japão, prosperou com as minas de carvão, mas em 2007 o município entrou em falência. Depois de as minas terem fechado umas atrás das outras, gastou demasiado dinheiro no turismo. A população não parou de descer desde o máximo de cerca de 120 000 pessoas, por volta de 1960. Para criar emprego, a cidade investiu num parque de diversões, em pistas de esqui e noutras atrações, mas os visitantes não vieram como se esperava. Para pagar a dívida, houve cortes nas escolas, nos hospitais e noutros serviços. Agora, com uns poucos milhares de habitantes, a cidade tenta tornar-se mais compacta e pede às pessoas que se mudem para casas no centro."
+      },
+      "sakishima": {
+        "title": "Sakishima, Osaca",
+        "description": "Em Sakishima, um aterro na zona costeira de Osaca, no Japão, um arranha-céus de 256 m destaca-se muito acima de tudo o que o rodeia. O plano de criar ali um novo centro urbano não correu como se esperava. Na década de 1980, o município queria atrair para o aterro empresas de comércio internacional e de tecnologias de informação. A torre ficou pronta em 1995, mas o período de prosperidade já tinha acabado, e poucas empresas se quiseram instalar tão longe do centro. A empresa gestora faliu, e o edifício, que custara cerca de 120 mil milhões de ienes, foi comprado pela prefeitura de Osaca por cerca de 8,5 mil milhões. Hoje alberga serviços públicos e um hotel."
+      },
+      "odaiba": {
+        "title": "Odaiba, Tóquio",
+        "description": "Odaiba, um aterro na frente marítima de Tóquio, é conhecida como zona turística, mas estava destinada a ser um bairro de escritórios. A meio do plano, a economia piorou e as empresas não apareceram. No final da década de 1980 faltavam escritórios em Tóquio, e o governo metropolitano decidiu criar ali um novo centro de negócios. Uma grande exposição, em 1996, devia marcar o arranque. Mas as empresas foram desistindo umas atrás das outras, e a exposição foi cancelada por um governador eleito com essa promessa. Nos terrenos vazios surgiram centros comerciais e espaços de diversão, e os turistas começaram a chegar."
+      },
+      "naypyidaw": {
+        "title": "Naypyidaw",
+        "description": "Naypyidaw, no centro de Mianmar, é a capital do país desde a mudança de 2005. Tem uma avenida com dez faixas em cada sentido, mas quase nenhum carro. O governo planeou e construiu a cidade de raiz num terreno vazio, com estradas demasiado grandes para o número de habitantes. Segundo a explicação oficial, a antiga capital, Rangum, estava congestionada e demasiado perto de um dos extremos do país. Mas os negócios e o emprego ficaram em Rangum, e quem se mudou foram sobretudo os funcionários públicos e as suas famílias. Além disso, os serviços e as habitações ficam longe uns dos outros, e vê-se pouca gente a pé."
+      },
+      "canberra": {
+        "title": "Camberra",
+        "description": "Em Camberra, a capital da Austrália, há grandes áreas de bosque e de prado entre as zonas urbanas, e é comum verem-se cangurus selvagens. A cidade foi planeada para crescer sem perder a natureza. Sydney e Melbourne disputavam o lugar de capital, e decidiu-se construir uma nova entre as duas. Quando a população aumentou, em vez de alargar sem fim uma única mancha urbana, criaram-se várias pequenas cidades afastadas umas das outras, e as colinas entre elas ficaram no estado natural. Ainda hoje, quase metade dos habitantes vive a menos de 500 m de uma reserva natural."
+      },
+      "brasilia": {
+        "title": "Brasília",
+        "description": "Brasília, a capital do Brasil, é uma cidade planeada, construída de raiz num planalto do interior. Vista do ar tem a forma de um avião, mas muitos dos que trabalham na capital vivem em localidades fora desse desenho. No centro nunca se previu espaço para alojar toda a gente que lá trabalha. No final da década de 1950, dezenas de milhares de operários vieram de todo o país para a construir, mas pouco se pensou onde viveriam depois. Foram então nascendo, em redor, sucessivas cidades-satélite. No centro, as rendas são altas, e muita gente continua a fazer longas viagens para ir trabalhar."
+      },
+      "chandigarh": {
+        "title": "Chandigarh",
+        "description": "A atração turística mais popular de Chandigarh, cidade planeada no norte da Índia, é um jardim de esculturas feitas de entulho e sucata. Não constava do plano: um inspetor de estradas começou a construí-lo sozinho, às escondidas. Na década de 1950, erguia-se ali uma nova capital estadual, e as demolições deixavam grandes quantidades de restos. Ele foi-os recolhendo e, durante 18 anos, fez esculturas num bosque onde era proibido construir. Descoberto em 1975, o jardim esteve quase a ser demolido, mas salvou-o o apoio da população. Hoje é um parque oficial, aberto ao público."
+      },
+      "astana": {
+        "title": "Astana",
+        "description": "Astana, a capital do Cazaquistão, na Ásia Central, fica em plena estepe, onde no inverno as temperaturas podem descer abaixo dos 30 graus negativos. A capital foi levada para um clima tão duro porque a anterior ficava no extremo sudeste do país e corria um elevado risco de sismo. Em 1997, o governo transferiu-a de Almaty, no sul, para esta cidade, mais próxima do centro do país. Diz-se que outro objetivo era reforçar os laços com o norte, onde vivem muitos russos étnicos. Depois, foram-se erguendo na estepe arranha-céus e ministérios. Para os invernos frios, há até um enorme centro comercial em forma de tenda, com piscina e praia de areia."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "Abuja, a capital da Nigéria, na África Ocidental, é uma cidade nova, construída quase no centro do país. O local foi escolhido por não ser o centro de nenhuma etnia ou religião em particular. Na Nigéria há mais de 250 grupos étnicos, com muitos muçulmanos no norte e muitos cristãos no sul. A antiga capital, Lagos, fica no extremo sudoeste e tinha crescido demasiado. A mudança foi decidida em 1976, e Abuja tornou-se oficialmente capital em 1991. No centro da cidade há uma grande mesquita e também uma grande igreja."
+      },
+      "sejong": {
+        "title": "Sejong",
+        "description": "Sejong, no centro da Coreia do Sul, é uma cidade administrativa onde estão muitos ministérios, mas não é a capital. O plano de mudar a capital foi travado pela justiça. No início da década de 2000, o governo queria construir uma nova capital para aliviar a concentração em Seul. Em 2004, porém, o Tribunal Constitucional decidiu que o estatuto de Seul como capital é um costume com o mesmo peso da Constituição. Só se mudou, por isso, uma parte dos ministérios. O parlamento ficou em Seul, e muitos funcionários fazem cerca de 120 km até lá sempre que há uma reunião."
+      },
+      "egyptNewCapital": {
+        "title": "Nova Capital Administrativa do Egito",
+        "description": "No deserto a leste do Cairo, a capital do Egito, está a nascer uma nova cidade, com o edifício mais alto de África e uma mesquita gigantesca. O objetivo é tirar serviços públicos e habitantes do Grande Cairo, onde vivem quase 20 milhões de pessoas. Quase todo o país é deserto, e a maior parte da população concentra-se na estreita faixa junto ao Nilo. O governo já tinha construído outras cidades no deserto, mas havia pouco emprego e não cresceram como se esperava. Desta vez, os ministérios foram à frente, e muitos mudaram-se a partir de 2023. O plano prevê cerca de 6,5 milhões de habitantes."
+      },
+      "saintPetersburg": {
+        "title": "São Petersburgo",
+        "description": "No centro de São Petersburgo, antiga capital da Rússia, os edifícios têm alturas semelhantes, e só as torres das igrejas sobressaem. No século XIX, era proibido construir mais alto do que o palácio do imperador. A cidade foi fundada no início do século XVIII por Pedro, o Grande, nos pântanos da foz de um rio, como porta de entrada para a Europa. Dava-se muita importância à harmonia do conjunto, e a construção obedecia a regras pormenorizadas. Em 1844, a altura do palácio passou a ser o limite para os edifícios comuns. A regra vigorou até ao início do século XX e está na base da paisagem atual."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "Vista do ar, Palmanova, no nordeste de Itália, tem a forma de uma estrela perfeita. Foi concebida como fortaleza: viesse o inimigo de onde viesse, podia ser atacado a partir de outro ponto da muralha. A República de Veneza construiu-a no final do século XVI para defender a fronteira. Pretendia-se também que fosse uma cidade ideal, com muitos habitantes, mas ninguém tinha vontade de ir viver para uma terra de fronteira onde a guerra era provável. Em 1622, a república perdoou condenados e deu-lhes terrenos e materiais de construção para se instalarem ali. As muralhas em estrela continuam de pé e são Património Mundial."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "Em Karlsruhe, no sudoeste da Alemanha, 32 ruas partem do palácio como raios. A cidade foi construída em plena floresta, com o palácio no centro. No início do século XVIII, o soberano da região desentendeu-se com os habitantes da cidade onde vivia e mudou-se para um palácio novo. Da torre avistam-se todas as ruas. Para atrair gente à floresta, davam-se terrenos a quem viesse, com isenção de impostos. Como a zona urbana foi construída a sul do palácio, a cidade tem a forma de um leque aberto."
+      },
+      "jaipur": {
+        "title": "Jaipur",
+        "description": "Na cidade antiga de Jaipur, no noroeste da Índia, os edifícios são todos do mesmo cor-de-rosa avermelhado. Em 1876, pintou-se a cidade inteira para receber um príncipe britânico. A Índia estava então sob domínio britânico, e diz-se que o rei da região escolheu o cor-de-rosa como cor de boas-vindas. Desde então, manteve-se a regra de pintar desta cor os edifícios da cidade antiga. Jaipur é uma cidade planeada do século XVIII, com ruas largas em quadrícula. O seu conjunto urbano bem ordenado é Património Mundial."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "No centro histórico de Savannah, no sul dos Estados Unidos, a cada poucos minutos a pé surge uma praça à sombra das árvores. A cidade foi construída por módulos, cada um formado por uma praça e pelos terrenos à sua volta. Foi fundada no século XVIII por colonos vindos da Grã-Bretanha, e todas as famílias receberam um terreno do mesmo tamanho. As praças serviam para mercados, reuniões e exercícios militares. À medida que a cidade crescia, acrescentavam-se ao lado módulos iguais, e as praças iam aumentando. Quando uma delas deu lugar a um parque de estacionamento, na década de 1950, surgiu um movimento em defesa do centro histórico. Hoje restam 22 praças."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "No centro de Salt Lake City, no oeste dos Estados Unidos, as ruas têm cerca de 40 m de largura e demoram a atravessar a pé. Seguem um plano feito quando ainda não havia carros. A cidade foi fundada por fiéis de um ramo do cristianismo que, já antes de ali chegarem, em 1847, tinham o plano de cidade ideal da sua igreja. Os quarteirões também têm cerca de 200 m de lado, o suficiente para cada casa ter a sua horta. Conta-se muito que as ruas foram feitas largas para os carros de bois poderem dar a volta, mas pensa-se que a história surgiu mais tarde."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "Milton Keynes, a noroeste de Londres, tem muito poucos semáforos e, em vez deles, mais de 100 rotundas. Foi planeada para que os carros parassem o menos possível. Começou a ser construída em terrenos agrícolas no final da década de 1960, para aliviar a falta de habitação em Londres. As vias principais formam uma malha com cerca de 1 km de intervalo e cruzam-se quase sempre em rotundas. Os peões e os ciclistas têm caminhos próprios, que passam por baixo ou por cima delas. No entanto, a paisagem é tão parecida em todo o lado que, segundo se diz, quem não conhece a cidade se perde facilmente."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "Nowa Huta, a leste da histórica Cracóvia, no sul da Polónia, foi planeada como uma cidade sem igreja. O governo comunista queria criar uma cidade ideal para os trabalhadores, que não dependesse da religião. A construção começou em 1949, juntamente com um gigantesco complexo siderúrgico. Mas muitos dos operários vinham do campo, eram católicos e queriam uma igreja. Em 1960, houve confrontos violentos quando as autoridades tentaram retirar uma cruz erguida pelos moradores. Foram eles próprios que construíram uma igreja, ao longo de cerca de 10 anos, e a terminaram em 1977."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "La Grande-Motte, na costa mediterrânica de França, é uma estância balnear com filas de prédios em forma de pirâmide. Para criar um novo destino turístico, o Estado entregou a um só arquiteto o projeto da cidade inteira. Na década de 1960, cada vez mais gente ia passar as férias de verão à costa de Espanha, e o governo queria estâncias no seu próprio litoral. O local escolhido era um pântano cheio de mosquitos, quase desabitado. Exterminaram-se os mosquitos, plantaram-se árvores e construiu-se a cidade de raiz. A forma em degraus deixa entrar o sol em muitos apartamentos e suaviza a brisa do mar."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Masdar City, nos Emirados Árabes Unidos, foi planeada como uma cidade do futuro sem carros, mas hoje circulam lá carros normais. O sistema que os devia substituir saiu demasiado caro. O projeto arrancou em 2006, com o objetivo de criar uma cidade movida apenas a energia renovável. Toda a cidade seria elevada cerca de 7 m, e por baixo circulariam pequenos carros elétricos sem condutor. A crise financeira mundial obrigou, porém, a cortar nos custos, e a ideia de elevar a cidade foi abandonada. Os carros sem condutor só funcionam num troço de cerca de 800 m."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "No interior da Amazónia, no Brasil, há uma localidade chamada Fordlândia, onde ainda se veem casas de estilo americano e um depósito de água elevado. Foi a Ford, a empresa americana de automóveis, que a construiu, no final da década de 1920, para produzir a borracha dos pneus. A empresa abateu a floresta, plantou seringueiras e exigiu aos trabalhadores que comessem e vivessem à americana. Em 1930, estes, descontentes, revoltaram-se no refeitório. As árvores tinham sido plantadas muito juntas, e as doenças também alastraram depressa. A borracha nunca chegou para abastecer os automóveis, e a Ford desfez-se da localidade em 1945."
       }
     }
   }

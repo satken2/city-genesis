@@ -235,180 +235,449 @@
     "startGame": "Bắt đầu chơi",
     "nowLoading": "Đang tải…",
     "startError": "Không thể bắt đầu. Hãy thử lại.",
-    "todaysTips": "Mẹo hôm nay",
+    "heading": "Quy hoạch đô thị khắp thế giới",
+    "showAnother": "Xem mục khác",
     "gotIt": "Đóng",
     "items": {
-      "tip1": {
-        "title": "Đồng tiền xoay vòng",
-        "description": "Chi phí công trình và tiền lương ở các công trình công cộng của thành phố sẽ trở thành thu nhập của doanh nghiệp và hộ gia đình, giúp họ mua sắm và tiếp tục sản xuất. Chỉ thu thuế thôi thì kinh tế không vận hành được. Hãy phân bổ ngân sách cho các dịch vụ và việc sửa chữa cần thiết để đưa tiền trở lại thành phố."
+      "hongKong": {
+        "title": "Hồng Kông",
+        "description": "Ở Hồng Kông, ngay sau những dãy tháp chung cư cao và mảnh là núi xanh chưa hề bị khai phá. Thành phố xây nhà cao lên thay vì bạt núi, bởi đất có thể phát triển rất hạn chế. Phần lớn núi là sườn dốc, khoảng 40% diện tích được bảo vệ làm công viên và những mục đích tương tự, chỉ khoảng một phần tư là đất đô thị. Hơn nữa, hầu hết đất đai thuộc về chính quyền, quyền sử dụng được đem đấu giá từng ít một nên giá rất đắt. Muốn có đủ số căn hộ để bù lại tiền đất, người ta chỉ còn cách xây lên cao."
       },
-      "tip2": {
-        "title": "Cuộc chiến trường kỳ vì an ninh",
-        "description": "Công dân lớn lên trong môi trường an ninh kém vẫn dễ phạm tội ngay cả khi đã trưởng thành. Hãy kiên trì vừa để cảnh sát trấn áp tội phạm, vừa cải thiện môi trường trẻ em lớn lên. Muốn cải thiện an ninh tận gốc, cần ít nhất một thế hệ."
+      "kowloon": {
+        "title": "Cửu Long",
+        "description": "Ở các khu phố cũ trên bán đảo Cửu Long của Hồng Kông, những tòa nhà mười mấy tầng đứng san sát, cao bằng nhau như được cắt gọt. Cho đến năm 1998, ngay cạnh khu phố có một sân bay, và chiều cao công trình bị giới hạn để bảo đảm an toàn bay. Khi hạ cánh, máy bay bay thấp ngay trên đầu khu dân cư. Nhu cầu nhà ở lớn nên tòa nhà nào cũng xây tới mức tối đa cho phép, khiến các mái nhà cao ngang nhau. Khi sân bay chuyển ra ngoại ô, giới hạn này được bỏ, và nay ngày càng nhiều nhà chọc trời mọc lên ở những chỗ được xây lại."
       },
-      "tip3": {
-        "title": "Tránh đường!",
-        "description": "Lính cứu hỏa chỉ phát huy tác dụng khi đến được hiện trường. Dù có trạm cứu hỏa, nếu quá xa hoặc đường đi bị tắc thì thiệt hại sẽ lan rộng. Bên cạnh ngân sách, hãy xem lại cả vị trí đặt trạm và đường đến hiện trường."
+      "paris": {
+        "title": "Paris",
+        "description": "Ở trung tâm Paris, các tòa nhà cao gần bằng nhau, còn nhà chọc trời thì tụ lại ngay bên ngoài ranh giới thành phố. Đó là do nhà cao tầng trong nội thành bị hạn chế nghiêm ngặt. Khởi đầu là tháp Montparnasse cao khoảng 210 m, hoàn thành năm 1973. Tòa tháp bị chỉ trích dữ dội vì phá hỏng cảnh quan, và năm 1977, chiều cao công trình ở phần lớn thành phố bị giới hạn ở mức 37 m. Nhu cầu văn phòng vẫn lớn, nên các tòa nhà cao tập trung về La Défense, khu vực nằm ngay phía tây và không bị giới hạn."
       },
-      "tip5": {
-        "title": "Con đường gian nan",
-        "description": "Đường đi qua sườn dốc đứng tốn công thi công hơn nhiều so với đất bằng. Đường ngắn nhất trên bản đồ chưa chắc đã là lộ trình rẻ nhất. Hãy so sánh địa hình với dự toán chi phí xây dựng và cân nhắc cả phương án đi vòng một chút."
+      "london": {
+        "title": "London",
+        "description": "Nhà chọc trời ở London mọc thành từng cụm ở một vài nơi, xen giữa là những khu phố thấp tầng. Nhờ vậy, từ những ngọn đồi và cây cầu ở xa vẫn nhìn thấy nhà thờ chính tòa St Paul. Việc bảo vệ tầm nhìn tới nhà thờ bắt đầu từ thập niên 1930. Ngày nay, nhà cao tầng bị hạn chế trên những đường thẳng nối các điểm ngắm đã định với nhà thờ, trong đó có một ngọn đồi trong công viên cách đó khoảng 16 km. Vì thế, nhà chọc trời được xây tập trung ở những nơi các đường này không đi qua."
       },
-      "tip6": {
-        "title": "Tính trước kẻo lỡ",
-        "description": "Dân số và nhà máy tăng thì nhu cầu điện, nước cũng tăng. Đợi thiếu rồi mới xây thì phải chờ đến khi công trình hoàn thành. Trước khi phát triển khu vực mới, hãy kiểm tra xem nguồn cung còn dư hay không."
+      "newYork": {
+        "title": "New York",
+        "description": "Khu Manhattan của New York có rất nhiều tòa nhà cũ thu nhỏ dần về phía trên như bậc thang. Hình dáng ấy bắt nguồn từ quy định năm 1916, theo đó tầng càng cao càng phải lùi vào so với mặt đường. Một năm trước đó, một tòa nhà khổng lồ chiếm trọn khu đất được hoàn thành, khiến nhà cửa và đường phố xung quanh không còn ánh nắng. Từ đó, các tòa nhà buộc phải có hình dạng để ánh sáng và gió tới được mặt đường. Quy định này thay đổi vào năm 1961, và nhiều tòa nhà về sau có dạng hình hộp, to đều từ dưới lên trên."
       },
-      "tip7": {
-        "title": "Dục tốc bất đạt",
-        "description": "Nâng giới hạn tốc độ giúp di chuyển nhanh hơn nhưng cũng tăng nguy cơ tai nạn. Khúc cua gấp cũng cần chú ý. Ở những nơi hay xảy ra tai nạn, hãy xem lại hình dạng con đường và giới hạn tốc độ."
+      "washingtonDc": {
+        "title": "Washington, D.C.",
+        "description": "Trung tâm Washington, D.C., thủ đô nước Mỹ, không có nhà chọc trời. Luật quy định chiều cao tòa nhà tùy theo bề rộng con đường phía trước. Năm 1894, khi một chung cư cao khoảng 50 m được dựng lên, cư dân gần đó lo rằng thang của lính cứu hỏa sẽ không với tới nếu có cháy, và một đạo luật giới hạn chiều cao đã ra đời. Theo luật hiện hành, mức tối đa bằng bề rộng con đường cộng thêm khoảng 6 m. Luật không áp dụng bên ngoài thủ đô, nên ở bang láng giềng bên kia sông, nhà cao tầng mọc san sát."
       },
-      "tip8": {
-        "title": "Đầu tư cho tương lai",
-        "description": "Tình trạng thiếu nhân lực ở bệnh viện hay nhà máy công nghệ cao không thể giải quyết chỉ bằng cách tăng dân số. Hãy sắp xếp chuyên ngành và chỉ tiêu tuyển sinh của trường đại học để đào tạo nhân lực trình độ cao trong lĩnh vực cần thiết, và lên kế hoạch có tính đến thời gian chờ sinh viên tốt nghiệp."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "Ở Vancouver, bên bờ tây Canada, có thể nhìn thấy núi ở phía bên kia biển qua khoảng hở giữa các tháp chung cư trong trung tâm. Để giữ khung cảnh đó, thành phố đã định ra những khu vực không được xây nhà cao. Năm 1989, các vùng tầm nhìn tới núi từ công viên, cầu và nhiều điểm khác được xác định, công trình nào nằm trong đó đều bị giới hạn chiều cao. Chung cư cũng được xây thành những tháp mảnh, cách xa nhau. Tuy nhiên, do thiếu nhà ở, một phần giới hạn đã được nới lỏng vào năm 2024."
       },
-      "tip9": {
-        "title": "Dùng cho bền",
-        "description": "Lơ là sửa chữa thì tòa nhà và đường sá sẽ xuống cấp, dẫn đến sập đổ. Hỏa hoạn và sập đổ còn làm lòng dân xấu đi, nên dồn hết ngân sách cho xây mới là rất nguy hiểm. Hãy chừa ngân sách cho việc sửa chữa công trình hiện có và cho cứu hỏa."
+      "kyoto": {
+        "title": "Kyoto",
+        "description": "Kyoto, cố đô của Nhật Bản, là thành phố lớn với khoảng 1,4 triệu dân, nhưng trung tâm không có nhà chọc trời. Thành phố giới hạn chiều cao công trình để giữ cảnh quan chùa chiền và núi non. Từ thập niên 1960, mỗi lần có tháp hay khách sạn cao được xây là lại nổ ra tranh luận về cảnh quan. Năm 2007, mức tối đa ở trung tâm giảm từ 45 m xuống 31 m, biển quảng cáo trên mái nhà cũng bị cấm. Tuy nhiên, quy định này khiến khó xây thêm nhà ở và văn phòng, được cho là một phần lý do người trẻ dọn đi nơi khác, nên gần đây một số khu vực đã được nới lỏng."
       },
-      "tip10": {
-        "title": "Đại hỏa hoạn",
-        "description": "Khi các tòa nhà san sát nhau, đám cháy ở một tòa dễ lan sang xung quanh. Bên cạnh lực lượng cứu hỏa, việc chừa khoảng cách giữa các tòa nhà cũng giúp ngăn lửa lan sang."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "Fukuoka ở tây nam Nhật Bản là thành phố lớn với hơn 1,6 triệu dân, nhưng trung tâm hầu như không có nhà chọc trời. Sân bay nằm ngay sát trung tâm, nên chiều cao công trình bị giới hạn để bảo đảm an toàn bay. Từ sân bay vào trung tâm chỉ mất khoảng 10 phút đi tàu điện ngầm, rất tiện lợi, nhưng đổi lại nhà không thể xây cao. Từ năm 2014, nhờ cơ chế đặc biệt của nhà nước, giới hạn được nới lỏng trong phạm vi không ảnh hưởng đến an toàn. Từ đó, các tòa nhà cũ ở trung tâm đồng loạt được xây lại."
       },
-      "tip11": {
-        "title": "Cứ đào đi",
-        "description": "Hãy kiểm tra sự phân bố tài nguyên để chọn vị trí cho mỏ và mỏ dầu. Khai thác mãi thì trữ lượng sẽ giảm. Thành phố sống nhờ khai khoáng cần tính trước việc làm và nguồn thu thuế sau khi tài nguyên cạn kiệt."
+      "shanghai": {
+        "title": "Thượng Hải",
+        "description": "Ở Thượng Hải, bờ tây con sông chảy qua thành phố là dãy nhà cổ kiểu phương Tây, còn bờ đông là rừng nhà chọc trời. Phố Đông, tức khu bờ đông, phần lớn vẫn là ruộng đồng và nhà máy cho đến khi có quyết định phát triển vào năm 1990. Người ta qua sông chủ yếu bằng thuyền, và nơi này bất tiện đến mức có câu “thà một chiếc giường ở bờ tây còn hơn một căn phòng ở Phố Đông”. Từ năm 1991, các cây cầu lớn lần lượt được xây, và một khu tài chính hoàn toàn mới đã hình thành trên vùng đất trống rộng lớn, tương phản với bờ tây còn giữ nhiều phố cũ."
       },
-      "tip12": {
-        "title": "Cây hái ra tiền",
-        "description": "Khi thị trưởng xây nhà ở hay tòa nhà thương mại, thành phố sẽ thu được tiền thuê từ người thuê. Chỗ trống thì không mang lại thu nhập, nên hãy kiểm tra công năng đang có nhu cầu, tình trạng bỏ trống xung quanh và vị trí."
+      "frankfurt": {
+        "title": "Frankfurt",
+        "description": "Frankfurt ở miền tây nước Đức có một khu nhà chọc trời hiếm thấy ở đất nước này. Sau Thế chiến thứ hai, các ngân hàng đã tụ về đây. Trước chiến tranh, trung tâm tài chính là Berlin, nhưng rồi nước Đức bị chia thành hai miền đông và tây, còn Berlin nằm lọt giữa Đông Đức. Ngân hàng trung ương của Tây Đức được đặt tại Frankfurt, và các ngân hàng lớn lần lượt theo sau. Trung tâm thành phố bị bom thiêu rụi cũng khiến việc xây nhà cao dễ dàng hơn. Đến nay, phần lớn nhà chọc trời của Đức vẫn nằm ở thành phố này."
       },
-      "tip13": {
-        "title": "Tận thu từng đồng",
-        "description": "Thuế suất không chỉ ảnh hưởng đến nguồn thu của thành phố mà còn đến gánh nặng và lợi nhuận của doanh nghiệp. Bạn cũng có thể dùng thuế làm chính sách công nghiệp, chẳng hạn giảm thuế cho ngành muốn phát triển. Ngay cả khi thiếu nguồn thu, hãy xem tình hình từng ngành trước khi tăng thuế đồng loạt."
+      "auckland": {
+        "title": "Auckland",
+        "description": "Ở Auckland, thành phố lớn nhất New Zealand, giữa các tòa nhà cao tầng hiện ra những ngọn núi lửa nhỏ trông như quả đồi. Chiều cao công trình bị giới hạn để giữ tầm nhìn tới chúng. Thành phố được dựng trên vùng đất tập trung khoảng 50 núi lửa, và với người Maori bản địa, đây còn là những nơi quan trọng gắn họ với tổ tiên. Từ thập niên 1970, không ai được xây nhà cao trên các đường thẳng nối điểm ngắm đã định với núi lửa. Mặt khác, có ý kiến cho rằng nếu không có giới hạn này thì đã xây được nhiều nhà ở hơn hẳn, và tranh luận vẫn tiếp diễn."
       },
-      "tip14": {
-        "title": "Phương án dự phòng",
-        "description": "Khi nhà máy điện hay đường dây điện ngừng hoạt động do sự cố hoặc thiên tai, ảnh hưởng sẽ lan đến các nhà máy dùng điện và đời sống của công dân. Với hạ tầng quan trọng, hãy chuẩn bị dự phòng cho cả cơ sở cung cấp lẫn đường truyền tải, để một chỗ hỏng không làm cả thành phố tê liệt."
+      "barcelona": {
+        "title": "Barcelona",
+        "description": "Nhìn từ trên cao, khu phố mới của Barcelona chi chít những ô phố vuông bị vát góc. Quy hoạch từ thế kỷ 19 đã định cho mọi ô phố cùng một hình dạng. Các góc được vát để giao lộ thoáng tầm nhìn và xe cộ dễ rẽ. Người kỹ sư lập quy hoạch muốn phần bên trong mỗi ô phố là vườn. Thế nhưng chủ đất muốn xây được càng nhiều càng tốt, và nhiều khu vườn đã bị nhà cửa, xưởng máy lấp kín. Hiện nay, thành phố đang từng bước biến phần bên trong các ô phố trở lại thành công viên."
       },
-      "tip15": {
-        "title": "Đi tìm mái nhà",
-        "description": "Nếu bỏ mặc đất trống ở trung tâm thành phố, những người mất nhà sẽ tụ tập ở đó và dễ hình thành khu ổ chuột. Khi có nhà ở với giá thuê vừa túi tiền, cư dân sẽ dần chuyển sang đó và khu ổ chuột sẽ tự thu hẹp."
+      "sanFrancisco": {
+        "title": "San Francisco",
+        "description": "Đường phố San Francisco cứ leo thẳng lên đồi mà không hề uốn lượn, dù dốc đến đâu. Mạng đường ô bàn cờ được vạch ra mà không tính đến hình dáng đồi núi. Giữa thế kỷ 19, người đổ về thành phố và đất bán ra liên tục, mà những lô đất vuông vắn bằng nhau thì vừa dễ đo vừa dễ bán. Người kỹ sư trắc địa cũng từng đề xuất làm đường men theo địa hình, nhưng bị những người đã có đất phản đối. Xe ngựa không leo nổi những con dốc đứng ấy, nên về sau người ta làm tàu điện cáp kéo."
       },
-      "tip16": {
-        "title": "Cụm công nghiệp",
-        "description": "Khi các ngành giống nhau hoặc các ngành sản xuất nguyên liệu cho chúng tập trung gần nhau, vị trí đó sẽ thuận lợi cho sản xuất. Thay vì rải nhà máy khắp thành phố, hãy cân nhắc gom các ngành liên quan lại một chỗ. Tuy nhiên, gần khu dân cư thì cần chú ý tiếng ồn và ô nhiễm không khí."
+      "tokyoMainRoads": {
+        "title": "Các đại lộ ở Tokyo",
+        "description": "Dọc các đại lộ của Tokyo, nhà cao tầng đứng san sát như bức tường, còn ngay phía sau là những khu nhà hai tầng. Ở đây, quy mô tòa nhà được phép xây thay đổi theo con đường phía trước. Đất ven đại lộ được quy hoạch cho công trình lớn, phần phía sau dành cho nhà ở thấp tầng. Ngoài ra còn có quy định đường phía trước càng hẹp thì diện tích sàn được xây càng nhỏ. Các tòa nhà ven đại lộ còn được kỳ vọng làm bức tường ngăn lửa khi hỏa hoạn lan rộng sau động đất."
       },
-      "tip17": {
-        "title": "Cày cả ngày lẫn đêm",
-        "description": "Kéo dài giờ làm việc trong bảng Quy định giúp cùng một lực lượng lao động gánh được nhiều sản xuất hơn. Đổi lại, sức khỏe và thời gian rảnh bị ảnh hưởng, chi tiêu cho giải trí giảm. Dành quá nhiều thời gian để kiếm tiền thì sẽ không còn thời gian để tiêu."
+      "tokyoWoodenDistricts": {
+        "title": "Khu nhà gỗ ở Tokyo",
+        "description": "Bao quanh trung tâm Tokyo vẫn còn những khu dân cư với nhà gỗ chen chúc trong các ngõ nhỏ ô tô không vào được. Nhà cửa ở đây được dựng vội trước khi đường sá được quy hoạch bài bản. Sau trận động đất lớn năm 1923, người mất nhà ở trung tâm dọn ra các làng quê xung quanh, và nhà mọc lên dọc những lối đi hẹp giữa ruộng. Sau Thế chiến thứ hai lại có thêm nhiều căn hộ gỗ cho người từ các tỉnh đến. Ai cũng biết những khu này dễ cháy khi động đất, nhưng quy định khiến nhà trên đất giáp đường hẹp rất khó xây lại, nên nhà cũ cứ còn mãi."
       },
-      "tip18": {
-        "title": "Địa ngục đi làm",
-        "description": "Thời gian đi làm dài làm giảm thời gian rảnh, kéo theo giảm chi tiêu cho giải trí. Hãy xem lại khoảng cách giữa nhà và nơi làm việc cũng như tình trạng tắc đường trên đường đi làm. Với người dân chỉ về nhà để ngủ, khu phố sầm uất của bạn cũng chỉ là cảnh vật lướt qua ô cửa xe."
+      "shutoExpressway": {
+        "title": "Đường cao tốc Shuto ở Tokyo",
+        "description": "Đường cao tốc ở trung tâm Tokyo có đoạn chạy ngay trên sông, có đoạn uốn lượn liên tục giữa các tòa nhà. Tuyến đường được chọn đi qua những nơi không phải mua đất. Trước Thế vận hội Tokyo 1964, thành phố cần làm đường cao tốc trong thời gian ngắn, và không kịp thu mua đất ở khu trung tâm đông đúc. Vì vậy, khoảng không phía trên sông, hào cũ và những con đường có sẵn được tận dụng. Cây cầu lịch sử được coi là điểm khởi đầu của đường bộ Nhật Bản cũng bị đường trên cao che phủ, nhưng nay đoạn này đang được chuyển xuống lòng đất."
       },
-      "tip19": {
-        "title": "Nhìn xa trông rộng",
-        "description": "Đoàn tàu dài chỉ chạy được nếu vừa với sân ga ở mọi ga trên tuyến. Để chuẩn bị cho lượng khách tăng trong tương lai, hãy tính đến chiều dài sân ga ngay từ khi xây ga. Kéo dài một ga thôi mà các ga khác vẫn ngắn thì giới hạn vẫn còn đó."
+      "houston": {
+        "title": "Houston",
+        "description": "Ở Houston, thành phố lớn miền nam nước Mỹ, có khi một tháp chung cư đứng ngay cạnh ngôi nhà một tầng. Thành phố không có quy định phân vùng sử dụng đất để tách khu dân cư với khu thương mại, điều rất hiếm ở các thành phố lớn của Mỹ. Việc có nên áp dụng hay không đã nhiều lần được đưa ra bỏ phiếu, nhưng lần nào phe phản đối cũng thắng. Nhiều người không muốn thành phố quyết định thay họ cách dùng đất của mình. Thay vào đó, ở các khu nhà giàu, cư dân ký hợp đồng với nhau, cam kết không xây cửa hàng hay chung cư."
       },
-      "tip20": {
-        "title": "Chôn đi cho êm",
-        "description": "Đường đi ngầm không gây tiếng ồn hay ô nhiễm không khí, là một lựa chọn để bảo vệ môi trường sống của khu dân cư. Có những vấn đề cứ đem chôn là xong."
+      "usDowntownParking": {
+        "title": "Bãi đỗ xe ở trung tâm các thành phố Mỹ",
+        "description": "Ở nhiều thành phố địa phương của Mỹ, bãi đỗ xe chiếm một phần lớn khu trung tâm. Từ lâu, ai xây tòa nhà mới đều bắt buộc phải làm đủ số chỗ đỗ xe theo quy định. Quy định này lan ra cả nước vào giữa thế kỷ 20, khi ô tô phổ biến nhanh chóng. Cùng lúc đó, cư dân và cửa hàng dọn ra ngoại ô, những tòa nhà bỏ không ở trung tâm biến thành bãi đỗ xe. Nhà cửa càng thưa thớt, đi bộ càng bất tiện, và người ta lại càng cần ô tô. Gần đây, ngày càng nhiều thành phố bãi bỏ yêu cầu này."
       },
-      "tip21": {
-        "title": "Kẹt giữa những tòa cao ốc",
-        "description": "Tòa nhà cao đổ bóng về phía bắc, làm môi trường sống của khu xung quanh xấu đi. Hãy chú ý cả chiều cao và khoảng cách giữa các tòa nhà. Địa hình như núi cũng tạo bóng râm. Tương lai thành phố có thể rất tươi sáng, nhưng dưới chân có khi lại tối om."
+      "tverskayaStreet": {
+        "title": "Phố Tverskaya ở Moskva",
+        "description": "Trên phố Tverskaya chạy qua trung tâm Moskva, có những tòa nhà bằng đá đã được dời lùi khỏi vị trí ban đầu. Vào thập niên 1930, con phố được mở rộng lên hơn gấp đôi. Chính quyền khi ấy muốn cải tạo Moskva cho xứng với thủ đô của chủ nghĩa xã hội. Phần lớn nhà dọc phố bị phá bỏ, nhưng một số được cắt rời khỏi móng, đặt lên đường ray rồi dời về phía sau. Nước và điện vẫn được nối trong lúc di chuyển, nên có tòa nhà được dời đi khi cư dân vẫn sinh hoạt bên trong."
       },
-      "tip22": {
-        "title": "Bỏ xe, mua vé tháng",
-        "description": "Khi giao thông công cộng giúp đến nơi làm việc, trường học và chỗ mua sắm dễ dàng hơn, các hộ gia đình sẽ dễ chọn cuộc sống không cần ô tô. Tiền nuôi xe tiết kiệm được có thể dành cho những khoản chi tiêu khác."
+      "fez": {
+        "title": "Khu phố cổ Fez",
+        "description": "Khu phố cổ của Fez, cố đô ở miền bắc Maroc, có những ngõ hẻm chằng chịt, được cho là hơn 9.000 ngõ, và ô tô không thể vào. Khu phố được xây từ thời chưa có ô tô và còn nguyên đến nay. Ngày xưa, hàng hóa do người, lừa và la chuyên chở, nên đường chỉ cần đủ rộng cho họ đi. Ngõ hẹp với tường cao hai bên còn tạo bóng râm, giúp tránh cái nóng mùa hè. Ngày nay lừa và la vẫn được dùng để gom rác và giao hàng cho các cửa tiệm. Đây được coi là một trong những khu đô thị không ô tô lớn nhất thế giới."
       },
-      "tip23": {
-        "title": "Chở không khí",
-        "description": "Xe buýt dù không có khách vẫn góp vào lưu lượng giao thông trên đường. Tăng chuyến quá nhiều có khi lại khiến việc chống tắc đường phản tác dụng. Hãy xem số hành khách và giãn cách chuyến để quyết định số chuyến cần thiết."
+      "hanoi": {
+        "title": "Phố cổ Hà Nội",
+        "description": "Ở khu phố cổ Hà Nội, mỗi phố thường tập trung những cửa hàng cùng loại, như đồ kim khí, đồ chơi hay thuốc nam. Ngày xưa, thợ cùng nghề đến ở quây quần trên cùng một phố. Họ từ các làng xung quanh chuyển đến và lập phường hội theo từng nghề. Tên phố cũng lấy theo mặt hàng, như Hàng Bạc, Hàng Giấy, Hàng Đường. Cửa hàng nào cũng muốn có mặt tiền, nên nhà có bề ngang hẹp và kéo dài hun hút về phía sau. Ngày nay, ngày càng nhiều phố bán những mặt hàng khác với tên gọi."
       },
-      "tip24": {
-        "title": "Chuột chũi không trả tiền đất",
-        "description": "Đường hầm đủ sâu có thể đi qua mà không cần thu mua đất phía trên. Đoạn nông vẫn cần thu mua đất, nên hãy kiểm tra độ sâu và dự toán. Nếu đàm phán khó khăn, cứ đào sâu thêm."
+      "hoChiMinhCity": {
+        "title": "Thành phố Hồ Chí Minh",
+        "description": "Mỗi sáng và mỗi chiều, đường phố Thành phố Hồ Chí Minh, thành phố lớn nhất Việt Nam, lại đặc kín xe máy. Nhiều người không thể đi ô tô về đến tận cửa nhà. Khi thành phố mở rộng quá nhanh, việc làm đường không theo kịp, và nhà cửa cứ thế mọc lên sâu trong những con hẻm nhỏ. Hẻm ô tô không vào được len lỏi khắp thành phố, nhiều nhà lại ở xa trạm xe buýt. Xe máy có hơn 7 triệu chiếc, gần gấp 10 lần số ô tô. Tuyến đường sắt đô thị đầu tiên mới khai trương vào cuối năm 2024, và cuộc sống vẫn xoay quanh chiếc xe máy."
       },
-      "tip25": {
-        "title": "Đi làm giữa không trung",
-        "description": "Ở núi hay sườn dốc khó làm đường, cáp treo vẫn có thể giúp phát triển giao thông công cộng. Hãy lo cả đường đến ga cáp treo và việc chuyển tuyến. Nếu đi dưới đất quá vất vả, bạn có thể treo công dân lơ lửng trên không."
+      "shenzhen": {
+        "title": "Thâm Quyến",
+        "description": "Ở Thâm Quyến, thành phố lớn miền nam Trung Quốc giáp Hồng Kông, ngay cạnh nhà chọc trời là những khu chung cư sát nhau đến mức với tay là chạm cửa sổ nhà bên. Đây vốn là các làng quê bị đô thị bao vây. Ở Trung Quốc, đất đô thị thuộc nhà nước, còn đất nông thôn thuộc về làng. Khi thành phố bành trướng nhanh vào thập niên 1980, chính quyền chủ yếu thu mua đất nông nghiệp và để nguyên các xóm nhà. Dân làng xây lại nhà mình thành chung cư cao hơn rồi cho người đến làm việc thuê với giá rẻ. Đến nay vẫn có rất nhiều người sống ở đó."
       },
-      "tip26": {
-        "title": "Tắc đường… điện",
-        "description": "Dù sản lượng điện còn dư, nếu đường dây điện không đủ công suất thì điện vẫn không đến được. Trước khi xây thêm nhà máy điện, hãy kiểm tra kết nối và công suất truyền tải đến khu vực đang thiếu điện. Một đoạn đường dây nhỏ giữa chừng có thể đang giới hạn nguồn cung của cả thành phố."
+      "chinaHousingEstates": {
+        "title": "Khu chung cư ở Trung Quốc",
+        "description": "Ở các thành phố Trung Quốc, những tháp chung cư giống hệt nhau xếp hàng trong các khu nhà rộng lớn có tường bao. Chính quyền thành phố bán quyền sử dụng đất cho công ty phát triển theo từng lô rất lớn. Cách này đỡ tốn công hơn chia nhỏ đất và làm đường, còn tiền bán đất là nguồn thu quan trọng của thành phố. Các tòa nhà còn quay về cùng một hướng, vì tiêu chuẩn xây dựng yêu cầu căn hộ nào cũng có nắng trong một khoảng thời gian nhất định, kể cả mùa đông. Nhưng xe không thể đi xuyên qua khu nhà, nên phải dồn ra các đường lớn xung quanh và góp phần gây tắc đường."
       },
-      "tip27": {
-        "title": "Tai nạn ngoài ý muốn",
-        "description": "Bạn có thể cho nổ tung tòa nhà cản trở việc phát triển rồi ngụy trang thành tai nạn. Tuy nhiên, lòng dân sẽ xấu đi nghiêm trọng. Khi muốn giải phóng mặt bằng, hãy cân nhắc giữa chi phí thu mua rồi giải tỏa và hậu quả mà biện pháp mạnh tay để lại cho thành phố."
+      "singapore": {
+        "title": "Singapore",
+        "description": "Ở Singapore, khoảng 80% công dân sống trong các khu chung cư cao tầng do nhà nước xây. Chính phủ muốn giải quyết thật nhanh tình trạng thiếu nhà ở trầm trọng. Cho đến khoảng năm 1960, nhiều người vẫn sống trong những căn nhà chen chúc, không có nước máy và cống thoát nước. Năm 1961, một trận hỏa hoạn lớn khiến khoảng 16.000 người mất nhà. Chính phủ ban hành luật cho phép thu mua đất với giá rẻ, liên tục xây các khu chung cư và bán căn hộ cho người dân. Đến nay, nhiều đôi vợ chồng trẻ mới cưới vẫn mua căn hộ nhà nước làm ngôi nhà đầu tiên."
       },
-      "tip28": {
-        "title": "Vươn ra biển lớn",
-        "description": "Thiếu đất thì có thể lấn biển để tạo mặt bằng mới. Ở nơi có tài nguyên dưới đáy biển, bạn còn có thể xây giàn khoan dầu."
+      "gangnam": {
+        "title": "Gangnam, Seoul",
+        "description": "Gangnam ở phía nam Seoul là khu chung cư cao tầng có giá đất ở thuộc hàng đắt nhất Hàn Quốc. Khoảng 50 năm trước, nơi này vẫn là làng quê với ruộng đồng trải rộng. Chính phủ phát triển khu vực theo quy hoạch để đưa dân về đây. Khi ấy, người dân Seoul tập trung quá đông ở bờ bắc con sông chảy giữa thành phố, và việc ở gần Triều Tiên cũng gây lo ngại. Chính phủ xây cầu, đường và khu chung cư ở bờ nam, nhưng dân vẫn không chịu dọn sang, nên các trường trung học phổ thông danh tiếng được chuyển về đây. Những gia đình coi trọng việc học của con cái kéo đến, và giá đất cứ thế tăng lên."
       },
-      "tip29": {
-        "title": "Địa ngục đèn đỏ",
-        "description": "Càng nhiều nút giao có đèn tín hiệu, thời gian chờ đèn càng cộng dồn vào mỗi chuyến đi. Trên đường trục chính, hãy hạn chế bớt nút giao. Cứ cho đường giao nhau đều tăm tắp thì có khi trời tối mà chưa một lần được thấy đèn xanh."
+      "sovietHousing": {
+        "title": "Khu tập thể thời Liên Xô",
+        "description": "Ở Nga, Ukraina và các nước thuộc Liên Xô cũ, hầu như thành phố nào cũng có những dãy nhà tập thể năm tầng giống nhau. Từ cuối thập niên 1950, nhà ở theo cùng một thiết kế được xây hàng loạt trên cả nước. Sau Thế chiến thứ hai, nhà ở thiếu thốn, nhiều gia đình phải chia nhau một căn hộ. Để xây cho nhanh, tường và sàn được đúc sẵn trong nhà máy rồi lắp ghép tại công trường. Nhiều nhà chỉ có năm tầng vì cao hơn sẽ phải lắp thang máy, tốn thêm tiền và thời gian. Nay các tòa nhà đã xuống cấp, và ở Moskva người ta đang xây mới để thay thế."
       },
-      "tip30": {
-        "title": "Tầm nhìn thoáng đãng",
-        "description": "Trạm phát sóng đặt ở nơi càng cao và xây càng cao thì càng dễ phủ sóng rộng. Hãy kiểm tra xem giữa trạm và nơi chưa có sóng có núi hay vật cản nào không. Sóng đã bị chặn thì quyết tâm tăng công suất đến mấy cũng vô ích."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "Ở Rio de Janeiro, những ngôi nhà nhỏ chồng lên nhau trên sườn đồi, ngay sau các chung cư cao cấp ven biển. Những người không thuê nổi nhà đã đến ở trên các sườn dốc bỏ trống gần nơi làm việc. Cuối thế kỷ 19, chế độ nô lệ chấm dứt và người tìm việc đổ về thành phố. Đầu thế kỷ 20, rất nhiều khu nhà trọ rẻ tiền bị phá để mở đại lộ ở trung tâm. Những người mất chỗ ở tự dựng nhà trên các ngọn đồi khó xây cất. Những khu như vậy được gọi là “favela”, và ngày nay khoảng 20% cư dân thành phố vẫn sống ở đó."
       },
-      "tip31": {
-        "title": "Quà tặng của biển",
-        "description": "Thành phố không có nguồn nước gần đó vẫn có thể cấp nước nhờ nhà máy khử mặn nước biển ven bờ. Nhưng nhà máy cần điện để vận hành. Tìm xong nguồn nước thì lại đến lượt tìm nguồn điện."
+      "istanbul": {
+        "title": "Istanbul",
+        "description": "Ở ngoại ô Istanbul, những khu dân cư với chung cư đứng sát vách nhau trải dài theo các con đường ngoằn ngoèo. Ban đầu, đó là những cụm nhà xây không phép. Từ thập niên 1950, rất nhiều người từ nông thôn lên tìm việc, nhưng nhà ở không đủ. Họ tự dựng nhà trên đất công bỏ trống. Chỉ cần đã có tường và mái thì muốn phá nhà phải qua một vụ kiện kéo dài, nên có người dựng xong nhà chỉ trong một đêm. Về sau chính phủ công nhận quyền sở hữu, và những ngôi nhà ấy dần được xây lại thành chung cư cao hơn."
       },
-      "tip32": {
-        "title": "Một cách phòng chống tội phạm khác",
-        "description": "Thất nghiệp là một trong những nguyên nhân làm an ninh xấu đi. Không chỉ cần thêm cảnh sát mà còn cần nơi để công dân làm việc. Khi có nhiều người thất nghiệp, hãy kiểm tra số việc làm đang tuyển, kỹ năng được yêu cầu và liệu người dân có đi làm đến đó được không."
+      "ulaanbaatar": {
+        "title": "Ulaanbaatar",
+        "description": "Ở Ulaanbaatar, thủ đô Mông Cổ, các ngọn đồi bao quanh khu trung tâm phủ đầy những chiếc lều di động gọi là “ger”. Dân du mục sống trên thảo nguyên đã mang theo ger của mình khi chuyển về thủ đô. Nếu mất đàn gia súc trong mùa đông khắc nghiệt, họ không thể sống tiếp trên thảo nguyên. Người dân thủ đô được nhận miễn phí một mảnh đất có diện tích nhất định, nên họ rào sườn đồi lại và dựng ger ở đó. Nay hơn một nửa cư dân sống trong những khu như vậy. Không có hệ thống sưởi, mùa đông họ đốt than và các nhiên liệu khác, khiến ô nhiễm không khí trở thành vấn đề lớn."
       },
-      "tip33": {
-        "title": "Món nợ để lại cho tương lai",
-        "description": "Tòa nhà hay đường sá đều tốn chi phí sửa chữa liên tục sau khi hoàn thành. Cứ mở rộng vì đủ tiền xây thì ngân sách tương lai sẽ bị chi phí duy trì nuốt hết. Thị trưởng của tương lai cũng chính là bạn."
+      "kibera": {
+        "title": "Kibera, Nairobi",
+        "description": "Kibera ở Nairobi, thủ đô Kenya, là một trong những khu ổ chuột lớn nhất châu Phi, với nhà mái tôn chen chúc. Nơi này gần trung tâm nhưng thiếu nước máy và cống thoát nước, vì suốt thời gian dài không được công nhận là khu dân cư chính thức. Khu này hình thành từ đầu thế kỷ 20, thời thuộc địa Anh, khi những người lính Nubia từng phục vụ trong quân đội được phép ở đây. Thế nhưng, họ không được cấp giấy tờ chứng nhận quyền về đất. Sau khi độc lập, đất bị coi là của nhà nước, song người ta vẫn tiếp tục kéo đến vì giá thuê rẻ và gần nơi làm việc."
       },
-      "tip34": {
-        "title": "Bơm vừa thôi",
-        "description": "Nguồn nước hồi phục theo thời gian, nhưng nếu bơm vượt mức hồi phục thì trữ lượng sẽ giảm. Hãy tìm thêm nguồn nước khác trước khi nhu cầu tăng. Thêm máy bơm không có nghĩa là thêm nước."
+      "chongqing": {
+        "title": "Trùng Khánh",
+        "description": "Ở Trùng Khánh, thành phố lớn trong nội địa Trung Quốc, có khi quảng trường bạn đang đi, tưởng là mặt đất, hóa ra lại là nóc một tòa nhà cao tầng. Thành phố nằm trên sườn dốc đứng, nên tầng trên và tầng dưới của cùng một tòa nhà thông ra những con đường khác nhau. Nơi đây là vùng núi kẹp giữa hai con sông lớn, gần như không có đất bằng. Vì vậy, đường sá được xếp thành nhiều lớp bằng cầu và hầm. Với đường sắt, thành phố chọn tàu một ray vốn leo dốc và vào cua gắt tốt, và những đoàn tàu này luồn lách giữa các tòa nhà."
       },
-      "tip35": {
-        "title": "Sai một li",
-        "description": "Đường sá và tòa nhà một khi đã bắt đầu xây thì không dễ dời đi. Trước khi xác nhận xây dựng, hãy kiểm tra hướng, kết nối và phần đất còn lại xung quanh. Nhưng con đường lỡ tay vẽ cong, nhìn quen rồi cũng thành nét riêng của thành phố."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "Ở La Paz, Bolivia, người càng giàu sống càng thấp, người càng nghèo sống càng cao. Thành phố nằm trong thung lũng ở độ cao hơn 3.000 m, càng xuống thấp càng ấm và càng dễ thở. Trung tâm ở độ cao khoảng 3.600 m, còn cao nguyên phía trên thung lũng cao hơn 4.000 m. Trên cao lạnh và đất rẻ, nên những người từ nông thôn chuyển đến đã dựng nhà ở đó. Khu trên và khu dưới bị ngăn cách bởi vách núi cao khoảng 400 m. Ngày nay, nhiều tuyến cáp treo đã được xây và người dân dùng để đi làm hằng ngày."
       },
-      "tip36": {
-        "title": "Xã hội giám sát",
-        "description": "Nhấp vào người đi bộ hoặc ô tô để thêm công dân vào danh sách theo dõi. Hãy dùng khi muốn xem cuộc sống của một cư dân mà bạn quan tâm. Ngoài thống kê của toàn thành phố, bạn còn có thể ngắm thành phố qua cuộc sống của một con người."
+      "mexicoCity": {
+        "title": "Thành phố Mexico",
+        "description": "Ở khu phố cổ của Thành phố Mexico, nhà thờ và các công trình cũ nghiêng về những hướng khác nhau. Thành phố được xây trên lòng hồ cũ, và mặt đất không ngừng lún xuống. Kinh đô xưa vốn nằm trên một hòn đảo giữa hồ, và sau khi chinh phục nơi này, người Tây Ban Nha tháo cạn nước để mở rộng thành phố. Bên dưới là lớp đất sét mềm ngậm nước rất dày. Khi người ta bơm nước ngầm lên để uống, đất sét co lại và mặt đất hạ xuống. Có nơi đã lún hơn 10 m trong chưa đầy 100 năm, và do tốc độ lún mỗi chỗ một khác, các tòa nhà dần nghiêng đi."
       },
-      "tip37": {
-        "title": "Nguồn điện nền",
-        "description": "Sản lượng điện mặt trời và điện gió thay đổi theo thời tiết. Nếu chỉ tính theo nguồn cung ngày đẹp trời, khi thời tiết thay đổi có thể bị thiếu điện. Hãy kết hợp cả những nguồn ít phụ thuộc vào thời tiết như nhiệt điện hay điện hạt nhân."
+      "amsterdam": {
+        "title": "Amsterdam",
+        "description": "Dọc các kênh đào ở Amsterdam, những ngôi nhà mặt tiền hẹp và sâu hun hút đứng sát nhau không một kẽ hở. Vào thế kỷ 17, đất nhìn ra kênh vô cùng đắt. Thành phố khi ấy giàu lên nhờ buôn bán, và các thương nhân muốn có nhà ở nơi có thể chuyển hàng thẳng từ thuyền vào. Việc đánh thuế theo bề ngang mặt tiền cũng được cho là một nguyên nhân. Nhà hẹp thì cầu thang dốc, nên đồ đạc lớn được kéo lên bằng dây vắt qua chiếc móc dưới mái rồi đưa vào qua cửa sổ. Ngày nay người ta vẫn dùng cách này khi chuyển nhà."
       },
-      "tip38": {
-        "title": "Rộng còn hơn chật",
-        "description": "Có những tòa nhà không thể xây trên lô đất nhỏ. Nếu muốn xây một công trình nào đó, hãy kiểm tra diện tích cần thiết trước khi chia lô. Dù đất còn thừa, toàn lô nhỏ thì tòa nhà lớn cũng không vừa."
+      "chicago": {
+        "title": "Chicago",
+        "description": "Ở các khu dân cư cũ của Chicago, thành phố lớn miền trung nước Mỹ, vẫn còn những khoảnh sân và cửa nhà thấp hơn mặt đường trên 1 m. Vào thế kỷ 19, toàn bộ đường phố đã được nâng cao lên. Chicago được xây trên vùng đầm lầy cao gần bằng mặt hồ, nên nước thải ứ đọng, và những bệnh như dịch tả lan rộng. Đào sâu xuống cũng không đủ độ dốc cho nước thải chảy, vì thế người ta đắp đất lên trên ống cống và nâng mặt đường. Các tòa nhà lớn ở trung tâm được nâng lên bằng hàng nghìn chiếc kích cho ngang với mặt đường. Những ngôi nhà không được nâng thì vẫn nằm thấp như cũ."
       },
-      "tip39": {
-        "title": "Dịch vụ này có thu phí",
-        "description": "Các dịch vụ công như xử lý nước thải, xử lý rác, viễn thông, y tế có thể miễn phí theo mặc định. Nếu đặt mức phí, người dùng sẽ gánh một phần chi phí vận hành. Đặt giá thân thiện với công dân hay treo bảng giá mạnh tay là tùy thị trưởng."
+      "tehran": {
+        "title": "Tehran",
+        "description": "Tehran, thủ đô Iran, nằm trên sườn dốc dưới chân núi, và càng lên cao về phía bắc thì khu nhà ở càng sang trọng. Trên cao mát hơn và không khí cũng trong lành hơn. Phía bắc và phía nam chênh nhau vài trăm mét độ cao, nên cái nóng mùa hè cũng khác nhau. Ngày xưa, vua chúa và người giàu xây biệt thự nghỉ hè dưới chân núi phía bắc. Nước từ núi chảy về phía nam qua các đường dẫn ngầm, nên phía bắc ở thượng nguồn được cho là có nước sạch hơn. Ngày nay, khí thải xe cộ dễ tích tụ ở phía nam thấp trũng, và chênh lệch giữa các khu vẫn còn đó."
       },
-      "tip40": {
-        "title": "Thành phố sao chép",
-        "description": "Khi thị trưởng xây tòa nhà, có thể sao chép một tòa nhà có sẵn để xây. Nếu giữ nguyên loại và số tầng, và xây trên lô đất vừa với tòa gốc, chi phí xây dựng sẽ giảm. Phố xá trông sẽ đơn điệu, nhưng lại rất dễ chịu với ví tiền."
+      "shibam": {
+        "title": "Shibam",
+        "description": "Shibam, nằm giữa sa mạc ở Yemen, là thị trấn cổ với khoảng 500 ngôi nhà cao tầng bằng gạch phơi nắng. Có nhà cao hơn bảy tầng, và nơi đây được mệnh danh là “Manhattan của sa mạc”. Giữa sa mạc mênh mông mà nhà lại vươn lên cao là bởi đất ở an toàn rất hẹp. Thung lũng xung quanh bị lũ khi mưa lớn, nên chỉ có thể xây thị trấn trên chỗ đất hơi cao. Cả thị trấn còn phải có tường bao quanh để phòng kẻ thù tấn công. Tường đất hư hại vì mưa, nên người dân cứ trát lại nhiều lần để tiếp tục sử dụng."
       },
-      "tip41": {
-        "title": "Chọn nhà chỉ nhìn giá thuê?",
-        "description": "Cư dân so sánh nơi ở mới dựa trên giá thuê, gánh nặng đi làm, đi học và đi mua sắm, chất lượng nhà ở và môi trường sống. Tiếng ồn, ô nhiễm không khí, an ninh và ánh nắng cũng quan trọng. Nhà rẻ mà bất tiện thì khó được chọn; nhà tiện lợi cũng cần giá thuê hợp túi tiền và đủ rộng để dọn vào."
+      "yazd": {
+        "title": "Yazd",
+        "description": "Ở Yazd, thành phố sa mạc miền trung Iran, những ngọn tháp trông như ống khói nhô lên trên mái nhà. Chúng đưa gió vào trong nhà vào mùa hè nóng bức. Dù gần mặt đất gió yếu, trên cao vẫn luôn có gió thổi. Tháp đón luồng gió ấy rồi dẫn xuống các phòng, đồng thời đẩy không khí nóng ra ngoài. Thành phố còn có các đường dẫn nước ngầm từ núi về, và có nhà dùng dòng nước lạnh này để làm mát gió. Kiểu làm mát này đã có từ thời chưa có điện, và trong thành phố hiện vẫn còn khoảng 700 ngọn tháp."
       },
-      "tip42": {
-        "title": "Mắc cạn rồi thì đã muộn",
-        "description": "Các cảng lớn như cảng container, cảng hàng rời, cảng dầu cần độ sâu nước đủ lớn. Bờ biển có đáy dốc đứng thì gần vùng nước sâu, rất hợp để làm cảng. Ngay cả ở bờ biển bằng phẳng, nước nông kéo dài, nếu lấn biển đưa đất liền ra đến vùng nước sâu thì vẫn xây được cảng."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "Phần lớn đại lộ nổi tiếng với hàng loạt khách sạn sòng bạc ở Las Vegas lại nằm ngoài địa phận thành phố Las Vegas. Các chủ khách sạn muốn né thuế của thành phố. Khách sạn đầu tiên trên đại lộ được xây vào thập niên 1940, ngay bên ngoài ranh giới thành phố. Năm 1950, khi thành phố muốn sáp nhập khu vực này, các chủ khách sạn vận động chính quyền quận lập một thị trấn riêng. Kết quả là ngay cả tấm biển nổi tiếng “Chào mừng đến Las Vegas” cũng đứng ngoài thành phố. Đến nay, đại lộ vẫn do quận quản lý chứ không phải thành phố."
       },
-      "tip43": {
-        "title": "Đỗ một chút thôi mà",
-        "description": "Xe đỗ dưới lòng đường càng nhiều thì xe qua lại càng chậm và càng dễ xảy ra tai nạn. Hãy xây bãi đỗ xe để có chỗ cho những chiếc xe tràn ra đường. Một câu “đỗ một chút thôi mà” có khi làm cả thành phố đứng hình."
+      "berlin": {
+        "title": "Berlin",
+        "description": "Nhìn từ vũ trụ vào ban đêm, phía đông Berlin sáng màu cam, còn phía tây sáng màu hơi trắng. Thời thành phố còn bị chia cắt, mỗi bên dùng một loại đèn đường khác nhau. Sau Thế chiến thứ hai, Berlin bị chia cho hai quốc gia suốt khoảng 40 năm, đường sá và giao thông cũng được xây dựng riêng rẽ. Phía đông dùng nhiều đèn natri có ánh sáng màu cam. Tàu điện mặt đất cũng bị dẹp bỏ ở phía tây nhưng được giữ lại ở phía đông. Hơn 30 năm sau ngày thống nhất, những khác biệt ấy vẫn còn."
       },
-      "tip44": {
-        "title": "Ốc đảo giữa đất liền",
-        "description": "Có thể xây tòa nhà ở nơi xa đường, nhưng càng xa đường thì việc tiếp cận càng bất lợi. Nhà máy và cửa hàng mất nhiều thời gian hơn để nhập hàng, còn nhà ở thì gánh nặng đi làm và mua sắm tăng lên. Hãy xây tòa nhà dọc theo đường, hoặc kéo đường đến sát bên."
+      "londonGreenBelt": {
+        "title": "Vành đai xanh London",
+        "description": "Đi tàu từ London ra ngoại ô, bạn sẽ thấy nhà cửa đột ngột dừng lại, nhường chỗ cho đồng cỏ và rừng cây. Thành phố được bao quanh bằng vùng đất xanh để không lan rộng thêm nữa. Nửa đầu thế kỷ 20, khu dân cư cứ mọc mãi dọc theo đường sắt và nuốt dần các vùng quê. Vì thế, việc xây nhà mới quanh thành phố đã bị hạn chế nghiêm ngặt. Vành đai xanh này rộng gấp khoảng ba lần London. Mặt khác, có ý kiến chỉ ra rằng nó làm đất xây nhà khan hiếm và là một trong những nguyên nhân khiến giá nhà đắt đỏ."
+      },
+      "japanUtilityPoles": {
+        "title": "Cột điện ở Nhật Bản",
+        "description": "Ở các thành phố Nhật Bản, cột điện đứng dọc đường phố và vô số dây điện chăng ngang trên đầu. Làm đường dây trên không rẻ và nhanh hơn nhiều so với chôn ngầm. Nửa sau thế kỷ 20, kinh tế tăng trưởng nhanh, và cột được dựng lên liên tiếp cho kịp nhu cầu điện và điện thoại. Chôn dây xuống đất được cho là tốn khoảng 500 triệu yên mỗi km. Việc thi công còn phải tránh ống nước và ống ga, nên tiến triển rất chậm. Ngay ở Tokyo, tại các quận bao gồm khu trung tâm, số đường có dây điện đi ngầm còn chưa tới 10%."
+      },
+      "districtSix": {
+        "title": "Quận Sáu, Cape Town",
+        "description": "Ở Cape Town, Nam Phi, ngay cạnh trung tâm thành phố có một khoảng đất trống rộng lớn. Khu phố từng nằm ở đây đã bị chính quyền phá bỏ hoàn toàn. Nơi này gọi là Quận Sáu, từng có khoảng 60.000 người thuộc nhiều chủng tộc sinh sống. Năm 1966, theo chính sách phân chia nơi ở theo chủng tộc, chính quyền chỉ định đây là khu dành riêng cho người da trắng và đưa cư dân ra ngoại ô. Do bị chỉ trích mạnh mẽ, việc phát triển khu đất gần như không tiến triển. Nay người ta đang xây nhà để trả lại cho cư dân cũ, nhưng tiến độ bị chậm."
+      },
+      "bucharest": {
+        "title": "Các nhà thờ ở Bucharest",
+        "description": "Ở Bucharest, thủ đô Romania, những nhà thờ cổ nằm khuất sau các khối chung cư lớn như đang ẩn mình. Vào thập niên 1980, người ta đã dời nguyên cả tòa nhà thờ để cứu chúng khỏi bị phá bỏ. Nhà độc tài khi ấy, Ceaușescu, phá một vùng rộng lớn của khu phố cổ để xây cung điện khổng lồ và đại lộ. Trong lúc hơn 20 nhà thờ biến mất, một kỹ sư nghĩ ra cách đặt nhà thờ cùng cả phần móng lên đường ray rồi chuyển đi. Khoảng 12 nhà thờ được cứu, nhưng phần lớn bị đặt sau các khu chung cư mới, nơi không nhìn thấy được từ đại lộ."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "Vancouver House ở Vancouver, Canada, là tháp chung cư có phần chân là hình tam giác mảnh và càng lên cao càng phình to. Ở gần cầu, công trình phải cách cầu khoảng 30 m. Khu đất kẹp giữa các nhánh cầu, và sau khi trừ đi khoảng cách ấy, chỉ còn lại một mảnh tam giác nhỏ. Tuy nhiên, quy định này chỉ áp dụng đến độ cao khoảng 30 m, tức phần ở gần cầu. Vì vậy, các tầng bên trên được xây nhô ra phía cầu để tạo thành những căn phòng vuông vắn. Khu đất từng bị coi là không sinh lời cuối cùng lại cho ra rất nhiều căn hộ."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "Ở Whittier, thị trấn cảng nhỏ của Alaska, hơn 80% cư dân sống trong cùng một tòa chung cư 14 tầng. Nơi đây vốn là thị trấn quân sự, và tòa nhà từng dành cho binh lính cùng gia đình họ vẫn được sử dụng. Vùng biển này không đóng băng vào mùa đông, nên quân đội Mỹ đã xây cảng ở đây trong Thế chiến thứ hai. Mùa đông gió mạnh và tuyết dày khiến người ta khó ra ngoài, vì vậy chỗ ở được gom vào những tòa nhà lớn. Khi quân đội rút đi, những cư dân còn lại đã mua tòa nhà này. Bên trong có cả cửa hàng và bưu điện, còn đến trường thì đi bằng đường hầm."
+      },
+      "gateTower": {
+        "title": "Tòa nhà Gate Tower",
+        "description": "Ở tòa nhà Gate Tower tại Osaka, Nhật Bản, đường cao tốc chạy xuyên qua tầng 5 đến tầng 7. Cả tòa nhà lẫn đường cao tốc đều phải xây trên cùng một chỗ. Vào thập niên 1980, nơi chủ đất định xây tòa nhà cũng là nơi được quy hoạch làm lối ra của đường cao tốc. Chủ đất không chịu bán, và cuộc thương lượng kéo dài. Đúng lúc đó, một cơ chế mới ra đời, cho phép xây công trình trong khoảng không bên trên và bên dưới đường. Nhờ cơ chế này, hai công trình được xây chồng lên nhau. Con đường được đỡ bằng những cột riêng, tách rời khỏi tòa nhà."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "Citigroup Center ở New York là tòa nhà 59 tầng đặt trên những cây cột cao chừng 9 tầng nhà. Ở góc khu đất có một nhà thờ nên tòa nhà phải xây tránh ra. Phía nhà thờ đồng ý bán đất và quyền sử dụng khoảng không bên trên, với điều kiện phải xây lại một nhà thờ mới ở đúng góc ấy. Vì vậy, các cột được đặt ở giữa mỗi cạnh thay vì ở bốn góc. Thế nhưng, một năm sau khi hoàn thành, người ta phát hiện tòa nhà kém vững trước gió mạnh thổi chéo, và việc gia cố được tiến hành vào ban đêm. Chuyện này không được công bố trong gần 20 năm."
+      },
+      "lizibaStation": {
+        "title": "Ga Lý Tử Bá",
+        "description": "Ở ga Lý Tử Bá tại Trùng Khánh, Trung Quốc, tàu một ray chạy xuyên qua một tòa chung cư 19 tầng. Đường ray và chung cư phải xây trên cùng một chỗ. Trùng Khánh kẹp giữa núi và sông, đất sử dụng được rất ít. Trên khu đất dự kiến làm ga cũng có kế hoạch xây chung cư. Vì không còn chỗ để dời bên nào đi, hai công trình được thiết kế chung và xây cùng lúc. Nhà ga nằm ở tầng 6 đến tầng 8, phía trên là nhà ở. Đường ray và chung cư được đỡ bằng các cột riêng để rung động khó truyền sang nhau."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "Trên phố Leinster Gardens, một khu dân cư ở London, có hai ngôi nhà chỉ có bức tường mặt tiền, phía sau trống không. Bức tường che đường tàu điện ngầm ở phía sau để từ ngoài phố không nhìn thấy. Vào thập niên 1860, tàu điện ngầm còn do đầu máy hơi nước kéo và cần những đoạn không có mái để thoát khói. Hai ngôi nhà từng ở đây bị phá bỏ vì mục đích đó. Để dãy phố sang trọng không bị hở một lỗ, người ta dựng bức tường giống hệt nhà bên cạnh. Nếu vòng ra phía sau, đến giờ bạn vẫn thấy tàu chạy qua."
+      },
+      "torontoSubstations": {
+        "title": "Trạm biến áp ở Toronto",
+        "description": "Trong các khu dân cư ở Toronto, thành phố lớn nhất Canada, có những tòa nhà trông như nhà bình thường nhưng bên trong chỉ có thiết bị điện. Đó là các trạm biến áp được xây giống với những ngôi nhà xung quanh. Điện được truyền đi ở điện áp cao và phải hạ áp ở gần nơi sử dụng. Khi thành phố mở rộng, ngay trong khu dân cư cũng cần trạm biến áp. Thế nhưng, người dân không thích những công trình để lộ máy móc. Công ty điện lực bèn làm thêm cửa sổ, thậm chí cả cửa ra vào, cho giống nhà hàng xóm. Rất nhiều trạm như vậy đã được xây trong thế kỷ 20."
+      },
+      "sembaCenter": {
+        "title": "Tòa nhà Semba Center",
+        "description": "Tòa nhà Semba Center ở trung tâm Osaka, Nhật Bản, là công trình hẹp và dài khoảng 1 km, trên nóc có đường cao tốc chạy qua. Những cửa hàng phải di dời để làm đường được đưa vào ngay bên dưới con đường. Trước Triển lãm Thế giới 1970, thành phố muốn mở một con đường lớn chạy xuyên từ đông sang tây. Nhưng tuyến đường lại đi qua khu buôn bán lâu đời, nơi tập trung các nhà bán sỉ vải và quần áo. Vì vậy, đường trên cao và tòa nhà được kết hợp làm một để lấy chỗ cho các cửa hàng. Tiền bán mặt bằng trong tòa nhà cũng được dùng để chi trả việc xây dựng. Đến nay, ở đây vẫn có khoảng 800 cửa hàng."
+      },
+      "newShimbashi": {
+        "title": "Tòa nhà New Shimbashi",
+        "description": "Trong tòa nhà New Shimbashi, ngay trước một nhà ga ở trung tâm Tokyo, quán ăn, tiệm bán vé giá rẻ, tiệm mát xa và nhiều cửa hàng nhỏ khác nằm chen nhau như mê cung. Các cửa hàng cũ vốn chen chúc trước ga đã được đưa hết vào trong. Sau Thế chiến thứ hai, trước ga hình thành một khu chợ đen lớn bán hàng không phép, rồi dần trở thành khu cửa hàng nhỏ. Khi xây tòa nhà thay thế, chính quyền Tokyo chọn cách để các cửa hàng cũ dọn vào trong đó. Tòa nhà hoàn thành năm 1971 và đến nay vẫn giữ không khí của thời ấy. Gần đây, kế hoạch xây lại đang được xúc tiến."
+      },
+      "shirahigeHigashi": {
+        "title": "Khu chung cư Shirahige-Higashi",
+        "description": "Khu chung cư Shirahige-Higashi ở phía đông Tokyo gồm các khối nhà cao khoảng 40 m, nối nhau như một bức tường dài hơn 1 km. Khu này được xây để làm tường chắn lửa, bảo vệ người dân khỏi hỏa hoạn khi có động đất. Trong vùng có rất nhiều nhà gỗ và nhà máy chen chúc, và người ta lo rằng nếu lửa lan rộng sau động đất lớn thì sẽ không có chỗ chạy thoát. Chính quyền Tokyo bèn xây khu chung cư trên đất nhà máy cũ, và phía sau, dọc bờ sông, là quảng trường sơ tán rộng khoảng 9 ha. Khi có cháy, khoảng hở giữa các khối nhà được đóng kín bằng cửa để lửa và hơi nóng không tới được quảng trường."
+      },
+      "ohashiJunction": {
+        "title": "Nút giao Ohashi",
+        "description": "Ở nút giao Ohashi gần trung tâm Tokyo, đường cao tốc chạy xoắn ốc bên trong một công trình tròn trông như sân vận động. Nút giao này nối hai đường cao tốc chênh nhau khoảng 70 m độ cao trên một khu đất hẹp. Một đường chạy trên cầu cạn cao khoảng 35 m, đường kia chạy trong hầm sâu khoảng 35 m. Muốn nối bằng dốc thoải thì cần quãng đường dài, mà xung quanh lại là khu phố dày đặc nhà cửa. Vì thế, con đường được làm vòng đi vòng lại tại cùng một chỗ. Toàn bộ công trình được bọc kín bằng tường và mái để ngăn tiếng ồn và khí thải, trên nóc là công viên."
+      },
+      "tokyoStation": {
+        "title": "Ga Tokyo",
+        "description": "Nhà ga gạch đỏ của ga Tokyo chỉ có ba tầng, thấp hơn nhiều so với những tòa nhà chọc trời xung quanh. Nhà ga có thể giữ nguyên độ cao khiêm tốn nhờ bán phần chiều cao không dùng tới cho các tòa nhà lân cận. Đây là khu đất vàng, bình thường có thể xây một tòa nhà lớn hơn nhiều. Đầu những năm 2000, một cơ chế mới ra đời, cho phép chuyển quyền xây diện tích sàn sang khu đất gần đó. Công ty đường sắt bán quyền này để lấy tiền phục dựng nhà ga, với chi phí được cho là khoảng 50 tỷ yên. Các tòa nhà mua quyền được xây lớn hơn đúng bằng phần ấy."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "Tokyo Skytree cao 634 m, là tháp truyền hình cao nhất Nhật Bản. Tháp cao gần gấp đôi Tháp Tokyo, xây năm 1958, để sóng không bị các tòa nhà cao tầng ngày một nhiều che chắn. Tháp Tokyo cao 333 m, và khi số tòa nhà trên 200 m ở trung tâm tăng lên, có những nơi sóng khó tới được. Các đài truyền hình vì vậy muốn có một tháp mới cao cỡ 600 m. Khu đất rộng còn trống là nền ga hàng hóa cũ, nằm hơi xa trung tâm. Tháp mở cửa năm 2012, và khu vực xung quanh trở thành điểm du lịch."
+      },
+      "hessTriangle": {
+        "title": "Tam giác Hess",
+        "description": "Trên một vỉa hè ở New York có mảnh đất tư nhân hình tam giác, mỗi cạnh chưa tới 70 cm. Mảnh đất tí hon này còn sót lại do sơ suất khi đo đạc. Đầu thế kỷ 20, thành phố phá hơn 250 tòa nhà để làm đại lộ và tàu điện ngầm. Chung cư của gia đình Hess là một trong số đó, nhưng riêng một góc của khu đất lại chưa thuộc về thành phố. Thành phố đề nghị gia đình hiến tặng. Họ từ chối và gắn ở đó tấm gạch men ghi rằng mảnh đất “chưa từng được hiến cho mục đích công cộng”. Tấm gạch ấy đến nay vẫn còn."
+      },
+      "berlinWallTreehouse": {
+        "title": "Căn nhà nhỏ bên Bức tường Berlin",
+        "description": "Giữa trung tâm Berlin có một căn nhà hai tầng dựng bằng vật liệu phế thải, kèm một mảnh vườn rau. Thời còn Bức tường Berlin, đây là mảnh đất không quốc gia nào quản lý. Bức tường không được xây đúng theo đường biên giới, nên có những chỗ là đất Đông Đức nhưng lại nằm ở phía tây bức tường. Chính quyền phía tây không có quyền can thiệp, còn phía đông thì bị bức tường ngăn cách. Đầu thập niên 1980, một người đàn ông nhập cư từ Thổ Nhĩ Kỳ trồng rau trên mảnh đất trống này và dựng một căn nhà. Sau khi bức tường sụp đổ, căn nhà không bị phá, và gia đình ông vẫn gìn giữ nó."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "Ở Baarle, một thị trấn miền nam Hà Lan, đường biên giới với Bỉ chạy xuyên qua nhà ở và cửa hàng. Trong thị trấn có hơn 20 mảnh đất tách rời thuộc lãnh thổ Bỉ. Chuyện bắt đầu từ thời Trung cổ, khi hai lãnh chúa chia nhau vùng đất này thành từng mảnh nhỏ. Về sau, các mảnh đất ấy thuộc về hai quốc gia khác nhau, và đường ranh giới phức tạp cứ thế còn lại. Ngôi nhà nằm trên biên giới thuộc về nước ở phía có cửa chính. Thuế và quy định của hai nước khác nhau, nên có nhà đã chuyển cửa chính sang phía nước có lợi hơn cho mình."
+      },
+      "kowloonWalledCity": {
+        "title": "Cửu Long Trại Thành",
+        "description": "Cho đến thập niên 1990, Hồng Kông có một khối nhà dày đặc tên là Cửu Long Trại Thành, nơi hơn 30.000 người sống trên khoảng 2,6 ha đất. Nhà không phép mọc dày đặc như vậy vì cả Anh lẫn Trung Quốc đều không thể quản lý nơi này đến nơi đến chốn. Cuối thế kỷ 19, khi Anh thuê vùng đất xung quanh, chỉ riêng chỗ này, vốn là một đồn binh của Trung Quốc, không nằm trong thỏa thuận. Từ đó, việc bên nào cai quản vẫn không rõ ràng. Sau Thế chiến thứ hai, người tị nạn kéo đến, và những tòa nhà không bản vẽ, không giấy phép liên tiếp mọc lên. Khu này bị phá bỏ vào thập niên 1990 và nay là công viên."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "Ponte City ở Johannesburg, thành phố lớn nhất Nam Phi, là tòa chung cư hình trụ 54 tầng, rỗng ở giữa. Vào thập niên 1990, rác chất trong khoảng rỗng ấy cao tới mấy tầng lầu. Cư dân đã thay đổi và không còn ai quản lý tòa nhà. Khi hoàn thành năm 1975, đây là chung cư cao cấp chỉ dành cho người da trắng. Về sau, cư dân da trắng dọn ra ngoại ô, ngân hàng ngừng cho vay ở khu vực này, và dịch vụ của thành phố cũng không còn được bảo đảm. Nay tòa nhà đã được sửa chữa, và nhân viên văn phòng cùng sinh viên đang sống ở đây."
+      },
+      "torreDavid": {
+        "title": "Torre David",
+        "description": "Ở Caracas, thủ đô Venezuela, từng có khoảng 3.000 người sống trong một tòa nhà 45 tầng xây dở. Công trình tòa nhà văn phòng bị ngừng và bỏ hoang, trong khi thành phố có rất nhiều người không có nhà ở. Tòa nhà vốn sẽ là trụ sở của một công ty tài chính, nhưng giữa thập niên 1990, việc xây dựng bị gián đoạn do chủ đầu tư qua đời và khủng hoảng tài chính. Năm 2007, người ta bắt đầu dọn vào, tự kéo điện nước và mở cả cửa hàng. Không có thang máy, họ leo thang bộ lên tới tầng 28. Từ năm 2014, cư dân được chuyển đến các thành phố khác."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "Giữa trung tâm Bangkok, thủ đô Thái Lan, có một tòa nhà bỏ hoang cao 49 tầng. Công trình dừng lại khi sắp hoàn thành do khủng hoảng kinh tế năm 1997. Trước đó, kinh tế Thái Lan bùng nổ và chung cư cao cấp liên tiếp mọc lên. Tòa nhà này đã xây xong khoảng 80% thì đồng tiền đột ngột mất giá và chủ đầu tư lâm vào bế tắc. Cùng lúc đó, hàng trăm công trình khác trong nước cũng ngừng lại. Phần lớn sau này được hoàn thành hoặc phá bỏ, nhưng vấn đề tiền bạc và quyền sở hữu của tòa nhà này chưa được giải quyết, nên nó vẫn đứng nguyên như cũ."
+      },
+      "johannesburg": {
+        "title": "Johannesburg",
+        "description": "Ở trung tâm Johannesburg, thành phố lớn nhất Nam Phi, có nhiều tòa nhà bị cắt điện nước và bị chiếm ở trái phép. Doanh nghiệp và cư dân đã dọn ra ngoại ô, còn chủ nhà thì bỏ mặc không quản lý nữa. Cho đến đầu thập niên 1990, nơi ở tại nước này được phân chia theo chủng tộc, và trung tâm là khu của người da trắng. Khi quy định bắt đầu nới lỏng, chủ nhà thu giá thuê cao của người thuê da đen vốn ở thế yếu, nhưng lại không sửa chữa nữa. Người da trắng và doanh nghiệp chuyển ra ngoại ô phía bắc, và các băng nhóm tội phạm chiếm lấy những tòa nhà bị bỏ mặc. Nỗ lực hồi sinh khu vực vẫn đang tiếp tục."
+      },
+      "lasVegasTunnels": {
+        "title": "Đường hầm thoát nước ở Las Vegas",
+        "description": "Bên dưới khu sòng bạc của Las Vegas có những đường hầm thoát nước mưa, nơi được cho là có hơn 1.000 người sinh sống. Bình thường trong hầm không có nước và tránh được cái nóng của sa mạc. Mặt đất sa mạc cứng khó thấm nước, nên chỉ một trận mưa lớn ngắn ngủi cũng đủ làm thành phố ngập. Vì vậy, những đường thoát nước dài đã được xây bên dưới. Những người mất nhà vì tiền thuê tăng hoặc thất nghiệp dần đến sống ở đó. Nhưng khi trời mưa, nước đổ ập vào hầm, và đã có người thiệt mạng vì không chạy kịp."
+      },
+      "seoulBanjiha": {
+        "title": "Nhà bán hầm ở Seoul",
+        "description": "Seoul có rất nhiều căn phòng bán hầm với cửa sổ gần như ngang mặt đường. Vốn là tầng hầm làm nơi trú ẩn khi khẩn cấp, chúng dần được dùng làm nhà ở. Vào thập niên 1970, khi căng thẳng với Triều Tiên gia tăng, nhà ở được yêu cầu phải có tầng hầm. Lúc ấy, người từ các tỉnh đổ về Seoul và không có đủ phòng cho thuê. Chủ nhà bắt đầu cho thuê tầng hầm, và về sau nhà nước cũng cho phép. Tiền thuê rẻ nhưng dễ bị ngập khi mưa lớn, và năm 2022 đã có người thiệt mạng. Thành phố có chủ trương giảm dần loại nhà này."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "Ở Detroit, từng là trung tâm ngành ô tô của Mỹ, những bãi cỏ trải rộng trên nền các ngôi nhà bỏ hoang đã bị phá. Dân số đã giảm còn khoảng một phần ba so với mức chừng 1,85 triệu người vào năm 1950. Các hãng ô tô cần đất rộng nên xây nhà máy mới ở ngoại ô hoặc bang khác. Khoản vay mua nhà của chính phủ và đường cao tốc mới cũng khiến các gia đình da trắng dọn ra ngoại ô. Trong khi đó, người da đen bị từ chối khi muốn mua nhà ở ngoại ô và bị bỏ lại trong thành phố ngày càng ít việc làm. Nguồn thu thuế giảm, và thành phố phá sản năm 2013. Gần đây, các doanh nghiệp đang bắt đầu quay lại trung tâm."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "Pruitt-Igoe, khu chung cư quy mô lớn ở St. Louis, miền trung nước Mỹ, bị đánh sập bằng thuốc nổ chỉ khoảng 20 năm sau khi hoàn thành. Không đủ tiền bảo trì, các tòa nhà đã trở nên hoang tàn. Vào thập niên 1950, 33 khối nhà cao 11 tầng được xây tại đây. Nhà nước trả chi phí xây dựng, còn chi phí bảo trì phải lấy từ tiền thuê của cư dân. Nhưng dân số thành phố giảm, căn hộ trống tăng lên, và tiền thuê không thu đủ. Không được sửa chữa, khu nhà ngày càng nhiều tội phạm, và cư dân lại càng bỏ đi. Toàn bộ bị phá bỏ trong thập niên 1970."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "Bijlmermeer ở ngoại ô Amsterdam là khu chung cư được xây như một thành phố của tương lai, nhưng nhiều tòa nhà đã bị phá bỏ. Căn hộ trống ngày càng nhiều và an ninh xấu đi. Từ cuối thập niên 1960, những khối nhà cao tầng được xây theo hình tổ ong, đường ô tô chạy trên cao, còn lối đi bộ nằm giữa cây xanh. Nhưng tàu điện ngầm vào trung tâm và các cửa hàng hoàn thành muộn, và các gia đình trung lưu lại chọn nhà có vườn. Nhiều người nhập cư từ các thuộc địa cũ dọn vào những căn hộ trống, nhưng họ không được hỗ trợ đủ. Nay khu này đang được xây lại thành nhà thấp tầng, và diện mạo đã thay đổi rất nhiều."
+      },
+      "parisBanlieue": {
+        "title": "Khu chung cư ngoại ô Paris",
+        "description": "Quanh Paris rải rác những khu chung cư lớn, trái ngược hẳn với phố xá đẹp đẽ ở trung tâm. Sau Thế chiến thứ hai, người ta tìm cách giải quyết nạn thiếu nhà bằng việc xây hàng loạt nhà ở trên đất rẻ. Từ thập niên 1950 đến thập niên 1970, công nhân nhà máy và các gia đình nhập cư dọn đến ở. Nhưng sau đó nhà máy ít đi, thất nghiệp tăng lên. Một số đường bộ và đường sắt trong quy hoạch không được xây, nên có khu mất hơn một giờ mới vào được trung tâm. Năm 2005, bạo loạn của giới trẻ nổ ra ở những khu này rồi lan ra cả nước. Hiện nay, việc xây lại và làm các tuyến đường sắt mới đang được tiến hành."
+      },
+      "southBronx": {
+        "title": "Nam Bronx",
+        "description": "Ở Nam Bronx, phía bắc New York, hỏa hoạn liên tiếp trong thập niên 1970 đã biến nhiều ô phố thành bãi cháy. Trong nhiều vụ, chính chủ nhà đốt nhà để lấy tiền bảo hiểm. Dân bỏ đi, giá nhà giảm, và ngân hàng cũng tránh cho vay ở khu vực này. Sửa chữa không còn thu lại được vốn, và ngày càng nhiều tòa nhà có mức bảo hiểm cháy cao hơn giá bán được. Thêm vào đó, thành phố đang túng thiếu đã giải thể nhiều đội cứu hỏa trong khu. Về sau, các tổ chức của cư dân đi đầu trong việc xây dựng lại nhà ở."
+      },
+      "mumbai": {
+        "title": "Chung cư cũ ở Mumbai",
+        "description": "Ở Mumbai, thành phố lớn nhất Ấn Độ, cứ đến mùa mưa lại có chung cư cũ bị sập. Tiền thuê giữ nguyên suốt mấy chục năm, nên chủ nhà không còn sửa chữa nữa. Một đạo luật năm 1947 đã cố định tiền thuê các tòa nhà cũ ở mức của khoảng năm 1940. Luật nhằm bảo vệ người thuê, nhưng dù vật giá leo thang, tiền thuê hầu như không tăng. Chủ nhà không có tiền và cũng chẳng có lý do để sửa, còn cư dân không chịu dọn đi vì không muốn mất căn phòng giá rẻ. Muốn xây lại phải có sự đồng ý của cư dân, và việc thương lượng cũng mất nhiều thời gian."
+      },
+      "cairoCityOfTheDead": {
+        "title": "Thành phố của người chết ở Cairo",
+        "description": "Ở Cairo, thủ đô Ai Cập, có nơi gọi là “Thành phố của người chết”, nơi nhiều người sống ngay trong khu nghĩa trang cổ. Tiền thuê nhà ở trung tâm quá cao, nên ngày càng nhiều người lấy các công trình trong nghĩa trang làm nhà. Nhiều ngôi mộ ở đây có phòng hoặc sân trong để gia đình nghỉ lại khi đi viếng, nên người ta có thể sống dưới mái che. Ban đầu, sống ở đây chủ yếu là người trông coi mộ. Đến thế kỷ 20, người từ nông thôn đổ về, nhà ở thiếu, và số người dọn vào tăng lên. Nay ở đây có cả điện và cửa hàng. Mặt khác, một phần khu này đang bị phá bỏ để làm đường."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Căn hộ chia nhỏ ở Hồng Kông",
+        "description": "Hồng Kông có khoảng 110.000 chỗ ở là những phòng chỉ vài mét vuông, ngăn ra từ một căn hộ để cho thuê. Với nhiều người, tiền thuê một căn hộ bình thường là quá đắt. Nhà ở công tuy rẻ nhưng phải chờ nhiều năm mới được vào ở. Với chủ nhà trong các tòa nhà cũ, chia nhỏ cho nhiều người thuê cũng thu được nhiều tiền hơn là cho một gia đình thuê. Có nơi bếp nằm ngay cạnh nhà vệ sinh, có nơi không có cửa sổ. Từ năm 2026, các tiêu chuẩn mới bắt đầu được áp dụng, trong đó có lệnh cấm phòng dưới 8 mét vuông."
+      },
+      "jakarta": {
+        "title": "Jakarta",
+        "description": "Ở phía bắc Jakarta, thành phố lớn nhất Indonesia, một bức tường bê tông che chắn cho những khu dân cư nay đã thấp hơn mực nước biển. Mặt đất không ngừng lún xuống vì nước ngầm bị khai thác quá mức. Nhiều khu vực không có nước máy, nên cả hộ gia đình lẫn nhà máy đều dựa vào nước giếng. Khi nước dưới lòng đất giảm, đất bị nén lại và bề mặt hạ thấp theo. Ở phía bắc, có nơi lún hơn 2 m trong 10 năm. Một nhà thờ Hồi giáo bị nước biển tràn vào, không còn dùng được, vẫn đứng ở đó. Tình trạng này là một trong những lý do chính phủ quyết định xây thủ đô mới trên một hòn đảo khác."
+      },
+      "newOrleans": {
+        "title": "New Orleans",
+        "description": "Phần lớn New Orleans, ở miền nam nước Mỹ, thấp hơn mực nước biển, và nước mưa phải được bơm ra ngoài. Thành phố mở rộng bằng cách tháo nước các vùng đầm lầy, và kết quả là mặt đất lún xuống. Ban đầu, khu phố chỉ nằm trên dải đất hơi cao ven sông. Đầu thế kỷ 20, khi có máy bơm công suất lớn, vùng đầm lầy xung quanh cũng thành khu dân cư. Nhưng đất bị rút nước co lại, và nơi này trở nên trũng như đáy bát. Trong trận bão năm 2005, đê kênh bị vỡ và phần lớn thành phố chìm trong nước. Khu phố cổ ven sông chịu thiệt hại tương đối nhẹ."
+      },
+      "venice": {
+        "title": "Venice",
+        "description": "Số người sống ở khu phố cổ Venice đã giảm từ khoảng 170.000 người vào thập niên 1950 xuống còn chưa tới 50.000. Du khách ngày càng đông khiến cuộc sống của cư dân khó khăn hơn. Cho khách du lịch thuê nhà lời hơn cho cư dân thuê, nên giá thuê tăng và nhà cho thuê ít đi. Các cửa hàng thực phẩm và đồ dùng hằng ngày cũng dần thành cửa hàng lưu niệm. Ngày cao điểm có hơn 80.000 du khách, và nay số giường cho khách du lịch còn nhiều hơn số cư dân. Từ năm 2024, thành phố thu phí vào cửa với khách đi trong ngày vào những ngày đông đúc."
+      },
+      "ordos": {
+        "title": "Khu đô thị mới Ordos",
+        "description": "Khu đô thị mới của thành phố Ordos, thuộc Nội Mông ở miền bắc Trung Quốc, từng nổi tiếng là nơi hầu như không có người ở khi mới hoàn thành. Cả khu đô thị được xây cùng một lúc, trước khi người dân kịp đến. Vào những năm 2000, thành phố giàu lên nhờ than đá đã làm đường rộng và bảo tàng mỹ thuật theo quy hoạch cho 1 triệu dân. Chung cư bán được, nhưng phần lớn do người chờ tăng giá mua và để trống. Về sau, khi tòa thị chính và các trường trung học phổ thông danh tiếng chuyển đến, các gia đình cũng đến theo. Nay có hơn 100.000 người sống ở đây, nhưng vẫn ít hơn nhiều so với quy hoạch."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "Forest City, trên các đảo nhân tạo ở miền nam Malaysia, được xây theo quy hoạch cho 700.000 dân, nhưng hầu hết căn hộ trong các tháp chung cư đều bỏ trống. Những khách hàng Trung Quốc được kỳ vọng sẽ mua nhà lại không mua được nữa. Một công ty Trung Quốc xây thành phố này gần Singapore và chủ yếu chào bán cho nhà đầu tư Trung Quốc. Nhưng rồi chính phủ Trung Quốc siết chặt việc chuyển tiền ra nước ngoài. Xung quanh ít việc làm, và những người đã mua cũng hầu như không đến ở. Công ty phát triển cũng ôm khoản nợ khổng lồ, và năm 2024, nơi này có khoảng 9.000 cư dân."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "Ở California City, giữa sa mạc miền tây nước Mỹ, đường sá đan nhau như mạng lưới trên vùng đất hoang không có nhà. Đường được làm trước vì người ta tin nơi này sẽ trở thành đô thị lớn. Năm 1958, một nhà phát triển mua vùng đất rộng, quảng cáo rằng đây sẽ là thành phố sánh ngang Los Angeles rồi phân lô bán. Hàng chục nghìn lô được bán cho những người chờ giá tăng. Nhưng nơi này xa đô thị và ít việc làm, nên hầu như không ai xây nhà. Đây là thành phố có diện tích lớn thứ ba trong bang, nhưng dân số chỉ khoảng 15.000 người."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "Ở Centralia, thị trấn mỏ than miền đông nước Mỹ, lửa đã cháy âm ỉ dưới lòng đất hơn 60 năm, và cư dân hầu như đã bỏ đi hết. Lửa đã bén vào than nằm bên dưới thị trấn. Người ta cho rằng đám cháy ở bãi rác của thị trấn năm 1962 đã lan sang vỉa than. Các đường hầm mỏ cũ đan chằng chịt, nên lửa lan rộng dưới lòng đất, và mọi nỗ lực dập tắt đều thất bại. Mặt đất sụt xuống, khí độc thoát ra, buộc chính phủ phải di dời người dân. Nơi từng có khoảng 1.000 người sinh sống này chỉ còn 5 người vào năm 2020."
+      },
+      "moynaq": {
+        "title": "Moynaq",
+        "description": "Ở Moynaq, Uzbekistan, Trung Á, những chiếc tàu cá hoen gỉ nằm thành hàng giữa sa mạc. Nơi đây vốn là thị trấn cảng, nhưng biển Aral kề bên đã cạn khô. Biển Aral từng là hồ lớn thứ tư thế giới. Từ thập niên 1960, Liên Xô dẫn nước của hai con sông đổ vào hồ sang các cánh đồng để trồng bông. Không còn nước chảy vào, hồ cứ thu hẹp dần, và bờ lùi xa hơn 100 km. Không thể đánh cá được nữa, nhà máy cá hộp cũng đóng cửa. Những con tàu bị bỏ lại nay trở thành điểm thu hút khách du lịch."
+      },
+      "mirabel": {
+        "title": "Sân bay Mirabel",
+        "description": "Sân bay Mirabel ở ngoại ô Montreal, thành phố lớn miền đông Canada, có khuôn viên thuộc hàng rộng nhất thế giới nhưng không có lấy một chuyến bay chở khách. Sân bay xa trung tâm, nối chuyến bất tiện, nên hành khách dần rời bỏ. Sân bay mở cửa năm 1975 để thay thế sân bay cũ. Thế nhưng, các chuyến bay nội địa vẫn ở sân bay cũ, và khách nối chuyến phải ngồi xe buýt rất lâu. Tuyến đường sắt nối với trung tâm cũng không được xây. Các chuyến bay chở khách dần quay về sân bay cũ và chấm dứt vào năm 2004. Nay nơi này được dùng để vận chuyển hàng hóa và sản xuất máy bay."
+      },
+      "hopewell": {
+        "title": "Hàng cột ở Bangkok",
+        "description": "Dọc một tuyến đường sắt ở Bangkok, thủ đô Thái Lan, từng có những cột bê tông không đỡ gì cả đứng nối nhau suốt nhiều km. Đó là dấu tích của một dự án lớn nhằm xây đường cao tốc và đường sắt chồng lên nhau, bị dừng giữa chừng. Dự án khởi động năm 1990, nhưng mỗi lần đổi chính phủ là phương hướng lại thay đổi, và công trình không tiến triển. Rồi khủng hoảng tiền tệ ập đến, và năm 1998 dự án bị hủy. Những cột còn lại được ví với di tích cổ ở Anh và gọi là “Stonehenge của Bangkok”. Về sau phần lớn bị phá bỏ, và năm 2021 một tuyến đường sắt khác được khai trương."
+      },
+      "yuzawa": {
+        "title": "Yuzawa",
+        "description": "Yuzawa, nằm giữa vùng núi miền trung Nhật Bản, có nhiều chung cư cao tầng đến mức khó tin với một thị trấn chừng 8.000 dân. Từ thập niên 1980 đến đầu thập niên 1990, chúng được xây hàng loạt làm nhà nghỉ cho người trượt tuyết. Nhờ tàu cao tốc, từ Tokyo đến đây chỉ mất hơn một giờ, lại đúng lúc kinh tế bùng nổ và trượt tuyết thành mốt. Khi cơn sốt qua đi, nhiều người muốn bán lại vì dù không dùng vẫn phải đóng phí quản lý và thuế. Có căn hộ xa ga được rao bán với giá 100.000 yên. Gần đây, số người chuyển đến sống tăng lên, và có những căn đã tăng giá."
+      },
+      "yubari": {
+        "title": "Yubari",
+        "description": "Yubari ở miền bắc Nhật Bản từng phồn thịnh nhờ mỏ than, nhưng thành phố đã vỡ nợ vào năm 2007. Sau khi các mỏ than lần lượt đóng cửa, thành phố chi quá nhiều tiền cho du lịch. Dân số liên tục giảm từ mức đông nhất là khoảng 120.000 người vào quãng năm 1960. Để tạo việc làm, thành phố đầu tư vào công viên giải trí, khu trượt tuyết và nhiều thứ khác, nhưng khách không đến đông như mong đợi. Để trả nợ, trường học, bệnh viện và các dịch vụ khác bị cắt giảm. Nay thành phố đề nghị vài nghìn cư dân còn lại chuyển vào nhà ở khu trung tâm để thu gọn đô thị."
+      },
+      "sakishima": {
+        "title": "Sakishima, Osaka",
+        "description": "Ở Sakishima, vùng đất lấn biển ven bờ Osaka, Nhật Bản, có một tòa nhà chọc trời cao 256 m vượt hẳn lên so với xung quanh. Kế hoạch xây một trung tâm đô thị mới tại đây đã không diễn ra như mong đợi. Vào thập niên 1980, thành phố dự định thu hút các công ty thương mại và công nghệ thông tin về vùng đất này. Tòa nhà hoàn thành năm 1995, nhưng thời kinh tế bùng nổ đã hết, lại xa trung tâm, nên các công ty không đến. Công ty vận hành phá sản, và tòa nhà tốn khoảng 120 tỷ yên được tỉnh Osaka mua lại với giá khoảng 8,5 tỷ yên. Nay nơi này được dùng làm trụ sở cơ quan hành chính và khách sạn."
+      },
+      "odaiba": {
+        "title": "Odaiba, Tokyo",
+        "description": "Odaiba, vùng đất lấn biển ven bờ Tokyo, nổi tiếng là điểm du lịch, nhưng ban đầu được dự định làm khu văn phòng. Giữa chừng, kinh tế xấu đi và các công ty không đến. Cuối thập niên 1980, Tokyo thiếu văn phòng, và chính quyền quyết định xây một khu kinh doanh mới tại đây. Để mở đầu, một cuộc triển lãm lớn dự kiến được tổ chức vào năm 1996. Nhưng các công ty lần lượt rút lui, và triển lãm cũng bị hủy sau khi vị thống đốc hứa dừng sự kiện này đắc cử. Trung tâm mua sắm và khu vui chơi mọc lên trên đất trống, và du khách bắt đầu kéo đến."
+      },
+      "naypyidaw": {
+        "title": "Naypyidaw",
+        "description": "Naypyidaw ở miền trung Myanmar là thủ đô mới từ khi chính phủ dời về đây năm 2005. Nơi này có con đường rộng 10 làn xe mỗi chiều, nhưng hầu như không có ô tô chạy. Đây là thành phố quy hoạch do chính phủ xây từ đầu trên đất trống, với đường sá quá lớn so với số dân. Về lý do dời đô, chính phủ giải thích rằng thủ đô cũ Yangon đông đúc và nằm quá lệch về rìa đất nước. Nhưng trung tâm buôn bán và việc làm vẫn ở Yangon, người chuyển đến chủ yếu là công chức và gia đình họ. Khu cơ quan và khu nhà ở lại cách xa nhau, nên hiếm thấy người đi bộ trên phố."
+      },
+      "canberra": {
+        "title": "Canberra",
+        "description": "Ở Canberra, thủ đô nước Úc, giữa các khu đô thị vẫn còn rừng và đồng cỏ rộng lớn, và người ta thường bắt gặp kangaroo hoang dã. Thành phố được quy hoạch để mở rộng mà vẫn giữ được thiên nhiên. Sydney và Melbourne tranh nhau vị trí thủ đô, nên một thủ đô mới được xây ở giữa hai thành phố. Khi dân số tăng, Canberra không mở rộng mãi một khu đô thị duy nhất. Nhiều đô thị nhỏ được xây ở những nơi tách biệt, còn các ngọn đồi ở giữa được giữ nguyên vẻ tự nhiên. Đến nay, gần một nửa cư dân sống cách khu bảo tồn thiên nhiên không quá 500 m."
+      },
+      "brasilia": {
+        "title": "Brasília",
+        "description": "Brasília, thủ đô Brazil, là thành phố quy hoạch được xây từ đầu trên cao nguyên nội địa. Nhìn từ trên cao, thành phố có hình chiếc máy bay, nhưng nhiều người làm việc ở thủ đô lại sống tại các đô thị nằm ngoài hình ấy. Khu trung tâm không được chuẩn bị đủ chỗ ở cho tất cả người làm việc tại đây. Cuối thập niên 1950, hàng chục nghìn công nhân từ khắp cả nước đến xây dựng, nhưng chỗ ở cho họ sau khi hoàn thành không được tính đến đầy đủ. Vì vậy, các đô thị vệ tinh lần lượt được xây xung quanh. Tiền thuê nhà ở trung tâm cao, và đến nay nhiều người vẫn đi làm từ rất xa."
+      },
+      "chandigarh": {
+        "title": "Chandigarh",
+        "description": "Điểm du lịch được yêu thích nhất ở Chandigarh, thành phố quy hoạch miền bắc Ấn Độ, là khu vườn tượng làm từ phế liệu. Khu vườn này không có trong quy hoạch. Một viên chức kiểm tra đường sá đã lặng lẽ bắt đầu làm nó một mình. Vào thập niên 1950, một thủ phủ bang mới đang được xây ở đây, và các tòa nhà bị phá bỏ để lại rất nhiều phế liệu. Ông gom chúng lại và miệt mài làm tượng suốt 18 năm trong khu rừng cấm xây dựng. Năm 1975, khi bị phát hiện, khu vườn suýt bị phá nhưng được giữ lại nhờ người dân ủng hộ. Nay nơi đây mở cửa như một công viên chính thức."
+      },
+      "astana": {
+        "title": "Astana",
+        "description": "Astana, thủ đô Kazakhstan ở Trung Á, là thành phố giữa thảo nguyên, mùa đông có khi lạnh dưới âm 30 °C. Thủ đô được đặt ở nơi khí hậu khắc nghiệt này vì thủ đô cũ nằm tận góc đông nam đất nước và có nguy cơ động đất cao. Năm 1997, chính phủ dời đô từ Almaty ở phía nam về thành phố gần trung tâm đất nước này. Người ta cho rằng việc đó còn nhằm thắt chặt quan hệ với miền bắc, nơi có nhiều người gốc Nga. Sau đó, nhà cao tầng và cơ quan nhà nước lần lượt mọc lên giữa thảo nguyên. Để sinh hoạt được trong mùa đông giá rét, nơi đây có cả trung tâm thương mại khổng lồ hình chiếc lều với bể bơi có bãi cát."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "Abuja, thủ đô Nigeria ở Tây Phi, là thành phố được xây mới gần chính giữa đất nước. Nơi này được chọn vì không phải là trung tâm của riêng một dân tộc hay tôn giáo nào. Nigeria có hơn 250 dân tộc, miền bắc có nhiều người Hồi giáo, miền nam có nhiều người Kitô giáo. Thủ đô cũ Lagos nằm ở góc tây nam, và dân số đã quá đông. Việc dời đô được quyết định năm 1976, và năm 1991 Abuja chính thức trở thành thủ đô. Ở trung tâm thành phố có cả một thánh đường Hồi giáo lớn lẫn một nhà thờ Kitô giáo lớn."
+      },
+      "sejong": {
+        "title": "Sejong",
+        "description": "Sejong ở miền trung Hàn Quốc là thành phố hành chính, nơi đặt trụ sở nhiều bộ, nhưng không phải thủ đô. Kế hoạch dời đô đã bị dừng lại theo phán quyết của tòa án. Đầu những năm 2000, chính phủ muốn xây thủ đô mới để giảm sự tập trung vào Seoul. Nhưng năm 2004, Tòa án Hiến pháp phán quyết rằng việc Seoul là thủ đô là một tập quán có giá trị ngang với hiến pháp. Cuối cùng, chỉ một phần các bộ được chuyển đi. Quốc hội vẫn ở Seoul, và nhiều công chức phải đi khoảng 120 km đến Seoul mỗi khi có cuộc họp."
+      },
+      "egyptNewCapital": {
+        "title": "Thủ đô hành chính mới của Ai Cập",
+        "description": "Trên sa mạc phía đông Cairo, thủ đô Ai Cập, một thành phố mới đang được xây với tòa nhà cao nhất châu Phi và một thánh đường Hồi giáo khổng lồ. Mục đích là chuyển cơ quan nhà nước và người dân ra khỏi vùng đô thị Cairo, nơi có gần 20 triệu người sinh sống. Hầu hết lãnh thổ Ai Cập là sa mạc, và phần lớn dân số dồn vào dải đất hẹp dọc sông Nile. Chính phủ đã từng xây nhiều thành phố trên sa mạc, nhưng ít việc làm nên dân số không tăng như mong muốn. Lần này, cơ quan nhà nước được chuyển trước, và từ năm 2023 nhiều bộ đã dời đến. Theo quy hoạch, thành phố sẽ có khoảng 6,5 triệu dân."
+      },
+      "saintPetersburg": {
+        "title": "Saint Petersburg",
+        "description": "Ở trung tâm Saint Petersburg, cố đô của nước Nga, các tòa nhà cao bằng nhau và chỉ có tháp nhà thờ vươn hẳn lên. Vào thế kỷ 19, việc xây nhà cao hơn cung điện của hoàng đế bị cấm. Thành phố được Pyotr Đại đế lập nên vào đầu thế kỷ 18 trên vùng đầm lầy ở cửa sông, làm cửa ngõ sang châu Âu. Sự ngay ngắn của phố xá rất được coi trọng, và cách xây nhà cũng được quy định tỉ mỉ. Năm 1844, chiều cao cung điện trở thành mức tối đa cho các tòa nhà thông thường. Quy định này kéo dài đến đầu thế kỷ 20 và tạo nền tảng cho cảnh quan ngày nay."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "Nhìn từ trên cao, thị trấn Palmanova ở đông bắc nước Ý có hình ngôi sao rất cân đối. Nơi đây được thiết kế làm pháo đài, để dù địch đến từ hướng nào cũng có thể bị tấn công từ một đoạn tường thành khác. Cộng hòa Venice xây thị trấn vào cuối thế kỷ 16 để bảo vệ biên giới. Theo kế hoạch, đây sẽ là thành phố lý tưởng có đông cư dân, nhưng không ai muốn đến sống ở một thị trấn biên giới dễ xảy ra chiến sự. Năm 1622, nước cộng hòa ân xá cho tù nhân, cấp đất và vật liệu xây dựng để họ đến ở. Tường thành hình ngôi sao nay vẫn còn và là Di sản Thế giới."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "Ở Karlsruhe, tây nam nước Đức, 32 con đường tỏa ra từ cung điện theo mọi hướng. Thành phố được xây giữa khu rừng hoang, lấy cung điện làm trung tâm. Đầu thế kỷ 18, lãnh chúa vùng này bất hòa với người dân ở thành phố ông đang sống, nên đã xây cung điện mới và dời đi. Từ tháp của cung điện có thể nhìn suốt mọi con đường. Để thu hút người đến giữa rừng, ai chuyển về đây đều được cấp đất và miễn thuế. Khu phố được xây ở phía nam cung điện, nên thành phố có hình chiếc quạt xòe."
+      },
+      "jaipur": {
+        "title": "Jaipur",
+        "description": "Nhà cửa trong khu phố cổ Jaipur, tây bắc Ấn Độ, đồng loạt mang màu hồng ngả đỏ. Năm 1876, cả thành phố được sơn lại để đón một hoàng tử Anh. Ấn Độ khi ấy nằm dưới sự cai trị của Anh, và vị vua trong vùng được cho là đã chọn màu hồng để bày tỏ sự chào đón. Từ đó về sau, việc sơn nhà trong khu phố cổ theo màu này vẫn được giữ thành quy định. Jaipur là thành phố quy hoạch từ thế kỷ 18, với những con đường rộng hình bàn cờ. Khu phố ngay ngắn này đã được công nhận là Di sản Thế giới."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "Ở khu phố cổ Savannah, miền nam nước Mỹ, cứ đi bộ vài phút lại gặp một quảng trường rợp bóng cây. Thành phố được xây theo từng đơn vị, mỗi đơn vị gồm một quảng trường và phần đất xung quanh. Những người di cư từ Anh lập nên thành phố vào thế kỷ 18, và gia đình nào cũng được chia phần đất bằng nhau. Quảng trường được dùng để họp chợ, hội họp và luyện quân. Khi thành phố lớn lên, những đơn vị y hệt được ghép thêm bên cạnh, nên quảng trường cũng nhiều lên. Vào thập niên 1950, một quảng trường bị biến thành bãi đỗ xe, làm dấy lên phong trào bảo vệ phố cổ. Nay còn lại 22 quảng trường."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "Ở trung tâm Salt Lake City, miền tây nước Mỹ, đường phố rộng tới khoảng 40 m, đi bộ băng qua mất khá lâu. Đường được làm đúng theo bản thiết kế đô thị có từ thời chưa có ô tô. Thành phố do tín đồ một nhánh của Kitô giáo lập nên, và trước khi đến đây vào năm 1847, họ đã có sẵn bản quy hoạch thành phố lý tưởng do giáo hội vạch ra. Mỗi ô phố cũng có cạnh dài khoảng 200 m, đủ rộng để nhà nào cũng có vườn. Có câu chuyện nổi tiếng rằng đường được làm rộng để xe bò quay đầu được, nhưng chuyện này được cho là về sau mới xuất hiện."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "Milton Keynes, phía tây bắc London, có rất ít đèn giao thông, thay vào đó là hơn 100 vòng xuyến. Thành phố được quy hoạch để ô tô chạy mà ít phải dừng nhất có thể. Nơi này được xây mới trên đất nông nghiệp từ cuối thập niên 1960 để giảm tình trạng thiếu nhà ở của London. Các trục đường chính tạo thành mạng lưới ô vuông cách nhau khoảng 1 km, và hầu hết chỗ giao nhau đều là vòng xuyến. Đường cho người đi bộ và xe đạp được làm riêng, chui bên dưới hoặc vượt bên trên các trục đường chính. Tuy nhiên, cảnh vật chỗ nào cũng na ná nhau, nên người chưa quen được cho là dễ bị lạc."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "Nowa Huta, nằm phía đông cố đô Kraków ở miền nam Ba Lan, được quy hoạch là thành phố không có nhà thờ. Chính quyền cộng sản muốn xây một thành phố lý tưởng cho người lao động, không dựa vào tôn giáo. Năm 1949, thành phố được khởi công cùng với một nhà máy thép khổng lồ. Thế nhưng, nhiều công nhân đến từ nông thôn là tín đồ Công giáo và mong có nhà thờ. Năm 1960, đụng độ dữ dội nổ ra khi nhà chức trách định dỡ bỏ cây thánh giá do cư dân dựng lên. Cư dân đã tự tay xây nhà thờ trong khoảng 10 năm và hoàn thành vào năm 1977."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "La Grande-Motte, bên bờ Địa Trung Hải của Pháp, là khu nghỉ dưỡng ven biển với những dãy chung cư hình kim tự tháp. Để tạo ra một điểm du lịch mới, nhà nước giao cho một kiến trúc sư thiết kế toàn bộ thành phố. Vào thập niên 1960, ngày càng nhiều người sang bờ biển Tây Ban Nha nghỉ hè, và chính phủ cũng muốn có khu du lịch trên bờ biển nước mình. Nơi được chọn là vùng đầm lầy nhiều muỗi, hầu như không có người ở. Người ta diệt muỗi, trồng cây và xây thành phố từ con số không. Nhờ dáng bậc thang, nhiều căn hộ có nắng và gió biển cũng dịu bớt."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Masdar City ở Các Tiểu vương quốc Ả Rập Thống nhất được quy hoạch là thành phố tương lai không ô tô, nhưng nay xe ô tô thường vẫn được sử dụng. Hệ thống để loại bỏ ô tô quá tốn kém. Dự án bắt đầu năm 2006 với mục tiêu xây một thành phố chỉ dùng năng lượng tái tạo. Theo dự tính, cả thành phố sẽ được nâng lên khoảng 7 m để những chiếc xe điện nhỏ không người lái chạy bên dưới. Nhưng khủng hoảng tài chính toàn cầu buộc dự án phải cắt giảm chi phí, và ý tưởng nâng thành phố bị hủy bỏ. Xe không người lái chỉ chạy trên một đoạn dài khoảng 800 m."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "Sâu trong vùng Amazon của Brazil có một thị trấn tên là Fordlândia, nơi vẫn còn những ngôi nhà kiểu Mỹ và tháp nước. Ford, hãng ô tô của Mỹ, lập ra thị trấn này vào cuối thập niên 1920 để sản xuất cao su làm lốp xe. Công ty phá rừng trồng cây cao su và yêu cầu công nhân ăn uống, sinh hoạt theo lối Mỹ. Năm 1930, những công nhân bất mãn nổi loạn trong nhà ăn. Cây được trồng quá sát nhau nên bệnh cũng lan rất nhanh. Nơi này không làm ra đủ cao su để dùng cho ô tô, và năm 1945 Ford từ bỏ thị trấn."
       }
     }
   }

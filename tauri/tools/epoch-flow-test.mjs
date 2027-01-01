@@ -11,18 +11,18 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 {
   const require = createRequire(import.meta.url);
   const tipsSource = await readFile(new URL("../src/components/tips/TipsWindow.tsx", import.meta.url), "utf8");
-  const code = ts.transpileModule(tipsSource, {
+  // vm のスクリプトでは import.meta を使えないので、画像なしとして扱う。
+  const code = ts.transpileModule(tipsSource.replace(/import\.meta\.glob<string>\([^)]*\)/, "{}"), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
   }).outputText;
   for (const visible of [false, true]) {
     let stateIndex = 0, queries = 0, starts = 0, tipsStateQueries = 0;
     const effects = [], exports = {};
     const presets = visible
-      ? [true, { index: 0, introPos: null }, "visible", true]
+      ? [true, "kyoto", "visible", true]
       : [false, null, "visible", false];
     vm.runInNewContext(code, {
       exports, console, setTimeout: () => 1, clearTimeout: () => {}, setInterval: () => 1, clearInterval: () => {},
-      localStorage: { getItem: () => null, setItem: () => {} },
       window: { addEventListener: () => {}, removeEventListener: () => {} },
       require: (name) => {
         if (name === "react") return {

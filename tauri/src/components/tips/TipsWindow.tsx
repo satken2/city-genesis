@@ -1,156 +1,240 @@
-import { useCallback, useEffect, useRef, useState, type AnimationEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type AnimationEvent, type CSSProperties } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useTranslation } from "react-i18next";
 import { getInitialLoadingReady, getTipsState, startGameFromTips, type TipsState } from "../../utils/ipc";
 import { iconUrl } from "../hud/hudCommon";
 import "./TipsWindow.css";
 
-import tip1 from "../../assets/images/tips/tip_1.jpg";
-import tip2 from "../../assets/images/tips/tip_2.jpg";
-import tip3 from "../../assets/images/tips/tip_3.jpg";
-import tip5 from "../../assets/images/tips/tip_5.jpg";
-import tip6 from "../../assets/images/tips/tip_6.jpg";
-import tip7 from "../../assets/images/tips/tip_7.jpg";
-import tip8 from "../../assets/images/tips/tip_8.jpg";
-import tip9 from "../../assets/images/tips/tip_9.jpg";
-import tip10 from "../../assets/images/tips/tip_10.jpg";
-import tip11 from "../../assets/images/tips/tip_11.jpg";
-import tip12 from "../../assets/images/tips/tip_12.jpg";
-import tip13 from "../../assets/images/tips/tip_13.jpg";
-import tip14 from "../../assets/images/tips/tip_14.jpg";
-import tip15 from "../../assets/images/tips/tip_15.jpg";
-import tip16 from "../../assets/images/tips/tip_16.jpg";
-import tip17 from "../../assets/images/tips/tip_17.jpg";
-import tip18 from "../../assets/images/tips/tip_18.jpg";
-import tip19 from "../../assets/images/tips/tip_19.jpg";
-import tip20 from "../../assets/images/tips/tip_20.jpg";
-import tip21 from "../../assets/images/tips/tip_21.jpg";
-import tip22 from "../../assets/images/tips/tip_22.jpg";
-import tip23 from "../../assets/images/tips/tip_23.jpg";
-import tip24 from "../../assets/images/tips/tip_24.jpg";
-import tip25 from "../../assets/images/tips/tip_25.jpg";
-import tip26 from "../../assets/images/tips/tip_26.jpg";
-import tip27 from "../../assets/images/tips/tip_27.jpg";
-import tip28 from "../../assets/images/tips/tip_28.jpg";
-import tip29 from "../../assets/images/tips/tip_29.jpg";
-import tip30 from "../../assets/images/tips/tip_30.jpg";
-import tip31 from "../../assets/images/tips/tip_31.jpg";
-import tip32 from "../../assets/images/tips/tip_32.jpg";
-import tip33 from "../../assets/images/tips/tip_33.jpg";
-import tip34 from "../../assets/images/tips/tip_34.jpg";
-import tip35 from "../../assets/images/tips/tip_35.jpg";
-import tip36 from "../../assets/images/tips/tip_36.jpg";
-import tip37 from "../../assets/images/tips/tip_37.jpg";
-import tip38 from "../../assets/images/tips/tip_38.jpg";
-import tip39 from "../../assets/images/tips/tip_39.jpg";
-import tip40 from "../../assets/images/tips/tip_40.jpg";
-import tip41 from "../../assets/images/tips/tip_41.jpg";
-import tip42 from "../../assets/images/tips/tip_42.jpg";
-import tip43 from "../../assets/images/tips/tip_43.jpg";
-import tip44 from "../../assets/images/tips/tip_44.jpg";
+/** Optional images placed at `assets/images/tips/<tip ID>.jpg`. Tips without one show only text. */
+const tipImages = import.meta.glob<string>("../../assets/images/tips/*.jpg", { eager: true, import: "default" });
 
-type TipItem = {
-  id: string;
-  image?: string;
-};
+/*
+ * Tips about real cityscapes. Text lives in `tips.items.<ID>` of tutorial.json. Categories only organize this source and
+ * are not shown to players.
+ *
+ * Titles are plain names. Each description covers one topic for readers who have never been to the country: where and what
+ * the place is, the unusual sight, its direct cause, then the background.
+ */
 
-// 待ち時間に読めるよう、街で気づくことと市長が試せる工夫を一つの話に絞り、見出しや語り口に遊び心を持たせる。
-const TIPS_LIST = [
-  { id: "tip1", image: tip1 },
-  { id: "tip2", image: tip2 },
-  { id: "tip3", image: tip3 },
-  { id: "tip5", image: tip5 },
-  { id: "tip6", image: tip6 },
-  { id: "tip7", image: tip7 },
-  { id: "tip8", image: tip8 },
-  { id: "tip9", image: tip9 },
-  { id: "tip10", image: tip10 },
-  { id: "tip11", image: tip11 },
-  { id: "tip12", image: tip12 },
-  { id: "tip13", image: tip13 },
-  { id: "tip14", image: tip14 },
-  { id: "tip15", image: tip15 },
-  { id: "tip16", image: tip16 },
-  { id: "tip17", image: tip17 },
-  { id: "tip18", image: tip18 },
-  { id: "tip19", image: tip19 },
-  { id: "tip20", image: tip20 },
-  { id: "tip21", image: tip21 },
-  { id: "tip22", image: tip22 },
-  { id: "tip23", image: tip23 },
-  { id: "tip24", image: tip24 },
-  { id: "tip25", image: tip25 },
-  { id: "tip26", image: tip26 },
-  { id: "tip27", image: tip27 },
-  { id: "tip28", image: tip28 },
-  { id: "tip29", image: tip29 },
-  { id: "tip30", image: tip30 },
-  { id: "tip31", image: tip31 },
-  { id: "tip32", image: tip32 },
-  { id: "tip33", image: tip33 },
-  { id: "tip34", image: tip34 },
-  { id: "tip35", image: tip35 },
-  { id: "tip36", image: tip36 },
-  { id: "tip37", image: tip37 },
-  { id: "tip38", image: tip38 },
-  { id: "tip39", image: tip39 },
-  { id: "tip40", image: tip40 },
-  { id: "tip41", image: tip41 },
-  { id: "tip42", image: tip42 },
-  { id: "tip43", image: tip43 },
-  { id: "tip44", image: tip44 },
-] as const satisfies readonly TipItem[];
-
-type TipId = (typeof TIPS_LIST)[number]["id"];
-
-// 初めて遊ぶ人に見せる Tips を見せる順に並べる。1周するまではロードをまたいで続きから出し、その間はリロードボタンを隠す。
-const INTRO_TIP_IDS: TipId[] = [
-  "tip44",
-  "tip21",
-  "tip14",
-  "tip16",
-  "tip31",
-  "tip30",
-  "tip25",
-  "tip22",
-  "tip1",
-  "tip24",
-  "tip19",
-  "tip20",
-  "tip40",
-  "tip6",
-  "tip11",
-  "tip10",
+/** Skylines and building heights. */
+const SKYLINE_TIPS = [
+  "hongKong",
+  "kowloon",
+  "paris",
+  "london",
+  "newYork",
+  "washingtonDc",
+  "vancouver",
+  "kyoto",
+  "fukuoka",
+  "shanghai",
+  "frankfurt",
+  "auckland",
 ];
-/** ラインナップのうち表示済みの件数を保存する localStorage のキー。 */
-const INTRO_SHOWN_KEY = "tips_intro_shown";
 
-type ShownTip = { index: number; introPos: number | null };
+/** Streets and city blocks. */
+const STREET_TIPS = [
+  "barcelona",
+  "sanFrancisco",
+  "tokyoMainRoads",
+  "tokyoWoodenDistricts",
+  "shutoExpressway",
+  "houston",
+  "usDowntownParking",
+  "tverskayaStreet",
+  "fez",
+  "hanoi",
+  "hoChiMinhCity",
+];
 
-/** 次に出す Tips。ラインナップを見せ終えるまではその続き、以降は今の Tips 以外から無作為に選ぶ。 */
-function pickTip(currentIndex: number | null): ShownTip {
-  const introPos = Number(localStorage.getItem(INTRO_SHOWN_KEY)) || 0;
-  if (introPos < INTRO_TIP_IDS.length) {
-    return { index: TIPS_LIST.findIndex((tip) => tip.id === INTRO_TIP_IDS[introPos]), introPos };
-  }
-  const index = currentIndex === null
-    ? Math.floor(Math.random() * TIPS_LIST.length)
-    : (currentIndex + 1 + Math.floor(Math.random() * (TIPS_LIST.length - 1))) % TIPS_LIST.length;
-  return { index, introPos: null };
+/** Housing. */
+const HOUSING_TIPS = [
+  "shenzhen",
+  "chinaHousingEstates",
+  "singapore",
+  "gangnam",
+  "sovietHousing",
+  "rioDeJaneiro",
+  "istanbul",
+  "ulaanbaatar",
+  "kibera",
+];
+
+/** Terrain and water. */
+const TERRAIN_TIPS = [
+  "chongqing",
+  "laPaz",
+  "mexicoCity",
+  "amsterdam",
+  "chicago",
+  "tehran",
+  "shibam",
+  "yazd",
+];
+
+/** Boundaries and history. */
+const HISTORY_TIPS = [
+  "lasVegas",
+  "berlin",
+  "londonGreenBelt",
+  "japanUtilityPoles",
+  "districtSix",
+  "bucharest",
+];
+
+/** Buildings shaped by the circumstances of their city. */
+const BUILDING_TIPS = [
+  "vancouverHouse",
+  "whittier",
+  "gateTower",
+  "citigroupCenter",
+  "lizibaStation",
+  "leinsterGardens",
+  "torontoSubstations",
+  "sembaCenter",
+  "newShimbashi",
+  "shirahigeHigashi",
+  "ohashiJunction",
+  "tokyoStation",
+  "tokyoSkytree",
+  "hessTriangle",
+  "berlinWallTreehouse",
+  "baarle",
+  "kowloonWalledCity",
+  "ponteCity",
+  "torreDavid",
+  "sathornUnique",
+];
+
+/** Failures and miscalculations. */
+const FAILURE_TIPS = [
+  "johannesburg",
+  "lasVegasTunnels",
+  "seoulBanjiha",
+  "detroit",
+  "pruittIgoe",
+  "bijlmermeer",
+  "parisBanlieue",
+  "southBronx",
+  "mumbai",
+  "cairoCityOfTheDead",
+  "hongKongSubdividedFlats",
+  "jakarta",
+  "newOrleans",
+  "venice",
+  "ordos",
+  "forestCity",
+  "californiaCity",
+  "centralia",
+  "moynaq",
+  "mirabel",
+  "hopewell",
+  "yuzawa",
+  "yubari",
+  "sakishima",
+  "odaiba",
+];
+
+/** Planned cities. */
+const PLANNED_CITY_TIPS = [
+  "naypyidaw",
+  "canberra",
+  "brasilia",
+  "chandigarh",
+  "astana",
+  "abuja",
+  "sejong",
+  "egyptNewCapital",
+  "saintPetersburg",
+  "palmanova",
+  "karlsruhe",
+  "jaipur",
+  "savannah",
+  "saltLakeCity",
+  "miltonKeynes",
+  "nowaHuta",
+  "laGrandeMotte",
+  "masdarCity",
+  "fordlandia",
+];
+
+const TIP_IDS = [
+  ...SKYLINE_TIPS,
+  ...STREET_TIPS,
+  ...HOUSING_TIPS,
+  ...TERRAIN_TIPS,
+  ...HISTORY_TIPS,
+  ...BUILDING_TIPS,
+  ...FAILURE_TIPS,
+  ...PLANNED_CITY_TIPS,
+];
+
+function tipImage(id: string): string | undefined {
+  return tipImages[`../../assets/images/tips/${id}.jpg`];
+}
+
+/** Pick a random tip other than the current one. */
+function pickTip(currentId: string | null): string {
+  const candidates = TIP_IDS.filter((id) => id !== currentId);
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
+/** Time the loading indicator is shown alone, so players recognize the loading screen before reading. */
+const TIP_DELAY_MS = 1800;
+
+/**
+ * Buildings of the loading skyline, left to right, in a 168x44 view box whose bottom edge is the ground. Outlines extend below
+ * the ground so the overshoot of the rise never shows their base. `windows` is [x, top row y, width, rows].
+ */
+const SKYLINE_BUILDINGS: { outline: string; windows: [number, number, number, number] }[] = [
+  { outline: "M3 54V32L11 25L19 32V54", windows: [8, 36, 7, 1] },
+  { outline: "M23 54V19H39V54", windows: [27, 24, 9, 4] },
+  { outline: "M43 54V12H47V7H55V12H59V54M51 7V1", windows: [47, 17, 9, 5] },
+  { outline: "M63 54V27H81V54", windows: [67, 32, 11, 2] },
+  { outline: "M85 54V14L97 8V54", windows: [88, 19, 7, 5] },
+  { outline: "M101 54V23H105V19H113V23H117V54", windows: [105, 28, 9, 3] },
+  { outline: "M121 54V5H133V54", windows: [124, 10, 7, 6] },
+  { outline: "M137 54V24H151V54", windows: [140, 29, 9, 3] },
+  { outline: "M154 54V34L160 29L166 34V54", windows: [159, 37, 3, 1] },
+];
+
+/** Buildings rise one after another, light their windows from the bottom, then sink again. Timing is in the CSS. */
+function LoadingSkyline() {
+  return (
+    <svg className="tips-skyline" viewBox="0 0 168 44" aria-hidden="true">
+      {SKYLINE_BUILDINGS.map(({ outline, windows: [x, top, width, rows] }, index) => (
+        <g key={outline} className="tips-skyline-building" style={{ "--building": index } as CSSProperties}>
+          <path className="tips-skyline-outline" d={outline} />
+          {Array.from({ length: rows }, (_, row) => (
+            <line
+              key={row}
+              className="tips-skyline-windows"
+              style={{ "--floor": rows - 1 - row } as CSSProperties}
+              x1={x}
+              x2={x + width}
+              y1={top + row * 5}
+              y2={top + row * 5}
+            />
+          ))}
+        </g>
+      ))}
+      <line className="tips-skyline-ground" x1={0} x2={168} y1={43.25} y2={43.25} />
+    </svg>
+  );
 }
 
 export function TipsWindow() {
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
-  const [shown, setShown] = useState<ShownTip | null>(null);
-  const [fadePhase, setFadePhase] = useState<"visible" | "out" | "loading" | "in">("visible");
+  const [shownId, setShownId] = useState<string | null>(null);
+  const [fadePhase, setFadePhase] = useState<"waiting" | "visible" | "out" | "loading" | "in">("waiting");
   const [ready, setReady] = useState(false);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState(false);
   const [autoSwitchResetKey, setAutoSwitchResetKey] = useState(0);
   const startButtonRef = useRef<HTMLButtonElement>(null);
   const lastShowSeqRef = useRef(0);
-  const currentIndexRef = useRef<number | null>(null);
+  const currentIdRef = useRef<string | null>(null);
 
   const applyTipsState = useCallback((next: TipsState) => {
     if (!next.visible) {
@@ -164,10 +248,9 @@ export function TipsWindow() {
     setReady(next.ready);
     if (next.showSeq !== lastShowSeqRef.current) {
       lastShowSeqRef.current = next.showSeq;
-      const picked = pickTip(currentIndexRef.current);
-      currentIndexRef.current = picked.index;
-      setShown(picked);
-      setFadePhase("visible");
+      currentIdRef.current = pickTip(currentIdRef.current);
+      setShownId(currentIdRef.current);
+      setFadePhase("waiting");
       setStarting(false);
       setError(false);
       setAutoSwitchResetKey((key) => key + 1);
@@ -193,8 +276,14 @@ export function TipsWindow() {
     };
   }, [applyTipsState]);
 
+  useEffect(() => {
+    if (!visible || fadePhase !== "waiting") return;
+    const timer = setTimeout(() => setFadePhase("in"), TIP_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [visible, fadePhase]);
+
   const handleReload = useCallback(() => {
-    if (TIPS_LIST.length <= 1 || document.hidden) return;
+    if (document.hidden) return;
     // Do not interrupt an active fade when automatic switching overlaps repeated clicks.
     setFadePhase((phase) => phase === "visible" ? "out" : phase);
   }, []);
@@ -205,22 +294,18 @@ export function TipsWindow() {
     return () => clearInterval(timer);
   }, [visible, handleReload, autoSwitchResetKey]);
 
-  useEffect(() => {
-    if (shown && shown.introPos !== null) localStorage.setItem(INTRO_SHOWN_KEY, String(shown.introPos + 1));
-  }, [shown]);
-
   const handleReloadClick = () => {
     handleReload();
     setAutoSwitchResetKey((key) => key + 1);
   };
 
   const handleFadeEnd = (event: AnimationEvent<HTMLDivElement>) => {
-    if (event.target !== event.currentTarget || !shown) return;
+    if (event.target !== event.currentTarget) return;
     if (fadePhase === "out") {
-      const next = pickTip(shown.index);
-      currentIndexRef.current = next.index;
-      setShown(next);
-      setFadePhase(TIPS_LIST[next.index].image ? "loading" : "in");
+      const next = pickTip(currentIdRef.current);
+      currentIdRef.current = next;
+      setShownId(next);
+      setFadePhase(tipImage(next) ? "loading" : "in");
     } else if (fadePhase === "in") {
       setFadePhase("visible");
     }
@@ -277,53 +362,50 @@ export function TipsWindow() {
     return () => window.removeEventListener("keydown", onKeyDown, true);
   }, [visible]);
 
-  if (!visible || !shown) return null;
+  if (!visible || !shownId) return null;
 
-  const currentTip = TIPS_LIST[shown.index];
+  const image = tipImage(shownId);
 
   return (
     <div className="tips-window" data-tauri-drag-region>
-      <div className="tips-header" data-tauri-drag-region>
-        <span className="tips-fixed-label" data-tauri-drag-region>
-          {t("tips.todaysTips")}
-        </span>
-      </div>
-
       <div
         className={`tips-content tips-content--${fadePhase}`}
         onAnimationEnd={handleFadeEnd}
         data-tauri-drag-region
       >
-        {currentTip.image && (
+        {image && (
           <img
-            key={currentTip.id}
-            className="tips-image rtl-mirror"
-            src={currentTip.image}
-            alt={currentTip.id}
+            key={shownId}
+            className="tips-image"
+            src={image}
+            alt={shownId}
             draggable={false}
             onLoad={handleImageReady}
             onError={handleImageReady}
           />
         )}
+        <span className="tips-heading" data-tauri-drag-region>
+          {t("tips.heading")}
+        </span>
         <div className="tips-text-container" data-tauri-drag-region>
           <h2 className="tips-title" data-tauri-drag-region>
-            {t(`tips.items.${currentTip.id}.title`)}
+            {t(`tips.items.${shownId}.title`)}
           </h2>
           <p className="tips-description" data-tauri-drag-region>
-            {t(`tips.items.${currentTip.id}.description`)}
+            {t(`tips.items.${shownId}.description`)}
           </p>
         </div>
       </div>
 
       <div className="tips-footer">
-        {shown.introPos === null && (
+        {fadePhase !== "waiting" && (
           <button
             type="button"
             className="tips-reload-btn"
             onClick={handleReloadClick}
-            title="別のTipsを表示"
+            title={t("tips.showAnother")}
           >
-            <img src={iconUrl("tray_reload.png")} alt="Reload" className="tips-reload-icon" draggable={false} />
+            <img src={iconUrl("tray_reload.png")} alt="" className="tips-reload-icon" draggable={false} />
           </button>
         )}
         <div className="tips-footer-right">
@@ -334,8 +416,8 @@ export function TipsWindow() {
             </button>
           ) : (
             <span className="tips-loading" role="status" aria-live="polite">
-              <span className="tips-loading-spinner" aria-hidden="true" />
-              <span className="tips-loading-text">{t("tips.nowLoading")}</span>
+              <LoadingSkyline />
+              {t("tips.nowLoading")}
             </span>
           )}
         </div>

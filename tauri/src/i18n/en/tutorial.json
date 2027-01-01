@@ -235,180 +235,449 @@
     "startGame": "Start Game",
     "nowLoading": "Now Loading...",
     "startError": "Unable to start. Please try again.",
-    "todaysTips": "Today's Tips",
+    "heading": "City Planning Around the World",
+    "showAnother": "Show another",
     "gotIt": "Close",
     "items": {
-      "tip1": {
-        "title": "Money Makes the City Go Round",
-        "description": "City spending on construction and public-sector wages becomes income for businesses and households, supporting shopping and production. Collecting taxes alone won't keep the economy moving. Fund needed services and repairs to put money back into the city."
+      "hongKong": {
+        "title": "Hong Kong",
+        "description": "In Hong Kong, green undeveloped mountains rise right behind rows of slender residential towers. The city builds up instead of cutting into the hills because so little land can be developed. Most of the mountains are steep, about 40% of the territory is protected as parkland and the like, and only about a quarter is built up. Almost all land also belongs to the government, which auctions the right to use it a little at a time, so prices stay high. Fitting in enough homes to pay for such expensive land means building upward."
       },
-      "tip2": {
-        "title": "Playing the Long Game",
-        "description": "Citizens who grow up in unsafe surroundings retain a greater tendency to commit crime as adults. Keep policing crime and improving the environment children grow up in. Addressing the roots of poor public safety takes at least a generation."
+      "kowloon": {
+        "title": "Kowloon",
+        "description": "In the older districts of Hong Kong's Kowloon Peninsula, buildings of a dozen or so floors stand as if trimmed to the same height. Until 1998 there was an airport right next to the city, and building heights were limited to keep aircraft safe. Planes coming in to land flew low, directly over the apartment blocks. Demand for housing was strong, so every building went up to the permitted limit and the rooftops lined up. When the airport moved out of the city the limit was lifted, and skyscrapers are now appearing wherever old blocks are replaced."
       },
-      "tip3": {
-        "title": "Make Way!",
-        "description": "Firefighters need to reach the scene to help. Even with a fire station available, long distances or congested roads let the damage grow. Review station locations and access routes alongside their budgets."
+      "paris": {
+        "title": "Paris",
+        "description": "In central Paris the buildings are all about the same height, and the skyscrapers are clustered just outside the city limits. That is because tall buildings have been strictly limited within the city. The trigger was the Montparnasse Tower, about 210 m tall, completed in 1973. It was fiercely criticized for spoiling the view of the city, and in 1977 buildings in most of Paris were capped at 37 m. Demand for offices remained high, so the towers gathered in La Défense, just to the west, where the limit does not apply."
       },
-      "tip5": {
-        "title": "An Uphill Expense",
-        "description": "Building roads on steep slopes takes more work than on flat ground. The shortest route on the map isn't always the cheapest. Compare terrain and construction estimates, and consider a slight detour."
+      "london": {
+        "title": "London",
+        "description": "London's skyscrapers stand in a few separate clusters, with low-rise streets in between. This keeps St Paul's Cathedral visible from distant hills and bridges. Efforts to protect views of the cathedral began in the 1930s, and today tall buildings are restricted along the lines that connect certain viewpoints to it. One of those viewpoints is a hill in a park about 16 km away. Skyscrapers are therefore grouped in places that the lines do not cross."
       },
-      "tip6": {
-        "title": "Some Planning Required",
-        "description": "More residents and factories mean more demand for power and water. Start building after a shortage appears, and you'll be waiting for completion. Check spare supply capacity before developing a new district."
+      "newYork": {
+        "title": "New York",
+        "description": "Manhattan has many old buildings that narrow toward the top like a staircase. A rule introduced in 1916 required the upper floors to be set back from the street. The year before, a gigantic building filling its entire lot had been completed, leaving the surrounding streets and buildings in shadow. New buildings therefore had to be shaped so that light and air could reach the street. The rule changed in 1961, and many later buildings are plain boxes, equally wide from bottom to top."
       },
-      "tip7": {
-        "title": "Haste Makes Waste",
-        "description": "Higher speed limits make trips faster but raise the risk of accidents. Sharp curves also need care. Where accidents are frequent, review the road layout and speed limit."
+      "washingtonDc": {
+        "title": "Washington, D.C.",
+        "description": "There are no skyscrapers in the center of Washington, D.C., the capital of the United States. By law, a building's height is limited according to the width of the street in front of it. When an apartment building about 50 m tall went up in 1894, neighbors worried that firefighters' ladders could not reach the top, and a law limiting heights followed. Under today's law, the limit is the width of the street plus about 6 m. It does not apply outside the capital, so high-rises line the other side of the river, in the neighboring state."
       },
-      "tip8": {
-        "title": "Investing in the Future",
-        "description": "A growing population alone won't solve staff shortages at hospitals or advanced factories. Set university specializations and admission capacity to train the needed specialists, and allow time for students to graduate."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "In Vancouver, on Canada's west coast, you can see mountains across the water between the downtown apartment towers. To protect the views, the city has set areas where tall buildings are not allowed. In 1989 it defined the lines of sight to the mountains from parks, bridges, and other spots, and limited the height of any building that would enter them. Apartment buildings are also designed as slim towers with space between them. Because housing is in short supply, some of the limits were relaxed in 2024."
       },
-      "tip9": {
-        "title": "Built to Last",
-        "description": "Neglected repairs let buildings and roads deteriorate, eventually risking collapse. Fires and collapses also worsen public sentiment, so spending everything on new construction is risky. Keep funds available for repairs and firefighting."
+      "kyoto": {
+        "title": "Kyoto",
+        "description": "Kyoto, Japan's old capital, is a city of about 1.4 million people, yet its center has no skyscrapers. The city limits building heights to protect views of its temples and the surrounding mountains. Since the 1960s, each new tower or tall hotel has set off a debate about the cityscape. In 2007 the height limit in the center was lowered from 45 m to 31 m, and rooftop billboards were banned. However, the rules make it hard to add homes and offices and are said to be one reason young people move away, so they have recently been relaxed in some areas."
       },
-      "tip10": {
-        "title": "A Little Breathing Room",
-        "description": "Closely packed buildings let a fire spread more easily to their neighbors. Besides fire services, leaving space between buildings keeps a fire from spreading."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "Fukuoka, in southwestern Japan, is a major city of more than 1.6 million people, but its center has almost no skyscrapers. The airport is right beside the city center, and building heights have been limited to keep aircraft safe. The airport is only about 10 minutes away by subway, which is very convenient, but the price was that buildings could not be tall. Since 2014 a special national exemption has relaxed the limits where safety allows. That set off a wave of rebuilding as old office blocks downtown were replaced."
       },
-      "tip11": {
-        "title": "Dig In",
-        "description": "Check resource deposits before choosing sites for mines and oil extraction. Reserves fall as you extract them. A mining town also needs a plan for jobs and tax revenue after its deposits run out."
+      "shanghai": {
+        "title": "Shanghai",
+        "description": "In Shanghai, old Western-style buildings line the west bank of the river that runs through the city, while skyscrapers crowd the east bank. Until its development was decided in 1990, the eastern side, Pudong, was mostly farmland and factories. People crossed the river mainly by boat, and Pudong was so inconvenient that a saying went, \"Better a bed on the west side than a room in Pudong.\" Once large bridges began to open in 1991, a financial district could be built from scratch on the wide open land, in sharp contrast to the historic west side."
       },
-      "tip12": {
-        "title": "The City's Cash Cow",
-        "description": "The mayor can build housing and commercial buildings to earn rent from tenants. Empty space brings in no rent, so check which uses are in demand, nearby vacancies, and the location before building."
+      "frankfurt": {
+        "title": "Frankfurt",
+        "description": "Frankfurt, in western Germany, has a cluster of skyscrapers that is rare in the country. Banks gathered here after World War II. Before the war Berlin was the financial center, but when Germany was divided, Berlin ended up surrounded by East Germany. West Germany's central bank was placed in Frankfurt, and the big commercial banks followed. Bombing had destroyed much of the center, which also made it easier to put up tall buildings. Even today, most of Germany's skyscrapers are in this city."
       },
-      "tip13": {
-        "title": "The Taxman Cometh",
-        "description": "Tax rates affect business costs and profitability as well as city revenue. Lower taxes on an industry can help you support its growth. When revenue falls short, check each industry's situation before raising taxes across the board."
+      "auckland": {
+        "title": "Auckland",
+        "description": "In Auckland, New Zealand's largest city, small volcanoes that look like hills can be seen between the high-rises. Building heights are limited to protect these views. The city was built on a field of about 50 volcanoes, which are also important to the indigenous Māori as places that connect them with their ancestors. Since the 1970s, tall buildings have not been allowed along the lines between certain viewpoints and the volcanoes. Some argue that far more homes could be built without the limits, and the debate continues."
       },
-      "tip14": {
-        "title": "Always Have a Plan B",
-        "description": "When accidents or disasters disable power plants or power lines, the effects spread to factories and residents who depend on electricity. Provide backup facilities and delivery routes for important infrastructure so a single failure doesn't bring the whole city to a halt."
+      "barcelona": {
+        "title": "Barcelona",
+        "description": "Seen from the air, Barcelona's newer districts are packed with square blocks whose corners have been cut off. A 19th-century plan gave every block the same shape. The corners were cut to improve visibility at intersections and make it easier for vehicles to turn. The engineer behind the plan meant the inside of each block to be a garden. Landowners, however, wanted to build as much as they could, and many of the gardens were filled with buildings and workshops. The city is now gradually turning some of these interiors back into parks."
       },
-      "tip15": {
-        "title": "A Place to Call Home",
-        "description": "If you leave vacant land downtown unused, people who have lost their homes may settle there, making it a likely spot for a slum. Provide homes they can afford, and the slum will gradually shrink as residents move into them."
+      "sanFrancisco": {
+        "title": "San Francisco",
+        "description": "San Francisco's streets climb straight up even the steepest hills without bending. They were laid out as a grid with no regard for the shape of the land. In the mid-19th century people were pouring into the city and land was selling fast, and identical rectangular lots were easy to measure and sell. The surveyor also proposed streets that followed the terrain, but people who already owned land objected. The resulting slopes were too steep for horse-drawn carriages, and cable cars were later built to climb them."
       },
-      "tip16": {
-        "title": "Industrial Clusters",
-        "description": "Clustering similar industries and their raw-material producers makes a location more favorable for production. Consider grouping related industries instead of scattering factories across the city. Near housing, remember the noise and air pollution they can create."
+      "tokyoMainRoads": {
+        "title": "Tokyo's Main Roads",
+        "description": "Along Tokyo's main roads, tall buildings stand like a wall, and right behind them spread two-story houses. The size of building allowed changes with the road in front of it. Land along main roads is zoned for large buildings, while the land behind is zoned for low-rise housing. There is also a rule that the narrower the road in front, the less floor space can be built. The buildings along main roads are also expected to act as a barrier that stops fires from spreading after an earthquake."
       },
-      "tip17": {
-        "title": "Rise and Grind",
-        "description": "Longer working hours in the Regulations panel let the same workforce support more production. But health and leisure suffer, reducing spending on entertainment. Too much time earning money leaves no time to spend it."
+      "tokyoWoodenDistricts": {
+        "title": "Tokyo's Wooden Neighborhoods",
+        "description": "In the areas surrounding central Tokyo there are still neighborhoods where wooden houses crowd along alleys too narrow for cars. The houses were built in a hurry, before proper roads were laid out. After the great earthquake of 1923, people who had lost their homes moved to the farming villages around the city, and houses went up along the narrow paths between the fields. After World War II, wooden apartments for people arriving from the provinces were added. The danger of fire after an earthquake is well known, but rules make it hard to rebuild on lots facing narrow lanes, so the old houses remain."
       },
-      "tip18": {
-        "title": "Eat, Commute, Sleep, Repeat",
-        "description": "Long commutes cut leisure time and spending on entertainment. Review the distance between homes and jobs, and congestion along the way. To residents who only get home in time to sleep, your lively shopping district is just scenery through a window."
+      "shutoExpressway": {
+        "title": "Tokyo's Shuto Expressway",
+        "description": "The expressways of central Tokyo run directly above rivers and wind again and again between buildings. They were routed through places where no land had to be bought. Expressways were needed quickly for the 1964 Tokyo Olympics, and there was no time to buy up land in the crowded center. Rivers, old moats, and the space above existing roads were used instead. Even the historic bridge regarded as the starting point of Japan's road network ended up beneath an elevated road, but work is now under way to move that section underground."
       },
-      "tip19": {
-        "title": "Leave Room to Grow",
-        "description": "Longer trains can only run if they fit the platforms at the line's stations. Plan platform lengths when building stations to allow for future demand. Lengthening one station won't help if the others are still too short."
+      "houston": {
+        "title": "Houston",
+        "description": "In Houston, a big city in the southern United States, you may find a high-rise apartment building next to a single-story house. The city has no zoning rules separating residential areas from commercial ones. This is very unusual for a large American city. Whether to introduce zoning has been put to a vote several times, and each time it was rejected, because many people did not want the city to decide how they could use their land. In wealthier neighborhoods, residents instead agree by contract not to build shops or apartment buildings."
       },
-      "tip20": {
-        "title": "Sweep It Under the City",
-        "description": "Underground roads produce no noise or air pollution, making them an option for protecting residential areas. Some problems really can be swept under the city."
+      "usDowntownParking": {
+        "title": "Parking in American Downtowns",
+        "description": "In many regional American cities, parking lots take up a large part of downtown. For decades, anyone putting up a new building was required to provide a set number of parking spaces. These rules spread across the country in the mid-20th century, when car ownership was growing rapidly. Around the same time, residents and shops moved to the suburbs, and disused downtown buildings were turned into parking. As buildings thin out, walking becomes less practical, and people need cars even more. In recent years, a growing number of cities have dropped the requirement."
       },
-      "tip21": {
-        "title": "In the Shadow of Progress",
-        "description": "Tall buildings cast shadows to their north, worsening nearby living conditions. Mind their height and spacing. Terrain such as mountains also casts shadows. Your city's future may be bright, but the ground beneath it might be pitch-black."
+      "tverskayaStreet": {
+        "title": "Tverskaya Street, Moscow",
+        "description": "On Tverskaya Street, which runs through the center of Moscow, some stone buildings were moved back from where they originally stood. In the 1930s the street was widened to more than twice its width. The government of the time wanted to rebuild Moscow as a fitting capital for socialism. Many buildings along the street were demolished, but some were cut from their foundations, placed on rails, and rolled back. Water and electricity stayed connected during the move, and in some buildings the residents went on living inside."
       },
-      "tip22": {
-        "title": "Trade the Keys for a Transit Pass",
-        "description": "When public transport makes workplaces, schools, and shops easy to reach, households are more likely to choose life without a car. Savings on car ownership can go toward other spending."
+      "fez": {
+        "title": "The Old City of Fez",
+        "description": "The old city of Fez, a former capital in northern Morocco, is a maze of alleys, more than 9,000 by some counts, where cars cannot enter. It is a city built before the age of cars and preserved as it was. Goods were carried by people, donkeys, and mules, so a street only had to be wide enough for them. Narrow lanes between high walls also provide shade from the summer heat. Donkeys and mules are still used to collect garbage and deliver goods to shops. It is said to be one of the largest car-free urban areas in the world."
       },
-      "tip23": {
-        "title": "Next Stop: Nobody",
-        "description": "Buses add road traffic even with no passengers. Running too many can make congestion worse. Check ridership and headways to decide how much service is needed."
+      "hanoi": {
+        "title": "The Old Quarter of Hanoi",
+        "description": "In the old quarter of Hanoi, the capital of Vietnam, each street is filled with shops of the same kind: hardware, toys, medicinal herbs, and so on. Long ago, craftsmen in the same trade settled on the same street. They came from surrounding villages and formed a guild for each trade. Streets are still named after the goods they sold, such as Silver, Paper, and Sugar. Every shop wanted to face the street, so the buildings are narrow at the front and stretch far back. Today, many streets sell something other than what their name suggests."
       },
-      "tip24": {
-        "title": "Moles Pay No Rent",
-        "description": "Deep enough tunnels can pass without buying the land above. Shallow sections still require land acquisition, so check depths and estimates. If negotiations get difficult, try digging a little deeper."
+      "hoChiMinhCity": {
+        "title": "Ho Chi Minh City",
+        "description": "Every morning and evening, the streets of Ho Chi Minh City, the largest city in Vietnam, fill with swarms of motorbikes. Many people cannot reach their own front door by car. When the city expanded quickly, road building could not keep up, and houses were built one after another deep inside narrow alleys. These alleys run all over the city, and many homes are far from a bus stop. There are more than 7 million motorbikes, nearly ten times the number of cars. The first urban rail line opened only at the end of 2024, and life still revolves around motorbikes."
       },
-      "tip25": {
-        "title": "A Suspended Commute",
-        "description": "Ropeways can provide public transport where mountains and steep slopes make roads difficult. Provide access to stations and connections to other transport too. If travel on the ground is too much trouble, leave your citizens hanging."
+      "shenzhen": {
+        "title": "Shenzhen",
+        "description": "In Shenzhen, a huge city in southern China next to Hong Kong, skyscrapers stand beside neighborhoods of apartment blocks so close together that you could reach out and touch the neighbor's window. These were once farming villages that the city grew around. In China, urban land belongs to the state and rural land to the villages. As the city spread in the 1980s, the government mainly bought up farmland and left the villages themselves alone. Villagers rebuilt their houses as taller apartment blocks and rented them cheaply to incoming workers. Many people still live there today."
       },
-      "tip26": {
-        "title": "Current Traffic Conditions",
-        "description": "Spare generating capacity won't help if power lines cannot carry enough electricity. Before adding power plants, check connections and transmission capacity to the district with the shortage. One undersized line may be limiting the whole city's supply."
+      "chinaHousingEstates": {
+        "title": "Housing Estates in China",
+        "description": "In Chinese cities, identical apartment towers stand in rows inside large walled estates. Cities have sold the right to use land to developers in very large blocks. This takes less effort than dividing the land and building streets, and the sales are a major source of city income. The towers even face the same way, because building standards require each home to get a certain amount of sunlight in winter. But since traffic cannot pass through the estates, cars are forced onto the big roads around them, which adds to congestion."
       },
-      "tip27": {
-        "title": "Nothing to See Here",
-        "description": "You can blow up a building in the way of development and pass it off as an accident. Public sentiment will suffer badly, though. Before clearing a site, weigh the cost of buying and demolishing it against the impact of a forceful approach."
+      "singapore": {
+        "title": "Singapore",
+        "description": "In Singapore, about 80% of citizens live in high-rise housing estates built by the government. The government set out to solve a severe housing shortage all at once. Until around 1960, many people lived in crowded houses without running water or sewers. In 1961 a great fire left about 16,000 people homeless. The government passed a law that let it buy land cheaply, built estate after estate, and sold the apartments to residents. Even now, many young married couples buy a government-built apartment as their first home."
       },
-      "tip28": {
-        "title": "Take to the Sea",
-        "description": "Short on land? Reclaim new sites from the sea. Oil platforms can also be built where there are resources beneath the seabed."
+      "gangnam": {
+        "title": "Gangnam, Seoul",
+        "description": "Gangnam, in the south of Seoul, is a district of high-rise apartments and has some of the most expensive residential land in South Korea. About 50 years ago it was still farmland. The government developed it as a planned district in order to move people there. At the time, too many people were concentrated north of the river that divides the city, and its closeness to North Korea was also a worry. The government built bridges, roads, and estates south of the river, and when people still did not move, it relocated prestigious high schools there. Families who cared about education followed, and land prices climbed."
       },
-      "tip29": {
-        "title": "Red Light, Red Light",
-        "description": "More signal-controlled junctions mean more time waiting at lights. Avoid too many on major roads. With a meticulously intersecting grid, the sun might set before your residents ever see green."
+      "sovietHousing": {
+        "title": "Soviet-Era Housing Estates",
+        "description": "In Russia, Ukraine, and other countries of the former Soviet Union, almost every city has rows of very similar five-story apartment blocks. From the late 1950s, housing was mass-produced across the country from the same designs. Homes were scarce after World War II, and several families often shared one apartment. To build faster, walls and floors were made in factories and assembled on site. Many blocks have five floors because anything taller would have needed an elevator, adding cost and time. The blocks are now aging, and Moscow is replacing many of them."
       },
-      "tip30": {
-        "title": "Can You Hear Me Now?",
-        "description": "Taller radio towers on higher ground can cover wider areas. Check for mountains between the tower and places without reception. You can't get a signal through a mountain by sheer enthusiasm for more power."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "In Rio de Janeiro, small houses are stacked up the hillsides right behind luxury beachfront apartments. People who could not afford rent settled on the empty steep slopes close to their work. After slavery ended in the late 19th century, people looking for jobs came to the city. In the early 20th century, large numbers of cheap tenements were torn down to build a grand avenue downtown. Those who lost their homes built their own on hills where construction was difficult. These neighborhoods are called favelas, and about 20% of the city's residents live in them today."
       },
-      "tip31": {
-        "title": "Just Add Power",
-        "description": "A coastal desalination plant can supply a city with no nearby fresh water source. It needs electricity to operate, though. First you hunt for water, then you hunt for power."
+      "istanbul": {
+        "title": "Istanbul",
+        "description": "On the outskirts of Istanbul, apartment buildings stand shoulder to shoulder along winding streets. Many of these neighborhoods began as groups of houses built without permission. From the 1950s, large numbers of people came from the countryside to find work, but there was not enough housing. They built their own homes on vacant state land. Once a house had walls and a roof, demolishing it required a long court case, so some people built theirs in a single night. Later the government recognized their ownership, and the houses were gradually replaced with taller apartment buildings."
       },
-      "tip32": {
-        "title": "Jobs on the Beat",
-        "description": "Unemployment is one factor that worsens public safety. Residents need jobs as well as police protection. If unemployment is high, check vacancies, the skills employers need, and whether residents can reach those jobs."
+      "ulaanbaatar": {
+        "title": "Ulaanbaatar",
+        "description": "In Ulaanbaatar, the capital of Mongolia, the hills around the built-up center are covered with portable tents called gers. Nomadic herders from the steppe moved to the capital and brought their gers with them. When a harsh winter kills their livestock, families can no longer make a living on the steppe. Residents of the capital can receive a plot of land for free, so newcomers fence off part of a hillside and put up a ger. More than half of the city's people now live in these districts. With no central heating, they burn coal and other fuels in winter, and air pollution is a serious problem."
       },
-      "tip33": {
-        "title": "That's Future Me's Problem",
-        "description": "Buildings and roads keep needing repairs after construction. Expand just because you can afford to build, and future budgets may disappear into upkeep. Remember, the future mayor is also you."
+      "kibera": {
+        "title": "Kibera, Nairobi",
+        "description": "Kibera, in Kenya's capital Nairobi, is one of the largest slums in Africa, a dense mass of houses with sheet-metal roofs. It is close to downtown, yet it lacks adequate water and sewer services because for a long time it was not recognized as an official residential area. It began in the early 20th century, under British rule, when Nubian soldiers who had served in the army were allowed to live here. They were never given documents proving their right to the land. After independence it was treated as state land, but people kept coming because rents were low and jobs were close."
       },
-      "tip34": {
-        "title": "More Pumps, Same Water",
-        "description": "Water sources replenish over time, but extracting more than they recover reduces reserves. Secure other sources before demand grows. More pumps don't come with more water."
+      "chongqing": {
+        "title": "Chongqing",
+        "description": "In Chongqing, a huge city in inland China, the plaza you are walking across may turn out to be the roof of a tall building. The city is built on steep slopes, and the upper and lower floors of the same building open onto different streets. It sits on a mountain between two large rivers, with almost no flat land. Roads are therefore stacked in layers using bridges and tunnels. For its trains, the city chose monorails, which handle steep grades and sharp curves well, and they weave their way between the buildings."
       },
-      "tip35": {
-        "title": "It's a Feature",
-        "description": "Roads and buildings aren't easy to move once construction starts. Before confirming, check orientation, connections, and the land left around them. Still, that accidentally crooked road might grow on you as local character."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "In La Paz, Bolivia, the richer people are, the lower they live, and the poorer they are, the higher. The city lies in a valley more than 3,000 m above sea level, where the lower parts are warmer and it is easier to breathe. The center is at about 3,600 m, and the plateau above the valley is over 4,000 m. Land up there is cold and cheap, so people arriving from the countryside built their homes on it. Cliffs about 400 m high separate the upper and lower cities. Several cable car lines now connect them and carry people to work every day."
       },
-      "tip36": {
-        "title": "Big Mayor Is Watching",
-        "description": "Click a pedestrian or car to add a citizen to your tracking list. Use it to follow a resident whose life interests you. Alongside citywide statistics, you can see your city through one person's daily life."
+      "mexicoCity": {
+        "title": "Mexico City",
+        "description": "In the historic center of Mexico City, churches and old buildings lean in different directions. The city is built on a former lake, and the ground keeps sinking. The old capital stood on an island in the lake, and after the Spanish conquest the water was drained and the city expanded. Beneath it lies a thick layer of soft clay full of water. When groundwater is pumped up for drinking, the clay shrinks and the surface drops. Some places have sunk more than 10 m in under a century, and because the speed varies from spot to spot, the buildings tilt."
       },
-      "tip37": {
-        "title": "A Backup for the Forecast",
-        "description": "Solar and wind output changes with the weather. Planning around good-weather supply alone can leave you short when conditions change. Combine them with sources less dependent on weather, such as thermal or nuclear power."
+      "amsterdam": {
+        "title": "Amsterdam",
+        "description": "Along Amsterdam's canals, houses with narrow fronts and great depth stand side by side without a gap. In the 17th century, land facing a canal was extremely expensive. The city was thriving on trade, and merchants wanted houses where goods could be unloaded straight from a boat. Taxes based on the width of the front are also said to be one reason. In a narrow house the stairs are steep, so large items are hoisted on a rope hung from a hook under the roof and brought in through a window. People still move house this way today."
       },
-      "tip38": {
-        "title": "Size Matters",
-        "description": "Some buildings won't fit on small parcels. Check the space needed for a planned facility before dividing the land. Plenty of spare land is no help to a large building if it's all in tiny parcels."
+      "chicago": {
+        "title": "Chicago",
+        "description": "In the older neighborhoods of Chicago, some gardens and front doors are more than 1 m below the street. In the 19th century the city raised all of its streets. Chicago was built on marshland barely higher than the lake, so sewage had nowhere to drain, and diseases such as cholera spread. Digging down could not give the sewers enough slope, so the pipes were laid, covered with earth, and the streets raised on top. Large downtown buildings were lifted with thousands of jacks to match the new level. Houses that were not lifted stayed low."
       },
-      "tip39": {
-        "title": "That'll Cost You",
-        "description": "Sewage treatment, waste disposal, communications, and healthcare may be free by default. Setting fees lets users cover part of the operating costs. Friendly prices or ambitious price tags? That's the mayor's call."
+      "tehran": {
+        "title": "Tehran",
+        "description": "Tehran, the capital of Iran, lies on a slope at the foot of the mountains, and the higher, northern parts are the more expensive places to live. Higher ground is cooler and has cleaner air. North and south differ by several hundred meters in elevation, and summer heat differs with them. Kings and wealthy families once built summer villas at the foot of the northern mountains. Mountain water flowed south through underground channels, so the north, being upstream, is said to have had the cleanest water. Today exhaust fumes tend to collect in the lower south, and the gap between the areas remains."
       },
-      "tip40": {
-        "title": "Copy, Paste, Profit",
-        "description": "As mayor, you can construct copies of existing buildings. Keep the type and floor count unchanged and use a parcel that fits the original to reduce construction costs. The streetscape may look repetitive, but your wallet will enjoy the view."
+      "shibam": {
+        "title": "Shibam",
+        "description": "Shibam, in the desert of Yemen, is an old town with about 500 tower houses of sun-dried brick. Some are more than seven stories tall, and it is known as the \"Manhattan of the Desert.\" The town grew upward in the middle of a vast desert because there was little land where people could live safely. The surrounding valley floods after heavy rain, so the town could only be built on a slightly raised spot. It also had to be enclosed by a wall as protection against attack. Rain damages the mud walls, and residents have kept them in use by coating them again and again."
       },
-      "tip41": {
-        "title": "More Than the Rent",
-        "description": "Residents compare rent, work and school commutes, shopping trips, housing quality, and the living environment when choosing a new home. Noise, air pollution, public safety, and sunlight all matter. Cheap but inconvenient homes are less appealing; convenient ones still need affordable rent and enough room to move in."
+      "yazd": {
+        "title": "Yazd",
+        "description": "In Yazd, a desert city in central Iran, towers that look like chimneys rise above the roofs of the houses. They bring wind indoors during the hot summer. Even when the air is still near the ground, there is a breeze higher up. The towers catch it and send it down into the rooms, while hot air escapes. The city also has underground channels that carry water from the mountains, and some houses use this cold water to cool the breeze. This form of air conditioning dates from long before electricity, and about 700 towers remain in the city."
       },
-      "tip42": {
-        "title": "Better Deep Than Sorry",
-        "description": "Large ports, such as container, bulk, and tanker ports, need sufficiently deep water. Coasts where the seabed slopes steeply are well suited to ports because deep water is close to shore. Even on a flat coast with shallow water stretching offshore, you can build a port by reclaiming land out to deeper water."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "Most of the famous Las Vegas boulevard lined with casino hotels lies outside the city of Las Vegas. Hotel owners wanted to avoid paying city taxes. The first hotel on the boulevard was built in the 1940s, just beyond the city limits. When the city tried to annex the area in 1950, the owners persuaded the county to set up a separate town. As a result, even the well-known \"Welcome to Las Vegas\" sign stands outside the city. The boulevard is still run by the county, not the city."
       },
-      "tip43": {
-        "title": "Just a Minute…",
-        "description": "Too much on-street parking slows traffic and increases the risk of accidents. Build parking lots to give those cars somewhere else to stay. One driver's “just a minute” can become everyone else's afternoon."
+      "berlin": {
+        "title": "Berlin",
+        "description": "Seen from space at night, the east of Berlin glows orange and the west glows whitish. While the city was divided, each side used different kinds of street lamps. After World War II, Berlin was split between two countries for about 40 years, and its roads and transport were developed separately. The east made heavy use of sodium lamps, which give off an orange light. Streetcars also disappeared in the west but survived in the east. More than 30 years after reunification, these differences can still be seen."
       },
-      "tip44": {
-        "title": "Stranded Off the Road",
-        "description": "You can build away from roads, but the farther a building sits from the street, the worse its access becomes. Factories and shops take longer to bring in supplies, while homes face heavier commuting and shopping trips. Place buildings along roads, or extend a road right up to them."
+      "londonGreenBelt": {
+        "title": "London's Green Belt",
+        "description": "If you take a train out of London, the houses suddenly stop and give way to pastures and woods. The city is ringed with green land to keep it from spreading any further. In the first half of the 20th century, housing kept growing along the railways and swallowing up the countryside. New construction around the city was then strictly limited. This green belt covers about three times the area of London itself. Critics point out that it restricts the land available for housing and is one of the reasons homes are so expensive."
+      },
+      "japanUtilityPoles": {
+        "title": "Utility Poles in Japan",
+        "description": "In Japanese cities, utility poles line the streets and countless wires run overhead. Overhead wires are far cheaper and quicker to install than buried ones. In the second half of the 20th century, when the economy was growing fast, poles went up one after another to keep up with demand for electricity and telephones. Burying the wires is said to cost about 500 million yen per kilometer. The work also has to avoid water and gas pipes, so progress is slow. Even in Tokyo's central wards, fewer than 10% of roads have their wires underground."
+      },
+      "districtSix": {
+        "title": "District Six, Cape Town",
+        "description": "In Cape Town, South Africa, there is a large empty area right next to the city center. The neighborhood that once stood there was completely demolished by the government. It was called District Six, and about 60,000 people of many different races lived there. In 1966, under the policy of dividing residential areas by race, the government declared it a whites-only area and moved the residents to the outskirts. Faced with strong criticism, redevelopment made little progress. Homes are now being built and returned to former residents, but the work is behind schedule."
+      },
+      "bucharest": {
+        "title": "The Churches of Bucharest",
+        "description": "In Bucharest, the capital of Romania, old churches stand as if hidden behind large apartment blocks. In the 1980s, whole churches were moved to save them from demolition. The dictator of the time, Ceaușescu, destroyed a large part of the old city to build a gigantic palace and a grand avenue. More than 20 churches were lost, but one engineer came up with a way to put a church on rails, foundation and all, and roll it away. About a dozen were saved, though most were placed behind new apartment blocks, out of sight of the avenue."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "Vancouver House, in the Canadian city of Vancouver, is an apartment tower that starts as a thin triangle and gets wider as it rises. Buildings near the bridge had to be kept about 30 m away from it. The site is squeezed between branching bridge ramps, and after that distance is subtracted, only a small triangle of land remains. But the rule applied only up to a height of about 30 m, close to the bridge. Above that, the floors extend out toward the bridge and form rectangular rooms. A site that had been considered unprofitable ended up with a large number of homes."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "In Whittier, a small port town in Alaska, more than 80% of the residents live in the same 14-story building. Whittier was once a military town, and a building that housed soldiers and their families together is still in use. The sea here does not freeze even in winter, so the US military built a port during World War II. Strong winds and heavy snow make it hard to go outside in winter, so the military gathered its housing into large buildings. When it left, the remaining residents bought this one. Shops and a post office are inside, and a tunnel leads to the school."
+      },
+      "gateTower": {
+        "title": "Gate Tower Building",
+        "description": "In the Gate Tower Building in Osaka, Japan, an expressway passes through the fifth to seventh floors. Both a building and an expressway had to be built on the same spot. In the 1980s, the place where the landowners wanted to put up a building was also planned as an expressway exit. The owners refused to sell, and negotiations dragged on. Around that time, a new system was created that allowed buildings in the space above and below roads. It was used to build the two on top of each other. The road is supported by its own columns, separate from the building."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "Citigroup Center in New York is a 59-story building resting on columns about nine stories high. There was a church on a corner of the site, and the building had to avoid it. The church sold its land and the rights to the space above it on the condition that a new church be built on the same corner. The building's columns were therefore placed at the middle of each side, not at the corners. But the year after completion, it was found to be vulnerable to strong winds from a diagonal direction, and repairs were carried out at night. This was not made public for nearly 20 years."
+      },
+      "lizibaStation": {
+        "title": "Liziba Station",
+        "description": "At Liziba Station in Chongqing, China, a monorail passes through a 19-story apartment building. The track and the building had to be placed on the same site. Chongqing is squeezed between mountains and rivers, and usable land is very limited. An apartment building was also planned on the land set aside for the station. There was no room to move either one, so they were designed together and built at the same time. The station is on the sixth to eighth floors, with homes above it. Track and building stand on separate columns, which reduces the vibration."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "On Leinster Gardens, a residential street in London, two of the houses are only front walls with nothing behind them. They hide an underground railway line from the street. In the 1860s the Underground ran on steam locomotives, which needed open-air sections to let out their smoke. Two houses that stood here were torn down for that purpose. To avoid leaving a gap in an elegant street, walls were built that look exactly like the houses next door. If you go around the back, you can still see trains running."
+      },
+      "torontoSubstations": {
+        "title": "Toronto's Substations",
+        "description": "In the residential streets of Toronto, Canada's largest city, some buildings look like ordinary houses but contain nothing except electrical equipment. They are substations built to resemble the homes around them. Electricity is sent at high voltage, and the voltage has to be lowered close to where it is used. As the city grew, substations were needed in residential areas too. But residents did not want exposed machinery next door. The power company gave the buildings windows and even front doors so that they matched their neighbors. Many were built during the 20th century."
+      },
+      "sembaCenter": {
+        "title": "Semba Center Building",
+        "description": "The Semba Center Building in central Osaka, Japan, is a long, thin structure stretching about 1 km, with an expressway running along its roof. Shops that had to move to make way for the road were placed underneath it. Ahead of the 1970 World Expo, the city wanted to build a major road cutting across it from east to west. But the route ran through an old business district full of textile and clothing wholesalers. So the elevated road and the building were combined, and the shops moved in. Money from selling the floor space also helped pay for the work. About 800 shops are still there today."
+      },
+      "newShimbashi": {
+        "title": "New Shimbashi Building",
+        "description": "Inside the New Shimbashi Building, in front of a station in central Tokyo, small restaurants, ticket resellers, massage parlors, and other shops are packed together like a maze. Old shops that had crowded the area around the station were all moved inside. After World War II, a large black market selling unlicensed goods sprang up here, and it later became a cluster of tiny shops. When the Tokyo government replaced it with a building, it chose to let the original shops move in. The building was completed in 1971 and still has the atmosphere of that time. Plans to rebuild it are now moving forward."
+      },
+      "shirahigeHigashi": {
+        "title": "Shirahige-Higashi Apartments",
+        "description": "The Shirahige-Higashi Apartments in eastern Tokyo are a housing estate whose blocks, about 40 m tall, continue like a wall for more than 1 km. They were built as a firewall to protect people from fires after an earthquake. Wooden houses and factories crowded this area, and it was feared that people would have nowhere to escape if fire spread after a major quake. The Tokyo government built the estate on former factory land and created an evacuation area of about 9 ha behind it, along the river. In a fire, the gaps between the blocks are closed with doors to keep flames and heat out."
+      },
+      "ohashiJunction": {
+        "title": "Ohashi Junction",
+        "description": "At Ohashi Junction, near central Tokyo, an expressway spirals around inside a round building that looks like a stadium. It connects two expressways that differ in height by about 70 m on a small piece of land. One runs on a viaduct about 35 m above ground, and the other through a tunnel about 35 m below. Linking them with a gentle slope requires a long stretch of road, but the surroundings are densely built up. So the road was made to circle the same spot over and over. The whole structure is enclosed by walls and a roof to contain noise and exhaust fumes, and there is a park on top."
+      },
+      "tokyoStation": {
+        "title": "Tokyo Station",
+        "description": "Tokyo Station's red-brick building has three floors and is far lower than the skyscrapers around it. It could be kept low because the height it did not use was sold to neighboring buildings. On such prime land, a much larger building would normally be allowed. In the early 2000s, a system was created that lets owners transfer the right to build floor space to nearby land. The railway company sold that right and used the money for the restoration, which is said to have cost about 50 billion yen. The buildings that bought it are larger by that amount."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "At 634 m, Tokyo Skytree is the tallest broadcasting tower in Japan. It is nearly twice the height of Tokyo Tower, built in 1958, so that its signals are not blocked by the growing number of skyscrapers. Tokyo Tower is 333 m tall, and as buildings over 200 m multiplied in the center, signals no longer reached some places well. Broadcasters asked for a new tower in the 600 m class. Enough land was available at a former freight yard a little way from the center. The tower opened in 2012, and the area around it has become a tourist destination."
+      },
+      "hessTriangle": {
+        "title": "The Hess Triangle",
+        "description": "Set in a New York sidewalk is a triangle of private land whose sides are less than 70 cm long. A surveying oversight left this tiny piece behind. In the early 20th century, the city demolished more than 250 buildings to make way for an avenue and a subway line. An apartment building owned by the Hess family was one of them, but the very corner of the lot had not become city property. The city asked for it as a donation. The family refused and set tiles there saying that the land \"has never been dedicated for public purposes.\" The tiles are still there."
+      },
+      "berlinWallTreehouse": {
+        "title": "The Hut by the Berlin Wall",
+        "description": "In central Berlin there is a two-story hut made of scrap materials, with a vegetable garden. In the days of the Berlin Wall, this was land that neither country looked after. The wall did not follow the border exactly, and some East German land was left on the western side. Western officials had no authority over it, and the wall cut it off from the East. In the early 1980s, a man who had immigrated from Turkey planted vegetables on the empty plot and built a hut. It was not torn down when the wall fell, and his family still takes care of it."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "In Baarle, a town in the southern Netherlands, the border with Belgium runs through houses and shops. More than 20 pieces of Belgian territory are scattered across the town. It goes back to the Middle Ages, when two lords divided the land here into small pieces. Those pieces later became part of different countries, and the complicated boundaries remained. A house on the border belongs to the country where its front door is. Taxes and rules differ between the two, so some owners have moved their front door to the side that suited them better."
+      },
+      "kowloonWalledCity": {
+        "title": "Kowloon Walled City",
+        "description": "Until the 1990s, Hong Kong had a solid mass of buildings called Kowloon Walled City, where more than 30,000 people lived on about 2.6 ha. Unlicensed buildings could pile up there because neither Britain nor China was able to control the place properly. When Britain leased the surrounding land at the end of the 19th century, this one spot, a Chinese fort, was left out of the agreement. Who governed it remained unclear. Refugees gathered here after World War II, and buildings went up one after another without plans or permits. It was demolished in the 1990s and is now a park."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "Ponte City, in Johannesburg, South Africa's largest city, is a 54-story cylindrical apartment building with a hollow core. In the 1990s, garbage was piled several stories high inside that core. The residents had changed and the building was no longer being managed. When it was completed in 1975, it was a luxury building where only white people could live. As white residents moved to the suburbs, banks stopped lending in the area and city services became unreliable. It has since been repaired, and office workers and students now live there."
+      },
+      "torreDavid": {
+        "title": "Torre David",
+        "description": "In Caracas, the capital of Venezuela, about 3,000 people once lived in an unfinished 45-story building. Work on the office tower had stopped and it stood abandoned, while many people in the city had no home. It was meant to be the headquarters of a financial group, but in the mid-1990s construction was halted by the developer's death and a financial crisis. People started to move in during 2007. They connected electricity and water themselves and opened shops. There were no elevators, so they climbed the stairs as high as the 28th floor. From 2014, the residents were relocated to other towns."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "An abandoned 49-story building stands in the center of Bangkok, the capital of Thailand. Construction stopped just before completion because of the economic crisis of 1997. Thailand had been booming, and luxury apartment towers were going up one after another. This one was about 80% finished when the currency suddenly lost its value and the developer ran into trouble. Hundreds of other projects in the country stopped at about the same time. Most were later completed or demolished, but this building's problems with money and ownership were never settled, so it has been left as it was."
+      },
+      "johannesburg": {
+        "title": "Johannesburg",
+        "description": "In the center of Johannesburg, South Africa's largest city, there are many buildings that are illegally occupied and have no electricity or water. Companies and residents moved to the suburbs, and the owners stopped looking after them. Until the early 1990s, people in this country were made to live in separate areas by race, and the center was for whites. As the rules began to loosen, landlords charged high rents to Black tenants, who had few rights, and stopped making repairs. White residents and businesses left for the northern suburbs, and criminal groups took over the abandoned buildings. Efforts to revive the area continue."
+      },
+      "lasVegasTunnels": {
+        "title": "The Tunnels of Las Vegas",
+        "description": "Beneath the casinos of Las Vegas are storm drain tunnels where, by some estimates, more than 1,000 people live. They are usually dry and offer shelter from the desert heat. Hard desert ground absorbs little rain, so even a short downpour can flood the city. That is why long drainage channels were built underneath it. People who lost their homes because of rising rents or unemployment began living in them. But when it rains, water rushes into the tunnels all at once, and some people have died because they could not get out in time."
+      },
+      "seoulBanjiha": {
+        "title": "Seoul's Semi-Basements",
+        "description": "Seoul has many semi-basement apartments whose windows are almost level with the street. Basements built as emergency shelters came to be used as homes. In the 1970s, as tension with North Korea grew, houses were required to have a basement. At the time people were pouring into Seoul from the rest of the country, and there were not enough rooms. Landlords began renting out their basements, and the state later allowed it. Rents are low, but the rooms flood easily in heavy rain, and people died in 2022. The city plans to reduce the number of semi-basement homes."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "In Detroit, once the heart of the American car industry, grassy lots spread where empty houses have been torn down. The population has fallen to about a third of the 1.85 million or so who lived there in 1950. Car companies looking for more space built new factories in the suburbs and in other states. Government-backed home loans and new highways also drew white families to the suburbs. Black families were refused homes there and were left in a city with fewer and fewer jobs. With its tax income shrinking, the city went bankrupt in 2013. In recent years, companies have begun returning to the center."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "Pruitt-Igoe, a huge housing estate in St. Louis in the central United States, was blown up only about 20 years after it was finished. There was not enough money to maintain the buildings, and they fell into ruin. In the 1950s, 33 blocks of 11 floors each were built. The national government paid for construction, but upkeep was supposed to be covered by the residents' rents. As the city lost population and apartments stood empty, the rent money dried up. Repairs stopped, crime rose, and still more people left. All of the blocks were demolished in the 1970s."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "Bijlmermeer, on the edge of Amsterdam, was built as a city of the future, but many of its buildings have been demolished. Apartments stood empty and the area became unsafe. From the late 1960s, high-rise blocks went up in a honeycomb pattern, with cars on raised roads and footpaths running through greenery. But the metro to the center and the shops were finished late, and middle-class families preferred houses with gardens. Many immigrants from former colonies moved into the empty apartments, without enough support. The blocks are now being replaced by lower housing, and the area has changed a great deal."
+      },
+      "parisBanlieue": {
+        "title": "Housing Estates Around Paris",
+        "description": "Large housing estates are scattered around Paris, a contrast to the beautiful streets of the center. They were an attempt to solve the housing shortage after World War II by building huge numbers of homes on cheap land. From the 1950s to the 1970s, factory workers and immigrant families moved in. Later, factories closed and unemployment rose. Some planned roads and railways were never built, and from some estates it takes more than an hour to reach the center. In 2005, riots by young people in these areas spread across the country. Rebuilding and new rail lines are now under way."
+      },
+      "southBronx": {
+        "title": "The South Bronx",
+        "description": "In the South Bronx, in the north of New York, fire after fire in the 1970s left many blocks burned out. In many cases, landlords set fire to their own buildings for the insurance money. As residents left, property values fell and banks avoided lending in the area. Repairs no longer paid off, and more and more buildings were insured for more than they could be sold for. The city, short of money, also closed several fire companies there. Afterwards, residents' groups took the lead in rebuilding homes."
+      },
+      "mumbai": {
+        "title": "Mumbai's Old Apartments",
+        "description": "In Mumbai, the largest city in India, old apartment buildings sometimes collapse during the rainy season. Rents have been frozen for decades, and landlords have stopped making repairs. A law passed in 1947 fixed rents in old buildings at roughly the level of 1940. It was meant to protect tenants, but while prices rose, these rents barely moved. Landlords have neither the money nor any reason to make repairs, and tenants do not leave because they do not want to lose a cheap home. Rebuilding needs the residents' consent, and the negotiations take a long time."
+      },
+      "cairoCityOfTheDead": {
+        "title": "Cairo's City of the Dead",
+        "description": "In Cairo, the capital of Egypt, there is an area called the City of the Dead, where many people live in an old cemetery. Rents in the center are high, and more and more people made their homes in the buildings among the graves. Many tombs here have rooms and courtyards where families spend time when they visit, so it is possible to live under a roof. At first it was mostly caretakers who lived here, but as people arrived from the countryside in the 20th century and housing ran short, others moved in. There are now electricity and shops. Parts of it are being demolished for road construction."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Hong Kong's Subdivided Apartments",
+        "description": "In Hong Kong, about 110,000 homes are tiny rooms of only several square meters, made by dividing up a single apartment. For many people, the rent for an ordinary apartment is too high. Public housing is cheap, but the wait is several years long. Owners in old buildings also earn more by dividing an apartment and renting it to many people than by renting it to one family. In some rooms the kitchen is right beside the toilet, and some have no window. New standards took effect in 2026, including a ban on rooms smaller than 8 square meters."
+      },
+      "jakarta": {
+        "title": "Jakarta",
+        "description": "In the north of Jakarta, Indonesia's largest city, a concrete wall protects neighborhoods that are now below sea level. The ground keeps sinking because too much groundwater has been pumped out. Many areas have no piped water, and both homes and factories have relied on wells. As water is removed, the soil is compressed and the surface drops. Parts of the north have sunk more than 2 m in ten years. A mosque that was flooded by the sea and abandoned still stands there. The sinking city was one of the reasons the government decided to build a new capital on another island."
+      },
+      "newOrleans": {
+        "title": "New Orleans",
+        "description": "Much of New Orleans, in the southern United States, is below sea level, and rainwater has to be pumped out. The city expanded by draining wetlands, and the ground then sank. At first there was only a town on slightly higher land along the river. When powerful pumps became available in the early 20th century, the surrounding wetlands were turned into neighborhoods. But the drained soil shrank, and the land became as low as the bottom of a bowl. In the hurricane of 2005, canal walls broke and most of the city was flooded. The old town along the river suffered relatively little damage."
+      },
+      "venice": {
+        "title": "Venice",
+        "description": "The number of people living in the historic center of Venice has fallen from about 170,000 in the 1950s to fewer than 50,000. As tourism grew, it became harder for residents to live there. Renting to visitors pays better than renting to locals, so rents rose and there were fewer homes to rent. Shops selling food and everyday goods turned into souvenir shops. More than 80,000 tourists arrive on busy days, and there are now more beds for tourists than residents. Since 2024, the city has charged an entry fee to day visitors on crowded days."
+      },
+      "ordos": {
+        "title": "The New District of Ordos",
+        "description": "The new district of Ordos, in Inner Mongolia in northern China, became known as a city where almost no one lived. The city itself was built all at once, before the people arrived. In the 2000s, Ordos was rich from coal, and it built broad avenues and a museum for a planned population of one million. Apartments sold, but many were bought by people hoping prices would rise and were left empty. Later the city hall and popular high schools moved in, and families followed. More than 100,000 people live there now, still far fewer than planned."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "Forest City, on artificial islands in southern Malaysia, was planned for 700,000 people, but most of its high-rise apartments are empty. The Chinese buyers it was built for were no longer able to buy. A Chinese developer built the city close to neighboring Singapore and sold it mainly to investors in China. Then the Chinese government placed strict limits on taking money out of the country. There are few jobs nearby, and most of those who did buy do not live there. The developer is also deep in debt, and in 2024 the city had about 9,000 residents."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "In California City, in the desert of the western United States, a web of streets is carved into empty land without houses. The roads were built first, in the expectation that it would become a big city. In 1958 a developer bought a huge area, advertised it as a future rival to Los Angeles, and sold lots. Tens of thousands were sold to people hoping the price would rise. But it was far from any big city and had few jobs, so hardly anyone built a house. It is the third-largest city in the state by area, yet its population is only about 15,000."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "In Centralia, a coal mining town in the eastern United States, a fire has been burning underground for more than 60 years, and almost everyone has left. The coal beneath the town caught fire. It is thought that a fire at the town dump in 1962 spread to a coal seam. Old mine tunnels ran in every direction, so the fire spread underground, and every attempt to put it out failed. The ground caved in and poisonous gas escaped, so the government relocated the residents. The town once had about 1,000 people. By 2020 there were five."
+      },
+      "moynaq": {
+        "title": "Moynaq",
+        "description": "In Moynaq, in the Central Asian country of Uzbekistan, rusty fishing boats stand in the middle of a desert. It used to be a port, but the Aral Sea beside it dried up. The Aral Sea was once the fourth-largest lake in the world. From the 1960s, the Soviet Union diverted the two rivers that fed it to water cotton fields. Without that water the lake kept shrinking, and the shore moved more than 100 km away. Fishing became impossible, and the fish cannery closed. The boats left behind now attract tourists."
+      },
+      "mirabel": {
+        "title": "Mirabel Airport",
+        "description": "Mirabel Airport, outside the city of Montreal in eastern Canada, has one of the largest sites of any airport in the world, yet not a single passenger flight. It was far from the city and awkward for connections, so travelers stopped using it. It opened in 1975 to replace an older airport. But domestic flights stayed at the old one, and connecting passengers had to take a long bus ride. The planned rail link to the city was never built. Passenger flights gradually went back to the old airport, and the last one left in 2004. Mirabel is now used for cargo and aircraft manufacturing."
+      },
+      "hopewell": {
+        "title": "The Pillars of Bangkok",
+        "description": "Along a railway in Bangkok, the capital of Thailand, concrete pillars carrying nothing at all once stood in a line for kilometers. A huge plan to build a highway and railways on top of each other had stopped partway. The project began in 1990, but its direction changed with every new government and the work made little progress. Then came a currency crisis, and in 1998 it was canceled. The pillars that remained were nicknamed the \"Stonehenge of Bangkok\" after the ancient monument in England. Most were later torn down, and a different railway opened there in 2021."
+      },
+      "yuzawa": {
+        "title": "Yuzawa",
+        "description": "Yuzawa, in the mountains of central Japan, has far more high-rise apartment buildings than you would expect in a town of about 8,000 people. In the 1980s and early 1990s, they were built in large numbers as holiday homes for skiers. The bullet train had made the town reachable from Tokyo in a little over an hour, and an economic boom coincided with a skiing craze. When the craze ended, more owners wanted to sell, because fees and taxes are due even on an unused apartment. Some homes far from the station were offered for 100,000 yen. Recently more people have moved in, and some prices have risen."
+      },
+      "yubari": {
+        "title": "Yubari",
+        "description": "Yubari, in northern Japan, once prospered from coal mining, but in 2007 the city became insolvent. After the mines closed one by one, it spent too much money on tourism. The population has kept falling from a peak of about 120,000 around 1960. To create jobs, the city invested in an amusement park, ski slopes, and other attractions, but not enough visitors came. To repay the debt, schools, hospital services, and more were cut. The city is now trying to become more compact by asking its remaining few thousand residents to move into housing in the center."
+      },
+      "sakishima": {
+        "title": "Sakishima, Osaka",
+        "description": "On Sakishima, an area of reclaimed land on the coast of Osaka, Japan, a 256 m skyscraper towers over everything around it. A plan to build a new downtown here did not go as hoped. In the 1980s, the city planned to attract trading and information technology companies to the reclaimed land. The tower was completed in 1995, but the boom was already over, and few companies came to a place so far from the center. The operating company went bankrupt, and the building, which had cost about 120 billion yen, was bought by the prefecture for about 8.5 billion. It is now used for government offices and a hotel."
+      },
+      "odaiba": {
+        "title": "Odaiba, Tokyo",
+        "description": "Odaiba, on reclaimed land on the Tokyo waterfront, is known as a tourist spot, but it was originally going to be an office district. The economy turned bad partway through the plan, and companies did not come. At the end of the 1980s Tokyo was short of offices, and the metropolitan government decided to build a new business district here. A large exposition was to launch it in 1996. But one company after another pulled out, and a governor who had promised to cancel the exposition was elected and did so. Shopping centers and amusement facilities were built on the vacant land, and tourists began to come."
+      },
+      "naypyidaw": {
+        "title": "Naypyidaw",
+        "description": "Naypyidaw, in central Myanmar, has been the country's capital since the government moved there in 2005. It has a road with ten lanes in each direction, but hardly any cars. The government planned and built the city from scratch on empty land, with roads far too large for the number of people who live there. It explained the move by saying that the former capital, Yangon, was congested and too close to the edge of the country. But business and jobs stayed in Yangon, and those who moved were mainly officials and their families. Offices and housing are also far apart, and few people are seen on foot."
+      },
+      "canberra": {
+        "title": "Canberra",
+        "description": "In Canberra, the capital of Australia, large areas of woodland and grassland remain between the built-up districts, and wild kangaroos are a common sight. The city was planned to grow without giving up its natural surroundings. Sydney and Melbourne both wanted to be the capital, so a new one was built between them. As the population grew, the city did not keep extending a single urban area. Instead, it built several smaller towns some distance apart and left the hills between them in their natural state. Nearly half of the residents live within 500 m of a nature reserve."
+      },
+      "brasilia": {
+        "title": "Brasília",
+        "description": "Brasília, the capital of Brazil, is a planned city built from scratch on an inland plateau. From the air it is shaped like an airplane, but many of the people who work in the capital live in towns outside that shape. The central area was never given enough room for everyone who works there. In the late 1950s, tens of thousands of workers came from all over the country to build it, but where they would live afterwards was not properly considered. Satellite towns were built around it one after another. Rents in the center are high, and many people still commute long distances."
+      },
+      "chandigarh": {
+        "title": "Chandigarh",
+        "description": "The most popular tourist attraction in Chandigarh, a planned city in northern India, is a sculpture garden made of scrap. It was not part of the plan: a road inspector began building it in secret, all by himself. In the 1950s, a new state capital was under construction here, and demolished buildings produced huge amounts of waste. He collected it and, in a forest where building was prohibited, went on making sculptures for 18 years. When the garden was discovered in 1975 it was nearly torn down, but it survived thanks to public support. It is now officially open to visitors as a park."
+      },
+      "astana": {
+        "title": "Astana",
+        "description": "Astana, the capital of Kazakhstan in Central Asia, stands on a steppe where winter temperatures can fall below −30 °C. The capital was moved to this harsh climate because the old one was in the southeastern corner of the country and at high risk of earthquakes. In 1997 the government moved from Almaty in the south to this city, closer to the center of the country. Another aim is said to have been stronger ties with the north, where many ethnic Russians live. Skyscrapers and ministries then rose from the steppe. For the cold winters, there is even a giant tent-shaped mall with an indoor pool and sandy beach."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "Abuja, the capital of Nigeria in West Africa, is a new city built near the middle of the country. The location was chosen because it was not the heartland of any particular ethnic group or religion. More than 250 ethnic groups live in Nigeria, with many Muslims in the north and many Christians in the south. The former capital, Lagos, is in the southwestern corner, and its population had grown too large. The move was decided in 1976, and Abuja officially became the capital in 1991. A large mosque and a large church both stand in its center."
+      },
+      "sejong": {
+        "title": "Sejong",
+        "description": "Sejong, in central South Korea, is an administrative city where many ministries are based, but it is not the capital. A plan to move the capital was stopped by a court. In the early 2000s, the government wanted to build a new capital to ease the concentration in Seoul. But in 2004 the Constitutional Court ruled that Seoul's status as capital is a custom with the same weight as the constitution itself. So only some of the ministries were moved. The National Assembly remained in Seoul, and many officials travel the 120 km or so there every time there is a meeting."
+      },
+      "egyptNewCapital": {
+        "title": "Egypt's New Administrative Capital",
+        "description": "In the desert east of Cairo, the capital of Egypt, a new city is being built with Africa's tallest building and a gigantic mosque. The aim is to move government offices and people out of Greater Cairo, where nearly 20 million people live. Almost all of Egypt is desert, and most of the population is packed into the narrow strip of land along the Nile. The government has built desert cities before, but there were few jobs and they did not grow as hoped. This time the ministries are going first, and many have moved since 2023. About 6.5 million people are planned to live there."
+      },
+      "saintPetersburg": {
+        "title": "Saint Petersburg",
+        "description": "In the center of Saint Petersburg, a former capital of Russia, the buildings are all of similar height and only the church spires stand out above them. In the 19th century it was forbidden to build higher than the emperor's palace. Peter the Great founded the city in the early 18th century on the marshes of a river mouth, as Russia's gateway to Europe. An orderly cityscape was considered important, and construction was regulated in detail. In 1844 the height of the palace became the limit for ordinary buildings. The rule lasted until the early 20th century and laid the foundation for the view today."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "Seen from the air, the town of Palmanova in northeastern Italy is a perfect star. It was designed as a fortress, so that an enemy coming from any direction could be fired on from another part of the walls. The Republic of Venice built it at the end of the 16th century to defend its border. It was also meant to be an ideal city with many inhabitants, but no one was eager to live in a border town where fighting was likely. In 1622 the republic pardoned criminals and gave them land and building materials to settle there. The star-shaped walls still stand and are a World Heritage Site."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "In Karlsruhe, in southwestern Germany, 32 roads radiate from the palace. The city was built in the middle of an empty forest with the palace at its center. In the early 18th century, the local ruler fell out with the people of the town where he lived and built himself a new palace. From its tower, every one of the roads can be seen. To attract people to the forest, newcomers were given land and did not have to pay taxes. The town was built on the south side of the palace, so it has the shape of an open fan."
+      },
+      "jaipur": {
+        "title": "Jaipur",
+        "description": "The buildings in the old city of Jaipur, in northwestern India, are all the same reddish pink. The whole city was painted in 1876 to receive a British prince. India was under British rule at the time, and the local king is said to have chosen pink as a color of welcome. Afterwards, painting the buildings of the old city in this color remained as a rule. Jaipur is a planned city from the 18th century, with broad streets laid out in a grid. Its orderly streets are listed as a World Heritage Site."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "In the historic district of Savannah, in the southern United States, you come to a tree-shaded square every few minutes as you walk. The city was built in units, each made up of a square and the land around it. Settlers from Britain founded the city in the 18th century and gave every family a plot of the same size. The squares were used for markets, meetings, and military drills. As the city grew, more of the same units were added next to the old ones, and the number of squares grew too. When one was turned into a parking garage in the 1950s, a movement to protect the historic district began. Today 22 squares remain."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "In downtown Salt Lake City, in the western United States, the streets are about 40 m wide and take a long time to cross on foot. They follow a city plan drawn up before there were cars. The city was founded by members of a Christian denomination who, even before they arrived in 1847, had their church's plan for an ideal city. Each block is also about 200 m on a side, large enough for every house to have its own vegetable garden. A popular story says the streets were made wide so that ox-drawn wagons could turn around, but it is thought to have appeared later."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "Milton Keynes, northwest of London, has very few traffic lights and more than 100 roundabouts instead. It was planned so that cars could keep moving with as few stops as possible. Construction began on farmland in the late 1960s to ease London's housing shortage. Its main roads form a grid about 1 km apart, and almost all of them cross at roundabouts. Pedestrians and cyclists have separate paths that pass under or over the main roads. However, the scenery looks so similar everywhere that newcomers are said to get lost easily."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "Nowa Huta, east of the historic city of Kraków in southern Poland, was planned as a city without a church. The communist government wanted to build an ideal city for workers who did not rely on religion. Construction began in 1949 together with a gigantic steelworks. But many of the workers had come from the countryside and were Catholic, and they wanted a church. In 1960, violent clashes broke out when the authorities tried to remove a cross put up by residents. The residents spent about 10 years building a church themselves and completed it in 1977."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "La Grande-Motte, on the Mediterranean coast of France, is a seaside resort with rows of pyramid-shaped apartment buildings. To create a new tourist destination, the state let one architect design the entire town. In the 1960s, more and more people were spending their summer vacation on the coast of Spain, and the government wanted resorts on its own shores. The place it chose was a mosquito-ridden marsh where almost no one lived. The mosquitoes were exterminated, trees were planted, and the town was built from scratch. The stepped shape brings sunlight to many apartments and softens the sea wind."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Masdar City, in the United Arab Emirates, was planned as a car-free city of the future, but ordinary cars are used there today. The system meant to replace them cost too much. Planning began in 2006 with the goal of a city that runs entirely on renewable energy. The whole city was to be raised about 7 m, with small driverless electric cars running underneath. But the global financial crisis forced cost cuts, and the idea of raising the city was dropped. The driverless cars run on only one stretch of about 800 m."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "Deep in Brazil's Amazon rainforest is a town called Fordlândia, where American-style houses and a water tower still stand. The American car company Ford built it in the late 1920s to produce rubber for tires. The company cleared the forest, planted rubber trees, and expected its workers to eat and live the American way. In 1930, discontented workers rioted in the dining hall. The trees had been planted close together, so disease also spread quickly. The town never produced enough rubber to be of use for cars, and in 1945 Ford gave it up."
       }
     }
   }

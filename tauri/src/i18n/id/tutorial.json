@@ -235,180 +235,449 @@
     "startGame": "Mulai permainan",
     "nowLoading": "Now Loading...",
     "startError": "Tidak dapat memulai. Silakan coba lagi.",
-    "todaysTips": "Today's Tips",
+    "heading": "Perencanaan kota di berbagai penjuru dunia",
+    "showAnother": "Tampilkan yang lain",
     "gotIt": "Tutup",
     "items": {
-      "tip1": {
-        "title": "Uang itu berputar",
-        "description": "Biaya proyek konstruksi kota dan gaji pegawai fasilitas umum menjadi pendapatan bagi perusahaan dan rumah tangga, lalu menopang belanja dan produksi berikutnya. Ekonomi tidak akan berputar hanya dengan memungut pajak. Alokasikan anggaran untuk layanan dan perbaikan yang diperlukan, dan kembalikan uang ke kota."
+      "hongKong": {
+        "title": "Hong Kong",
+        "description": "Di Hong Kong, pegunungan hijau yang belum digarap membentang tepat di belakang deretan menara hunian yang ramping. Gedung dibuat makin tinggi, bukan gunung yang dibuka, karena lahan yang bisa dibangun terbatas. Sebagian besar gunungnya curam, sekitar 40% wilayahnya dilindungi sebagai taman dan sejenisnya, dan hanya sekitar seperempatnya yang menjadi kawasan perkotaan. Hampir semua tanah juga milik pemerintah, dan hak pakainya dilelang sedikit demi sedikit sehingga harganya mahal. Agar jumlah hunian sepadan dengan harga tanah, gedung pun harus menjulang ke atas."
       },
-      "tip2": {
-        "title": "Perjuangan panjang memperbaiki keamanan",
-        "description": "Warga yang tumbuh di lingkungan yang tidak aman cenderung tetap mudah melakukan kejahatan bahkan setelah dewasa. Teruskan penindakan oleh polisi dan perbaikan lingkungan tempat anak-anak tumbuh. Untuk memperbaiki keamanan umum dari akarnya, dibutuhkan waktu setidaknya satu generasi."
+      "kowloon": {
+        "title": "Kowloon",
+        "description": "Di kawasan lama Semenanjung Kowloon, Hong Kong, gedung-gedung belasan lantai berjajar seolah tingginya sengaja disamakan. Sampai tahun 1998 ada bandara tepat di sebelah kota, dan tinggi bangunan dibatasi demi keselamatan penerbangan. Pesawat yang hendak mendarat terbang rendah persis di atas permukiman. Karena permintaan hunian tinggi, setiap gedung dibangun sampai batas yang diizinkan, sehingga atapnya sejajar. Setelah bandara pindah ke pinggiran, batas itu dicabut, dan kini makin banyak pencakar langit berdiri di lokasi gedung lama yang dibangun ulang."
       },
-      "tip3": {
-        "title": "Beri jalan!",
-        "description": "Pemadam kebakaran baru berguna setelah tiba di lokasi. Meskipun ada pos pemadam kebakaran, kerusakan akan meluas jika jaraknya terlalu jauh atau jalan menuju lokasi macet. Selain anggarannya, tinjau juga penempatan fasilitas dan jalan menuju lokasi."
+      "paris": {
+        "title": "Paris",
+        "description": "Di pusat kota Paris, tinggi bangunan nyaris seragam, sedangkan gedung-gedung pencakar langit berkumpul tepat di luar batas kota. Di dalam kota, bangunan tinggi memang dibatasi dengan ketat. Pemicunya adalah Menara Montparnasse setinggi sekitar 210 meter yang berdiri pada 1973. Menara itu dikecam keras karena dianggap merusak pemandangan, dan pada 1977 tinggi bangunan di sebagian besar kota dibatasi sampai 37 meter. Kebutuhan kantor tetap besar, sehingga gedung tinggi berkumpul di La Défense, kawasan di sebelah barat yang tidak terkena batasan itu."
       },
-      "tip5": {
-        "title": "Jalan yang terjal",
-        "description": "Jalan yang melewati lereng curam memerlukan pekerjaan konstruksi yang lebih berat dibandingkan di tanah datar. Jarak terpendek di peta belum tentu menjadi rute termurah. Bandingkan medan dengan perkiraan biaya pembangunan, dan pertimbangkan juga opsi yang sedikit memutar."
+      "london": {
+        "title": "London",
+        "description": "Pencakar langit London berdiri berkelompok di beberapa tempat, dan di antaranya masih terhampar bangunan-bangunan rendah. Tujuannya agar Katedral St. Paul tetap terlihat dari bukit dan jembatan di kejauhan. Upaya melindungi pemandangan katedral ini dimulai pada 1930-an. Kini bangunan tinggi dibatasi di sepanjang garis yang menghubungkan titik-titik pandang tertentu dengan katedral, termasuk dari bukit di sebuah taman yang berjarak sekitar 16 km. Gedung tinggi pun dibangun mengelompok di tempat yang tidak dilewati garis tersebut."
       },
-      "tip6": {
-        "title": "Gunakan secara terencana",
-        "description": "Saat penduduk dan pabrik bertambah, kebutuhan listrik dan air bersih juga meningkat. Jika Anda baru mulai membangun fasilitas setelah terjadi kekurangan, Anda terpaksa menunggu sampai fasilitas itu selesai. Sebelum mengembangkan distrik baru, periksa juga apakah pasokannya masih longgar."
+      "newYork": {
+        "title": "New York",
+        "description": "Manhattan di New York punya banyak gedung tua yang makin ke atas makin ramping seperti tangga. Bentuk ini lahir dari aturan tahun 1916 yang mewajibkan lantai atas dibangun makin mundur dari jalan. Setahun sebelumnya, sebuah gedung raksasa yang memenuhi seluruh lahannya selesai dibangun, dan bangunan serta jalan di sekitarnya tidak lagi mendapat sinar matahari. Sejak itu gedung harus dibentuk agar cahaya dan angin sampai ke jalan. Aturan ini berubah pada 1961, dan banyak gedung sesudahnya berbentuk kotak yang sama lebar dari bawah sampai atas."
       },
-      "tip7": {
-        "title": "Biar lambat asal selamat",
-        "description": "Menaikkan batas kecepatan membuat perjalanan lebih cepat, tetapi juga menambah risiko kecelakaan. Tikungan tajam juga perlu diwaspadai. Di tempat yang sering terjadi kecelakaan, tinjau kembali bentuk jalan dan batas kecepatannya."
+      "washingtonDc": {
+        "title": "Washington, D.C.",
+        "description": "Tidak ada pencakar langit di pusat Washington, D.C., ibu kota Amerika Serikat. Menurut undang-undang, tinggi bangunan dibatasi sesuai lebar jalan di depannya. Ketika sebuah gedung apartemen setinggi sekitar 50 meter berdiri pada 1894, warga sekitar khawatir tangga pemadam kebakaran tidak akan sampai ke atas, lalu lahirlah undang-undang pembatasan tinggi. Dalam aturan yang sekarang, batasnya adalah lebar jalan ditambah sekitar 6 meter. Aturan ini tidak berlaku di luar ibu kota, sehingga gedung tinggi berjajar di negara bagian tetangga di seberang sungai."
       },
-      "tip8": {
-        "title": "Investasi untuk masa depan",
-        "description": "Kekurangan tenaga kerja di rumah sakit atau pabrik berteknologi tinggi tidak dapat diatasi hanya dengan menambah jumlah penduduk. Siapkan jurusan dan kuota penerimaan universitas untuk mendidik tenaga ahli di bidang yang dibutuhkan, dan buat rencana dengan memperhitungkan waktu sampai mereka lulus."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "Di Vancouver, di pesisir barat Kanada, pegunungan di seberang laut terlihat di sela-sela menara apartemen pusat kota. Demi menjaga pemandangan itu, pemerintah kota menetapkan area yang tidak boleh diisi bangunan tinggi. Pada 1989 ditentukan bidang pandang ke arah gunung dari taman, jembatan, dan titik lainnya, lalu tinggi bangunan yang masuk ke dalamnya dibatasi. Apartemen pun dibuat berupa menara ramping dengan jarak satu sama lain. Namun, karena kekurangan hunian, sebagian batasan itu dilonggarkan pada 2024."
       },
-      "tip9": {
-        "title": "Rawat agar awet",
-        "description": "Jika perbaikan diabaikan, kerusakan bangunan dan jalan akan makin parah hingga berujung pada keruntuhan. Kebakaran dan keruntuhan juga memperburuk sentimen warga, jadi menghabiskan anggaran hanya untuk pembangunan baru itu berbahaya. Sisihkan juga anggaran untuk perbaikan fasilitas yang sudah ada dan untuk pemadam kebakaran."
+      "kyoto": {
+        "title": "Kyoto",
+        "description": "Kyoto, ibu kota lama Jepang, adalah kota besar berpenduduk sekitar 1,4 juta jiwa, tetapi pusat kotanya tidak memiliki pencakar langit. Pemerintah kota membatasi tinggi bangunan demi menjaga pemandangan kuil dan pegunungan. Sejak 1960-an, setiap kali menara atau hotel tinggi dibangun, muncul perdebatan soal lanskap kota. Pada 2007, batas tinggi di pusat kota diturunkan dari 45 meter menjadi 31 meter, dan papan iklan di atap dilarang. Namun, hunian dan kantor jadi sulit ditambah. Hal ini disebut ikut mendorong kaum muda pindah ke luar kota, sehingga belakangan batasan di sebagian wilayah dilonggarkan."
       },
-      "tip10": {
-        "title": "Kebakaran besar",
-        "description": "Jika bangunan berdesakan, kebakaran di satu bangunan mudah merambat ke sekitarnya. Selain menyiapkan pemadam kebakaran, memberi jarak antarbangunan dapat mencegah api merambat."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "Fukuoka di barat daya Jepang adalah kota besar dengan lebih dari 1,6 juta penduduk, tetapi pusat kotanya hampir tidak memiliki pencakar langit. Bandaranya berada sangat dekat dengan pusat kota, sehingga tinggi bangunan dibatasi demi keselamatan penerbangan. Dari bandara ke pusat kota hanya sekitar 10 menit dengan kereta bawah tanah. Sangat praktis, tetapi gedungnya tidak bisa tinggi. Sejak 2014, lewat pengecualian khusus dari negara, batasan itu dilonggarkan selama tidak mengganggu keselamatan. Pembangunan ulang gedung-gedung tua di pusat kota pun berlangsung serentak."
       },
-      "tip11": {
-        "title": "Gali terus!",
-        "description": "Pilih lokasi tambang dan ladang minyak setelah memeriksa sebaran sumber daya. Jika terus digali, cadangannya akan berkurang. Kota yang bergantung pada pertambangan perlu memikirkan lapangan kerja dan pendapatan pajak setelah sumber dayanya habis."
+      "shanghai": {
+        "title": "Shanghai",
+        "description": "Di Shanghai, bangunan tua bergaya Barat berderet di sisi barat sungai yang membelah kota, sedangkan sisi timurnya dipenuhi pencakar langit. Sisi timur yang bernama Pudong sebagian besar masih berupa lahan pertanian dan pabrik sampai pembangunannya diputuskan pada 1990. Orang menyeberang terutama dengan perahu, dan tempat ini begitu merepotkan sampai ada ungkapan “lebih baik satu ranjang di sisi barat daripada satu kamar di Pudong”. Sejak 1991, jembatan-jembatan besar dibangun berturut-turut, dan kawasan keuangan bisa didirikan dari nol di lahan kosong yang luas. Hasilnya sangat kontras dengan sisi barat yang mempertahankan bangunan lamanya."
       },
-      "tip12": {
-        "title": "Pohon uang",
-        "description": "Jika wali kota membangun gedung perumahan atau komersial, kota dapat memperoleh uang sewa dari penyewanya. Ruang kosong tidak menghasilkan pendapatan, jadi periksa jenis penggunaan yang dibutuhkan, kekosongan di sekitarnya, dan lokasinya."
+      "frankfurt": {
+        "title": "Frankfurt",
+        "description": "Frankfurt di Jerman bagian barat memiliki kawasan pencakar langit yang jarang ada di negara itu. Awalnya, bank-bank berkumpul di kota ini setelah Perang Dunia II. Sebelum perang, pusat keuangan berada di Berlin, tetapi negara terbelah menjadi timur dan barat, dan Berlin jadi terkepung wilayah Jerman Timur. Bank sentral Jerman Barat lalu ditempatkan di Frankfurt, disusul bank-bank besar. Pusat kota yang hangus akibat serangan udara juga membuat gedung tinggi lebih mudah dibangun. Sampai sekarang, sebagian besar gedung pencakar langit Jerman ada di kota ini."
       },
-      "tip13": {
-        "title": "Peras habis-habisan!",
-        "description": "Tarif pajak tidak hanya memengaruhi pendapatan kota, tetapi juga beban dan keuntungan perusahaan. Tarif pajak juga dapat dipakai sebagai kebijakan industri, misalnya dengan meringankan pajak industri yang ingin Anda kembangkan. Saat pendapatan pajak kurang pun, lihat dulu kondisi tiap jenis usaha sebelum menaikkan pajak secara merata."
+      "auckland": {
+        "title": "Auckland",
+        "description": "Di Auckland, kota terbesar di Selandia Baru, gunung-gunung api kecil yang mirip bukit terlihat di sela-sela gedung tinggi. Tinggi bangunan dibatasi agar pemandangan itu tidak tertutup. Kota ini dibangun di tempat berkumpulnya sekitar 50 gunung api, yang bagi suku Maori, penduduk asli, juga merupakan tempat penting yang menghubungkan mereka dengan leluhur. Sejak 1970-an, bangunan tinggi tidak boleh didirikan di sepanjang garis antara titik pandang tertentu dan gunung api. Di sisi lain, ada yang berpendapat jauh lebih banyak rumah bisa dibangun tanpa batasan itu, dan perdebatannya terus berlanjut."
       },
-      "tip14": {
-        "title": "Cadangan",
-        "description": "Jika pembangkit listrik atau saluran listrik berhenti akibat kecelakaan atau bencana, dampaknya akan meluas ke pabrik yang memakai listrik dan kehidupan warga. Untuk infrastruktur penting, siapkan cadangan baik untuk fasilitas pemasoknya maupun jalur penyalurannya, agar kerusakan di satu tempat tidak menghentikan seluruh kota."
+      "barcelona": {
+        "title": "Barcelona",
+        "description": "Dilihat dari udara, kawasan baru Barcelona dipadati blok-blok persegi yang sudutnya terpotong. Bentuk blok yang seragam ini ditetapkan dalam rencana kota abad ke-19. Sudutnya dipotong supaya pandangan di persimpangan lebih leluasa dan kendaraan lebih mudah berbelok. Insinyur perancangnya ingin bagian dalam setiap blok menjadi taman. Namun, para pemilik tanah ingin membangun sebanyak mungkin, dan banyak taman akhirnya terisi bangunan dan pabrik. Kini pemerintah kota sedikit demi sedikit mengubah bagian dalam blok menjadi taman lagi."
       },
-      "tip15": {
-        "title": "Mencari tempat tinggal",
-        "description": "Jika lahan kosong di pusat kota dibiarkan, orang-orang yang kehilangan tempat tinggal akan berkumpul di sana dan permukiman kumuh mudah terbentuk. Jika Anda menyediakan perumahan dengan sewa yang terjangkau, penduduk akan berangsur pindah ke sana dan permukiman kumuh akan menyusut dengan sendirinya."
+      "sanFrancisco": {
+        "title": "San Francisco",
+        "description": "Jalan-jalan di San Francisco menanjak lurus tanpa berbelok, securam apa pun bukitnya. Jalannya dibuat berpola kotak-kotak tanpa mempertimbangkan bentuk bukit. Pada pertengahan abad ke-19, orang berbondong-bondong datang dan tanah terus terjual, sedangkan petak persegi yang sama besar mudah diukur dan mudah dijual. Juru ukurnya sempat mengusulkan jalan yang mengikuti kontur, tetapi ditolak oleh orang-orang yang sudah memiliki tanah. Tanjakan yang dihasilkan terlalu terjal untuk kereta kuda, sehingga kemudian dibuatlah trem kabel."
       },
-      "tip16": {
-        "title": "Klaster industri",
-        "description": "Jika industri sejenis atau industri yang memproduksi bahan bakunya berkumpul berdekatan, lokasi itu menjadi menguntungkan untuk produksi. Daripada menyebar pabrik ke seluruh kota, pertimbangkan untuk mengelompokkan industri yang saling berkaitan. Namun, di dekat permukiman, kebisingan dan polusi udara juga perlu diperhatikan."
+      "tokyoMainRoads": {
+        "title": "Jalan raya utama di Tokyo",
+        "description": "Di sepanjang jalan raya utama Tokyo, gedung tinggi berjajar seperti tembok, sedangkan persis di belakangnya terhampar rumah-rumah dua lantai. Di kota ini, besar bangunan yang diizinkan bergantung pada jalan di depannya. Tepi jalan utama ditetapkan sebagai zona gedung besar, sedangkan bagian belakangnya zona hunian rendah. Ada pula aturan bahwa makin sempit jalan di depan, makin kecil luas lantai yang boleh dibangun. Deretan gedung di tepi jalan utama juga diharapkan menjadi dinding penahan api jika kebakaran meluas setelah gempa."
       },
-      "tip17": {
-        "title": "Siap kerja 24 jam?",
-        "description": "Jika jam kerja diperpanjang di panel peraturan, jumlah pekerja yang sama dapat menopang produksi yang lebih banyak. Di sisi lain, kesehatan dan waktu luang terganggu, dan belanja hiburan berkurang. Jika waktu untuk mencari uang terlalu banyak, tidak ada lagi waktu untuk membelanjakannya."
+      "tokyoWoodenDistricts": {
+        "title": "Permukiman rumah kayu di Tokyo",
+        "description": "Di wilayah yang mengelilingi pusat Tokyo masih ada permukiman dengan rumah-rumah kayu yang berimpitan di gang yang tidak bisa dilalui mobil. Rumah-rumah ini dibangun terburu-buru sebelum jalannya ditata. Setelah gempa besar tahun 1923, orang yang kehilangan rumah di pusat kota pindah ke desa-desa sekitar, dan rumah pun berdiri di tepi jalan setapak di antara ladang. Setelah Perang Dunia II, apartemen kayu untuk pendatang dari daerah ikut bertambah. Bahaya kebakaran akibat gempa sudah disadari, tetapi aturan membuat rumah di tepi jalan sempit sulit dibangun ulang, sehingga rumah-rumah tua tetap bertahan."
       },
-      "tip18": {
-        "title": "Neraka komuter",
-        "description": "Perjalanan kerja yang lama mengurangi waktu luang, sehingga belanja untuk hiburan dan lainnya ikut turun. Tinjau jarak antara rumah dan tempat kerja serta kemacetan di rute perjalanan kerja. Bagi warga yang pulang hanya untuk tidur, pusat keramaian kota hanyalah pemandangan dari balik jendela kendaraan."
+      "shutoExpressway": {
+        "title": "Jalan Tol Shuto di Tokyo",
+        "description": "Jalan tol di pusat Tokyo ada yang melintas persis di atas sungai, ada pula yang berkelok berkali-kali di antara gedung. Jalurnya memang dipilih melalui tempat yang tanahnya tidak perlu dibeli. Menjelang Olimpiade Tokyo 1964, jalan tol harus dibangun dalam waktu singkat, dan tidak ada waktu untuk membebaskan lahan di pusat kota yang padat. Karena itu, ruang di atas sungai, parit tua, dan jalan yang sudah ada pun dimanfaatkan. Jembatan bersejarah yang dianggap titik awal jaringan jalan Jepang ikut tertutup jalan layang, tetapi kini ruas itu sedang dipindahkan ke bawah tanah."
       },
-      "tip19": {
-        "title": "Pandangan jauh ke depan",
-        "description": "Kereta yang panjang hanya dapat digunakan jika muat di peron setiap stasiun di rute tersebut. Sebagai persiapan menghadapi pertambahan penumpang di masa depan, pikirkan panjang peron sejak tahap pembangunan stasiun. Memperpanjang satu stasiun saja tidak cukup; jika stasiun lain masih pendek, batasannya tetap ada."
+      "houston": {
+        "title": "Houston",
+        "description": "Di Houston, kota besar di Amerika Serikat bagian selatan, menara apartemen bisa berdiri persis di sebelah rumah satu lantai. Kota ini tidak punya aturan zonasi yang memisahkan kawasan hunian dari kawasan komersial, hal yang sangat jarang di kota besar Amerika. Pemungutan suara tentang penerapannya sudah beberapa kali diadakan, tetapi penolakan selalu lebih banyak. Banyak warga tidak mau pemerintah kota menentukan penggunaan tanah mereka. Sebagai gantinya, di permukiman kaya, warga membuat kontrak bersama untuk tidak membangun toko atau gedung apartemen."
       },
-      "tip20": {
-        "title": "Tutupi yang bau",
-        "description": "Jalan bawah tanah tidak menimbulkan kebisingan atau polusi udara, sehingga menjadi pilihan untuk menjaga lingkungan tempat tinggal di kawasan permukiman. Ada juga masalah yang bisa diselesaikan dengan menguburnya."
+      "usDowntownParking": {
+        "title": "Lahan parkir di pusat kota Amerika",
+        "description": "Di banyak kota daerah di Amerika Serikat, sebagian besar area pusat kota berupa lahan parkir. Sejak lama, siapa pun yang mendirikan bangunan baru wajib menyediakan tempat parkir dalam jumlah tertentu. Aturan ini menyebar ke seluruh negeri pada pertengahan abad ke-20, ketika mobil menjamur. Pada masa yang sama, warga dan toko pindah ke pinggiran, dan gedung yang tak terpakai di pusat kota berubah menjadi tempat parkir. Makin jarang bangunannya, makin repot berjalan kaki, dan mobil makin dibutuhkan. Belakangan, makin banyak kota yang menghapus kewajiban ini."
       },
-      "tip21": {
-        "title": "Terjepit gedung tinggi",
-        "description": "Gedung tinggi menimbulkan bayangan di sisi utaranya dan memperburuk lingkungan tempat tinggal di sekitarnya. Perhatikan juga tinggi dan jarak antarbangunan. Medan seperti gunung juga menciptakan bayangan. Masa depan kota mungkin cerah, tetapi pijakannya bisa jadi gelap gulita."
+      "tverskayaStreet": {
+        "title": "Jalan Tverskaya di Moskwa",
+        "description": "Di Jalan Tverskaya yang melintasi pusat Moskwa, ada bangunan-bangunan batu yang digeser mundur dari tempat asalnya. Pada 1930-an, jalan ini dilebarkan menjadi lebih dari dua kali lipat. Pemerintah saat itu ingin mengubah Moskwa menjadi kota yang layak sebagai ibu kota sosialisme. Kebanyakan bangunan di tepi jalan dirobohkan, tetapi sebagian dipotong dari fondasinya, diletakkan di atas rel, lalu dipindahkan ke belakang. Saluran air dan listrik tetap tersambung selama pemindahan, sehingga di beberapa bangunan penghuninya tetap tinggal di dalam."
       },
-      "tip22": {
-        "title": "Tiket langganan, bukan mobil kesayangan",
-        "description": "Jika transportasi umum memudahkan perjalanan ke tempat kerja, sekolah, dan tempat belanja, rumah tangga lebih mudah memilih hidup tanpa mobil. Biaya kepemilikan mobil yang dihemat dapat dialihkan ke belanja lain."
+      "fez": {
+        "title": "Kota tua Fez",
+        "description": "Kota tua Fez, bekas ibu kota di Maroko utara, memiliki jalinan gang yang konon jumlahnya lebih dari 9.000 dan tidak bisa dimasuki mobil. Kota ini dibangun sebelum ada mobil dan bertahan seperti semula. Dahulu barang diangkut oleh manusia, keledai, dan bagal, sehingga lebar jalan cukup seukuran itu. Gang sempit dengan tembok tinggi di kedua sisi juga memberi keteduhan dari panasnya musim panas. Sampai sekarang keledai dan bagal dipakai untuk mengangkut sampah dan mengantar barang ke toko. Tempat ini disebut sebagai salah satu kawasan perkotaan tanpa mobil terbesar di dunia."
       },
-      "tip23": {
-        "title": "Mengangkut angin",
-        "description": "Bus tetap menambah volume lalu lintas jalan meskipun tanpa penumpang. Jika jumlah perjalanan ditambah terlalu banyak, upaya mengatasi kemacetan malah bisa berbalik merugikan. Lihat jumlah penumpang dan selang keberangkatan, lalu pertimbangkan jumlah perjalanan yang diperlukan."
+      "hanoi": {
+        "title": "Kota tua Hanoi",
+        "description": "Di kota tua Hanoi, ibu kota Vietnam, setiap jalan dipenuhi toko sejenis, misalnya perkakas logam, mainan, atau tanaman obat. Dahulu, perajin dengan pekerjaan yang sama berkumpul dan tinggal di jalan yang sama. Mereka datang dari desa-desa sekitar dan membentuk serikat menurut jenis pekerjaan. Nama jalannya pun diambil dari barang yang dijual, seperti “Perak”, “Kertas”, dan “Gula”. Semua toko ingin menghadap jalan, sehingga bagian depan bangunan sempit dan memanjang jauh ke belakang. Kini makin banyak jalan yang menjual barang yang berbeda dari namanya."
       },
-      "tip24": {
-        "title": "Tikus tanah bebas sewa tanah",
-        "description": "Terowongan yang cukup dalam dapat dibangun tanpa pengadaan lahan di atasnya. Segmen yang dangkal memerlukan pengadaan lahan, jadi periksa kedalaman dan perkiraan biayanya. Jika negosiasi sulit, gali lebih dalam lagi."
+      "hoChiMinhCity": {
+        "title": "Kota Ho Chi Minh",
+        "description": "Setiap pagi dan sore, jalan-jalan di Kota Ho Chi Minh, kota terbesar di Vietnam, dipenuhi lautan sepeda motor. Banyak warga tidak bisa naik mobil sampai ke depan rumahnya. Ketika kota meluas dengan cepat, pembangunan jalan tertinggal, dan rumah terus dibangun di ujung gang-gang sempit. Gang yang tidak bisa dimasuki mobil menjalar ke seluruh kota, dan banyak rumah juga jauh dari halte bus. Sepeda motornya lebih dari 7 juta unit, hampir 10 kali jumlah mobil. Jalur kereta perkotaan pertama baru dibuka pada akhir 2024, dan kehidupan sehari-hari masih bertumpu pada sepeda motor."
       },
-      "tip25": {
-        "title": "Berangkat kerja tanpa jalan",
-        "description": "Bahkan di tempat yang sulit dilalui jalan, seperti pegunungan atau lereng curam, transportasi umum dapat disediakan dengan kereta gantung. Siapkan juga jalan menuju tempat naik dan sarana transfernya. Jika bergerak di darat terlalu sulit, Anda bisa menggantung warga di udara."
+      "shenzhen": {
+        "title": "Shenzhen",
+        "description": "Di Shenzhen, kota besar di Tiongkok selatan yang berbatasan dengan Hong Kong, persis di samping pencakar langit ada kawasan apartemen yang begitu rapat sampai jendela tetangga bisa dijangkau dengan tangan. Kawasan ini dulunya desa pertanian yang kemudian terkepung kota. Di Tiongkok, tanah perkotaan milik negara, sedangkan tanah pedesaan milik desa. Ketika kota meluas pesat pada 1980-an, pemerintah terutama membeli lahan pertanian dan membiarkan permukiman desanya. Warga desa membangun ulang rumahnya menjadi apartemen tinggi dan menyewakannya dengan murah kepada para pekerja pendatang. Hingga kini banyak orang tinggal di sana."
       },
-      "tip26": {
-        "title": "Kemacetan listrik",
-        "description": "Meskipun kapasitas pembangkit masih longgar, listrik tidak akan sampai jika kapasitas saluran listrik tidak mencukupi. Sebelum menambah pembangkit listrik, periksa sambungan dan kapasitas transmisi sampai ke distrik yang kekurangan. Saluran listrik kecil di tengah jalan mungkin sedang membatasi pasokan seluruh kota."
+      "chinaHousingEstates": {
+        "title": "Kompleks hunian di Tiongkok",
+        "description": "Di kota-kota Tiongkok, menara apartemen yang bentuknya sama berjajar di dalam kompleks luas berpagar tembok. Pemerintah kota menjual hak pakai tanah kepada pengembang dalam petak-petak besar. Cara ini lebih mudah daripada membagi tanah dan membangun jalan, dan hasil penjualannya menjadi sumber pendapatan penting bagi kota. Arah hadap menaranya pun seragam, karena ada standar agar setiap unit mendapat sinar matahari selama waktu tertentu, bahkan pada musim dingin. Namun, kompleks ini tidak bisa dilintasi, sehingga mobil menumpuk di jalan besar di sekitarnya dan ikut menimbulkan kemacetan."
       },
-      "tip27": {
-        "title": "Kecelakaan tak terduga",
-        "description": "Anda juga bisa meledakkan bangunan yang menghalangi pembangunan dan membuatnya tampak seperti kecelakaan. Namun, sentimen warga akan memburuk drastis. Jika ingin mengosongkan lahan, pertimbangkan biaya membeli lalu membongkarnya, serta dampak yang ditinggalkan cara paksa itu bagi kota."
+      "singapore": {
+        "title": "Singapura",
+        "description": "Di Singapura, sekitar 80% warga negara tinggal di rumah susun tinggi yang dibangun pemerintah. Pemerintah ingin mengatasi kekurangan hunian yang parah dalam waktu singkat. Sampai sekitar 1960, banyak orang tinggal di rumah berdesakan tanpa air leding dan saluran pembuangan. Pada 1961, kebakaran besar membuat sekitar 16.000 orang kehilangan rumah. Pemerintah lalu membuat undang-undang yang memungkinkan tanah dibeli dengan murah, membangun rumah susun satu demi satu, dan menjual unitnya kepada warga. Sampai sekarang, banyak pasangan muda yang baru menikah membeli unit rumah susun sebagai rumah pertama mereka."
       },
-      "tip28": {
-        "title": "Ayo ke laut!",
-        "description": "Jika daratan kurang, Anda dapat membuat lahan baru dengan reklamasi. Di tempat yang memiliki sumber daya dasar laut, anjungan minyak juga dapat dibangun."
+      "gangnam": {
+        "title": "Gangnam di Seoul",
+        "description": "Gangnam di bagian selatan Seoul adalah kawasan menara apartemen yang harga tanah huniannya termasuk paling mahal di Korea Selatan. Sekitar 50 tahun lalu tempat ini masih desa dengan hamparan ladang. Pemerintah membangunnya secara terencana untuk memindahkan penduduk. Saat itu, penduduk Seoul terlalu terpusat di utara sungai yang membelah kota, dan jaraknya yang dekat dengan Korea Utara juga dikhawatirkan. Pemerintah membangun jembatan, jalan, dan kompleks apartemen di selatan sungai. Karena warga tetap enggan pindah, SMA-SMA ternama dipindahkan ke sana. Keluarga yang mementingkan pendidikan pun berdatangan, dan harga tanah terus naik."
       },
-      "tip29": {
-        "title": "Neraka lampu merah",
-        "description": "Makin banyak persimpangan berlampu lalu lintas, makin banyak waktu menunggu lampu yang menumpuk dalam perjalanan. Di jalan arteri, usahakan agar persimpangan tidak terlalu banyak. Jika jalan dibuat bersilangan dengan terlalu rapi, hari bisa keburu gelap sebelum sempat melihat lampu hijau sekali pun."
+      "sovietHousing": {
+        "title": "Rumah susun era Soviet",
+        "description": "Di Rusia, Ukraina, dan negara lain bekas Uni Soviet, hampir setiap kota memiliki deretan rumah susun lima lantai yang sangat mirip. Sejak akhir 1950-an, hunian dengan rancangan yang sama dibangun secara massal di seluruh negeri. Setelah Perang Dunia II, rumah sangat kurang, dan satu unit dihuni beberapa keluarga sekaligus. Agar cepat, dinding dan lantai dibuat di pabrik lalu dirakit di lokasi. Kebanyakan hanya lima lantai, sebab bangunan yang lebih tinggi membutuhkan lift sehingga biaya dan waktunya bertambah. Kini gedung-gedung itu menua, dan di Moskwa sedang dilakukan pembangunan ulang."
       },
-      "tip30": {
-        "title": "Pandangan tanpa halangan",
-        "description": "Menara pemancar lebih mudah menjangkau area yang luas jika dibangun tinggi di tempat yang tinggi. Periksa apakah ada penghalang seperti gunung di antara menara dan tempat yang belum terjangkau. Sinyal yang terhalang tidak bisa diatasi hanya dengan semangat menaikkan daya pancar."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "Di Rio de Janeiro, rumah-rumah kecil bertumpuk di bukit persis di belakang apartemen mewah tepi pantai. Orang yang tidak mampu menyewa rumah mulai menetap di lereng curam yang kosong dan dekat dengan tempat kerja. Setelah perbudakan dihapus pada akhir abad ke-19, para pencari kerja berkumpul di kota. Pada awal abad ke-20, banyak rumah petak murah dirobohkan demi membangun jalan besar di pusat kota. Mereka yang kehilangan tempat tinggal membangun rumah sendiri di bukit yang sulit didirikan bangunan. Permukiman seperti ini disebut “favela”, dan sampai sekarang dihuni sekitar 20% warga kota."
       },
-      "tip31": {
-        "title": "Berkah laut",
-        "description": "Kota yang tidak memiliki sumber air di dekatnya pun dapat memperoleh pasokan air dari instalasi desalinasi air laut di pesisir. Namun, instalasi ini memerlukan listrik untuk beroperasi. Setelah mencari sumber air, berikutnya mencari sumber listrik."
+      "istanbul": {
+        "title": "Istanbul",
+        "description": "Di pinggiran Istanbul terhampar permukiman dengan gedung apartemen yang berjajar tanpa celah di sepanjang jalan berkelok. Asalnya adalah kumpulan rumah yang dibangun tanpa izin. Sejak 1950-an, banyak orang datang dari pedesaan untuk mencari kerja, tetapi hunian tidak mencukupi. Mereka lalu membangun rumah sendiri di tanah negara yang kosong. Begitu dinding dan atap berdiri, pembongkarannya harus melalui proses pengadilan yang panjang, sehingga ada yang menyelesaikan rumahnya dalam semalam. Belakangan pemerintah mengakui kepemilikannya, dan rumah-rumah itu berangsur diganti dengan gedung apartemen yang lebih tinggi."
       },
-      "tip32": {
-        "title": "Cara lain mencegah kejahatan",
-        "description": "Pengangguran adalah salah satu faktor yang memperburuk keamanan umum. Selain menambah polisi, warga juga membutuhkan tempat untuk bekerja. Jika pengangguran tinggi, periksa jumlah lowongan, keahlian yang dibutuhkan, dan apakah warga dapat mencapai tempat kerja itu."
+      "ulaanbaatar": {
+        "title": "Ulan Bator",
+        "description": "Di Ulan Bator, ibu kota Mongolia, perbukitan di sekeliling pusat kota dipenuhi tenda yang bisa dipindah-pindahkan, disebut “ger”. Para penggembala nomaden dari padang rumput pindah ke ibu kota dengan membawa ger mereka. Jika ternak mati akibat musim dingin yang ganas, mereka tidak bisa lagi hidup di padang rumput. Warga ibu kota berhak menerima tanah dengan luas tertentu secara gratis, sehingga pendatang memagari lereng bukit dan mendirikan ger di sana. Kini lebih dari separuh penduduk tinggal di kawasan seperti ini. Tanpa fasilitas pemanas, mereka membakar batu bara dan bahan lain pada musim dingin, dan polusi udara menjadi masalah besar."
       },
-      "tip33": {
-        "title": "Utang untuk masa depan",
-        "description": "Bangunan maupun jalan terus memerlukan biaya perbaikan setelah selesai dibangun. Jika Anda memperluas kota terlalu jauh hanya karena mampu membayar biaya pembangunan, anggaran di masa depan akan habis untuk biaya pemeliharaan. Wali kota di masa depan juga Anda sendiri."
+      "kibera": {
+        "title": "Kibera di Nairobi",
+        "description": "Kibera di Nairobi, ibu kota Kenya, adalah salah satu permukiman kumuh terbesar di Afrika, penuh sesak dengan rumah beratap seng. Letaknya dekat pusat kota, tetapi air leding dan saluran pembuangannya tidak memadai karena lama tidak diakui sebagai permukiman resmi. Permukiman ini bermula pada awal abad ke-20, pada masa penjajahan Inggris, ketika tentara Nubia yang pernah berdinas di militer diizinkan tinggal di sini. Namun, mereka tidak diberi surat bukti hak atas tanah. Setelah merdeka, tanah ini dianggap milik negara, tetapi orang terus berdatangan karena sewanya murah dan dekat dengan tempat kerja."
       },
-      "tip34": {
-        "title": "Awas memompa berlebihan",
-        "description": "Sumber air pulih seiring waktu, tetapi jika terus dipompa melebihi jumlah pemulihannya, cadangannya akan berkurang. Amankan sumber air lain sebelum kebutuhan meningkat. Menambah pompa tidak akan menambah airnya."
+      "chongqing": {
+        "title": "Chongqing",
+        "description": "Di Chongqing, kota besar di pedalaman Tiongkok, alun-alun yang Anda kira permukaan tanah bisa jadi adalah atap gedung tinggi. Kota ini dibangun di lereng yang curam, sehingga lantai atas dan lantai bawah gedung yang sama terhubung ke jalan yang berbeda. Letaknya di pegunungan yang diapit dua sungai besar, dan hampir tidak ada tanah datar. Jalan-jalannya pun disusun berlapis-lapis dengan jembatan dan terowongan. Untuk keretanya dipilih monorel yang andal di tanjakan curam dan tikungan tajam, dan monorel itu melaju menyelinap di antara gedung-gedung."
       },
-      "tip35": {
-        "title": "Kesalahan fatal",
-        "description": "Jalan dan bangunan tidak mudah dipindahkan setelah mulai dibangun. Sebelum mengonfirmasi pembangunan, periksa arah, sambungan, dan lahan yang tersisa di sekitarnya. Namun, jalan yang tak sengaja dibuat bengkok pun, lama-lama akan menjadi ciri khas kota setelah terbiasa melihatnya."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "Di La Paz, Bolivia, makin kaya seseorang, makin rendah tempat tinggalnya, dan makin miskin, makin tinggi. Kota ini terletak di lembah dengan ketinggian lebih dari 3.000 meter, dan di tempat yang lebih rendah udaranya lebih hangat serta bernapas pun lebih mudah. Pusat kotanya berada di ketinggian sekitar 3.600 meter, sedangkan dataran tinggi di atas lembah melebihi 4.000 meter. Di atas sana udaranya dingin dan tanahnya murah, sehingga pendatang dari pedesaan membangun rumah di sana. Kota atas dan kota bawah dipisahkan tebing setinggi sekitar 400 meter. Kini beberapa jalur kereta gantung melayani perjalanan kerja sehari-hari."
       },
-      "tip36": {
-        "title": "Masyarakat pengawasan",
-        "description": "Klik pejalan kaki atau mobil untuk mendaftarkan warga ke daftar pelacakan. Gunakan saat Anda ingin melihat kehidupan penduduk yang menarik perhatian Anda. Selain melalui statistik seluruh kota, Anda juga dapat memandang kota dari kehidupan satu orang."
+      "mexicoCity": {
+        "title": "Kota Meksiko",
+        "description": "Di kota tua Kota Meksiko, gereja dan bangunan kuno miring ke arah yang berbeda-beda. Kota ini dibangun di atas bekas danau, dan tanahnya terus ambles. Dahulu ibu kotanya berada di sebuah pulau di danau itu. Setelah penaklukan Spanyol, air danau dikeringkan dan kota diperluas. Di bawah tanah terdapat lapisan tebal lempung lunak yang mengandung air. Ketika air tanah dipompa untuk air minum, lempung itu menyusut dan permukaan tanah turun. Ada tempat yang ambles lebih dari 10 meter dalam waktu kurang dari 100 tahun, dan karena kecepatannya berbeda di tiap tempat, bangunan pun menjadi miring."
       },
-      "tip37": {
-        "title": "Pembangkit beban dasar",
-        "description": "Produksi listrik tenaga surya dan angin berubah tergantung cuaca. Jika Anda hanya berpatokan pada pasokan saat cuaca cerah, listrik bisa kurang ketika cuaca berubah. Kombinasikan juga dengan sumber listrik yang tidak mudah terpengaruh cuaca, seperti pembangkit termal atau nuklir."
+      "amsterdam": {
+        "title": "Amsterdam",
+        "description": "Di sepanjang kanal Amsterdam, rumah-rumah yang sempit di depan dan panjang ke belakang berjajar tanpa celah. Pada abad ke-17, tanah yang menghadap kanal sangat mahal. Saat itu kota makmur berkat perdagangan, dan para saudagar ingin membangun rumah di tempat yang bisa menerima barang langsung dari kapal. Pajak yang dihitung menurut lebar bagian depan rumah juga disebut sebagai salah satu sebabnya. Karena rumahnya sempit, tangganya curam, sehingga barang besar dikerek dengan tali pada kait di bawah atap lalu dimasukkan lewat jendela. Cara ini masih dipakai saat pindah rumah."
       },
-      "tip38": {
-        "title": "Yang besar mencakup yang kecil",
-        "description": "Ada bangunan yang tidak dapat dibangun di kavling kecil. Jika ada fasilitas yang ingin dibangun, periksa luas yang diperlukan sebelum membagi kavling. Meskipun lahan masih banyak, bangunan besar tidak akan muat jika semuanya berupa kavling kecil."
+      "chicago": {
+        "title": "Chicago",
+        "description": "Di permukiman lama Chicago, kota besar di bagian tengah Amerika Serikat, masih ada halaman dan pintu depan yang letaknya lebih dari 1 meter di bawah jalan. Pada abad ke-19, jalan-jalan kota ini ditinggikan secara serempak. Chicago dibangun di rawa yang hampir sama tinggi dengan danau, sehingga air limbah menggenang dan penyakit seperti kolera menyebar. Menggali tanah tidak cukup untuk membuat saluran yang miring, jadi pipa limbah ditimbun tanah dan jalannya yang dinaikkan. Gedung-gedung besar di pusat kota diangkat dengan ribuan dongkrak agar sejajar dengan jalan. Rumah yang tidak diangkat tetap berada di bawah."
       },
-      "tip39": {
-        "title": "Layanan itu berbayar",
-        "description": "Layanan publik seperti pengolahan air limbah, pengolahan sampah, komunikasi, dan layanan kesehatan bisa jadi gratis pada pengaturan awal. Jika Anda menetapkan tarif, sebagian biaya operasional dapat ditanggung oleh pengguna. Apakah harga dibuat ramah bagi warga atau dipasang tinggi, semuanya terserah wali kota."
+      "tehran": {
+        "title": "Teheran",
+        "description": "Teheran, ibu kota Iran, terletak di lereng kaki gunung, dan makin ke utara, makin tinggi tempatnya, makin mahal pula huniannya. Di tempat tinggi udaranya lebih sejuk dan lebih bersih. Ketinggian wilayah utara dan selatan berselisih beberapa ratus meter, dan panasnya musim panas pun berbeda. Dahulu raja dan orang kaya membangun vila musim panas di kaki gunung sebelah utara. Air dari gunung mengalir ke selatan lewat saluran bawah tanah, sehingga wilayah hulu di utara konon mendapat air yang lebih bersih. Kini asap kendaraan mudah terkumpul di selatan yang rendah, dan kesenjangan antarwilayah masih berlanjut."
       },
-      "tip40": {
-        "title": "Kota salin-tempel",
-        "description": "Saat wali kota membangun gedung, bangunan yang sudah ada dapat disalin untuk dibangun. Jika jenis dan jumlah lantainya tidak diubah dan dibangun di kavling yang muat untuk bangunan aslinya, biaya pembangunan dapat ditekan. Tampilannya memang seragam, tetapi lanskap kota ini ramah di kantong."
+      "shibam": {
+        "title": "Shibam",
+        "description": "Shibam, di gurun Yaman, adalah kota tua dengan sekitar 500 rumah bertingkat tinggi dari bata jemuran. Ada yang lebih dari tujuh lantai, dan kota ini dijuluki “Manhattan di Gurun”. Meski dikelilingi gurun luas, kota ini tumbuh ke atas karena lahan yang aman untuk ditinggali sempit. Lembah di sekitarnya kebanjiran saat hujan lebat, sehingga kota hanya bisa dibangun di tempat yang sedikit lebih tinggi. Seluruh kota juga harus dikelilingi tembok untuk menghadapi serangan musuh. Dinding lumpurnya rusak oleh hujan, maka penduduk terus melapisinya kembali agar tetap bisa dihuni."
       },
-      "tip41": {
-        "title": "Memilih rumah hanya dari sewanya?",
-        "description": "Penduduk membandingkan tempat tinggal baru berdasarkan sewa, beban perjalanan ke tempat kerja, sekolah, dan tempat belanja, kualitas rumah, serta lingkungan tempat tinggal. Kebisingan, polusi udara, keamanan umum, dan sinar matahari juga penting. Rumah yang murah tetapi tidak praktis jarang dipilih, dan rumah yang praktis pun memerlukan sewa yang sesuai dengan kemampuan rumah tangga serta ruang yang cukup untuk ditempati."
+      "yazd": {
+        "title": "Yazd",
+        "description": "Di Yazd, kota gurun di Iran tengah, menara-menara mirip cerobong asap berdiri di atas atap rumah. Fungsinya memasukkan angin ke dalam rumah pada musim panas yang terik. Meski angin di dekat tanah lemah, di tempat tinggi angin tetap bertiup. Menara menangkap angin itu dan menurunkannya ke ruangan, sementara udara panas dikeluarkan. Kota ini juga memiliki saluran bawah tanah yang mengalirkan air dari gunung, dan ada rumah yang memakai air dinginnya untuk menyejukkan angin. Sistem pendingin ini sudah dipakai sejak sebelum ada listrik, dan sekitar 700 menara masih berdiri di kota ini."
       },
-      "tip42": {
-        "title": "Terlambat jika sudah kandas",
-        "description": "Pelabuhan besar seperti pelabuhan peti kemas, pelabuhan curah, dan pelabuhan tanker memerlukan kedalaman air yang cukup. Pantai dengan dasar laut yang curam dekat dengan laut dalam, sehingga cocok untuk pelabuhan. Di pantai landai yang dangkal pun, pelabuhan dapat dibangun jika daratan diperpanjang dengan reklamasi hingga mencapai laut dalam."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "Jalan besar Las Vegas yang dipenuhi hotel kasino sebagian besar berada di luar wilayah Kota Las Vegas. Para pemilik hotel ingin menghindari pajak kota. Hotel pertama di jalan itu dibangun pada 1940-an, persis di luar batas kota. Ketika pemerintah kota hendak memasukkan kawasan ini ke wilayahnya pada 1950, para pemilik hotel melobi pemerintah county agar membentuk kota kecil yang terpisah. Akibatnya, papan terkenal “Selamat Datang di Las Vegas” pun berdiri di luar kota. Sampai sekarang jalan itu dikelola oleh county, bukan oleh kota."
       },
-      "tip43": {
-        "title": "Cuma parkir sebentar",
-        "description": "Jika parkir di badan jalan bertambah, kecepatan kendaraan yang lewat turun dan kecelakaan lalu lintas lebih mudah terjadi. Bangun tempat parkir untuk menampung kendaraan yang meluber ke jalan. Niatnya “cuma parkir sebentar”, tetapi akhirnya seluruh kota ikut berhenti."
+      "berlin": {
+        "title": "Berlin",
+        "description": "Dilihat dari luar angkasa pada malam hari, sisi timur Berlin berpendar jingga, sedangkan sisi baratnya keputihan. Semasa kota ini terbelah, masing-masing pihak memakai jenis lampu jalan yang berbeda. Setelah Perang Dunia II, Berlin terbagi di antara dua negara selama sekitar 40 tahun, dan jalan serta transportasinya dibangun sendiri-sendiri. Di timur banyak dipakai lampu natrium yang cahayanya jingga. Trem juga dihapus di barat, tetapi tetap bertahan di timur. Lebih dari 30 tahun setelah penyatuan, perbedaan itu masih terlihat."
       },
-      "tip44": {
-        "title": "Pulau terpencil di daratan",
-        "description": "Bangunan bisa saja didirikan jauh dari jalan, tetapi makin jauh jaraknya ke jalan, makin buruk aksesnya. Pabrik dan toko butuh waktu lebih lama untuk mendapatkan pasokan, sementara penghuni rumah menanggung beban perjalanan kerja dan belanja yang makin berat. Dirikan bangunan di tepi jalan, atau perpanjang jalan sampai tepat di dekatnya."
+      "londonGreenBelt": {
+        "title": "Sabuk hijau London",
+        "description": "Jika Anda naik kereta dari London ke pinggiran, deretan rumah tiba-tiba terputus dan berganti padang penggembalaan serta hutan. London dikelilingi lahan hijau supaya kotanya tidak makin meluas. Pada paruh pertama abad ke-20, permukiman terus merambat di sepanjang rel kereta dan menelan desa-desa. Pembangunan gedung baru di sekeliling kota lalu dibatasi dengan ketat. Luas sabuk hijau ini sekitar tiga kali luas London. Di sisi lain, ada yang menilai lahan untuk rumah jadi terbatas dan hal itu ikut membuat harga rumah mahal."
+      },
+      "japanUtilityPoles": {
+        "title": "Tiang listrik di Jepang",
+        "description": "Di kota-kota Jepang, tiang listrik berjajar di tepi jalan dan banyak kabel terbentang di atas kepala. Kabel udara jauh lebih murah dan lebih cepat dipasang daripada kabel yang ditanam di dalam tanah. Pada paruh kedua abad ke-20, ketika ekonomi tumbuh pesat, tiang didirikan di mana-mana untuk mengejar kebutuhan listrik dan telepon. Menanam kabel konon menelan biaya sekitar 500 juta yen per km. Pekerjaannya juga harus menghindari pipa air dan gas, sehingga lambat. Bahkan di Tokyo, di distrik-distrik yang mencakup pusat kota, jalan yang kabelnya sudah di bawah tanah belum mencapai 10%."
+      },
+      "districtSix": {
+        "title": "Distrik Enam di Cape Town",
+        "description": "Di Cape Town, Afrika Selatan, ada tanah kosong yang luas persis di sebelah pusat kota. Permukiman yang dulu ada di sini dirobohkan seluruhnya oleh pemerintah. Namanya Distrik Enam, dan sekitar 60.000 orang dari berbagai ras tinggal di sana. Pada 1966, di bawah kebijakan yang memisahkan tempat tinggal menurut ras, pemerintah menetapkannya sebagai kawasan khusus kulit putih dan memindahkan penduduknya ke pinggiran kota. Karena kecaman keras, pembangunan di bekas lahannya tidak banyak mengalami kemajuan. Kini rumah-rumah dibangun untuk dikembalikan kepada penduduk lama, tetapi penyelesaiannya terlambat."
+      },
+      "bucharest": {
+        "title": "Gereja-gereja di Bukares",
+        "description": "Di Bukares, ibu kota Rumania, gereja-gereja tua berdiri seperti bersembunyi di belakang blok apartemen besar. Pada 1980-an, gereja-gereja itu dipindahkan secara utuh agar selamat dari pembongkaran. Diktator saat itu, Ceaușescu, merobohkan kawasan lama secara luas demi membangun istana raksasa dan jalan besar. Ketika lebih dari 20 gereja lenyap, seorang insinyur menemukan cara memindahkan gereja beserta fondasinya di atas rel. Sekitar 12 gereja terselamatkan, tetapi kebanyakan ditempatkan di belakang blok apartemen baru, tersembunyi dari jalan besar."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "Vancouver House di Vancouver, Kanada, adalah menara apartemen yang bagian bawahnya berupa segitiga ramping dan makin ke atas makin lebar. Di dekat jembatan, bangunan harus berjarak sekitar 30 meter dari jembatan itu. Lahannya terjepit di antara percabangan jembatan, dan setelah dikurangi jarak tersebut, hanya tersisa sebidang kecil tanah segitiga. Namun, aturan ini hanya berlaku sampai ketinggian sekitar 30 meter, yaitu bagian yang dekat dengan jembatan. Lantai di atasnya lalu dibuat menjorok ke arah jembatan sehingga ruangannya berbentuk persegi. Lahan yang dianggap tidak menguntungkan itu akhirnya menghasilkan banyak unit hunian."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "Di Whittier, kota pelabuhan kecil di Alaska, lebih dari 80% penduduknya tinggal di satu gedung apartemen 14 lantai yang sama. Kota ini dulunya kota militer, dan gedung yang menampung tentara beserta keluarganya masih terus dipakai. Karena lautnya tidak membeku pada musim dingin, militer Amerika membangun pelabuhan di sini semasa Perang Dunia II. Angin kencang dan salju lebat membuat orang sulit keluar pada musim dingin, sehingga tempat tinggal dikumpulkan dalam gedung besar. Setelah militer pergi, warga yang tersisa membeli gedung ini. Toko dan kantor pos ada di dalamnya, dan sekolah bisa dicapai lewat lorong bawah tanah."
+      },
+      "gateTower": {
+        "title": "Gate Tower Building",
+        "description": "Di Gate Tower Building di Osaka, Jepang, jalan tol menembus lantai 5 sampai lantai 7. Gedung dan jalan tol itu sama-sama harus dibangun di lokasi yang sama. Pada 1980-an, tempat yang hendak dibanguni gedung oleh pemilik tanah ternyata juga direncanakan sebagai pintu keluar jalan tol. Pemiliknya tidak mau menjual tanah, dan perundingan berlarut-larut. Saat itulah muncul aturan baru yang mengizinkan bangunan didirikan di ruang atas dan bawah jalan. Dengan aturan ini, keduanya dibangun bertumpuk. Jalannya ditopang tiang sendiri yang terpisah dari gedung."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "Citigroup Center di New York adalah gedung 59 lantai yang bertumpu pada tiang setinggi kira-kira 9 lantai. Di sudut lahannya ada gereja yang harus dihindari. Pihak gereja mau menjual tanah dan hak atas ruang di atasnya dengan syarat gereja baru dibangun kembali di sudut yang sama. Tiang gedung pun ditempatkan di tengah setiap sisi, bukan di keempat sudutnya. Namun, setahun setelah selesai, diketahui bahwa gedung ini lemah terhadap angin kencang dari arah diagonal, dan perkuatan dikerjakan pada malam hari. Fakta ini tidak diumumkan selama hampir 20 tahun."
+      },
+      "lizibaStation": {
+        "title": "Stasiun Liziba",
+        "description": "Di Stasiun Liziba di Chongqing, Tiongkok, monorel melintas di dalam gedung apartemen 19 lantai. Jalur kereta dan gedung apartemen ini harus dibangun di tempat yang sama. Chongqing terjepit di antara gunung dan sungai, sehingga lahan yang bisa dipakai sangat terbatas. Di calon lokasi stasiun ternyata juga ada rencana pembangunan apartemen. Karena tidak ada ruang untuk menggeser salah satunya, keduanya dirancang bersama dan dibangun pada waktu yang sama. Stasiunnya berada di lantai 6 sampai 8, dan di atasnya hunian. Jalur dan gedung ditopang tiang yang terpisah agar getaran tidak mudah merambat."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "Di Leinster Gardens, jalan perumahan di London, ada dua rumah yang hanya berupa dinding depan tanpa apa pun di baliknya. Dinding itu menutupi jalur kereta bawah tanah di belakangnya agar tidak terlihat dari jalan. Pada 1860-an, kereta bawah tanah ditarik lokomotif uap dan membutuhkan bagian tanpa atap untuk membuang asap. Dua rumah yang pernah ada di sini dirobohkan untuk keperluan itu. Supaya deretan rumah megah tidak berlubang, dibangunlah dinding yang persis sama dengan rumah sebelahnya. Jika berjalan ke belakang, Anda masih bisa melihat kereta melintas."
+      },
+      "torontoSubstations": {
+        "title": "Gardu listrik di Toronto",
+        "description": "Di kawasan perumahan Toronto, kota terbesar di Kanada, ada bangunan yang tampak seperti rumah biasa, tetapi isinya hanya peralatan listrik. Itu adalah gardu listrik yang sengaja dibuat mirip rumah di sekitarnya. Listrik dikirim dengan tegangan tinggi, dan tegangannya harus diturunkan di dekat tempat pemakaian. Ketika kota meluas, gardu juga dibutuhkan di tengah permukiman. Namun, warga tidak suka fasilitas yang mesinnya terbuka begitu saja. Perusahaan listrik lalu melengkapinya dengan jendela, bahkan pintu depan, agar serupa dengan rumah tetangga. Banyak gardu seperti ini dibangun sepanjang abad ke-20."
+      },
+      "sembaCenter": {
+        "title": "Semba Center Building",
+        "description": "Semba Center Building di pusat Osaka, Jepang, adalah bangunan ramping sepanjang sekitar 1 km dengan jalan tol di atapnya. Toko-toko yang harus pindah karena pembangunan jalan ditempatkan di bawah jalan itu sendiri. Menjelang Pameran Dunia 1970, pemerintah kota ingin membangun jalan besar yang membelah kota dari timur ke barat. Namun, jalurnya melewati pusat niaga lama tempat berkumpulnya grosir kain dan pakaian. Jalan layang dan gedung lalu disatukan, dan toko-toko dipindahkan ke dalamnya. Uang hasil penjualan ruang gedung juga dipakai untuk biaya pembangunan. Sampai sekarang ada sekitar 800 toko di dalamnya."
+      },
+      "newShimbashi": {
+        "title": "New Shimbashi Building",
+        "description": "Di dalam New Shimbashi Building, di depan stasiun di pusat Tokyo, rumah makan, toko tiket murah, panti pijat, dan toko kecil lainnya berjajar seperti labirin. Toko-toko lama yang berdesakan di depan stasiun dipindahkan semuanya ke dalam gedung ini. Setelah Perang Dunia II, di sini muncul pasar gelap besar yang menjual barang tanpa izin, lalu berubah menjadi kumpulan toko kecil. Ketika menggantinya dengan gedung, pemerintah Tokyo memilih cara yang memungkinkan toko-toko lama ikut masuk. Gedung ini selesai pada 1971 dan suasana masa itu masih terasa. Belakangan, rencana pembangunan ulangnya sedang berjalan."
+      },
+      "shirahigeHigashi": {
+        "title": "Apartemen Shirahige-Higashi",
+        "description": "Apartemen Shirahige-Higashi di Tokyo timur adalah kompleks rumah susun yang blok-bloknya, setinggi sekitar 40 meter, menyambung seperti tembok sepanjang lebih dari 1 km. Kompleks ini dibangun sebagai dinding penahan api untuk melindungi warga dari kebakaran akibat gempa. Daerah ini padat dengan rumah kayu dan pabrik, dan dikhawatirkan tidak ada tempat menyelamatkan diri jika api meluas saat gempa besar. Pemerintah Tokyo lalu membangun rumah susun di bekas lahan pabrik, serta lapangan pengungsian seluas sekitar 9 hektare di belakangnya, di tepi sungai. Saat kebakaran, celah antarblok ditutup dengan pintu agar api dan panas tidak mencapai lapangan."
+      },
+      "ohashiJunction": {
+        "title": "Simpang Susun Ohashi",
+        "description": "Di Simpang Susun Ohashi, dekat pusat Tokyo, jalan tol berputar spiral di dalam bangunan bundar yang mirip stadion. Simpang ini menghubungkan dua jalan tol yang beda tingginya sekitar 70 meter di lahan yang sempit. Yang satu berupa jalan layang sekitar 35 meter di atas tanah, yang lain berada di terowongan sekitar 35 meter di bawah tanah. Agar tanjakannya landai, dibutuhkan jalan yang panjang, padahal sekelilingnya padat bangunan. Karena itu, jalannya dibuat berputar-putar di tempat yang sama. Seluruhnya ditutup dinding dan atap untuk menahan bising dan asap kendaraan, dan di atasnya ada taman."
+      },
+      "tokyoStation": {
+        "title": "Stasiun Tokyo",
+        "description": "Gedung bata merah Stasiun Tokyo hanya tiga lantai, jauh lebih rendah daripada pencakar langit di sekelilingnya. Gedung ini bisa tetap rendah karena jatah ketinggian yang tidak terpakai dijual kepada gedung-gedung di sekitarnya. Lahannya sangat strategis dan semestinya bisa ditempati gedung yang jauh lebih besar. Pada awal 2000-an, muncul aturan yang memungkinkan hak atas luas lantai dipindahkan ke lahan di dekatnya. Perusahaan kereta api menjual hak itu untuk membiayai pemugaran yang konon menelan sekitar 50 miliar yen. Gedung-gedung pembelinya dibangun lebih besar sesuai hak yang dibeli."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "Tokyo Skytree adalah menara pemancar tertinggi di Jepang, dengan tinggi 634 meter. Tingginya hampir dua kali Menara Tokyo yang dibangun pada 1958, supaya siarannya tidak terhalang gedung tinggi yang terus bertambah. Menara Tokyo tingginya 333 meter, dan ketika gedung di atas 200 meter makin banyak di pusat kota, muncul tempat-tempat yang sulit menerima sinyal. Stasiun-stasiun penyiaran lalu meminta menara baru sekelas 600 meter. Lahan luas yang masih tersisa adalah bekas stasiun barang yang agak jauh dari pusat kota. Menara ini dibuka pada 2012, dan sekitarnya menjadi kawasan wisata."
+      },
+      "hessTriangle": {
+        "title": "Segitiga Hess",
+        "description": "Di trotoar New York ada sebidang tanah pribadi berbentuk segitiga yang sisinya kurang dari 70 cm. Tanah mungil ini tertinggal karena terlewat saat pengukuran. Pada awal abad ke-20, pemerintah kota merobohkan lebih dari 250 bangunan untuk membuat jalan besar dan jalur kereta bawah tanah. Apartemen milik keluarga Hess termasuk di antaranya, tetapi sudut lahannya ternyata belum menjadi milik kota. Pemerintah kota meminta tanah itu dihibahkan. Keluarga Hess menolak dan memasang ubin bertuliskan bahwa tanah itu “tidak pernah diserahkan untuk kepentingan umum”. Ubin itu masih ada sampai sekarang."
+      },
+      "berlinWallTreehouse": {
+        "title": "Gubuk di tepi Tembok Berlin",
+        "description": "Di pusat Berlin ada gubuk dua lantai dari barang bekas, lengkap dengan kebunnya. Semasa Tembok Berlin masih berdiri, tanah ini tidak diurus oleh negara mana pun. Tembok itu tidak dibangun persis mengikuti garis perbatasan, sehingga ada tanah Jerman Timur yang tertinggal di sisi barat tembok. Pejabat di barat tidak berwenang, sedangkan dari timur terhalang tembok. Pada awal 1980-an, seorang pria yang bermigrasi dari Turki menanam sayuran di tanah kosong ini dan mendirikan gubuk. Setelah tembok runtuh pun gubuk itu tidak dibongkar, dan keluarganya masih merawatnya."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "Di Baarle, kota kecil di Belanda selatan, garis perbatasan dengan Belgia melintas di dalam rumah dan toko. Lebih dari 20 kantong wilayah Belgia tersebar di kota ini. Awalnya, pada Abad Pertengahan, dua bangsawan penguasa membagi-bagi tanah di daerah ini menjadi petak-petak kecil. Belakangan petak-petak itu masuk ke negara yang berbeda, dan batas yang rumit pun tetap bertahan. Rumah yang dilalui perbatasan termasuk negara tempat pintu depannya berada. Pajak dan aturannya berbeda di tiap negara, sehingga ada rumah yang pintu depannya dipindahkan ke sisi negara yang lebih menguntungkan."
+      },
+      "kowloonWalledCity": {
+        "title": "Kota Bertembok Kowloon",
+        "description": "Sampai 1990-an, di Hong Kong ada kelompok gedung yang sangat rapat bernama Kota Bertembok Kowloon, tempat lebih dari 30.000 orang tinggal di lahan sekitar 2,6 hektare. Gedung tanpa izin bisa berjejalan di sana karena baik Inggris maupun Tiongkok tidak dapat menertibkannya dengan baik. Ketika Inggris menyewa tanah di sekitarnya pada akhir abad ke-19, hanya tempat ini, sebuah benteng Tiongkok, yang dikecualikan. Setelah itu, siapa yang memerintahnya tetap tidak jelas. Seusai Perang Dunia II, para pengungsi berdatangan, dan gedung tanpa gambar rancangan maupun izin terus didirikan. Kawasan ini dibongkar pada 1990-an dan kini menjadi taman."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "Ponte City di Johannesburg, kota terbesar di Afrika Selatan, adalah apartemen berbentuk silinder setinggi 54 lantai dengan rongga di tengahnya. Pada 1990-an, sampah menumpuk di rongga itu sampai setinggi beberapa lantai. Penghuninya berganti dan gedungnya tidak lagi dikelola. Ketika selesai pada 1975, ini adalah apartemen mewah yang hanya boleh dihuni orang kulit putih. Setelah warga kulit putih pindah ke pinggiran, bank menghentikan pinjaman untuk kawasan ini dan layanan kota pun tidak lagi memadai. Kini gedungnya sudah diperbaiki dan dihuni pegawai kantor serta mahasiswa."
+      },
+      "torreDavid": {
+        "title": "Torre David",
+        "description": "Di Caracas, ibu kota Venezuela, sekitar 3.000 orang pernah menghuni gedung 45 lantai yang belum selesai. Pembangunan gedung kantor itu terhenti dan terbengkalai, sementara banyak orang di kota tidak punya rumah. Gedung ini semula akan menjadi kantor pusat perusahaan keuangan, tetapi pada pertengahan 1990-an pekerjaannya berhenti akibat kematian pengembangnya dan krisis keuangan. Pada 2007 orang mulai masuk, memasang sendiri listrik dan air, bahkan membuka toko. Karena tidak ada lift, mereka naik tangga sampai lantai 28. Mulai 2014, para penghuni dipindahkan ke kota lain."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "Di pusat Bangkok, ibu kota Thailand, berdiri gedung terbengkalai setinggi 49 lantai. Pembangunannya terhenti menjelang selesai akibat krisis ekonomi 1997. Saat itu ekonomi Thailand sedang tumbuh pesat, dan apartemen mewah dibangun di mana-mana. Gedung ini sudah sekitar 80% jadi ketika nilai mata uang mendadak anjlok dan pengembangnya tidak sanggup lagi melanjutkan. Pada masa yang sama, ratusan proyek di negara itu berhenti. Kebanyakan kemudian diselesaikan atau dirobohkan, tetapi masalah dana dan hak kepemilikan gedung ini tidak kunjung beres, sehingga dibiarkan begitu saja."
+      },
+      "johannesburg": {
+        "title": "Johannesburg",
+        "description": "Di pusat Johannesburg, kota terbesar di Afrika Selatan, ada banyak gedung tanpa listrik dan air yang dihuni secara ilegal. Perusahaan dan penduduk pindah ke pinggiran, lalu pemiliknya berhenti mengurusnya. Sampai awal 1990-an, tempat tinggal di negara ini dipisahkan menurut ras, dan pusat kota adalah kawasan kulit putih. Ketika aturannya mulai longgar, pemilik gedung menarik sewa tinggi dari penyewa kulit hitam yang posisinya lemah, tetapi tidak lagi memperbaiki gedungnya. Warga kulit putih dan perusahaan pindah ke pinggiran utara, dan gedung yang telantar diambil alih kelompok kriminal. Upaya pemulihan masih berlangsung sampai sekarang."
+      },
+      "lasVegasTunnels": {
+        "title": "Terowongan air Las Vegas",
+        "description": "Di bawah kawasan kasino Las Vegas ada terowongan pembuangan air hujan, dan konon lebih dari 1.000 orang tinggal di dalamnya. Biasanya terowongan itu kering dan menjadi tempat berlindung dari panas gurun. Tanah gurun yang keras sulit menyerap hujan, sehingga hujan lebat yang singkat pun bisa membanjiri kota. Itulah sebabnya saluran panjang dibangun di bawah kota. Orang yang kehilangan rumah akibat kenaikan sewa atau pengangguran lalu mulai tinggal di sana. Namun, saat hujan turun, air masuk ke terowongan dengan deras sekaligus, dan ada yang meninggal karena terlambat menyelamatkan diri."
+      },
+      "seoulBanjiha": {
+        "title": "Hunian semibasemen di Seoul",
+        "description": "Di Seoul ada banyak hunian semibasemen yang jendelanya hampir sejajar dengan jalan. Awalnya ini adalah ruang bawah tanah untuk berlindung dalam keadaan darurat, yang kemudian dipakai sebagai tempat tinggal. Pada 1970-an, ketika ketegangan dengan Korea Utara meningkat, rumah diharuskan memiliki ruang bawah tanah. Saat itu orang dari daerah membanjiri Seoul dan kamar tidak mencukupi. Pemilik rumah mulai menyewakan ruang bawah tanahnya, dan belakangan negara pun mengizinkannya. Sewanya murah, tetapi mudah kebanjiran saat hujan lebat, dan pada 2022 ada korban jiwa. Pemerintah kota berencana mengurangi hunian semibasemen."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "Di Detroit, yang dulu menjadi pusat industri mobil Amerika, terhampar lahan rumput bekas rumah kosong yang dirobohkan. Penduduknya menyusut dari sekitar 1,85 juta jiwa pada 1950 menjadi kira-kira sepertiganya. Perusahaan mobil mencari lahan luas dan membangun pabrik baru di pinggiran atau di negara bagian lain. Kredit rumah dari pemerintah dan pembangunan jalan tol membuat keluarga kulit putih ikut pindah ke pinggiran. Sementara itu, warga kulit hitam ditolak membeli rumah di sana dan tertinggal di kota yang lapangan kerjanya berkurang. Pendapatan pajak menurun, dan pada 2013 kota ini bangkrut. Belakangan, perusahaan mulai kembali ke pusat kota."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "Pruitt-Igoe, kompleks rumah susun besar di St. Louis, Amerika Serikat bagian tengah, diledakkan hanya sekitar 20 tahun setelah selesai dibangun. Dana pemeliharaannya tidak cukup, dan gedung-gedungnya rusak parah. Pada 1950-an, 33 blok setinggi 11 lantai didirikan di sini. Biaya pembangunannya ditanggung negara, tetapi pemeliharaannya harus ditutup dari uang sewa penghuni. Ketika penduduk kota berkurang dan unit kosong bertambah, uang sewa tidak lagi terkumpul. Perbaikan terhenti, kejahatan meningkat, dan makin banyak penghuni pergi. Semuanya dirobohkan pada 1970-an."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "Bijlmermeer di pinggiran Amsterdam adalah kompleks hunian yang dibangun sebagai kota masa depan, tetapi banyak gedungnya kemudian dirobohkan. Unit kosong bertambah dan keamanannya memburuk. Sejak akhir 1960-an, blok-blok tinggi dibangun dengan pola sarang lebah. Jalan mobil dibuat melayang, sedangkan jalan pejalan kaki melintasi area hijau. Namun, metro ke pusat kota dan pertokoannya terlambat selesai, dan keluarga kelas menengah lebih memilih rumah dengan halaman. Unit yang kosong banyak dihuni imigran dari bekas jajahan, tetapi dukungan bagi mereka kurang. Kini gedungnya berangsur diganti hunian rendah, dan suasana kawasan ini sudah banyak berubah."
+      },
+      "parisBanlieue": {
+        "title": "Kompleks rumah susun di pinggiran Paris",
+        "description": "Di sekeliling Paris tersebar kompleks rumah susun besar yang kontras dengan indahnya pusat kota. Seusai Perang Dunia II, kekurangan hunian hendak diatasi dengan membangun banyak rumah di tanah yang murah. Dari 1950-an sampai 1970-an, buruh pabrik dan keluarga imigran menempatinya. Setelah itu, pabrik berkurang dan pengangguran bertambah. Ada jalan dan jalur kereta yang direncanakan tetapi tidak dibangun, sehingga dari sebagian kompleks perjalanan ke pusat kota memakan waktu lebih dari satu jam. Pada 2005, kerusuhan kaum muda pecah di kawasan seperti ini dan menyebar ke seluruh negeri. Kini pembangunan ulang dan jalur kereta baru sedang dikerjakan."
+      },
+      "southBronx": {
+        "title": "South Bronx",
+        "description": "Di South Bronx, di bagian utara New York, kebakaran terjadi beruntun pada 1970-an dan banyak blok kota tinggal puing hangus. Banyak bangunan sengaja dibakar oleh pemiliknya demi uang asuransi. Penduduk berkurang, harga bangunan turun, dan bank pun menghindari pinjaman untuk kawasan ini. Biaya perbaikan tidak akan kembali, dan makin banyak bangunan yang nilai asuransi kebakarannya lebih tinggi daripada harga jualnya. Pemerintah kota yang kesulitan keuangan juga membubarkan beberapa regu pemadam kebakaran di sini. Setelah itu, kelompok-kelompok warga memimpin pembangunan kembali perumahan."
+      },
+      "mumbai": {
+        "title": "Apartemen tua di Mumbai",
+        "description": "Di Mumbai, kota terbesar di India, apartemen tua kadang runtuh ketika musim hujan tiba. Sewanya tidak berubah selama puluhan tahun, sehingga pemilik tidak lagi memperbaikinya. Undang-undang tahun 1947 membekukan sewa bangunan lama pada tingkat sekitar tahun 1940. Aturan itu dibuat untuk melindungi penyewa, tetapi ketika harga barang naik, sewanya nyaris tidak ikut naik. Pemilik tidak punya uang maupun alasan untuk memperbaiki, sedangkan penghuni tidak mau pergi karena takut kehilangan tempat tinggal murah. Pembangunan ulang memerlukan persetujuan penghuni, dan perundingannya pun memakan waktu lama."
+      },
+      "cairoCityOfTheDead": {
+        "title": "Kota Orang Mati di Kairo",
+        "description": "Di Kairo, ibu kota Mesir, ada “Kota Orang Mati”, kawasan pemakaman tua yang dihuni banyak orang. Sewa di pusat kota mahal, dan makin banyak orang menjadikan bangunan di pemakaman sebagai tempat tinggal. Makam di daerah ini banyak yang dilengkapi ruangan atau halaman dalam untuk keluarga yang berziarah, sehingga orang bisa tinggal di bawah atap. Mula-mula penghuninya adalah penjaga makam dan sejenisnya. Pada abad ke-20, orang datang dari pedesaan, hunian menjadi kurang, dan makin banyak yang pindah ke sini. Kini ada listrik dan toko. Di sisi lain, sebagian kawasan sedang dibongkar untuk pembangunan jalan."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Kamar sekat di Hong Kong",
+        "description": "Di Hong Kong ada sekitar 110.000 hunian berupa kamar beberapa meter persegi, hasil menyekat-nyekat satu unit apartemen. Bagi banyak orang, sewa apartemen biasa terlalu mahal. Rumah susun pemerintah memang murah, tetapi harus menunggu bertahun-tahun untuk mendapatkannya. Bagi pemilik unit di gedung tua, menyekat dan menyewakannya kepada banyak orang juga lebih menguntungkan daripada menyewakannya kepada satu keluarga. Ada kamar yang dapurnya bersebelahan dengan toilet, ada pula yang tanpa jendela. Mulai 2026 berlaku standar baru, antara lain larangan kamar di bawah 8 meter persegi."
+      },
+      "jakarta": {
+        "title": "Jakarta",
+        "description": "Di Jakarta Utara, permukiman yang kini lebih rendah daripada permukaan laut dilindungi tanggul beton dari air laut. Tanahnya terus turun akibat pengambilan air tanah yang berlebihan. Banyak wilayah belum terjangkau air leding, sehingga rumah tangga maupun pabrik mengandalkan sumur. Ketika air di dalam tanah berkurang, lapisan tanah memadat dan permukaannya ikut turun. Ada bagian di utara yang turun lebih dari 2 meter dalam 10 tahun. Sebuah masjid yang terendam air laut dan tidak terpakai lagi pun masih berdiri. Penurunan tanah ini menjadi salah satu alasan pemerintah memutuskan membangun ibu kota baru di pulau lain."
+      },
+      "newOrleans": {
+        "title": "New Orleans",
+        "description": "Sebagian besar New Orleans, di Amerika Serikat bagian selatan, lebih rendah daripada permukaan laut, dan air hujannya dibuang dengan pompa. Kota ini diperluas dengan mengeringkan rawa, dan akibatnya tanahnya turun. Semula kota hanya ada di tanah yang agak tinggi di tepi sungai. Setelah pompa kuat tersedia pada awal abad ke-20, rawa di sekitarnya pun menjadi permukiman. Namun, tanah yang airnya dikeringkan menyusut, dan lahannya menjadi serendah dasar mangkuk. Saat badai tahun 2005, tanggul kanal jebol dan sebagian besar kota terendam. Kota tua di tepi sungai mengalami kerusakan yang relatif ringan."
+      },
+      "venice": {
+        "title": "Venesia",
+        "description": "Penduduk kota tua Venesia menyusut dari sekitar 170.000 jiwa pada 1950-an menjadi kurang dari 50.000. Wisatawan bertambah, dan warga makin sulit hidup di sana. Menyewakan rumah kepada wisatawan lebih menguntungkan daripada kepada warga, sehingga sewa naik dan rumah yang bisa disewa berkurang. Toko bahan makanan dan kebutuhan sehari-hari pun berganti menjadi toko suvenir. Pada hari ramai, lebih dari 80.000 wisatawan datang, dan kini tempat tidur untuk wisatawan lebih banyak daripada jumlah penduduk. Sejak 2024, pemerintah kota memungut biaya masuk dari pengunjung yang tidak menginap pada hari-hari padat."
+      },
+      "ordos": {
+        "title": "Kota baru Ordos",
+        "description": "Kota baru Ordos di Mongolia Dalam, Tiongkok utara, saat baru selesai dikenal sebagai kota yang hampir tak berpenghuni. Kotanya dibangun sekaligus sebelum orang-orangnya datang. Pada 2000-an, Ordos yang kaya berkat batu bara membangun jalan-jalan lebar dan museum dengan rencana penduduk 1 juta jiwa. Apartemennya laku, tetapi banyak dibeli orang yang berharap harganya naik, lalu dibiarkan kosong. Setelah balai kota dan SMA favorit pindah ke sini, keluarga-keluarga mulai berdatangan. Kini lebih dari 100.000 orang tinggal di sini, tetapi jumlah itu masih jauh di bawah rencana."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "Forest City, di pulau buatan di Malaysia selatan, dirancang untuk 700.000 penduduk, tetapi hampir semua apartemen tingginya kosong. Warga Tiongkok yang diharapkan menjadi pembelinya tidak bisa lagi membeli. Pengembang Tiongkok membangun kota ini di dekat Singapura dan memasarkannya terutama kepada investor di Tiongkok. Namun, pemerintah Tiongkok kemudian membatasi dengan ketat pengiriman uang ke luar negeri. Lapangan kerja di sekitarnya sedikit, dan mereka yang sudah membeli pun hampir tidak ada yang tinggal di sana. Pengembangnya juga menanggung utang yang sangat besar, dan pada 2024 penduduknya sekitar 9.000 orang."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "Di California City, di gurun Amerika Serikat bagian barat, jaringan jalan tergores di tanah tandus tanpa rumah. Jalannya dibangun lebih dulu dengan perkiraan tempat ini akan menjadi kota besar. Pada 1958, seorang pengembang membeli tanah luas, mempromosikannya sebagai kota yang akan menyamai Los Angeles, lalu menjual kavling-kavlingnya. Puluhan ribu kavling terjual kepada orang yang berharap harganya naik. Namun, letaknya jauh dari kota besar dan lapangan kerjanya sedikit, sehingga hampir tidak ada yang membangun rumah. Luasnya nomor tiga di negara bagian itu, tetapi penduduknya hanya belasan ribu orang."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "Di Centralia, kota tambang batu bara di Amerika Serikat bagian timur, api terus menyala di bawah tanah selama lebih dari 60 tahun dan hampir semua penduduknya sudah pergi. Api itu membakar batu bara di dalam tanah. Diperkirakan asalnya dari kebakaran di tempat pembuangan sampah kota pada 1962 yang merambat ke lapisan batu bara. Lorong tambang lama bercabang ke segala arah, sehingga api meluas di bawah tanah dan semua upaya pemadaman gagal. Tanah ambles dan gas beracun keluar, maka pemerintah memindahkan warganya. Penduduk yang dulu sekitar 1.000 orang tinggal 5 orang pada 2020."
+      },
+      "moynaq": {
+        "title": "Moynaq",
+        "description": "Di Moynaq, Uzbekistan, Asia Tengah, kapal-kapal nelayan berkarat berjajar di tengah gurun. Tempat ini dulunya kota pelabuhan, tetapi Laut Aral di depannya mengering. Laut Aral pernah menjadi danau terbesar keempat di dunia. Sejak 1960-an, Uni Soviet mengalirkan air dua sungai yang bermuara ke danau itu ke ladang untuk menanam kapas. Tanpa pasokan air, danau terus menyusut dan tepinya menjauh lebih dari 100 km. Penangkapan ikan tidak mungkin lagi dilakukan, dan pabrik ikan kalengnya tutup. Kapal-kapal yang tertinggal kini menjadi tempat yang didatangi wisatawan."
+      },
+      "mirabel": {
+        "title": "Bandara Mirabel",
+        "description": "Bandara Mirabel di pinggiran Montreal, kota besar di Kanada timur, termasuk yang terluas di dunia, tetapi tidak melayani satu pun penerbangan penumpang. Letaknya jauh dari kota dan pindah pesawatnya repot, sehingga penumpang meninggalkannya. Bandara ini dibuka pada 1975 untuk menggantikan bandara lama. Namun, penerbangan domestik tetap di bandara lama, dan penumpang transit harus naik bus cukup lama. Jalur kereta ke pusat kota pun tidak pernah dibangun. Penerbangan penumpang berangsur kembali ke bandara lama dan habis pada 2004. Kini Mirabel dipakai untuk angkutan kargo dan pembuatan pesawat."
+      },
+      "hopewell": {
+        "title": "Tiang-tiang di Bangkok",
+        "description": "Di sepanjang rel kereta di Bangkok, ibu kota Thailand, tiang-tiang beton yang tidak menopang apa pun pernah berjajar sampai berkilo-kilometer. Tiang itu sisa dari rencana besar membangun jalan tol dan rel kereta bertumpuk yang terhenti di tengah jalan. Proyeknya dimulai pada 1990, tetapi arahnya berubah setiap kali pemerintahan berganti dan pekerjaannya tersendat. Krisis mata uang pun terjadi, dan pada 1998 proyek ini dibatalkan. Tiang yang tersisa dijuluki “Stonehenge Bangkok”, seperti peninggalan kuno di Inggris. Kebanyakan kemudian dirobohkan, dan pada 2021 jalur kereta lain dibuka di sana."
+      },
+      "yuzawa": {
+        "title": "Yuzawa",
+        "description": "Yuzawa, di pegunungan Jepang bagian tengah, dipenuhi menara apartemen yang tidak lazim untuk kota kecil berpenduduk sekitar 8.000 jiwa. Dari 1980-an sampai awal 1990-an, apartemen itu dibangun besar-besaran sebagai tempat berlibur para pemain ski. Kota ini bisa dicapai dari Tokyo dalam satu jam lebih sedikit dengan kereta Shinkansen, dan saat itu ekonomi sedang bagus dan ski sedang digemari. Setelah demam ski berlalu, makin banyak pemilik ingin menjual, karena iuran pengelolaan dan pajak tetap harus dibayar meski tidak dipakai. Ada unit jauh dari stasiun yang ditawarkan seharga 100.000 yen. Belakangan pendatang bertambah, dan ada unit yang harganya naik."
+      },
+      "yubari": {
+        "title": "Yubari",
+        "description": "Yubari, di Jepang bagian utara, dulu makmur berkat tambang batu bara, tetapi kota ini bangkrut pada 2007. Setelah tambang tutup satu per satu, pemerintah kota membelanjakan terlalu banyak uang untuk pariwisata. Penduduknya terus menyusut dari puncaknya, sekitar 120.000 jiwa pada sekitar tahun 1960. Demi menciptakan lapangan kerja, kota ini berinvestasi di taman hiburan, arena ski, dan lainnya, tetapi pengunjungnya tidak sebanyak yang diharapkan. Untuk membayar utang, sekolah, rumah sakit, dan layanan lain dikurangi. Kini warga yang tinggal beberapa ribu orang diminta pindah ke perumahan di pusat kota agar kotanya lebih ringkas."
+      },
+      "sakishima": {
+        "title": "Sakishima di Osaka",
+        "description": "Di Sakishima, lahan reklamasi di tepi laut Osaka, Jepang, sebuah pencakar langit setinggi 256 meter menjulang sendirian, jauh lebih tinggi daripada bangunan di sekitarnya. Rencana membangun pusat kota baru di sini tidak berjalan sesuai harapan. Pada 1980-an, pemerintah kota hendak mengumpulkan perusahaan perdagangan dan industri informasi di lahan ini. Gedungnya selesai pada 1995, tetapi masa ekonomi bagus sudah lewat, dan karena jauh dari pusat kota, perusahaan tidak berdatangan. Perusahaan pengelolanya bangkrut, dan gedung yang menelan sekitar 120 miliar yen itu dibeli Prefektur Osaka seharga sekitar 8,5 miliar yen. Kini gedungnya dipakai sebagai kantor pemerintah dan hotel."
+      },
+      "odaiba": {
+        "title": "Odaiba di Tokyo",
+        "description": "Odaiba, lahan reklamasi di tepi laut Tokyo, dikenal sebagai tempat wisata, tetapi semula direncanakan menjadi kawasan perkantoran. Di tengah pelaksanaan rencana itu, ekonomi memburuk, dan perusahaan tidak berdatangan. Pada akhir 1980-an, Tokyo kekurangan kantor, dan pemerintah Tokyo memutuskan membangun kawasan bisnis baru di sini. Sebagai pembukanya, sebuah pameran besar akan digelar pada 1996. Namun, perusahaan satu per satu membatalkan rencana masuk, dan pameran itu pun batal setelah terpilihnya gubernur yang berjanji menghentikannya. Di lahan yang kosong lalu dibangun pusat perbelanjaan dan taman hiburan, dan wisatawan mulai berdatangan."
+      },
+      "naypyidaw": {
+        "title": "Naypyidaw",
+        "description": "Naypyidaw di Myanmar tengah adalah ibu kota baru yang ditempati sejak pemindahan pada 2005. Ada jalan lebar dengan 10 lajur di tiap arah, tetapi hampir tidak ada mobil yang lewat. Kota terencana ini dibangun pemerintah dari nol di tanah kosong, dengan jalan yang terlalu besar untuk jumlah penduduknya. Menurut pemerintah, ibu kota dipindahkan karena Yangon, ibu kota sebelumnya, padat dan letaknya terlalu di tepi negara. Namun, pusat perdagangan dan pekerjaan tetap di Yangon, dan yang pindah terutama pegawai pemerintah beserta keluarganya. Kawasan kantor dan perumahannya pun saling berjauhan, sehingga jarang terlihat orang berjalan kaki."
+      },
+      "canberra": {
+        "title": "Canberra",
+        "description": "Di Canberra, ibu kota Australia, hutan dan padang rumput yang luas masih ada di antara kawasan perkotaan, dan kanguru liar sering terlihat. Kota ini memang dirancang untuk berkembang sambil mempertahankan alamnya. Sydney dan Melbourne sama-sama ingin menjadi ibu kota, sehingga ibu kota baru dibangun di antara keduanya. Ketika penduduk bertambah, kota tidak terus melebarkan satu kawasan saja. Beberapa kota kecil dibangun di tempat yang terpisah, dan perbukitan di antaranya dibiarkan alami. Sampai sekarang hampir separuh warganya tinggal dalam jarak 500 meter dari cagar alam."
+      },
+      "brasilia": {
+        "title": "Brasilia",
+        "description": "Brasilia, ibu kota Brasil, adalah kota terencana yang dibangun dari nol di dataran tinggi pedalaman. Dari udara bentuknya seperti pesawat terbang, tetapi banyak orang yang bekerja di ibu kota tinggal di kota-kota di luar bentuk itu. Pusat kotanya tidak disiapkan dengan tempat tinggal yang cukup untuk semua pekerja. Pada akhir 1950-an, puluhan ribu pekerja dari seluruh negeri datang untuk membangunnya, tetapi tempat tinggal mereka setelah kota selesai tidak dipikirkan dengan matang. Kota-kota satelit lalu dibangun satu demi satu di sekelilingnya. Sewa di pusat kota mahal, dan sampai kini banyak orang menempuh perjalanan jauh untuk bekerja."
+      },
+      "chandigarh": {
+        "title": "Chandigarh",
+        "description": "Tempat wisata paling populer di Chandigarh, kota terencana di India utara, adalah taman patung dari barang bekas. Taman ini tidak ada dalam rencana kota. Seorang petugas pemeriksa jalan mulai membuatnya sendirian secara diam-diam. Pada 1950-an, ibu kota negara bagian yang baru sedang dibangun di sini, dan bangunan yang dirobohkan menghasilkan banyak puing. Ia mengumpulkannya dan terus membuat patung selama 18 tahun di hutan yang tidak boleh didirikan bangunan. Ketika ditemukan pada 1975, taman itu nyaris dibongkar, tetapi dipertahankan berkat dukungan warga. Kini taman itu dibuka sebagai taman resmi."
+      },
+      "astana": {
+        "title": "Astana",
+        "description": "Astana, ibu kota Kazakhstan di Asia Tengah, berada di tengah padang rumput yang suhunya pada musim dingin bisa turun di bawah −30 °C. Ibu kota ditempatkan di daerah beriklim keras ini karena ibu kota lama berada di ujung tenggara negara dan rawan gempa. Pada 1997, pemerintah memindahkannya dari Almaty di selatan ke kota ini, yang lebih dekat dengan bagian tengah negara. Konon ada pula tujuan mempererat hubungan dengan wilayah utara yang banyak dihuni warga etnis Rusia. Gedung tinggi dan kantor pemerintah lalu bermunculan di padang rumput. Untuk musim dingin, ada pula pusat perbelanjaan raksasa berbentuk tenda dengan kolam renang berpantai pasir."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "Abuja, ibu kota Nigeria di Afrika Barat, adalah kota baru yang dibangun hampir di tengah negara. Lokasi ini dipilih karena bukan pusat suku atau agama tertentu. Lebih dari 250 suku hidup di negara ini, dengan banyak umat Islam di utara dan umat Kristen di selatan. Ibu kota sebelumnya, Lagos, berada di ujung barat daya, dan penduduknya sudah terlalu banyak. Pemindahannya diputuskan pada 1976, dan Abuja resmi menjadi ibu kota pada 1991. Di pusat kotanya dibangun masjid besar dan juga gereja besar."
+      },
+      "sejong": {
+        "title": "Sejong",
+        "description": "Sejong di Korea Selatan bagian tengah adalah kota pemerintahan tempat banyak kementerian berkumpul, tetapi bukan ibu kota. Rencana memindahkan ibu kota dihentikan oleh putusan pengadilan. Pada awal 2000-an, pemerintah ingin membangun ibu kota baru untuk mengurangi pemusatan di Seoul. Namun, pada 2004 Mahkamah Konstitusi memutuskan bahwa kedudukan Seoul sebagai ibu kota adalah kebiasaan yang bobotnya setara dengan konstitusi. Akhirnya hanya sebagian kementerian yang dipindahkan. Majelis Nasional tetap di Seoul, dan banyak pegawai menempuh sekitar 120 km ke Seoul setiap kali ada rapat."
+      },
+      "egyptNewCapital": {
+        "title": "Ibu Kota Administratif Baru Mesir",
+        "description": "Di gurun sebelah timur Kairo, ibu kota Mesir, sedang dibangun kota baru dengan gedung tertinggi di Afrika dan masjid raksasa. Tujuannya memindahkan kantor pemerintah dan penduduk dari wilayah metropolitan Kairo yang dihuni hampir 20 juta orang. Hampir seluruh Mesir berupa gurun, dan sebagian besar penduduknya terpusat di lahan sempit di tepi Sungai Nil. Pemerintah sudah beberapa kali membangun kota di gurun, tetapi lapangan kerjanya sedikit dan penduduknya tidak bertambah sesuai harapan. Kali ini kantor pemerintah dipindahkan lebih dulu, dan sejak 2023 banyak kementerian sudah pindah. Kota ini direncanakan untuk sekitar 6,5 juta orang."
+      },
+      "saintPetersburg": {
+        "title": "Saint Petersburg",
+        "description": "Di pusat Saint Petersburg, bekas ibu kota Rusia, tinggi bangunan seragam dan hanya menara gereja yang menjulang. Pada abad ke-19, membangun lebih tinggi daripada istana kaisar dilarang. Kota ini didirikan Kaisar Pyotr yang Agung pada awal abad ke-18 di rawa muara sungai sebagai pintu gerbang ke Eropa. Keteraturan kota sangat diutamakan, dan cara membangun pun diatur dengan rinci. Pada 1844, tinggi istana ditetapkan sebagai batas untuk bangunan biasa. Aturan itu berlaku sampai awal abad ke-20 dan menjadi dasar pemandangan kota yang sekarang."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "Dilihat dari udara, Palmanova, kota kecil di timur laut Italia, berbentuk bintang yang rapi. Kota ini dirancang sebagai benteng, sehingga musuh yang datang dari arah mana pun bisa diserang dari bagian tembok yang lain. Republik Venesia membangunnya pada akhir abad ke-16 untuk menjaga perbatasan. Rencananya tempat ini menjadi kota ideal yang dihuni banyak warga, tetapi tidak ada yang mau pindah ke kota perbatasan yang rawan perang. Pada 1622 republik itu mengampuni para terpidana serta memberi mereka tanah dan bahan bangunan agar menetap di sana. Tembok berbentuk bintang itu masih ada dan menjadi Situs Warisan Dunia."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "Di Karlsruhe, Jerman barat daya, 32 jalan memancar dari istana ke segala arah. Kota ini dibangun di tengah hutan kosong dengan istana sebagai pusatnya. Pada awal abad ke-18, penguasa daerah ini berselisih dengan warga kota tempat tinggalnya, lalu membangun istana baru dan pindah. Dari menara istana, semua jalan itu bisa terlihat. Untuk menarik orang ke tengah hutan, para pendatang diberi tanah dan dibebaskan dari pajak. Karena permukimannya dibangun di sisi selatan istana, kota ini berbentuk seperti kipas yang terbuka."
+      },
+      "jaipur": {
+        "title": "Jaipur",
+        "description": "Bangunan di kota tua Jaipur, India barat laut, seragam berwarna merah muda kemerahan. Seluruh kota dicat pada 1876 untuk menyambut seorang pangeran Inggris. Saat itu India dijajah Inggris, dan raja setempat konon memilih merah muda sebagai warna sambutan. Setelah itu, mengecat bangunan di kota tua dengan warna ini tetap menjadi aturan. Jaipur adalah kota terencana dari abad ke-18 dengan jalan-jalan lebar berpola kotak. Tata kotanya yang rapi terdaftar sebagai Situs Warisan Dunia."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "Di kota tua Savannah, Amerika Serikat bagian selatan, setiap beberapa menit berjalan kaki Anda akan menemukan alun-alun yang teduh oleh pepohonan. Kota ini dibangun dalam satuan-satuan yang terdiri atas sebuah alun-alun dan tanah di sekelilingnya. Pendirinya adalah pendatang dari Inggris pada abad ke-18, dan setiap keluarga mendapat tanah yang sama luas. Alun-alunnya dipakai untuk pasar, pertemuan, dan latihan tentara. Ketika kota membesar, satuan yang sama ditambahkan di sebelahnya, dan alun-alunnya ikut bertambah. Setelah salah satunya menjadi tempat parkir pada 1950-an, muncul gerakan melindungi kota tua. Kini tersisa 22 alun-alun."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "Di pusat Salt Lake City, Amerika Serikat bagian barat, lebar jalan mencapai sekitar 40 meter dan butuh waktu lama untuk menyeberanginya. Jalannya dibuat persis menurut rancangan kota dari masa sebelum ada mobil. Pendiri kota ini adalah penganut salah satu aliran Kristen, yang sejak sebelum pindah ke sini pada 1847 sudah memiliki rancangan kota ideal buatan gereja mereka. Sisi setiap bloknya juga sekitar 200 meter, cukup luas agar tiap rumah punya kebun. Ada cerita terkenal bahwa jalannya lebar supaya gerobak yang ditarik sapi bisa berputar arah, tetapi cerita itu dianggap baru muncul belakangan."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "Milton Keynes, di barat laut London, punya sangat sedikit lampu lalu lintas, dan sebagai gantinya ada lebih dari 100 bundaran. Kota ini dirancang agar mobil sebisa mungkin tidak perlu berhenti. Pembangunannya dimulai di lahan pertanian pada akhir 1960-an untuk mengurangi kekurangan hunian di London. Jalan-jalan utamanya membentuk kisi dengan jarak sekitar 1 km, dan hampir semua titik temunya berupa bundaran. Jalur pejalan kaki dan sepeda dibuat terpisah, melintas di bawah atau di atas jalan utama. Namun, karena pemandangannya serupa di mana-mana, orang yang belum terbiasa konon mudah tersesat."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "Nowa Huta, di sebelah timur kota tua Kraków di Polandia selatan, dirancang sebagai kota tanpa gereja. Pemerintah komunis ingin membangun kota ideal bagi kaum buruh yang tidak bergantung pada agama. Pembangunannya dimulai pada 1949 bersama pabrik baja raksasa. Namun, banyak buruh yang datang dari desa beragama Katolik dan menginginkan gereja. Pada 1960, bentrokan hebat pecah ketika pihak berwenang hendak menyingkirkan salib yang didirikan warga. Warga lalu membangun gereja dengan tangan sendiri selama sekitar 10 tahun dan menyelesaikannya pada 1977."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "La Grande-Motte, di pesisir Laut Tengah Prancis, adalah resor tepi pantai dengan deretan apartemen berbentuk piramida. Negara ingin membuat tempat wisata baru dan menyerahkan rancangan seluruh kota kepada satu arsitek. Pada 1960-an, makin banyak orang berlibur musim panas ke pantai Spanyol, dan pemerintah ingin membangun tempat wisata di pantai sendiri. Lokasi yang dipilih adalah rawa penuh nyamuk yang hampir tak berpenghuni. Nyamuknya dibasmi, pohon ditanam, dan kotanya dibangun dari nol. Bentuk yang bertingkat-tingkat membuat banyak unit mendapat sinar matahari dan melunakkan angin laut."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Masdar City di Uni Emirat Arab dirancang sebagai kota masa depan tanpa mobil, tetapi kini mobil biasa pun dipakai di sana. Sistem untuk menggantikan mobil ternyata terlalu mahal. Rencananya dimulai pada 2006 dengan cita-cita kota yang hanya memakai energi terbarukan. Seluruh kota akan diangkat sekitar 7 meter, dan di bawahnya berjalan mobil listrik kecil tanpa pengemudi. Namun, krisis keuangan dunia memaksa penghematan, dan rencana mengangkat kota itu dibatalkan. Mobil tanpa pengemudi hanya beroperasi di ruas sekitar 800 meter."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "Jauh di pedalaman Amazon, Brasil, ada kota kecil bernama Fordlândia yang masih menyimpan rumah-rumah bergaya Amerika dan menara air. Kota ini dibangun pada akhir 1920-an oleh Ford, perusahaan mobil Amerika, untuk menghasilkan karet bahan ban. Perusahaan membuka hutan, menanam pohon karet, dan meminta para pekerja makan dan hidup dengan cara Amerika. Pada 1930, pekerja yang tidak puas mengamuk di ruang makan. Pohonnya ditanam terlalu rapat, sehingga penyakit pun cepat menyebar. Karet yang layak untuk mobil tidak pernah cukup dihasilkan, dan pada 1945 kota ini dilepas."
       }
     }
   }

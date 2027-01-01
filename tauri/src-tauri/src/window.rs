@@ -2149,7 +2149,7 @@ pub fn close_parameter_setup_window(app: &AppHandle) {
 }
 
 const TIPS_WIDTH: f64 = 680.0;
-const TIPS_HEIGHT: f64 = 380.0;
+const TIPS_HEIGHT: f64 = 560.0;
 
 /// Serialize lazy/prewarm creation of the persistent `tips` WebView window.
 static TIPS_INIT: Mutex<()> = Mutex::new(());
@@ -2177,7 +2177,7 @@ fn ensure_tips_window(app: &AppHandle, state: &SharedState) -> Result<WebviewWin
         "tips",
         WebviewUrl::App("index.html".into()),
     )
-    .title("Today's Tips")
+    .title("Tips")
     .decorations(false)
     .transparent(true)
     .always_on_top(true)

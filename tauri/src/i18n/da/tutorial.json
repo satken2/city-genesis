@@ -235,180 +235,449 @@
     "startGame": "Start spillet",
     "nowLoading": "Indlæser…",
     "startError": "Spillet kunne ikke startes. Prøv igen.",
-    "todaysTips": "Dagens tip",
+    "heading": "Byplanlægning verden over",
+    "showAnother": "Vis et andet tip",
     "gotIt": "Luk",
     "items": {
-      "tip1": {
-        "title": "Pengene går rundt",
-        "description": "Kommunens udgifter til byggeri og lønninger i offentlige anlæg bliver til indtægter for virksomheder og husstande og holder gang i indkøb og ny produktion. Økonomien kører ikke bare ved at opkræve skat. Fordel budgettet til den service og de reparationer, der er brug for, og send pengene tilbage ud i byen."
+      "hongKong": {
+        "title": "Hongkong",
+        "description": "Lige bag rækkerne af slanke boligskyskrabere i Hongkong rejser der sig grønne, ubebyggede bjerge. Byen vokser i højden i stedet for at æde sig ind i bjergene, fordi så lidt af jorden kan bebygges. De fleste skråninger er stejle, omkring 40 % af området er fredet som parker og lignende, og kun cirka en fjerdedel er bebygget. Næsten al jord ejes desuden af myndighederne, som sælger brugsretten på auktion lidt ad gangen, og det holder priserne oppe. Skal der være boliger nok til, at den dyre jord kan betale sig, må man bygge opad."
       },
-      "tip2": {
-        "title": "Den lange kamp for trygheden",
-        "description": "Borgere, der vokser op i utrygge omgivelser, er også som voksne mere tilbøjelige til at begå kriminalitet. Hold fast i både politiindsatsen og forbedringen af de miljøer, børnene vokser op i. Det tager mindst en generation at gøre byen tryg fra bunden."
+      "kowloon": {
+        "title": "Kowloon",
+        "description": "I de ældre kvarterer på Kowloon-halvøen i Hongkong står bygninger på godt ti etager, som om de var klippet i samme højde. Indtil 1998 lå der en lufthavn lige op ad byen, og af hensyn til flysikkerheden var der grænser for, hvor højt man måtte bygge. Flyene gik ind til landing i lav højde, lige hen over boligblokkene. Der var stor efterspørgsel på boliger, så alle byggede så højt, som de måtte, og tagene kom til at flugte. Da lufthavnen flyttede ud af byen, forsvandt grænsen, og nu skyder der flere og flere skyskrabere op, hvor gamle huse bliver erstattet."
       },
-      "tip3": {
-        "title": "Gør plads!",
-        "description": "Brandvæsenet gør først nytte, når det når frem. Selv med en brandstation breder skaderne sig, hvis den ligger for langt væk, eller vejene derhen er proppede. Se ikke kun på budgettet, men også på stationernes placering og vejene frem til brandstedet."
+      "paris": {
+        "title": "Paris",
+        "description": "I det centrale Paris er husene næsten lige høje, mens skyskraberne står samlet lige uden for bygrænsen. Inde i byen har der længe været strenge grænser for højt byggeri. Det begyndte med Montparnasse-tårnet på omkring 210 m, som stod færdigt i 1973. Det blev voldsomt kritiseret for at ødelægge bybilledet, og i 1977 blev højden begrænset til 37 m i det meste af byen. Efterspørgslen på kontorer var stadig stor, og derfor samlede højhusene sig i La Défense lige vest for byen, hvor grænsen ikke gælder."
       },
-      "tip5": {
-        "title": "Op ad bakke",
-        "description": "Veje på stejle skråninger kræver mere arbejde end på flad grund. Den korteste vej på kortet er ikke altid den billigste. Sammenlign terrænet og overslaget over byggeomkostningerne, og overvej også en lille omvej."
+      "london": {
+        "title": "London",
+        "description": "Londons skyskrabere står i nogle få klynger med lav bebyggelse imellem. På den måde kan man stadig se St. Paul's Cathedral fra bakker og broer langt væk. Arbejdet med at beskytte udsigten til katedralen begyndte i 1930'erne, og i dag er det begrænset, hvor højt der må bygges langs sigtelinjerne fra bestemte steder. Et af dem er en bakke i en park omkring 16 km væk. Derfor samles skyskraberne der, hvor de ikke kommer i vejen for sigtelinjerne."
       },
-      "tip6": {
-        "title": "Planlæg i god tid",
-        "description": "Når der kommer flere indbyggere og fabrikker, stiger efterspørgslen efter el og vand også. Begynder du først at bygge, når der opstår mangel, må du vente, til anlægget står færdigt. Tjek, om der er kapacitet nok, før du udvikler en ny bydel."
+      "newYork": {
+        "title": "New York",
+        "description": "På Manhattan i New York står der mange gamle højhuse, som bliver smallere opad ligesom en trappe. Formen skyldes en regel fra 1916 om, at de øverste etager skulle trækkes tilbage fra gaden. Året før var en enorm bygning, der fyldte hele sin grund, blevet færdig, og gaderne og husene omkring den kom til at ligge i skygge. Nye bygninger skulle derfor formes, så lys og luft kunne nå ned til gaden. Reglen blev ændret i 1961, og mange af de senere højhuse er rene kasser, der er lige brede fra top til bund."
       },
-      "tip7": {
-        "title": "Hastværk er lastværk",
-        "description": "Højere hastighedsgrænser gør turen hurtigere, men øger risikoen for ulykker. Skarpe sving kræver også opmærksomhed. Hvor der sker mange ulykker, bør du se på vejens forløb og hastighedsgrænsen."
+      "washingtonDc": {
+        "title": "Washington, D.C.",
+        "description": "I centrum af USA's hovedstad, Washington, er der ingen skyskrabere. Loven bestemmer, at en bygnings højde afhænger af, hvor bred gaden foran den er. Da der i 1894 blev opført en boligejendom på omkring 50 m, frygtede naboerne, at brandvæsenets stiger ikke kunne nå op, og det førte til en lov, der begrænsede højden. I dag må et hus være lige så højt, som gaden er bred, plus cirka 6 m. Loven gælder ikke uden for hovedstaden, så på den anden side af floden, i nabostaten, står højhusene på række."
       },
-      "tip8": {
-        "title": "En investering i fremtiden",
-        "description": "Manglen på personale på hospitaler og avancerede fabrikker løses ikke bare ved at få flere indbyggere. Opret de uddannelsesretninger og studiepladser på universitetet, der kan uddanne de specialister, der er brug for, og regn med den tid, det tager, før de er færdiguddannede."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "I Vancouver på Canadas vestkyst kan man se bjergene på den anden side af vandet mellem boligtårnene i centrum. Byen har udpeget områder, hvor der ikke må bygges højt, netop for at bevare udsigten. I 1989 blev der fastlagt sigtelinjer til bjergene fra parker, broer og andre steder, og bygninger, der ville komme i vejen, fik en højdegrænse. Boligblokkene udformes også som slanke tårne med god plads imellem. Men der er mangel på boliger, og i 2024 blev nogle af grænserne lempet."
       },
-      "tip9": {
-        "title": "Bygget til at holde",
-        "description": "Forsømte reparationer får bygninger og veje til at forfalde og kan ende med, at de styrter sammen. Brande og sammenstyrtninger skader også borgernes stemning, så det er risikabelt kun at bruge budgettet på nybyggeri. Sæt også penge af til reparation af eksisterende anlæg og til brandvæsenet."
+      "kyoto": {
+        "title": "Kyoto",
+        "description": "Kyoto, Japans gamle hovedstad, er en storby med omkring 1,4 millioner indbyggere, men i centrum er der ingen skyskrabere. Byen begrænser højden for at bevare udsigten til templerne og bjergene. Siden 1960'erne har hvert nyt tårn og højt hotel sat gang i en debat om bybilledet. I 2007 blev grænsen i centrum sænket fra 45 til 31 m, og reklameskilte på tagene blev forbudt. Reglerne gør det dog svært at bygge flere boliger og kontorer, og de siges at være en af grundene til, at unge flytter væk. I de senere år er de blevet lempet i nogle områder."
       },
-      "tip10": {
-        "title": "Storbrand",
-        "description": "Når bygninger ligger tæt, spreder en brand i én bygning sig let til naboerne. Ud over et godt brandberedskab beskytter det også byen at holde afstand mellem bygningerne."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "Fukuoka i det sydvestlige Japan har over 1,6 millioner indbyggere, men næsten ingen skyskrabere i centrum. Lufthavnen ligger lige ved siden af, og af hensyn til flysikkerheden har der været grænser for byggehøjden. Metroen er kun omkring 10 minutter om turen fra lufthavnen til centrum. Det er meget praktisk, men til gengæld kunne husene ikke blive høje. Siden 2014 har en særlig undtagelse fra staten gjort det muligt at bygge højere, hvor sikkerheden tillader det. Det satte skub i fornyelsen, og gamle bygninger i centrum blev udskiftet på stribe."
       },
-      "tip11": {
-        "title": "Grav løs",
-        "description": "Tjek, hvor råstofferne ligger, før du vælger placering til miner og oliefelter. Jo mere du udvinder, jo mindre er der tilbage. En by, der lever af minedrift, må også tænke på arbejdspladser og skatteindtægter, når forekomsterne er opbrugt."
+      "shanghai": {
+        "title": "Shanghai",
+        "description": "I Shanghai ligger gamle bygninger i vestlig stil langs vestbredden af floden gennem byen, mens skyskraberne tårner sig op på østsiden. Indtil udbygningen blev besluttet i 1990, bestod Pudong, den østlige side, mest af marker og fabrikker. Man kom hovedsagelig over floden med båd, og det var så besværligt, at folk sagde: »Hellere en seng på vestsiden end et værelse i Pudong.« Fra 1991 kom den ene store bro efter den anden, og på de åbne arealer kunne man bygge et finansdistrikt helt fra bunden. Kontrasten til den gamle vestside er stor."
       },
-      "tip12": {
-        "title": "Pengetræet",
-        "description": "Når borgmesteren bygger bolig- eller erhvervsbygninger, får kommunen husleje fra lejerne. Tomme lokaler giver ingen indtægt, så tjek, hvilke anvendelser der er efterspørgsel på, hvor meget der står tomt i nærheden, og hvordan beliggenheden er."
+      "frankfurt": {
+        "title": "Frankfurt",
+        "description": "Frankfurt i det vestlige Tyskland har en klynge af skyskrabere, som er usædvanlig i landet. Det var her, bankerne samlede sig efter Anden Verdenskrig. Før krigen var Berlin finanscentrum, men da Tyskland blev delt, lå byen pludselig omringet af Østtyskland. Vesttyskland placerede derfor sin centralbank i Frankfurt, og de store forretningsbanker fulgte efter. At centrum var bombet sønder og sammen, gjorde det også lettere at bygge højt. Den dag i dag står de fleste af Tysklands skyskrabere her."
       },
-      "tip13": {
-        "title": "Skatteopkræveren banker på",
-        "description": "Skattesatserne påvirker ikke kun kommunens indtægter, men også virksomhedernes udgifter og indtjening. Du kan bruge dem i erhvervspolitikken, for eksempel ved at lette skatten for brancher, du vil styrke. Selv når skatteindtægterne ikke slår til, bør du se på situationen i hver branche, før du hæver skatten over hele linjen."
+      "auckland": {
+        "title": "Auckland",
+        "description": "I Auckland, New Zealands største by, kan man mellem højhusene se små vulkaner, der ligner bakker. Byggehøjden er begrænset for at bevare udsigten til dem. Byen er bygget på et felt med omkring 50 vulkaner, og for den oprindelige befolkning, maorierne, er de vigtige steder, der knytter dem til forfædrene. Siden 1970'erne har man derfor ikke måttet bygge højt langs linjerne mellem bestemte udsigtspunkter og vulkanerne. Nogle mener, at der kunne bygges langt flere boliger uden grænserne, og debatten fortsætter."
       },
-      "tip14": {
-        "title": "Hav altid en plan B",
-        "description": "Når ulykker eller katastrofer sætter kraftværker eller elledninger ud af drift, rammer det også de fabrikker og indbyggere, der er afhængige af strøm. Sørg for reserver i vigtig infrastruktur – både i de anlæg, der leverer, og i de forbindelser, der fører det frem – så ét nedbrud ikke lammer hele byen."
+      "barcelona": {
+        "title": "Barcelona",
+        "description": "Fra luften kan man se, at Barcelonas nyere bydele består af tætpakkede, kvadratiske karréer med afskårne hjørner. En byplan fra 1800-tallet gav alle karréerne samme form. Hjørnerne blev skåret af for at give bedre udsyn i krydsene og gøre det lettere for køretøjer at dreje. Ingeniøren bag planen havde forestillet sig haver inde i karréerne, men grundejerne ville bygge så meget som muligt, og mange af gårdene blev fyldt med huse og fabrikker. Nu laver byen lidt efter lidt nogle af dem om til parker igen."
       },
-      "tip15": {
-        "title": "Et sted at bo",
-        "description": "Lader du ubebyggede grunde i bymidten ligge hen, samles folk, der har mistet deres bolig, let dér, og der opstår et slumkvarter. Byg boliger med en husleje, de har råd til, så flytter indbyggerne efterhånden derhen, og slumkvarteret skrumper af sig selv."
+      "sanFrancisco": {
+        "title": "San Francisco",
+        "description": "I San Francisco går gaderne lige op ad selv de stejleste bakker uden at svinge. De blev lagt ud som et gitter uden hensyn til terrænet. I midten af 1800-tallet strømmede folk til byen, og jorden blev solgt i hast. Ens, rektangulære grunde var nemme at måle op og sælge. Landmåleren foreslog også gader, der fulgte terrænet, men de, der allerede ejede jord, sagde nej. Bakkerne blev for stejle til hestevogne, og senere byggede man derfor kabelsporvognen."
       },
-      "tip16": {
-        "title": "Erhvervsklynger",
-        "description": "Når virksomheder i samme branche eller deres råvareleverandører ligger tæt på hinanden, bliver placeringen bedre for produktionen. Saml beslægtede brancher i stedet for at sprede fabrikker ud over hele byen. Men vær opmærksom på støj og luftforurening tæt på boligområder."
+      "tokyoMainRoads": {
+        "title": "Tokyos hovedgader",
+        "description": "Langs Tokyos hovedgader står høje bygninger som en mur, og lige bagved breder husene i to etager sig. Hvor stort man må bygge, afhænger af gaden foran grunden. Arealerne langs hovedgaderne er udlagt til store bygninger, mens områderne bagved er udlagt til lave boliger. Desuden gælder det, at jo smallere gaden er, desto mindre etageareal må man bygge. Bygningerne langs hovedgaderne skal også fungere som en barriere, der forhindrer brande i at brede sig efter et jordskælv."
       },
-      "tip17": {
-        "title": "Knokl døgnet rundt",
-        "description": "Forlænger du arbejdstiden i panelet »Bestemmelser«, kan den samme arbejdsstyrke holde mere produktion i gang. Til gengæld lider helbred og fritid, og forbruget af underholdning falder. Bruger man for meget tid på at tjene penge, er der ingen tid til at bruge dem."
+      "tokyoWoodenDistricts": {
+        "title": "Tokyos træhuskvarterer",
+        "description": "Omkring Tokyos centrum findes der stadig kvarterer, hvor træhuse står tæt langs gyder, der er for smalle til biler. Husene blev bygget i hast, før der var anlagt ordentlige veje. Efter det store jordskælv i 1923 flyttede folk, der havde mistet deres hjem, ud til landsbyerne omkring byen, og husene skød op langs stierne mellem markerne. Efter krigen kom der lejeboliger af træ til folk fra provinsen. Brandfaren ved jordskælv er velkendt, men reglerne gør det svært at bygge nyt på grunde ved smalle gyder, og derfor bliver de gamle huse stående."
       },
-      "tip18": {
-        "title": "Spis, pendl, sov, gentag",
-        "description": "Lang transporttid til arbejde betyder mindre fritid og mindre forbrug af underholdning og lignende. Se på afstanden mellem bolig og arbejdsplads og på trængslen undervejs. Byens livlige kvarterer er bare udsigt fra vinduet for borgere, der kun kommer hjem for at sove."
+      "shutoExpressway": {
+        "title": "Tokyos bymotorveje",
+        "description": "Motorvejene i det centrale Tokyo løber lige oven over floder og snor sig igen og igen mellem bygningerne. De blev lagt der, hvor man slap for at købe jord. Før OL i Tokyo i 1964 skulle vejene bygges hurtigt, og der var ikke tid til at opkøbe grunde i det tætbebyggede centrum. I stedet brugte man floder, gamle voldgrave og pladsen over eksisterende gader. Selv den historiske bro, der regnes for udgangspunktet for Japans vejnet, endte under en hævet motorvej, men nu er man i gang med at flytte den strækning ned under jorden."
       },
-      "tip19": {
-        "title": "Rettidig omhu",
-        "description": "Lange tog kan kun bruges, hvis de kan være ved perronerne på alle linjens stationer. Tænk på perronlængden allerede, når du bygger stationerne, så du er klar til flere passagerer. Det hjælper ikke at forlænge én station, hvis de andre stadig er for korte."
+      "houston": {
+        "title": "Houston",
+        "description": "I Houston, en storby i det sydlige USA, kan man finde et højt lejlighedskompleks ved siden af et parcelhus i én etage. Byen har ingen regler, der adskiller boligområder fra erhvervsområder, og det er meget usædvanligt for en amerikansk storby. Flere gange har indbyggerne stemt om at indføre den slags regler, og hver gang er det blevet et nej. Mange ville ikke have, at byen skulle bestemme, hvordan de brugte deres egen jord. I de rigere kvarterer aftaler naboerne i stedet indbyrdes, at der ikke må bygges butikker eller etageboliger."
       },
-      "tip20": {
-        "title": "Ned under jorden med det",
-        "description": "Veje under jorden giver hverken støj eller luftforurening og kan beskytte bomiljøet i boligområder. Nogle problemer kan faktisk løses ved at grave dem ned."
+      "usDowntownParking": {
+        "title": "Parkering i amerikanske bymidter",
+        "description": "I mange amerikanske provinsbyer fylder parkeringspladser en stor del af centrum. I årtier skulle alle, der byggede nyt, sørge for et bestemt antal pladser. Kravet bredte sig over hele landet i midten af 1900-tallet, da bilen hurtigt blev udbredt. Samtidig flyttede indbyggere og butikker ud til forstæderne, og bygninger i centrum, som ikke længere blev brugt, blev til parkering. Når husene kommer til at ligge spredt, bliver det besværligt at gå, og så får folk endnu mere brug for bilen. I de senere år har flere og flere byer droppet kravet."
       },
-      "tip21": {
-        "title": "I skyggen af højhusene",
-        "description": "Høje bygninger kaster skygge mod nord og forringer bomiljøet hos naboerne. Hold øje med bygningernes højde og afstanden mellem dem. Også terræn som bjerge giver skygge. Byens fremtid kan godt være lys, selv om der er bælgmørkt nede på gaden."
+      "tverskayaStreet": {
+        "title": "Tverskaja-gaden i Moskva",
+        "description": "Langs Tverskaja-gaden, som løber gennem Moskvas centrum, står der stenbygninger, som er blevet flyttet længere tilbage, end de oprindelig stod. I 1930'erne blev gaden gjort mere end dobbelt så bred. Datidens regering ville bygge Moskva om til en værdig hovedstad for socialismen. Mange af bygningerne langs gaden blev revet ned, men nogle blev skåret fri af fundamentet, sat på skinner og rullet bagud. Vand og strøm var tilsluttet undervejs, og i nogle af bygningerne blev beboerne boende imens."
       },
-      "tip22": {
-        "title": "Pendlerkort frem for bilnøgler",
-        "description": "Når kollektiv trafik gør det nemt at komme til arbejde, skole og butikker, vælger husstandene lettere et liv uden bil. Pengene, de sparer på bilen, kan de bruge på andet forbrug."
+      "fez": {
+        "title": "Den gamle bydel i Fez",
+        "description": "Den gamle bydel i Fez, en tidligere hovedstad i det nordlige Marokko, er en labyrint af gyder, ifølge nogle over 9.000, hvor biler ikke kan komme ind. Byen blev til længe før bilernes tid og er bevaret, som den var. Varer blev båret af mennesker, æsler og muldyr, så gyderne behøvede kun at være brede nok til dem. Smalle gyder mellem høje mure giver også skygge i sommervarmen. Æsler og muldyr bruges stadig til at hente affald og bringe varer ud til butikkerne. Bydelen siges at være et af verdens største bilfri byområder."
       },
-      "tip23": {
-        "title": "Vi kører med luft",
-        "description": "Busser giver trafik på vejene, også uden passagerer. Kører der for mange, kan det gøre trængslen værre i stedet for bedre. Se på passagertal og afgangsinterval, og overvej, hvor mange afgange der er brug for."
+      "hanoi": {
+        "title": "Den gamle bydel i Hanoi",
+        "description": "I den gamle bydel i Vietnams hovedstad, Hanoi, sælger butikkerne i samme gade den samme slags varer: isenkram, legetøj, lægeurter og så videre. Engang slog håndværkere med samme fag sig ned i samme gade. De kom fra landsbyerne omkring byen og dannede et lav for hvert fag. Gaderne har stadig navn efter varerne, for eksempel Sølv, Papir og Sukker. Alle butikker ville vende ud mod gaden, og derfor er husene smalle foran og strækker sig langt bagud. I dag er der flere og flere gader, hvor man sælger noget andet, end navnet siger."
       },
-      "tip24": {
-        "title": "Muldvarpe betaler ikke grundleje",
-        "description": "Tunneler, der ligger dybt nok, kan føres igennem uden at opkøbe grunden ovenover. Lavere strækninger kræver stadig arealerhvervelse, så tjek dybde og overslag. Går forhandlingerne i hårdknude, så grav dybere."
+      "hoChiMinhCity": {
+        "title": "Ho Chi Minh-byen",
+        "description": "Morgen og aften fyldes gaderne i Ho Chi Minh-byen, Vietnams største by, af sværme af motorcykler. Mange kan ikke køre i bil helt hen til deres egen dør. Da byen voksede hurtigt, kunne vejbyggeriet ikke følge med, og det ene hus efter det andet blev bygget inderst i smalle gyder. Gyderne løber på kryds og tværs gennem hele byen, og mange bor langt fra det nærmeste busstoppested. Her er over 7 millioner motorcykler, næsten ti gange så mange som biler. Den første bybane åbnede først i slutningen af 2024, og hverdagen drejer sig stadig om motorcyklen."
       },
-      "tip25": {
-        "title": "Pendling i luften",
-        "description": "Selv hvor bjerge og stejle skråninger gør det svært at anlægge veje, kan en svævebane sørge for kollektiv trafik. Sørg også for veje til stationerne og omstigning til anden trafik. Er det for besværligt at komme frem på jorden, kan du jo lade borgerne hænge i luften."
+      "shenzhen": {
+        "title": "Shenzhen",
+        "description": "I Shenzhen, en millionby i det sydlige Kina lige ved Hongkong, ligger skyskraberne klos op ad kvarterer, hvor boligblokkene står så tæt, at man kan række ud og røre ved naboens vindue. Det var engang bondelandsbyer, som byen voksede uden om. I Kina tilhører jorden i byerne staten, mens jorden på landet tilhører landsbyerne. Da byen bredte sig hurtigt i 1980'erne, opkøbte myndighederne mest landbrugsjord og lod selve landsbyerne ligge. Landsbyboerne erstattede deres huse med højere blokke og lejede dem billigt ud til tilflyttede arbejdere. Mange bor der stadig."
       },
-      "tip26": {
-        "title": "Kø på elnettet",
-        "description": "Selv med rigelig produktionskapacitet når strømmen ikke frem, hvis elledningerne ikke kan bære nok. Før du bygger flere kraftværker, så tjek forbindelsen og overføringskapaciteten frem til den bydel, der mangler strøm. Én for tynd ledning undervejs kan begrænse forsyningen til hele byen."
+      "chinaHousingEstates": {
+        "title": "Boligområder i Kina",
+        "description": "I kinesiske byer står ens højhuse på række inde i store boligområder med mur omkring. Byerne har solgt brugsretten til jorden til ejendomsudviklere i meget store stykker. Det er mindre besværligt end at dele jorden op og anlægge gader, og salget er en vigtig indtægtskilde for byen. Højhusene vender endda samme vej, fordi byggereglerne kræver, at hver lejlighed får en vis mængde sollys også om vinteren. Men man kan ikke køre gennem områderne, så trafikken samler sig på de store gader udenom, og det bidrager til køerne."
       },
-      "tip27": {
-        "title": "Et beklageligt uheld",
-        "description": "Du kan sprænge en bygning, der står i vejen for udviklingen, i luften og få det til at ligne en ulykke. Men borgernes stemning bliver markant dårligere. Når du vil rydde en grund, så sammenlign udgiften til at opkøbe og rive ned med de spor, en hårdhændet metode efterlader i byen."
+      "singapore": {
+        "title": "Singapore",
+        "description": "I Singapore bor omkring 80 % af borgerne i højhuskvarterer, som staten har bygget. Målet var at løse en alvorlig bolignød på én gang. Indtil omkring 1960 boede mange trangt i tætpakkede huse uden vand og kloak. I 1961 mistede omkring 16.000 mennesker deres hjem i en storbrand. Regeringen indførte en lov, så den kunne købe jord billigt, byggede det ene boligområde efter det andet og solgte lejlighederne til beboerne. Mange unge ægtepar køber stadig en statsbygget lejlighed som deres første hjem."
       },
-      "tip28": {
-        "title": "Ud på havet",
-        "description": "Mangler du land, kan du skabe nye grunde ved opfyldning. Hvor der er ressourcer under havbunden, kan du også bygge olieplatforme."
+      "gangnam": {
+        "title": "Gangnam i Seoul",
+        "description": "Gangnam i det sydlige Seoul er et kvarter med høje boligblokke og nogle af Sydkoreas dyreste boliggrunde. For omkring 50 år siden var det landbrugsjord. Staten udbyggede det efter en samlet plan for at få folk til at flytte dertil. Dengang boede alt for mange nord for floden, der deler byen, og man var også urolig over, hvor tæt Nordkorea lå på. Syd for floden byggede staten broer, veje og boliger, og da folk alligevel ikke flyttede, lagde den prestigefyldte gymnasier derned. Familier, der gik op i uddannelse, fulgte efter, og grundpriserne steg."
       },
-      "tip29": {
-        "title": "Rødt, rødt, rødt",
-        "description": "Jo flere kryds med lyskurve, jo mere ventetid ved rødt lys hober sig op på turen. Undgå for mange kryds på hovedvejene. Laver du et pertentligt gadenet med kryds overalt, kan solen gå ned, før nogen når at se grønt lys."
+      "sovietHousing": {
+        "title": "Sovjetiske boligområder",
+        "description": "I Rusland, Ukraine og andre tidligere sovjetrepublikker har næsten hver eneste by rækker af boligblokke i fem etager, der ligner hinanden til forveksling. Fra slutningen af 1950'erne blev boliger masseproduceret efter de samme tegninger i hele landet. Efter Anden Verdenskrig manglede der boliger, og flere familier måtte ofte deles om én lejlighed. For at bygge hurtigere lavede man vægge og gulve på fabrik og samlede dem på stedet. Fem etager var almindeligt, fordi højere blokke krævede elevator, og det kostede både tid og penge. Nu er blokkene slidte, og i Moskva bliver de erstattet af nye."
       },
-      "tip30": {
-        "title": "Frit udsyn",
-        "description": "En sendemast dækker et større område, jo højere den er, og jo højere den står. Tjek, om der er bjerge eller andre forhindringer mellem masten og de steder, signalet ikke når. Et blokeret signal kommer ikke igennem, bare fordi man skruer op for viljestyrken."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "Lige bag luksuslejlighederne ved stranden i Rio de Janeiro ligger små huse stablet op ad bakkerne. Folk, der ikke havde råd til at leje, slog sig ned på de tomme, stejle skråninger tæt på deres arbejde. Da slaveriet hørte op i slutningen af 1800-tallet, kom arbejdssøgende til byen. I begyndelsen af 1900-tallet blev mange billige lejekaserner revet ned for at give plads til en bred avenue i centrum. De, der mistede deres hjem, byggede selv huse på bakkerne, hvor det var svært at bygge. Kvartererne kaldes favelaer, og i dag bor omkring 20 % af byens indbyggere i dem."
       },
-      "tip31": {
-        "title": "Havets gave",
-        "description": "Selv en by uden vandkilder i nærheden kan få vand fra et afsaltningsanlæg ved kysten. Men det kræver strøm at drive. Når du har fundet vand, skal du finde strøm."
+      "istanbul": {
+        "title": "Istanbul",
+        "description": "I udkanten af Istanbul står boligblokkene skulder ved skulder langs snoede gader. Mange af kvartererne begyndte som klynger af huse, der var bygget uden tilladelse. Fra 1950'erne kom mange fra landet for at finde arbejde, men der var ikke boliger nok. Så byggede de deres egne huse på ledig statsjord. Når først vægge og tag var på plads, krævede det en lang retssag at få huset revet ned, og derfor byggede nogle deres på en enkelt nat. Senere anerkendte staten ejerskabet, og husene blev lidt efter lidt erstattet af højere boligblokke."
       },
-      "tip32": {
-        "title": "Forebyggelse med job",
-        "description": "Arbejdsløshed er en af de ting, der gør byen mere utryg. Det handler ikke kun om flere betjente – borgerne skal også have steder at arbejde. Er arbejdsløsheden høj, så tjek antallet af ledige stillinger, de kvalifikationer, der efterspørges, og om folk kan komme frem til arbejdspladserne."
+      "ulaanbaatar": {
+        "title": "Ulan Bator",
+        "description": "I Mongoliets hovedstad, Ulan Bator, er bakkerne omkring det bebyggede centrum dækket af flytbare telte, der kaldes ger. De tilhører nomader fra steppen, som tog teltet med, da de flyttede til hovedstaden. Når en hård vinter slår dyrene ihjel, kan man ikke længere leve på steppen. Hovedstadens indbyggere kan få et stykke jord gratis, så tilflytterne hegner en bid af skråningen ind og rejser deres ger. I dag bor over halvdelen af byens indbyggere i sådanne kvarterer. Der er ingen centralvarme, så om vinteren fyrer man blandt andet med kul, og luftforureningen er et stort problem."
       },
-      "tip33": {
-        "title": "Regningen sendes til fremtiden",
-        "description": "Både bygninger og veje koster penge til reparationer, længe efter de er bygget. Udvider du for meget, bare fordi du har råd til at bygge, bliver fremtidens budgetter ædt op af driftsudgifter. Fremtidens borgmester er også dig."
+      "kibera": {
+        "title": "Kibera i Nairobi",
+        "description": "Kibera i Kenyas hovedstad, Nairobi, er et af Afrikas største slumområder, en tæt masse af huse med bliktag. Selv om det ligger tæt på centrum, mangler der ordentligt vand og kloak, for i lang tid blev Kibera ikke anerkendt som et rigtigt boligområde. Det begyndte i starten af 1900-tallet, under britisk styre, da nubiske soldater, der havde tjent i hæren, fik lov at bo her. Papirer på retten til jorden fik de aldrig. Efter uafhængigheden blev området regnet for statens jord, men folk blev ved med at komme, fordi huslejen var lav og arbejdet lå tæt på."
       },
-      "tip34": {
-        "title": "Pump ikke for meget",
-        "description": "Vandkilder fyldes op igen med tiden, men pumper du mere op, end der kommer til, falder reserverne. Sikr dig andre vandkilder, før efterspørgslen stiger. Flere pumper giver ikke mere vand."
+      "chongqing": {
+        "title": "Chongqing",
+        "description": "I Chongqing, en millionby i det indre Kina, kan pladsen, man går hen over, vise sig at være taget på et højhus. Byen er bygget på stejle skråninger, og de øverste og nederste etager i samme bygning kan have udgang til hver sin gade. Den ligger på et bjerg mellem to store floder og har næsten ingen flad jord. Derfor ligger vejene i lag oven på hinanden med broer og tunneler. Til togene valgte man monorail, som kan klare stejle stigninger og skarpe sving, og den snor sig ind og ud mellem bygningerne."
       },
-      "tip35": {
-        "title": "Øv, en bommert",
-        "description": "Veje og bygninger kan ikke uden videre flyttes, når byggeriet er gået i gang. Tjek retning, forbindelser og den grund, der bliver tilovers omkring dem, før du bekræfter. Men en vej, der ved et uheld blev skæv, bliver måske en del af byens charme, når man har vænnet sig til den."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "I La Paz i Bolivia bor de rige lavt og de fattige højt. Byen ligger i en dal mere end 3.000 m over havet, og jo længere ned man kommer, desto varmere er det, og desto lettere er det at trække vejret. Centrum ligger i omkring 3.600 m, mens højsletten over dalen når over 4.000 m. Deroppe er der koldt, og jorden er billig, så tilflyttere fra landet byggede deres huse der. Skrænter på omkring 400 m adskiller den øvre by fra den nedre. Nu kører der flere svævebaner mellem dem, og folk bruger dem til og fra arbejde hver dag."
       },
-      "tip36": {
-        "title": "Overvågningssamfundet",
-        "description": "Klik på en fodgænger eller en bil for at føje borgeren til »Fulgte borgere«. Brug det, når du vil følge med i en bestemt indbyggers liv. Du kan se byen gennem ét menneskes hverdag og ikke kun gennem statistik for hele byen."
+      "mexicoCity": {
+        "title": "Mexico City",
+        "description": "I den gamle bydel i Mexico City hælder kirker og gamle bygninger hver sin vej. Byen er bygget på en tidligere sø, og jorden synker stadig. Den oprindelige hovedstad lå på en ø i søen, og efter den spanske erobring blev vandet ledt bort og byen udvidet. Under jorden ligger et tykt lag blødt ler fuldt af vand. Når grundvandet pumpes op som drikkevand, trækker leret sig sammen, og jorden synker. Nogle steder er sunket mere end 10 m på under 100 år, og fordi farten varierer fra sted til sted, kommer bygningerne til at stå skævt."
       },
-      "tip37": {
-        "title": "Grundlast",
-        "description": "Sol- og vindkraftens produktion afhænger af vejret. Planlægger du kun ud fra forsyningen på solskinsdage, kan du komme til at mangle strøm, når vejret skifter. Kombinér med energikilder, der er mindre afhængige af vejret, som termiske kraftværker eller atomkraft."
+      "amsterdam": {
+        "title": "Amsterdam",
+        "description": "Langs Amsterdams kanaler står smalle, dybe huse klods op ad hinanden. I 1600-tallet var jorden ud mod kanalerne meget dyr. Byen levede godt af handel, og købmændene ville bo der, hvor varerne kunne losses direkte fra båden. Det siges også at have spillet ind, at skatten afhang af facadens bredde. I smalle huse bliver trapperne stejle, så store ting hejses op i et reb fra en krog under taget og tages ind gennem vinduet. Sådan gør folk stadig, når de flytter."
       },
-      "tip38": {
-        "title": "Stort kan rumme småt",
-        "description": "Nogle bygninger kan ikke bygges på små parceller. Har du et anlæg, du gerne vil bygge, så tjek, hvor meget plads det kræver, før du deler grunden op. Selv med masser af ledig jord er der ikke plads til store bygninger, hvis det hele er små parceller."
+      "chicago": {
+        "title": "Chicago",
+        "description": "I Chicagos ældre boligkvarterer ligger nogle haver og hoveddøre mere end 1 m lavere end gaden. I 1800-tallet hævede byen nemlig alle sine gader. Chicago blev bygget på sumpet jord, der knap nok lå højere end søen, så spildevandet blev stående, og sygdomme som kolera bredte sig. Man kunne ikke grave sig til nok fald på kloakkerne, så rørene blev dækket med jord, og gaderne blev lagt højere. Store bygninger i centrum blev løftet til det nye niveau med tusindvis af donkrafte. De huse, der ikke blev løftet, blev liggende lavt."
       },
-      "tip39": {
-        "title": "Den service koster",
-        "description": "Offentlig service som spildevandsrensning, affaldshåndtering, kommunikation og sundhed kan være gratis fra start. Sætter du en pris, betaler brugerne en del af driftsudgifterne. Om priserne skal være borgervenlige eller lidt mere saftige, er op til borgmesteren."
+      "tehran": {
+        "title": "Teheran",
+        "description": "Irans hovedstad, Teheran, ligger på en skråning ved foden af bjergene, og de højtliggende kvarterer mod nord er de fineste. Deroppe er det køligere, og luften er renere. Højdeforskellen mellem nord og syd er flere hundrede meter, og det kan mærkes i sommervarmen. Engang byggede konger og rige familier sommerhuse ved foden af bjergene mod nord. Vandet fra bjergene løb sydpå i underjordiske kanaler, så mod nord, tættest på kilden, siges man at have haft det reneste vand. I dag samler udstødningen sig let i den lave sydlige del, og forskellene består."
       },
-      "tip40": {
-        "title": "Kopiér, indsæt, by",
-        "description": "Når borgmesteren bygger, kan en eksisterende bygning kopieres. Behold type og antal etager, og byg på en parcel, hvor originalen kan være, så holder du byggeomkostningerne nede. Gadebilledet bliver lidt ensformigt, men det er godt for pengepungen."
+      "shibam": {
+        "title": "Shibam",
+        "description": "Shibam i Yemens ørken er en gammel by med omkring 500 tårnhuse af soltørrede lersten. Nogle har mere end syv etager, og byen kaldes »ørkenens Manhattan«. Den voksede i højden midt i en enorm ørken, fordi der var så lidt jord, hvor man kunne bo sikkert. Dalen omkring den bliver oversvømmet ved kraftig regn, så byen kunne kun bygges på et sted, der lå lidt højere. Den skulle også omgives af en mur til værn mod angreb. Regnen slider på lervæggene, og beboerne har holdt husene ved lige ved at pudse dem igen og igen."
       },
-      "tip41": {
-        "title": "Handler boligvalg kun om huslejen?",
-        "description": "Indbyggerne sammenligner husleje, turen til arbejde, skole og butikker, boligens kvalitet og bomiljøet, når de vælger, hvor de vil flytte hen. Støj, luftforurening, tryghed og sollys betyder også noget. En billig, men upraktisk bolig bliver sjældent valgt, og selv en praktisk bolig skal have en husleje, husstanden har råd til, og plads nok til at flytte ind."
+      "yazd": {
+        "title": "Yazd",
+        "description": "I ørkenbyen Yazd midt i Iran rager tårne, der ligner skorstene, op over hustagene. De henter vinden ind i husene i den varme sommer. Selv når der næsten er vindstille nede ved jorden, blæser det højere oppe. Tårnene fanger vinden og sender den ned i rummene, mens den varme luft slipper ud. Byen har også underjordiske kanaler, der fører vand ned fra bjergene, og i nogle huse køler det kolde vand luften. Den form for aircondition stammer fra længe før elektriciteten, og der er omkring 700 tårne tilbage i byen."
       },
-      "tip42": {
-        "title": "Bedre dybt end på grund",
-        "description": "Store havne som containerhavne, bulkhavne og tankskibshavne kræver tilstrækkelig vanddybde. Kyster, hvor havbunden falder stejlt, har dybt vand tæt på og egner sig godt til havne. Selv ved en flad kyst med lavt vand langt ud kan du bygge en havn, hvis du fylder op helt ud til det dybe vand."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "Det meste af den berømte kasinogade i Las Vegas ligger uden for byen Las Vegas. Hotelejerne ville slippe for at betale skat til byen. Det første hotel langs gaden blev bygget i 1940'erne, lige uden for bygrænsen. Da byen i 1950 ville indlemme området, fik ejerne amtet til at oprette en selvstændig by der. Derfor står selv det kendte skilt »Velkommen til Las Vegas« uden for byen. Det er stadig amtet og ikke byen, der administrerer gaden."
       },
-      "tip43": {
-        "title": "Jeg holder her bare lige…",
-        "description": "Mange parkerede biler på gaden sænker trafikkens hastighed og øger risikoen for ulykker. Byg parkeringspladser, så bilerne på gaden får et andet sted at holde. Det, der skulle være »Jeg holder her bare lige…«, kan ende med at holde hele byen tilbage."
+      "berlin": {
+        "title": "Berlin",
+        "description": "Set fra rummet om natten lyser det østlige Berlin orange og det vestlige hvidligt. Mens byen var delt, brugte de to sider forskellige slags gadelamper. Efter Anden Verdenskrig var Berlin delt mellem to lande i omkring 40 år, og veje og trafik blev udbygget hver for sig. I øst brugte man mange natriumlamper, som giver et orange lys. Sporvognene forsvandt også i vest, men fik lov at blive i øst. Mere end 30 år efter genforeningen er forskellene stadig tydelige."
       },
-      "tip44": {
-        "title": "Afskåret fra vejen",
-        "description": "Du kan godt bygge væk fra vejene, men jo længere en bygning ligger fra vejen, jo dårligere bliver adgangen. Fabrikker og butikker skal bruge længere tid på at få varer frem, og for boliger bliver turen til arbejde og indkøb tungere. Byg langs vejene, eller før en vej helt hen til bygningen."
+      "londonGreenBelt": {
+        "title": "Londons grønne bælte",
+        "description": "Tager man toget ud af London, hører husene pludselig op, og græsmarker og skov tager over. Byen er omgivet af et grønt område, som skal forhindre den i at brede sig mere. I første halvdel af 1900-tallet voksede boligkvartererne langs jernbanerne og slugte landet. Derfor blev der sat stramme grænser for nybyggeri omkring byen. Det grønne bælte er omkring tre gange så stort som London selv. Kritikere peger på, at det begrænser, hvor der kan bygges boliger, og er en af grundene til, at de er så dyre."
+      },
+      "japanUtilityPoles": {
+        "title": "Elmaster i Japan",
+        "description": "I japanske byer står der master langs gaderne, og over hovedet på folk hænger et væld af ledninger. Det er langt billigere og hurtigere end at grave dem ned. I anden halvdel af 1900-tallet, da økonomien voksede hurtigt, blev der sat den ene mast op efter den anden for at følge med efterspørgslen på strøm og telefon. At grave ledningerne ned siges at koste omkring 500 millioner yen pr. kilometer. Man skal desuden uden om vand- og gasrør, så det går langsomt. Selv i de centrale dele af hovedstaden Tokyo har under 10 % af gaderne ledningerne under jorden."
+      },
+      "districtSix": {
+        "title": "District Six i Cape Town",
+        "description": "I Cape Town i Sydafrika ligger et stort, tomt område lige op ad centrum. Kvarteret, der engang lå her, blev revet fuldstændig ned af staten. Det hed District Six og var hjem for omkring 60.000 mennesker med forskellig hudfarve. Politikken var at opdele boligområder efter race, og i 1966 bestemte regeringen, at området kun måtte bruges af hvide, og flyttede beboerne ud i byens udkant. Kritikken var hård, og der blev ikke bygget meget på jorden. Nu opføres der huse, som gives tilbage til de tidligere beboere, men arbejdet er forsinket."
+      },
+      "bucharest": {
+        "title": "Kirkerne i Bukarest",
+        "description": "I Rumæniens hovedstad, Bukarest, står gamle kirker, som om de var gemt bag store boligblokke. I 1980'erne blev hele kirker flyttet for at redde dem fra nedrivning. Datidens diktator, Ceaușescu, lod en stor del af den gamle by jævne med jorden for at bygge et gigantisk palads og en bred avenue. Mere end 20 kirker gik tabt, men en ingeniør fandt ud af, hvordan man kunne sætte en kirke på skinner med fundament og det hele og rulle den væk. Omkring et dusin blev reddet, men de fleste endte bag nye boligblokke, hvor de ikke kan ses fra avenuen."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "Vancouver House i Vancouver i Canada er et boligtårn, der begynder som en smal trekant og bliver bredere opad. Nær broen skulle bygninger holde omkring 30 m afstand til den. Grunden ligger klemt inde, hvor broen deler sig, og når afstanden er trukket fra, er der kun en lille trekant tilbage. Men reglen gjaldt kun op til omkring 30 m, hvor broen er tæt på. Længere oppe rager etagerne derfor ud mod broen og bliver rektangulære. En grund, som ingen troede kunne betale sig, endte med at give plads til mange boliger."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "I Whittier, en lille havneby i Alaska, bor over 80 % af indbyggerne i den samme bygning på 14 etager. Stedet var engang en militærby, og bygningen, hvor soldater og deres familier boede samlet, er stadig i brug. Havet fryser ikke til, heller ikke om vinteren, så det amerikanske militær byggede en havn her under Anden Verdenskrig. Kraftig blæst og masser af sne gør det svært at gå ud om vinteren, og derfor samlede militæret boligerne i store bygninger. Da det rejste, købte de tilbageværende indbyggere huset. Her er også butikker og posthus, og en gangtunnel fører til skolen."
+      },
+      "gateTower": {
+        "title": "Gate Tower Building",
+        "description": "Gennem femte til syvende etage i Gate Tower Building i Osaka i Japan går der en motorvej. Både bygningen og vejen skulle ligge på samme sted. I 1980'erne ville grundejerne bygge et hus der, hvor der også var planlagt en motorvejsafkørsel. De nægtede at sælge, og forhandlingerne trak ud. Omtrent samtidig kom der en ny ordning, som gjorde det muligt at bygge i rummet over og under veje. Dermed kunne de to lægges oven i hinanden. Vejen hviler på sine egne søjler, adskilt fra bygningen."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "Citigroup Center i New York er en bygning på 59 etager, der står på søjler, som er omtrent ni etager høje. På et hjørne af grunden lå der en kirke, og den måtte bygningen tage hensyn til. Kirken solgte jorden og retten til luftrummet på den betingelse, at der blev bygget en ny kirke på samme hjørne. Søjlerne blev derfor placeret midt på hver side og ikke i hjørnerne. Men året efter, at bygningen stod færdig, viste det sig, at den var sårbar over for kraftig vind på skrå, og den blev forstærket om natten. Det kom først offentligt frem næsten 20 år senere."
+      },
+      "lizibaStation": {
+        "title": "Liziba Station",
+        "description": "På Liziba Station i Chongqing i Kina kører monorailen tværs igennem en boligblok på 19 etager. Banen og boligblokken skulle ligge på samme sted. Chongqing er klemt inde mellem bjerge og floder, og der er meget lidt brugbar jord. Hvor stationen skulle ligge, var der også planlagt en boligblok. Ingen af dem kunne flyttes, så de blev tegnet sammen og bygget samtidig. Stationen ligger på sjette til ottende etage med boliger ovenover. Banen og bygningen står på hver sine søjler, så rystelserne ikke forplanter sig så let."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "På Leinster Gardens, en boliggade i London, er to af husene kun facader uden noget bagved. De skjuler undergrundsbanens spor på bagsiden, så det ikke kan ses fra gaden. I 1860'erne blev togene trukket af damplokomotiver, og der skulle være åbne strækninger, hvor røgen kunne slippe ud. To huse, der stod her, blev revet ned af den grund. For at den fine gade ikke skulle få et hul, byggede man mure, der ligner nabohusene på en prik. Går man om på bagsiden, kan man stadig se togene køre forbi."
+      },
+      "torontoSubstations": {
+        "title": "Torontos transformerstationer",
+        "description": "I boligkvartererne i Toronto, Canadas største by, står der bygninger, som ligner almindelige huse, men kun indeholder elektrisk udstyr. Det er transformerstationer, der er bygget, så de ligner husene omkring dem. Strømmen sendes ud med høj spænding, og spændingen skal sænkes tæt på det sted, hvor den bruges. Da byen voksede, blev der også brug for stationer i boligkvartererne, men ingen ville have synlige maskiner som nabo. Derfor gav elselskabet bygningerne vinduer og endda hoveddøre, så de faldt i med kvarteret. Mange af dem blev bygget i 1900-tallet."
+      },
+      "sembaCenter": {
+        "title": "Semba Center Building",
+        "description": "Semba Center Building i det centrale Osaka i Japan er en lang, smal bygning på omkring 1 km med en motorvej på taget. Butikker, der måtte flytte for at give plads til vejen, blev lagt ind under den. Før verdensudstillingen i 1970 ville byen bygge en stor vej tværs gennem Osaka fra øst til vest. Men ruten gik gennem et gammelt handelskvarter fuldt af grossister i stof og tøj. Derfor blev den hævede vej og bygningen lavet i ét, og butikkerne flyttede ind. Pengene fra salget af lokalerne hjalp også med at betale arbejdet. Der er stadig omkring 800 butikker."
+      },
+      "newShimbashi": {
+        "title": "New Shimbashi Building",
+        "description": "I New Shimbashi Building foran en station i det centrale Tokyo ligger små spisesteder, butikker med rabatbilletter, massageklinikker og andre småbutikker tæt som i en labyrint. De gamle butikker, der lå tæt omkring stationen, flyttede alle sammen ind her. Efter Anden Verdenskrig opstod der et stort sortbørsmarked, hvor varer blev solgt uden tilladelse, og med tiden blev det til et kvarter af bittesmå butikker. Da myndighederne i Tokyo erstattede kvarteret med én bygning, fik de oprindelige butikker lov at flytte med ind. Bygningen stod færdig i 1971 og har stadig stemningen fra dengang. I de senere år har planerne om at erstatte den taget form."
+      },
+      "shirahigeHigashi": {
+        "title": "Shirahige-Higashi",
+        "description": "Shirahige-Higashi i det østlige Tokyo er et boligområde, hvor blokke på omkring 40 m står som en mur i mere end 1 km. Det blev bygget som en brandmur, der skal beskytte folk mod brande efter et jordskælv. Området var fuldt af træhuse og fabrikker, og man frygtede, at folk ikke ville have noget sted at flygte hen, hvis ilden bredte sig efter et stort skælv. Myndighederne i Tokyo byggede derfor boligerne på en tidligere fabriksgrund og anlagde en evakueringsplads på omkring 9 ha bagved, langs floden. Ved brand lukkes åbningerne mellem blokkene med porte, der holder flammer og varme ude."
+      },
+      "ohashiJunction": {
+        "title": "Motorvejskrydset Ohashi",
+        "description": "I motorvejskrydset Ohashi nær Tokyos centrum går motorvejen i spiral inde i en rund bygning, der ligner et stadion. Den forbinder to motorveje med en højdeforskel på omkring 70 m på et lille stykke jord. Den ene går på en bro omkring 35 m over jorden, den anden i en tunnel omkring 35 m under. Hvis stigningen skal være jævn, må vejen være lang, men området omkring er tæt bebygget. Løsningen blev at lade vejen køre rundt og rundt på samme sted. Det hele er lukket inde af vægge og tag for at holde på støj og udstødning, og ovenpå ligger der en park."
+      },
+      "tokyoStation": {
+        "title": "Tokyo Station",
+        "description": "Den røde murstensbygning på Tokyo Station har tre etager og er langt lavere end skyskraberne omkring den. Den kunne forblive lav, fordi den højde, der ikke blev brugt, blev solgt til nabobygningerne. På en så attraktiv grund må man egentlig bygge meget større. I begyndelsen af 2000'erne kom der en ordning, hvor retten til at bygge etageareal kan flyttes til grunde i nærheden. Jernbaneselskabet solgte retten og brugte pengene på restaureringen, som siges at have kostet omkring 50 milliarder yen. De bygninger, der købte den, er tilsvarende større."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "Tokyo Skytree er med sine 634 m Japans højeste sendetårn. Det er næsten dobbelt så højt som Tokyo Tower fra 1958, for at signalerne ikke skal blive blokeret af de stadig flere skyskrabere. Tokyo Tower er 333 m højt, og da der kom flere bygninger på over 200 m i centrum, blev modtagelsen dårlig nogle steder. Radio- og tv-stationerne ønskede sig derfor et nyt tårn på omkring 600 m. Der var plads nok på en tidligere godsbanegård et stykke fra centrum. Tårnet åbnede i 2012, og området omkring det er blevet et turistmål."
+      },
+      "hessTriangle": {
+        "title": "Hess-trekanten",
+        "description": "I et fortov i New York ligger en trekant af privat jord med sider på under 70 cm. Det lille stykke blev til overs på grund af en fejl ved opmålingen. I begyndelsen af 1900-tallet rev byen mere end 250 bygninger ned for at give plads til en avenue og en metrolinje. En af dem var en beboelsesejendom, der tilhørte familien Hess, men selve hjørnet af grunden var ikke blevet byens. Byen bad om at få det som gave. Familien sagde nej og lagde fliser, hvor der står, at jorden »aldrig er blevet stillet til rådighed for offentlige formål«. Fliserne ligger der endnu."
+      },
+      "berlinWallTreehouse": {
+        "title": "Hytten ved Berlinmuren",
+        "description": "Midt i Berlin står en hytte i to etager, bygget af skrot og gammelt træ, med en køkkenhave til. Dengang muren stod, var det et stykke jord, som ingen af de to lande tog sig af. Muren fulgte ikke grænsen helt nøjagtigt, og noget østtysk jord blev liggende på vestsiden. Myndighederne i vest havde ikke noget at skulle have sagt der, og fra øst var det skåret af ved muren. I begyndelsen af 1980'erne plantede en mand, der var indvandret fra Tyrkiet, grøntsager på den tomme grund og byggede en hytte. Den fik lov at blive stående, da muren forsvandt, og familien passer den stadig."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "I Baarle, en by i den sydlige del af Nederlandene, går grænsen til Belgien tværs gennem huse og butikker. Mere end 20 belgiske enklaver ligger spredt i byen. Det begyndte i middelalderen, da to feudalherrer delte jorden her mellem sig i små stykker. Senere endte stykkerne i hvert sit land, og de indviklede grænser blev hængende. Et hus på grænsen hører til det land, hvor hoveddøren er. Skatter og regler er forskellige i de to lande, og derfor har nogle ejere flyttet hoveddøren over på den side, der passede dem bedst."
+      },
+      "kowloonWalledCity": {
+        "title": "Kowloon Walled City",
+        "description": "Indtil 1990'erne lå der i Hongkong en sammengroet masse af bygninger ved navn Kowloon Walled City, hvor over 30.000 mennesker boede på omkring 2,6 ha. Bygninger uden tilladelse kunne hobe sig op, fordi hverken Storbritannien eller Kina havde ordentlig kontrol med stedet. Da briterne lejede jorden omkring det i slutningen af 1800-tallet, blev netop denne plet, et kinesisk fort, holdt udenfor. Hvem der bestemte her, forblev uklart. Efter krigen samledes flygtninge på stedet, og det ene hus efter det andet skød op uden tegninger eller tilladelse. I 1990'erne blev det hele revet ned, og nu er det en park."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "Ponte City i Johannesburg, Sydafrikas største by, er en cylinderformet boligblok på 54 etager med en hul kerne. I 1990'erne lå affaldet flere etager højt derinde. Beboerne var skiftet ud, og ingen tog sig længere af bygningen. Da den stod færdig i 1975, var det en luksusejendom, hvor kun hvide måtte bo. Da de hvide flyttede ud til forstæderne, holdt bankerne op med at låne penge ud i området, og byens service blev mangelfuld. I dag er bygningen sat i stand, og der bor kontoransatte og studerende."
+      },
+      "torreDavid": {
+        "title": "Torre David",
+        "description": "I Venezuelas hovedstad, Caracas, boede der engang omkring 3.000 mennesker i et ufærdigt højhus på 45 etager. Kontorbygningen var blevet forladt midt i byggeriet, og i byen var der mange, som manglede et hjem. Den skulle have været hovedsæde for et finansselskab, men i midten af 1990'erne gik byggeriet i stå, da bygherren døde, og en finanskrise brød ud. I 2007 begyndte folk at flytte ind. De lagde selv strøm og vand ind og åbnede butikker. Der var ingen elevator, så man gik på trapperne helt op til 28. etage. Fra 2014 blev beboerne flyttet til andre byer."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "Midt i Thailands hovedstad, Bangkok, står et forladt højhus på 49 etager. Det var næsten færdigt, da den økonomiske krise i 1997 stoppede byggeriet. Thailand havde haft højkonjunktur, og den ene luksusejendom efter den anden blev rejst. Denne var omkring 80 % færdig, da valutaen pludselig faldt i værdi, og bygherren fik problemer. Omtrent samtidig gik hundredvis af andre byggerier i landet i stå. De fleste blev senere færdiggjort eller revet ned, men her blev spørgsmålene om penge og ejerskab aldrig løst, så bygningen står, som den stod."
+      },
+      "johannesburg": {
+        "title": "Johannesburg",
+        "description": "I centrum af Johannesburg, Sydafrikas største by, er der mange ulovligt besatte bygninger uden strøm og vand. Firmaer og indbyggere flyttede ud til forstæderne, og ejerne holdt op med at passe på dem. Indtil begyndelsen af 1990'erne skulle folk i landet bo adskilt efter race, og centrum var de hvides. Da reglerne begyndte at løsne sig, tog husejerne høj husleje af sorte lejere, som stod svagt, og holdt op med at reparere. De hvide og virksomhederne flyttede til forstæderne mod nord, og kriminelle bander overtog de forladte bygninger. Arbejdet med at få liv i området fortsætter."
+      },
+      "lasVegasTunnels": {
+        "title": "Tunnelerne under Las Vegas",
+        "description": "Under kasinoerne i Las Vegas ligger der regnvandstunneler, hvor der efter nogles skøn bor mere end 1.000 mennesker. De er som regel tørre og giver ly for ørkenheden. Den hårde ørkenjord suger kun lidt regn, så selv en kort byge kan sætte byen under vand. Derfor blev der bygget lange afløbskanaler under gaderne. Folk, der havde mistet deres hjem på grund af stigende husleje eller arbejdsløshed, begyndte at bo i dem. Men når det regner, fosser vandet ind i tunnelerne på et øjeblik, og nogle har mistet livet, fordi de ikke nåede ud i tide."
+      },
+      "seoulBanjiha": {
+        "title": "Seouls halvkældre",
+        "description": "I Seoul er der mange halvkælderlejligheder, hvor vinduerne sidder næsten i højde med gaden. Kældre, der var bygget som beskyttelsesrum, blev taget i brug som boliger. I 1970'erne, da spændingen mellem Syd- og Nordkorea steg, kom der krav om kælder i boliger. Samtidig strømmede folk til Seoul fra resten af landet, og der manglede værelser. Husejerne begyndte at leje deres kældre ud, og senere godkendte staten det. Huslejen er lav, men rummene bliver let oversvømmet ved skybrud, og i 2022 omkom der mennesker. Byen vil nedbringe antallet af halvkælderboliger."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "I Detroit, engang hjertet af den amerikanske bilindustri, breder græsset sig, hvor tomme huse er revet ned. Befolkningen er faldet til omkring en tredjedel af de cirka 1,85 millioner, der boede her i 1950. Bilfabrikkerne manglede plads og byggede nye fabrikker i forstæderne og i andre delstater. Statsstøttede boliglån og nye motorveje trak også hvide familier ud til forstæderne. Sorte familier fik nej, når de ville købe hus der, og blev tilbage i en by med færre og færre job. Skatteindtægterne svandt ind, og i 2013 gik byen konkurs. I de senere år er virksomheder begyndt at vende tilbage til centrum."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "Pruitt-Igoe, et enormt boligområde i St. Louis midt i USA, blev sprængt i luften kun omkring 20 år efter, at det stod færdigt. Der var ikke penge nok til vedligeholdelsen, og husene forfaldt. I 1950'erne blev der bygget 33 blokke på hver 11 etager. Staten betalte for byggeriet, men driften skulle dækkes af beboernes husleje. Da byen mistede indbyggere, og flere og flere lejligheder stod tomme, tørrede huslejeindtægterne ud. Reparationerne gik i stå, kriminaliteten steg, og endnu flere flyttede. I 1970'erne blev alle blokkene revet ned."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "Bijlmermeer i udkanten af Amsterdam blev bygget som fremtidens by, men mange af bygningerne er revet ned. Lejligheder stod tomme, og området blev utrygt. Fra slutningen af 1960'erne blev der rejst højhuse i et bikubemønster med bilveje på broer og gangstier i det grønne nedenunder. Men metroen til centrum og butikkerne kom for sent, og middelklassen valgte hellere et hus med have. I de tomme lejligheder flyttede mange indvandrere fra tidligere kolonier ind uden tilstrækkelig hjælp. Nu bliver højhusene erstattet af lavere boliger, og området har ændret sig meget."
+      },
+      "parisBanlieue": {
+        "title": "Forstæderne omkring Paris",
+        "description": "Omkring Paris ligger der store boligområder spredt, en skarp kontrast til de smukke gader i centrum. De var et forsøg på at løse boligmanglen efter Anden Verdenskrig ved at bygge enorme mængder boliger på billig jord. Fra 1950'erne til 1970'erne flyttede fabriksarbejdere og indvandrerfamilier ind. Senere forsvandt fabrikkerne, og arbejdsløsheden steg. Nogle planlagte veje og jernbaner blev aldrig bygget, og fra visse områder tager det over en time at komme ind til centrum. I 2005 bredte ungdomsoptøjer herfra sig til hele landet. Nu bygges der om, og nye jernbanelinjer er på vej."
+      },
+      "southBronx": {
+        "title": "South Bronx",
+        "description": "I South Bronx i det nordlige New York var der brand på brand i 1970'erne, og mange karréer lå i ruiner. I mange tilfælde var det husejerne selv, der satte ild til for at få forsikringspengene. Da beboerne flyttede, faldt husene i værdi, og bankerne undgik at låne penge ud i området. Det kunne ikke længere betale sig at reparere, og flere og flere bygninger var forsikret for mere, end de kunne sælges for. Byen havde desuden dårlig økonomi og nedlagde flere brandstationer her. Siden var det beboernes egne organisationer, der gik forrest i genopbygningen."
+      },
+      "mumbai": {
+        "title": "Mumbais gamle lejeboliger",
+        "description": "I Mumbai, Indiens største by, sker det, at gamle lejeboliger styrter sammen i regntiden. Huslejen har været frosset fast i årtier, og ejerne er holdt op med at reparere. En lov fra 1947 låste huslejen i gamle ejendomme på niveauet fra omkring 1940. Den skulle beskytte lejerne, men mens priserne steg, rykkede huslejen sig knap nok. Ejerne har hverken penge til eller grund til at sætte i stand, og lejerne bliver boende, fordi de ikke vil miste en billig bolig. Nybyggeri kræver beboernes samtykke, og forhandlingerne tager lang tid."
+      },
+      "cairoCityOfTheDead": {
+        "title": "De dødes by i Cairo",
+        "description": "I Egyptens hovedstad, Cairo, ligger De dødes by, en gammel gravplads, hvor mange mennesker bor. Huslejen i centrum er høj, og flere og flere har gjort bygningerne mellem gravene til deres hjem. Mange af gravene her har rum og gårde, hvor familierne kan opholde sig, når de er på besøg, så man kan bo under tag. I begyndelsen var det mest gravpassere, der boede her, men da folk kom fra landet i 1900-tallet, og der blev mangel på boliger, flyttede flere ind. I dag er der strøm og butikker. Samtidig bliver dele af området revet ned for at give plads til veje."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Hongkongs opdelte lejligheder",
+        "description": "I Hongkong er omkring 110.000 boliger små rum på kun nogle få kvadratmeter, lavet ved at dele en lejlighed op. For mange er huslejen for en almindelig lejlighed for høj. Offentlige boliger er billige, men ventetiden er flere år. Ejere i gamle bygninger tjener også mere på at dele en lejlighed op og leje ud til mange end på at leje ud til én familie. I nogle rum ligger køkkenet lige ved siden af toilettet, og nogle har ingen vinduer. Siden 2026 har der været nye krav, blandt andet et forbud mod rum på under 8 kvadratmeter."
+      },
+      "jakarta": {
+        "title": "Jakarta",
+        "description": "I det nordlige Jakarta, Indonesiens største by, beskytter en betonmur boligkvarterer, der nu ligger under havets overflade. Jorden synker hele tiden, fordi der er pumpet for meget grundvand op. Mange områder mangler vandledninger, og både hjem og fabrikker har brugt brønde. Når vandet forsvinder, presses jorden sammen, og overfladen synker. Dele af det nordlige Jakarta er sunket mere end 2 m på ti år. En moské, der blev oversvømmet af havvand og forladt, står der stadig. Den synkende by var en af grundene til, at regeringen besluttede at bygge en ny hovedstad på en anden ø."
+      },
+      "newOrleans": {
+        "title": "New Orleans",
+        "description": "Store dele af New Orleans i det sydlige USA ligger under havets overflade, og regnvandet skal pumpes ud. Byen voksede ved at tørlægge vådområder, og derefter sank jorden. I begyndelsen lå der kun en by på den lidt højere jord langs floden. Da der kom kraftige pumper i starten af 1900-tallet, blev vådområderne omkring den også til boligkvarterer. Men den drænede jord trak sig sammen, og landet kom til at ligge lavt som bunden af en skål. Under orkanen i 2005 brast digerne langs kanalerne, og det meste af byen blev oversvømmet. De gamle kvarterer langs floden slap forholdsvis nådigt."
+      },
+      "venice": {
+        "title": "Venedig",
+        "description": "Antallet af indbyggere i Venedigs gamle bydel er faldet fra omkring 170.000 i 1950'erne til under 50.000. Da turismen voksede, blev det sværere at bo her. Det kan bedre betale sig at leje ud til rejsende end til fastboende, så huslejen steg, og der blev færre boliger at leje. Butikker med mad og dagligvarer blev til souvenirbutikker. På travle dage kommer der over 80.000 turister, og i dag er der flere senge til turister, end der er indbyggere. Siden 2024 har byen taget entré af endagsturister på dage med trængsel."
+      },
+      "ordos": {
+        "title": "Den nye bydel i Ordos",
+        "description": "Den nye bydel i Ordos, i Indre Mongoliet i det nordlige Kina, blev som nybygget kendt som en by, hvor næsten ingen boede. Selve byen blev bygget på én gang, før indbyggerne var kommet. Ordos var blevet rig på kul og anlagde i 2000'erne brede veje og et museum til en planlagt befolkning på en million. Lejlighederne blev solgt, men mange blev købt af folk, der håbede på stigende priser, og stod tomme. Senere flyttede rådhuset og populære gymnasier hertil, og børnefamilierne fulgte efter. Nu bor her over 100.000 mennesker, men det er langt færre end planlagt."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "Forest City, på kunstige øer i det sydlige Malaysia, blev planlagt til 700.000 mennesker, men de fleste af lejlighederne i højhusene står tomme. De kinesiske købere, som byen var bygget til, kunne ikke længere købe. Et kinesisk ejendomsselskab byggede den tæt på nabolandet Singapore og solgte mest til investorer i Kina. Så satte den kinesiske regering strenge grænser for, hvor mange penge der måtte føres ud af landet. Der er få job i nærheden, og de fleste, der købte, bor ikke i byen. Selskabet har også en enorm gæld, og i 2024 havde byen omkring 9.000 indbyggere."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "I California City, i ørkenen i det vestlige USA, er et net af veje ridset ind i ødemarken uden huse. Vejene blev bygget først, i den tro, at det ville blive en storby. I 1958 købte en ejendomsudvikler et enormt område, reklamerede for det som en kommende rival til Los Angeles og solgte grunde. Titusindvis blev solgt til folk, der håbede, at prisen ville stige. Men stedet lå langt fra storbyen og havde få job, så næsten ingen byggede hus. Målt på areal er det delstatens tredjestørste by, men den har kun omkring 15.000 indbyggere."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "I Centralia, en mineby i det østlige USA, har det brændt under jorden i mere end 60 år, og næsten alle er flyttet. Der er gået ild i kullet under byen. Man mener, at en brand på lossepladsen i 1962 bredte sig til et kullag. Gamle minegange gik på kryds og tværs, så ilden spredte sig under jorden, og alle forsøg på at slukke den slog fejl. Jorden sank sammen, og giftig gas trængte op, så myndighederne flyttede beboerne. Engang boede her omkring 1.000 mennesker. I 2020 var der fem tilbage."
+      },
+      "moynaq": {
+        "title": "Moynaq",
+        "description": "I Moynaq i Usbekistan i Centralasien står der rustne fiskerbåde midt i ørkenen. Stedet var engang en havneby, men Aralsøen, som det lå ved, tørrede ud. Aralsøen var tidligere verdens fjerdestørste sø. Fra 1960'erne ledte Sovjetunionen vandet fra de to floder, der løb ud i den, til bomuldsmarkerne. Uden nyt vand blev søen mindre og mindre, og kysten rykkede mere end 100 km væk. Fiskeriet blev umuligt, og konservesfabrikken lukkede. Bådene, der blev tilbage, er i dag en turistattraktion."
+      },
+      "mirabel": {
+        "title": "Mirabel Lufthavn",
+        "description": "Mirabel Lufthavn uden for storbyen Montreal i det østlige Canada har et af verdens største lufthavnsområder, men ikke et eneste passagerfly. Den lå langt fra byen og var besværlig, hvis man skulle skifte fly, så de rejsende forsvandt. Den åbnede i 1975 som afløser for en ældre lufthavn. Men indenrigsflyene blev på den gamle, og de, der skulle videre, måtte tage en lang bustur. Nogen jernbane ind til byen blev der heller ikke bygget. Passagerflyene flyttede lidt efter lidt tilbage, og det sidste lettede i 2004. I dag bruges Mirabel til fragt og flyproduktion."
+      },
+      "hopewell": {
+        "title": "Søjlerne i Bangkok",
+        "description": "Langs en jernbane i Thailands hovedstad, Bangkok, stod der længe betonsøjler på række i kilometervis uden at bære noget som helst. En gigantisk plan om motorvej og jernbane oven på hinanden var standset halvvejs. Projektet begyndte i 1990, men hver ny regering ændrede kursen, og arbejdet kom næsten ikke ud af stedet. Så kom der en valutakrise, og i 1998 blev det opgivet. Søjlerne, der stod tilbage, fik tilnavnet »Bangkoks Stonehenge« efter oldtidsmindet i England. De fleste blev senere revet ned, og i 2021 åbnede en anden jernbane."
+      },
+      "yuzawa": {
+        "title": "Yuzawa",
+        "description": "I Yuzawa, i bjergene midt i Japan, står der langt flere højhuse, end man venter i en by med omkring 8.000 indbyggere. De blev bygget i stort tal i 1980'erne og begyndelsen af 1990'erne som ferieboliger for skiløbere. Med højhastighedstoget tog turen fra Tokyo kun godt en time, og højkonjunkturen faldt sammen med en skibølge. Da bølgen var forbi, ville flere og flere sælge, for der skal betales fællesudgifter og skat, selv om lejligheden ikke bruges. Nogle lejligheder langt fra stationen har været til salg for 100.000 yen. I de senere år er flere flyttet hertil, og nogle priser er steget."
+      },
+      "yubari": {
+        "title": "Yubari",
+        "description": "Yubari i det nordlige Japan blomstrede engang på grund af kulminerne, men i 2007 gik byen konkurs. Efter at minerne var lukket en efter en, havde den brugt alt for mange penge på turisme. Befolkningen er faldet støt fra toppen på omkring 120.000 omkring 1960. For at skabe job investerede byen blandt andet i en forlystelsespark og et skisportssted, men der kom ikke så mange gæster som håbet. For at betale gælden blev der skåret i blandt andet skoler og hospitaler. Nu prøver byen at trække sig sammen ved at lade de få tusinde, der er tilbage, flytte til boliger i centrum."
+      },
+      "sakishima": {
+        "title": "Sakishima i Osaka",
+        "description": "På Sakishima, et opfyldt område ved havet i Osaka i Japan, knejser en skyskraber på 256 m over alt omkring sig. Planen om et nyt centrum her gik ikke som håbet. I 1980'erne ville byen tiltrække firmaer inden for handel og informationsteknologi til området. Skyskraberen stod færdig i 1995, men da var højkonjunkturen allerede forbi, og få firmaer ville hertil, så langt fra centrum. Driftsselskabet gik konkurs, og bygningen, der havde kostet omkring 120 milliarder yen, blev købt af Osaka-præfekturet for omkring 8,5 milliarder. I dag huser den offentlige kontorer og et hotel."
+      },
+      "odaiba": {
+        "title": "Odaiba i Tokyo",
+        "description": "Odaiba, på opfyldt land ved havet i Tokyo, er kendt som turiststed, men skulle egentlig have været et kontorkvarter. Midt i planen vendte økonomien, og firmaerne udeblev. I slutningen af 1980'erne manglede Tokyo kontorer, og byens myndigheder besluttede at bygge et nyt forretningskvarter her. Det skulle indledes med en stor udstilling i 1996. Men det ene firma efter det andet trak sig, og udstillingen blev aflyst, da en guvernør, der havde lovet netop det, blev valgt. På de tomme grunde kom der indkøbscentre og forlystelsesparker, og turisterne begyndte at komme."
+      },
+      "naypyidaw": {
+        "title": "Naypyidaw",
+        "description": "Naypyidaw midt i Myanmar har været landets hovedstad siden flytningen i 2005. Her er en vej med ti spor i hver retning, men næsten ingen biler. Regeringen planlagde og byggede byen fra bunden på tom jord, med veje, der er alt for store til antallet af indbyggere. Den forklarede flytningen med, at den tidligere hovedstad, Yangon, var overfyldt og lå for tæt på landets udkant. Men erhvervslivet og jobbene blev i Yangon, og de, der flyttede, var mest embedsmænd og deres familier. Kontorer og boliger ligger desuden langt fra hinanden, og man ser kun få til fods."
+      },
+      "canberra": {
+        "title": "Canberra",
+        "description": "I Australiens hovedstad, Canberra, ligger der store skove og græsarealer mellem de bebyggede områder, og vilde kænguruer er et almindeligt syn. Byen er planlagt, så den kan vokse, uden at naturen går tabt. Både Sydney og Melbourne ville være hovedstad, så man byggede en ny by mellem dem. Da befolkningen voksede, lod man ikke én bykerne brede sig, men byggede flere mindre byer et stykke fra hinanden og lod bakkerne imellem ligge urørt hen. Næsten halvdelen af indbyggerne bor stadig inden for 500 m af et naturreservat."
+      },
+      "brasilia": {
+        "title": "Brasília",
+        "description": "Brasiliens hovedstad, Brasília, er en planlagt by, bygget fra bunden på en højslette inde i landet. Fra luften har den form som et fly, men mange af dem, der arbejder i hovedstaden, bor i byer uden for den form. I de centrale dele blev der aldrig afsat plads nok til alle, der arbejder der. I slutningen af 1950'erne kom titusindvis af arbejdere fra hele landet for at bygge byen, men ingen havde rigtig tænkt over, hvor de skulle bo bagefter. Omkring den voksede den ene satellitby efter den anden op. Huslejen i centrum er høj, og mange pendler stadig langt."
+      },
+      "chandigarh": {
+        "title": "Chandigarh",
+        "description": "Den mest populære seværdighed i Chandigarh, en planlagt by i det nordlige Indien, er en skulpturhave lavet af skrot. Den var ikke med i planen, men en vejinspektør begyndte at bygge den i al hemmelighed, helt alene. I 1950'erne blev der bygget en ny delstatshovedstad her, og fra de nedrevne bygninger kom der store mængder affald. Han samlede det og lavede skulpturer i 18 år i en skov, hvor det var forbudt at bygge. Da haven blev opdaget i 1975, var den tæt på at blive revet ned, men den overlevede takket være borgernes støtte. I dag er den en offentlig park."
+      },
+      "astana": {
+        "title": "Astana",
+        "description": "Astana, hovedstaden i Kasakhstan i Centralasien, ligger på en steppe, hvor temperaturen kan falde til under minus 30 grader om vinteren. Hovedstaden blev lagt i dette barske klima, fordi den forrige lå i landets sydøstlige hjørne og var udsat for jordskælv. I 1997 flyttede regeringen fra Almaty i syd hertil, tættere på landets midte. Et andet mål siges at have været at knytte nord, hvor mange etniske russere bor, tættere til resten af landet. Siden skød skyskrabere og ministerier op på steppen. Til de kolde vintre er der endda et gigantisk, teltformet indkøbscenter med pool og sandstrand."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "Abuja, hovedstaden i Nigeria i Vestafrika, er en ny by næsten midt i landet. Stedet blev valgt, fordi det ikke var kerneområde for nogen bestemt folkegruppe eller religion. I Nigeria bor der over 250 folkegrupper, med mange muslimer i nord og mange kristne i syd. Den tidligere hovedstad, Lagos, ligger i landets sydvestlige hjørne, og dens befolkning var blevet for stor. Flytningen blev besluttet i 1976, og i 1991 blev Abuja officielt hovedstad. I centrum står både en stor moské og en stor kirke."
+      },
+      "sejong": {
+        "title": "Sejong",
+        "description": "Sejong midt i Sydkorea er en administrativ by med mange ministerier, men den er ikke hovedstad. En domstol stoppede en plan om at flytte hovedstaden. I begyndelsen af 2000'erne ville regeringen bygge en ny hovedstad for at lette presset på Seoul. Men i 2004 slog forfatningsdomstolen fast, at Seouls status som hovedstad er en sædvane med samme vægt som selve forfatningen. Derfor blev kun en del af ministerierne flyttet. Parlamentet blev i Seoul, og mange embedsmænd rejser de omkring 120 km dertil, hver gang der er møde."
+      },
+      "egyptNewCapital": {
+        "title": "Egyptens nye administrative hovedstad",
+        "description": "I ørkenen øst for Egyptens hovedstad, Cairo, bygges en ny by med Afrikas højeste bygning og en kæmpestor moské. Målet er at flytte ministerier og mennesker ud af Stor-Cairo, hvor næsten 20 millioner bor. Næsten hele Egypten er ørken, og de fleste bor på den smalle stribe langs Nilen. Regeringen har bygget ørkenbyer før, men der var få job, og de voksede ikke som håbet. Denne gang flytter ministerierne først, og mange er kommet siden 2023. Efter planen skal her bo omkring 6,5 millioner mennesker."
+      },
+      "saintPetersburg": {
+        "title": "Sankt Petersborg",
+        "description": "I centrum af Sankt Petersborg, Ruslands gamle hovedstad, er bygningerne omtrent lige høje, og kun kirketårnene rager op. I 1800-tallet var det forbudt at bygge højere end kejserens palads. Byen blev grundlagt i begyndelsen af 1700-tallet af Peter den Store i sumpene ved en flodmunding som Ruslands port til Europa. Et velordnet bybillede blev anset for vigtigt, og der var nøje regler for, hvordan man skulle bygge. I 1844 blev paladsets højde grænsen for almindelige bygninger. Reglen gjaldt indtil begyndelsen af 1900-tallet og lagde grunden til det, man ser i dag."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "Fra luften ser byen Palmanova i det nordøstlige Italien ud som en perfekt stjerne. Den blev tegnet som en fæstning, hvor fjender kunne beskydes fra en anden del af muren, uanset hvor de kom fra. Republikken Venedig byggede den i slutningen af 1500-tallet for at forsvare sin grænse. Den skulle også være en idealby med mange indbyggere, men ingen havde lyst til at bo i en grænseby, hvor der let kunne blive kamp. I 1622 benådede republikken derfor forbrydere og gav dem jord og byggematerialer, så de bosatte sig her. Den stjerneformede mur står endnu og er på verdensarvslisten."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "I Karlsruhe i det sydvestlige Tyskland stråler 32 veje ud fra slottet. Byen blev bygget midt i en tom skov med slottet som midtpunkt. I begyndelsen af 1700-tallet blev den lokale fyrste uvenner med indbyggerne i den by, hvor han boede, og flyttede til et nyt slot. Fra slotstårnet kan man se ned ad alle vejene. For at lokke folk til skoven fik tilflytterne jord og slap for skat. Bebyggelsen blev lagt syd for slottet, så byen ligner en udslået vifte."
+      },
+      "jaipur": {
+        "title": "Jaipur",
+        "description": "I den gamle bydel i Jaipur i det nordvestlige Indien har alle bygningerne den samme rødligt lyserøde farve. Hele byen blev malet i 1876 i anledning af et besøg af en britisk prins. Indien var dengang under britisk styre, og den lokale konge siges at have valgt lyserød som en velkomstfarve. Bagefter blev det en regel, at husene i den gamle bydel skal have den farve. Jaipur er en planlagt by fra 1700-tallet med brede gader i et gitter. De velordnede kvarterer er på verdensarvslisten."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "Når man går gennem den gamle bydel i Savannah i det sydlige USA, kommer man med få minutters mellemrum til en plads med skygge fra træer. Byen blev bygget i enheder, der hver består af en plads og jorden omkring den. Den blev grundlagt i 1700-tallet af nybyggere fra Storbritannien, og hver familie fik lige meget jord. Pladserne blev brugt til markeder, møder og militærøvelser. Da byen voksede, føjede man nye, tilsvarende enheder til ved siden af de gamle, og der kom flere pladser. Da en af dem blev til parkering i 1950'erne, opstod en bevægelse for at bevare bymiljøet. I dag er der 22 pladser tilbage."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "I centrum af Salt Lake City i det vestlige USA er gaderne omkring 40 m brede, og det tager tid at komme over dem til fods. De følger en byplan, der blev lavet, før der fandtes biler. Byen blev grundlagt af medlemmer af et kristent trossamfund, og allerede før de kom i 1847, havde de kirkens plan for en idealby. Karréerne er også store, omkring 200 m på hver led, så hvert hus kunne få sin egen køkkenhave. En populær historie fortæller, at gaderne blev gjort brede, så oksekærrer kunne vende, men den menes at være opstået senere."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "Milton Keynes nordvest for London har meget få trafiklys og i stedet over 100 rundkørsler. Byen blev planlagt, så bilerne kunne køre med så få stop som muligt. Byggeriet begyndte på landbrugsjord i slutningen af 1960'erne for at lette bolignøden i London. De store veje danner et gitter med omkring 1 km imellem, og næsten overalt, hvor de mødes, er der en rundkørsel. Fodgængere og cyklister har deres egne stier, som går under eller over de store veje. Men omgivelserne ligner hinanden så meget, at folk, der ikke er kendt på stedet, siges let at fare vild."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "Nowa Huta, øst for den gamle by Kraków i det sydlige Polen, blev planlagt som en by uden kirke. Den kommunistiske regering ville bygge en idealby for arbejdere, der ikke støttede sig til religion. Byggeriet begyndte i 1949 sammen med et gigantisk stålværk. Men mange af arbejderne kom fra landet og var katolikker, og de ville have en kirke. I 1960 kom det til voldsomme sammenstød, da myndighederne prøvede at fjerne et kors, som beboerne havde rejst. Beboerne brugte omkring ti år på selv at bygge en kirke, og den stod færdig i 1977."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "La Grande-Motte på Frankrigs middelhavskyst er en badeby med rækker af boligblokke, der ligner pyramider. For at skabe et nyt feriemål lod staten én arkitekt tegne hele byen. I 1960'erne tog flere og flere til Spaniens kyst i sommerferien, og regeringen ville have feriesteder ved landets egne strande. Man valgte en sump fuld af myg, hvor der næsten ikke boede nogen. Myggene blev bekæmpet, der blev plantet træer, og byen blev bygget fra bunden. Den trappeformede arkitektur giver mange lejligheder sol og dæmper vinden fra havet."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Masdar City i De Forenede Arabiske Emirater blev planlagt som en bilfri fremtidsby, men i dag kører der almindelige biler. Systemet, der skulle erstatte dem, blev for dyrt. Planlægningen begyndte i 2006, og målet var en by, der kun brugte vedvarende energi. Hele byen skulle hæves omkring 7 m, og nedenunder skulle små førerløse elbiler køre. Men den globale finanskrise tvang planlæggerne til at spare, og idéen om at hæve byen blev droppet. De førerløse biler kører kun på en strækning på omkring 800 m."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "Dybt inde i Amazonas i Brasilien ligger Fordlândia, en by, hvor huse i amerikansk stil og et vandtårn stadig står. Den amerikanske bilfabrikant Ford byggede den i slutningen af 1920'erne for at producere gummi til dæk. Firmaet ryddede skoven, plantede gummitræer og krævede, at arbejderne skulle spise og leve på amerikansk vis. I 1930 gjorde utilfredse arbejdere oprør i spisesalen. Træerne stod desuden så tæt, at sygdom bredte sig hurtigt. Der kom aldrig gummi nok til bilerne, og i 1945 opgav Ford byen."
       }
     }
   }

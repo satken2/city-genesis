@@ -235,180 +235,449 @@
     "startGame": "Aloita peli",
     "nowLoading": "Ladataan…",
     "startError": "Aloittaminen epäonnistui. Yritä uudelleen.",
-    "todaysTips": "Päivän vinkki",
+    "heading": "Kaupunkisuunnittelua eri puolilla maailmaa",
+    "showAnother": "Näytä toinen",
     "gotIt": "Sulje",
     "items": {
-      "tip1": {
-        "title": "Raha kiertää",
-        "description": "Kaupungin rakennustyöt ja julkisten laitosten palkat päätyvät yritysten ja kotitalouksien tuloiksi ja rahoittavat ostoksia ja uutta tuotantoa. Pelkkä verojen kerääminen ei pidä taloutta käynnissä. Ohjaa budjettia tarpeellisiin palveluihin ja korjauksiin ja palauta raha kaupungin kiertoon."
+      "hongKong": {
+        "title": "Hongkong",
+        "description": "Hongkongissa vihreät, rakentamattomat vuoret kohoavat heti kapeiden asuintornien takana. Kaupunki kasvaa ylöspäin eikä leviä rinteille, koska rakennuskelpoista maata on niukasti. Valtaosa vuorista on jyrkkiä, noin 40 % alueesta on suojeltu muun muassa puistoiksi, ja kaupunkikäytössä on vain noin neljännes. Lisäksi lähes kaikki maa on hallituksen omistuksessa. Se huutokauppaa käyttöoikeuksia vähän kerrallaan, mikä pitää hinnat korkeina. Jotta kalliille tontille saadaan tarpeeksi asuntoja, on rakennettava korkealle."
       },
-      "tip2": {
-        "title": "Pitkä tie turvallisuuteen",
-        "description": "Turvattomassa ympäristössä kasvaneet kaupunkilaiset syyllistyvät aikuisinakin muita herkemmin rikoksiin. Jatka poliisitoimintaa ja lasten kasvuympäristön parantamista. Yleisen turvallisuuden korjaaminen juuria myöten vie vähintään sukupolven."
+      "kowloon": {
+        "title": "Kowloon",
+        "description": "Hongkongin Kowloonin niemimaan vanhoissa kaupunginosissa reilun kymmenen kerroksen talot seisovat kuin samaan korkeuteen leikattuina. Aivan kaupungin vieressä oli vuoteen 1998 asti lentokenttä, ja rakennusten korkeutta rajoitettiin lentoturvallisuuden vuoksi. Laskeutuvat koneet lensivät matalalla suoraan asuintalojen yli. Asunnoista oli kova kysyntä, joten jokainen talo rakennettiin suurimpaan sallittuun korkeuteen ja katot asettuivat samaan tasoon. Kun kenttä siirtyi kauemmas, rajoitus poistui, ja nyt purettujen talojen tilalle nousee pilvenpiirtäjiä."
       },
-      "tip3": {
-        "title": "Tietä, kiitos!",
-        "description": "Palokunnasta on apua vasta, kun se pääsee paikalle. Vaikka paloasema olisi olemassa, vahingot kasvavat, jos matka on liian pitkä tai tiet ruuhkautuneet. Tarkista budjetin lisäksi asemien sijainti ja kulkureitit."
+      "paris": {
+        "title": "Pariisi",
+        "description": "Pariisin keskustassa talot ovat keskenään samankorkuisia, ja pilvenpiirtäjät ovat ryhmittyneet heti kaupungin rajan ulkopuolelle. Itse kaupungissa korkeaa rakentamista on rajoitettu tiukasti. Sysäyksen antoi vuonna 1973 valmistunut, noin 210 metriä korkea Montparnassen torni. Sen katsottiin pilanneen kaupunkimaiseman, ja vuonna 1977 rakennusten enimmäiskorkeudeksi määrättiin suurimmassa osassa Pariisia 37 metriä. Toimistoja tarvittiin silti paljon, joten korkeat talot keskittyivät kaupungin länsipuolelle La Défenseen, jossa rajoitusta ei ole."
       },
-      "tip5": {
-        "title": "Kivinen tie",
-        "description": "Jyrkkään rinteeseen rakennettava tie on paljon työläämpi kuin tasamaalle tehtävä. Kartan lyhin reitti ei aina ole halvin. Vertaa maastoa ja rakennuskustannusarvioita ja harkitse myös pientä kiertotietä."
+      "london": {
+        "title": "Lontoo",
+        "description": "Lontoon pilvenpiirtäjät seisovat muutamana erillisenä ryhmänä, ja niiden väliin jää matalaa kaupunkia. Näin Pyhän Paavalin katedraali näkyy yhä kaukaisille kukkuloille ja silloille. Näkymiä alettiin suojella 1930-luvulla, ja nykyään korkeaa rakentamista rajoitetaan niillä linjoilla, jotka kulkevat sovituista katselupaikoista katedraalille. Yksi paikoista on puiston kukkula noin 16 kilometrin päässä. Siksi pilvenpiirtäjät keskitetään alueille, joiden yli linjat eivät kulje."
       },
-      "tip6": {
-        "title": "Suunnitelmallisuutta, kiitos",
-        "description": "Kun asukkaita ja tehtaita tulee lisää, myös sähkön ja veden kysyntä kasvaa. Jos laitosten rakentaminen aloitetaan vasta pulan iskiessä, valmistumista saa odottaa. Tarkista tarjonnan varmuusmarginaali ennen uuden kaupunginosan rakentamista."
+      "newYork": {
+        "title": "New York",
+        "description": "New Yorkin Manhattanilla on paljon vanhoja rakennuksia, jotka kapenevat ylöspäin portaittain. Muoto on peräisin vuoden 1916 säännöstä, jonka mukaan ylempien kerrosten piti olla sitä kauempana kadusta, mitä korkeammalla ne olivat. Edellisenä vuonna oli valmistunut valtava, koko tontin täyttävä talo, joka jätti ympäröivät kadut ja rakennukset varjoon. Uusien talojen oli siksi päästettävä valoa ja ilmaa kadulle. Sääntö muuttui vuonna 1961, ja monet sitä uudemmat talot ovat laatikoita, jotka ovat yhtä leveitä alhaalta ylös."
       },
-      "tip7": {
-        "title": "Hiljaa hyvä tulee",
-        "description": "Nopeusrajoituksen nostaminen nopeuttaa matkoja, mutta lisää onnettomuusriskiä. Myös jyrkät kaarteet vaativat varovaisuutta. Tarkista tien muoto ja nopeusrajoitus paikoissa, joissa sattuu paljon onnettomuuksia."
+      "washingtonDc": {
+        "title": "Washington",
+        "description": "Yhdysvaltain pääkaupungin Washingtonin keskustassa ei ole pilvenpiirtäjiä. Rakennuksen sallittu korkeus riippuu lain mukaan edessä olevan kadun leveydestä. Kun kaupunkiin nousi vuonna 1894 noin 50 metriä korkea kerrostalo, naapurit pelkäsivät, etteivät palokunnan tikkaat yltäisi sen ylimpiin kerroksiin, ja korkeutta alettiin rajoittaa lailla. Nykyisen lain mukaan enimmäiskorkeus on kadun leveys lisättynä noin 6 metrillä. Laki ei koske pääkaupungin ulkopuolta, joten joen toisella puolella naapuriosavaltiossa on rivi korkeita taloja."
       },
-      "tip8": {
-        "title": "Sijoitus tulevaisuuteen",
-        "description": "Sairaaloiden ja kehittyneiden tehtaiden työvoimapula ei ratkea pelkästään väkilukua kasvattamalla. Järjestä yliopistoon pääaineet ja aloituspaikat, joilla koulutetaan tarvittavia osaajia, ja varaa suunnitelmassa aikaa myös valmistumiselle."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "Kanadan länsirannikolla Vancouverissa keskustan asuintornien välistä näkyvät vuoret lahden takana. Kaupunki suojelee näkymiä ja on määrännyt alueet, joille ei saa rakentaa korkeaa. Vuonna 1989 määriteltiin, mistä puistoista, silloilta ja muista paikoista vuorten pitää näkyä, ja näkymän tielle osuvien rakennusten korkeutta rajoitettiin. Asuintalotkin on tehty kapeiksi torneiksi, joiden väliin jää tilaa. Asunnoista on kuitenkin pulaa, ja siksi osaa rajoituksista lievennettiin vuonna 2024."
       },
-      "tip9": {
-        "title": "Kestämään tehty",
-        "description": "Jos korjaukset laiminlyödään, rakennukset ja tiet rapistuvat ja voivat lopulta romahtaa. Tulipalot ja romahdukset heikentävät myös kaupunkilaisten mielialaa, joten koko budjetin käyttäminen uudisrakentamiseen on riskialtista. Jätä rahaa myös olemassa olevien rakennusten korjauksiin ja palontorjuntaan."
+      "kyoto": {
+        "title": "Kioto",
+        "description": "Japanin vanhassa pääkaupungissa Kiotossa on noin 1,4 miljoonaa asukasta, mutta keskustassa ei ole yhtään pilvenpiirtäjää. Kaupunki rajoittaa rakennusten korkeutta, jotta näkymät temppeleihin ja vuorille säilyisivät. Jokainen uusi torni ja korkea hotelli on 1960-luvulta lähtien herättänyt kiistan kaupunkikuvasta. Vuonna 2007 keskustan korkeusraja laskettiin 45 metristä 31 metriin, ja kattomainokset kiellettiin. Asuntoja ja toimistoja on kuitenkin vaikea lisätä, minkä sanotaan osaltaan ajavan nuoria muualle, ja viime vuosina rajoja on paikoin lievennetty."
       },
-      "tip10": {
-        "title": "Suurpalo",
-        "description": "Tiiviisti rakennetulla alueella yhden talon tulipalo leviää helposti naapureihin. Palokunnan lisäksi tulen leviämistä estää rakennusten väliin jätetty tila."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "Lounaisjapanilaisessa Fukuokassa on yli 1,6 miljoonaa asukasta, mutta sen keskustassa ei juuri ole pilvenpiirtäjiä. Lentokenttä on aivan keskustan vieressä, ja rakennusten korkeutta on rajoitettu lentoturvallisuuden vuoksi. Kentältä pääsee metrolla keskustaan noin 10 minuutissa. Se on kätevää, mutta vastapainoksi taloista ei voitu tehdä korkeita. Vuodesta 2014 rajoituksia on lievennetty valtion poikkeusluvalla siellä, missä turvallisuus sen sallii. Se käynnisti uudistusaallon, jossa keskustan vanhoja taloja korvataan uusilla."
       },
-      "tip11": {
-        "title": "Kaiva syvemmältä",
-        "description": "Valitse kaivosten ja öljykenttien sijainti luonnonvarojen esiintymien perusteella. Varannot hupenevat, kun niitä hyödynnetään. Kaivoksista elävän kaupungin on mietittävä myös, mistä työpaikat ja verotulot tulevat esiintymien ehdyttyä."
+      "shanghai": {
+        "title": "Shanghai",
+        "description": "Shanghain halki virtaavan joen länsirannalla on vanhoja länsimaistyylisiä rakennuksia, itärannalla taas pilvenpiirtäjiä. Itäpuoli eli Pudong oli enimmäkseen peltoa ja tehtaita, kunnes sen kehittämisestä päätettiin vuonna 1990. Joen yli kuljettiin lähinnä laivalla, ja Pudongia pidettiin niin hankalana paikkana, että sanottiin: ”Mieluummin sänky lännessä kuin huone Pudongissa.” Kun joen yli alkoi vuonna 1991 valmistua suuria siltoja, laajalle tyhjälle maalle voitiin rakentaa kokonaan uusi finanssikeskus. Vanha länsiranta on sille jyrkkä vastakohta."
       },
-      "tip12": {
-        "title": "Kaupungin lypsylehmä",
-        "description": "Kun pormestari rakennuttaa asuin- tai liikerakennuksia, kaupunki saa vuokratuloja asukkailta ja yrityksiltä. Tyhjät tilat eivät tuota mitään, joten tarkista kysytyt käyttötarkoitukset, lähialueen tyhjät tilat ja sijainti."
+      "frankfurt": {
+        "title": "Frankfurt",
+        "description": "Saksan länsiosassa sijaitsevassa Frankfurtissa on pilvenpiirtäjien keskittymä, mikä on maassa harvinaista. Pankit kerääntyivät kaupunkiin toisen maailmansodan jälkeen. Ennen sotaa rahoituksen keskus oli Berliini, mutta maan jakauduttua se jäi Itä-Saksan ympäröimäksi. Länsi-Saksan keskuspankki sijoitettiin Frankfurtiin, ja suuret liikepankit seurasivat perässä. Pommitukset olivat tuhonneet keskustaa, mikä sekin helpotti korkeiden talojen rakentamista. Vielä nykyäänkin suurin osa Saksan pilvenpiirtäjistä on täällä."
       },
-      "tip13": {
-        "title": "Verokarhu tulee",
-        "description": "Veroprosentit vaikuttavat kaupungin tulojen lisäksi yritysten kustannuksiin ja kannattavuuteen. Niitä voi käyttää myös elinkeinopolitiikkaan esimerkiksi keventämällä kasvatettavan toimialan verotaakkaa. Kun verotulot eivät riitä, tarkista toimialojen tilanne ennen kuin korotat veroja kaikille."
+      "auckland": {
+        "title": "Auckland",
+        "description": "Uuden-Seelannin suurimmassa kaupungissa Aucklandissa korkeiden talojen välistä näkyy pieniä, kukkuloilta näyttäviä tulivuoria. Rakennusten korkeutta rajoitetaan, jotta ne pysyisivät näkyvissä. Kaupunki rakennettiin noin 50 tulivuoren alueelle, ja maan alkuperäiskansalle maoreille tulivuoret ovat tärkeitä paikkoja, jotka yhdistävät heidät esivanhempiin. Katselupaikkojen ja tulivuorten välisille linjoille ei ole saanut rakentaa korkeaa 1970-luvulta lähtien. Joidenkin mielestä asuntoja mahtuisi ilman rajoituksia paljon enemmän, ja keskustelu jatkuu."
       },
-      "tip14": {
-        "title": "Varasuunnitelma",
-        "description": "Kun voimalaitos tai voimalinja pysähtyy onnettomuuden tai katastrofin vuoksi, vaikutukset leviävät sähköä käyttäviin tehtaisiin ja kaupunkilaisten arkeen. Varaa tärkeälle infralle sekä varalaitoksia että vaihtoehtoisia siirtoreittejä, jotta yksi vika ei pysäytä koko kaupunkia."
+      "barcelona": {
+        "title": "Barcelona",
+        "description": "Ilmasta katsottuna Barcelonan uudempi kaupunki on täynnä neliönmuotoisia kortteleita, joiden kulmat on leikattu pois. 1800-luvun asemakaava määräsi kaikille kortteleille saman muodon. Viistot kulmat paransivat näkyvyyttä risteyksissä ja helpottivat kääntymistä. Kaavan laatinut insinööri oli ajatellut korttelien sisäosat puutarhoiksi. Maanomistajat halusivat kuitenkin rakentaa niin paljon kuin mahdollista, ja monen puutarhan paikalle tuli taloja ja tehtaita. Nyt kaupunki muuttaa korttelien sisäosia vähitellen takaisin puistoiksi."
       },
-      "tip15": {
-        "title": "Koti hakusessa",
-        "description": "Jos keskustan tyhjiä tontteja jätetään käyttämättä, kotinsa menettäneet asettuvat niille helposti ja syntyy slummi. Kun tarjolla on asuntoja kohtuulliseen vuokraan, asukkaat muuttavat vähitellen niihin ja slummi kutistuu itsestään."
+      "sanFrancisco": {
+        "title": "San Francisco",
+        "description": "San Franciscon kadut nousevat jyrkätkin mäet suoraan ylös mutkittelematta. Ruutukaava vedettiin piittaamatta maaston muodoista. 1800-luvun puolivälissä kaupunkiin virtasi väkeä ja maata myytiin kovaa vauhtia, ja samankokoiset suorakulmaiset tontit oli helppo mitata ja myydä. Maanmittari ehdotti myös maastoa myötäileviä katuja, mutta maata jo omistavat vastustivat ajatusta. Hevosvaunut eivät selvinneet syntyneistä jyrkistä mäistä, ja niitä varten rakennettiin myöhemmin kaapeliraitiotie."
       },
-      "tip16": {
-        "title": "Teollisuuskeskittymät",
-        "description": "Kun samaa tuotetta tai sen raaka-aineita valmistavat toimialat sijoittuvat lähekkäin, sijainti on tuotannolle edullinen. Mieti, voisitko keskittää toisiinsa liittyvät toimialat sen sijaan, että hajauttaisit tehtaita ympäri kaupunkia. Asuinalueiden lähellä on kuitenkin otettava huomioon melu ja ilmansaasteet."
+      "tokyoMainRoads": {
+        "title": "Tokion pääkadut",
+        "description": "Tokion pääkatujen varsilla korkeat talot seisovat kuin muuri, ja heti niiden takana levittäytyy kaksikerroksisia pientaloja. Talon sallittu koko riippuu sen edessä kulkevasta kadusta. Pääkatujen varret on kaavoitettu suurille rakennuksille ja niiden takana oleva alue matalille asuintaloille. Lisäksi kerrosalaa saa rakentaa sitä vähemmän, mitä kapeampi edessä oleva katu on. Pääkatujen talojen toivotaan myös toimivan muurina, joka pysäyttää maanjäristyksen jälkeen leviävät tulipalot."
       },
-      "tip17": {
-        "title": "Duunia yötä päivää",
-        "description": "Kun pidennät työaikaa määräyspaneelista, sama määrä työntekijöitä riittää suurempaan tuotantoon. Samalla terveys ja vapaa-aika kärsivät, ja viihdekulutus vähenee. Jos tienaamiseen menee liikaa aikaa, rahan käyttämiseen ei jää aikaa."
+      "tokyoWoodenDistricts": {
+        "title": "Tokion puutalokorttelit",
+        "description": "Tokion keskustaa ympäröivillä alueilla on yhä kortteleita, joissa puutaloja on tiheässä autoille liian kapeiden kujien varsilla. Talot rakennettiin kiireessä ennen kunnollisia katuja. Vuoden 1923 suuren maanjäristyksen jälkeen kotinsa menettäneet muuttivat ympäröiviin maalaiskyliin, ja taloja nousi peltojen välisten polkujen varsille. Toisen maailmansodan jälkeen tuli lisää puisia vuokrataloja maalta muuttaville. Järistystä seuraavien palojen vaara tunnetaan, mutta kapean kujan varrella uuden talon rakentamista rajoittavat säännöt, joten vanhat talot pysyvät paikoillaan."
       },
-      "tip18": {
-        "title": "Työmatkahelvetti",
-        "description": "Pitkät työmatkat vähentävät vapaa-aikaa ja viihteeseen käytettävää rahaa. Tarkista kotien ja työpaikkojen välinen etäisyys ja työmatkareittien ruuhkat. Vilkas ostoskatu on pelkkää ikkunamaisemaa kaupunkilaiselle, joka ehtii kotiin vain nukkumaan."
+      "shutoExpressway": {
+        "title": "Tokion kaupunkimoottoritiet",
+        "description": "Tokion keskustan moottoritiet kulkevat jokien yllä ja mutkittelevat talojen välissä. Niille valittiin paikat, joista ei tarvinnut ostaa maata. Teitä tarvittiin nopeasti vuoden 1964 olympialaisiin, eikä tiiviisti rakennetussa keskustassa ollut aikaa hankkia tontteja. Siksi käytettiin jokien, vanhojen vallihautojen ja olemassa olevien katujen yläpuolista tilaa. Jopa historiallinen silta, jota pidetään Japanin tieverkon alkupisteenä, jäi korotetun tien alle. Nyt tätä osuutta siirretään maan alle."
       },
-      "tip19": {
-        "title": "Kauaskatseisuutta",
-        "description": "Pitkiä junia voi käyttää vain, jos ne mahtuvat linjan jokaisen aseman laituriin. Mieti laiturien pituus jo asemaa rakentaessasi, jotta matkustajamäärien kasvulle on tilaa. Yhden aseman pidentäminen ei auta, jos muut asemat jäävät lyhyiksi."
+      "houston": {
+        "title": "Houston",
+        "description": "Yhdysvaltain eteläosan suurkaupungissa Houstonissa yksikerroksisen omakotitalon naapurina voi olla asuintorni. Kaupungissa ei ole kaavamääräyksiä, jotka erottaisivat asuin- ja liikealueet toisistaan. Yhdysvaltain suurkaupungissa se on hyvin harvinaista. Määräyksistä on äänestetty useita kertoja, mutta ne on aina hylätty, sillä monet eivät halunneet kaupungin päättävän heidän maansa käytöstä. Varakkailla asuinalueilla asukkaat sopivat sen sijaan keskenään, ettei sinne rakenneta kauppoja eikä kerrostaloja."
       },
-      "tip20": {
-        "title": "Maton alle",
-        "description": "Maan alle rakennetut tiet eivät aiheuta melua eivätkä ilmansaasteita, joten ne ovat yksi tapa suojella asuinalueiden asuinympäristöä. Jotkin ongelmat voi tosiaan haudata."
+      "usDowntownParking": {
+        "title": "Pysäköintialueet Yhdysvaltain keskustoissa",
+        "description": "Monessa Yhdysvaltain maakuntakaupungissa laaja osa keskustasta on pysäköintialuetta. Uuden rakennuksen yhteyteen on pitkään ollut pakko rakentaa tietty määrä autopaikkoja. Vaatimus levisi koko maahan 1900-luvun puolivälissä, kun autot yleistyivät nopeasti. Samaan aikaan asukkaat ja kaupat siirtyivät esikaupunkeihin, ja käyttämättömiksi jääneiden talojen paikoille tehtiin parkkipaikkoja. Kun talot harvenevat, kävely hankaloituu ja autoa tarvitaan entistä enemmän. Viime vuosina yhä useampi kaupunki on luopunut vaatimuksesta."
       },
-      "tip21": {
-        "title": "Pilvenpiirtäjien varjossa",
-        "description": "Korkeat rakennukset luovat varjon pohjoispuolelleen ja heikentävät naapuruston asuinympäristöä. Kiinnitä huomiota rakennusten korkeuteen ja väleihin. Myös vuoret ja muut maastonmuodot luovat varjoa. Kaupungin tulevaisuus voi olla valoisa, vaikka kadulla olisi pilkkopimeää."
+      "tverskayaStreet": {
+        "title": "Moskovan Tverskaja-katu",
+        "description": "Moskovan keskustan läpi kulkevalla Tverskaja-kadulla on kivitaloja, jotka on siirretty alkuperäiseltä paikaltaan taaksepäin. Katu levennettiin 1930-luvulla yli kaksinkertaiseksi. Silloinen hallitus halusi muokata Moskovasta sosialismille sopivan pääkaupungin. Suurin osa kadun varren taloista purettiin, mutta osa irrotettiin perustuksistaan, nostettiin kiskoille ja vedettiin kauemmas. Vesi ja sähkö pidettiin kytkettyinä, ja joissakin taloissa asukkaat jatkoivat elämäänsä sisällä koko siirron ajan."
       },
-      "tip22": {
-        "title": "Kausikortti autoa parempi",
-        "description": "Kun joukkoliikenteellä pääsee helposti töihin, kouluun ja kauppaan, kotitaloudet valitsevat helpommin autottoman elämän. Auton omistamisesta säästyvät rahat voi käyttää muuhun kulutukseen."
+      "fez": {
+        "title": "Fèsin vanhakaupunki",
+        "description": "Pohjois-Marokossa sijaitsevan entisen pääkaupungin Fèsin vanhakaupunki on kujien sokkelo, johon autot eivät pääse. Kujia sanotaan olevan yli 9 000. Kaupunki rakennettiin ennen autoja ja on säilynyt entisellään. Tavaraa kantoivat ihmiset, aasit ja muulit, joten kujan leveydeksi riitti, että ne mahtuivat kulkemaan. Kapeat kujat ja korkeat seinät antavat myös varjoa kesän kuumuudessa. Aasit ja muulit keräävät jätteitä ja vievät tavaraa kauppoihin yhä. Vanhakaupungin sanotaan olevan maailman suurimpia autottomia kaupunkialueita."
       },
-      "tip23": {
-        "title": "Seuraava pysäkki: ei kukaan",
-        "description": "Bussit lisäävät tieliikennettä, vaikka niissä ei olisi yhtään matkustajaa. Liian tiheä vuoroväli voi pahentaa ruuhkia sen sijaan, että helpottaisi niitä. Mieti tarvittavaa vuoromäärää matkustajamäärien ja vuorovälien perusteella."
+      "hanoi": {
+        "title": "Hanoin vanhakaupunki",
+        "description": "Vietnamin pääkaupungin Hanoin vanhassakaupungissa saman alan kaupat ovat samalla kadulla: yhdellä myydään rautatavaraa, toisella leluja, kolmannella lääkekasveja. Ennen vanhaan saman alan käsityöläiset asettuivat samalle kadulle. He muuttivat ympäröivistä kylistä ja perustivat ammattikuntia. Kadut on nimetty tavaroiden mukaan, kuten Hopea, Paperi ja Sokeri. Jokainen kauppias halusi kadun varteen, joten talot ovat edestä kapeita ja jatkuvat pitkälle taakse. Nykyään yhä useammalla kadulla myydään muuta kuin mitä nimi lupaa."
       },
-      "tip24": {
-        "title": "Myyrä ei maksa maavuokraa",
-        "description": "Riittävän syvälle rakennettu tunneli voi kulkea ostamatta maata sen yläpuolelta. Matalilla osuuksilla maanhankinta on tarpeen, joten tarkista syvyydet ja kustannusarviot. Jos neuvottelut takkuavat, kaiva vähän syvemmälle."
+      "hoChiMinhCity": {
+        "title": "Ho Chi Minhin kaupunki",
+        "description": "Vietnamin suurimman kaupungin Ho Chi Minhin kadut täyttyvät aamuin illoin moottoripyörien parvista. Moni ei pääse autolla kotiovelleen asti. Kun kaupunki laajeni nopeasti, katujen rakentaminen ei pysynyt perässä, ja taloja nousi yhä syvemmälle kapeiden kujien varsille. Autoille liian ahtaita kujia risteilee kaikkialla, ja monesta kodista on pitkä matka bussipysäkille. Moottoripyöriä on yli 7 miljoonaa, lähes kymmenen kertaa niin paljon kuin autoja. Ensimmäinen kaupunkirata avattiin vasta vuoden 2024 lopussa, ja arki kulkee yhä moottoripyörillä."
       },
-      "tip25": {
-        "title": "Työmatka ilmassa",
-        "description": "Köysirata tuo joukkoliikenteen myös vuorille ja jyrkille rinteille, joille tien rakentaminen on hankalaa. Huolehdi myös kulkuyhteyksistä asemille ja vaihdoista muihin kulkuvälineisiin. Jos maata pitkin kulkeminen on liian työlästä, kaupunkilaiset voi aina jättää roikkumaan."
+      "shenzhen": {
+        "title": "Shenzhen",
+        "description": "Hongkongin naapurissa Etelä-Kiinassa sijaitsevassa Shenzhenissä pilvenpiirtäjien vieressä on kerrostalokortteleita, joissa ikkunasta melkein ylettyy naapurin ikkunaan. Ne ovat entisiä maalaiskyliä, jotka jäivät kaupungin keskelle. Kiinassa kaupunkien maa kuuluu valtiolle ja maaseudun maa kylille. Kun kaupunki laajeni nopeasti 1980-luvulla, hallinto osti lähinnä peltoja ja jätti kylät rauhaan. Kyläläiset korvasivat talonsa korkeammilla kerrostaloilla ja vuokrasivat niitä halvalla töihin tulijoille. Monen koti on niissä yhä."
       },
-      "tip26": {
-        "title": "Sähköruuhka",
-        "description": "Ylimääräisestä tuotantokapasiteetista ei ole hyötyä, jos voimalinjojen siirtokyky ei riitä. Tarkista ennen uusien voimalaitosten rakentamista yhteydet ja siirtokapasiteetti alueelle, jossa sähköstä on pulaa. Yksi ohut voimalinja voi rajoittaa koko kaupungin sähkönsaantia."
+      "chinaHousingEstates": {
+        "title": "Kiinan asuinalueet",
+        "description": "Kiinan kaupungeissa samanlaiset asuintornit seisovat riveissä laajoilla, muurin ympäröimillä asuinalueilla. Kaupungit ovat myyneet maan käyttöoikeuksia rakennusyhtiöille hyvin suurina lohkoina. Se on vaivattomampaa kuin jakaa maa pienemmäksi ja rakentaa katuja, ja myyntituloilla on kaupungeille suuri merkitys. Tornit ovat jopa samansuuntaisia, sillä määräysten mukaan jokaiseen asuntoon on talvellakin paistettava aurinko tietyn ajan. Alueiden läpi ei kuitenkaan voi ajaa, joten autot pakkautuvat ympäröiville pääkaduille ja ruuhkat pahenevat."
       },
-      "tip27": {
-        "title": "Valitettava onnettomuus",
-        "description": "Rakentamisen tiellä olevan rakennuksen voi räjäyttää ja lavastaa onnettomuudeksi. Kaupunkilaisten mieliala kuitenkin heikkenee pahasti. Kun haluat vapauttaa maata, punnitse ostamisen ja raivauksen kustannuksia sekä sitä, millaisen jäljen kovat otteet jättävät kaupunkiin."
+      "singapore": {
+        "title": "Singapore",
+        "description": "Singaporessa noin 80 % kansalaisista asuu valtion rakennuttamissa kerrostaloissa. Valtio päätti ratkaista vaikean asuntopulan yhdellä kertaa. Vielä noin vuoteen 1960 asti moni asui ahtaasti taloissa, joissa ei ollut vesijohtoa eikä viemäriä. Vuonna 1961 suurpalo vei kodin noin 16 000 ihmiseltä. Valtio sääti lain, jonka nojalla se sai ostaa maata halvalla, rakensi asuinalueen toisensa perään ja myi asunnot asukkaille. Yhä nykyäänkin moni nuori aviopari ostaa ensimmäiseksi kodikseen valtion rakennuttaman asunnon."
       },
-      "tip28": {
-        "title": "Merelle!",
-        "description": "Jos maa loppuu kesken, uutta rakennusmaata voi tehdä täyttämällä merta. Merenpohjan luonnonvarojen kohdalle voi myös rakentaa öljynporauslauttoja."
+      "gangnam": {
+        "title": "Soulin Gangnam",
+        "description": "Soulin eteläosassa sijaitseva Gangnam on täynnä korkeita kerrostaloja, ja sen asuintontit ovat Etelä-Korean kalleimpia. Noin 50 vuotta sitten siellä oli vielä peltoja. Hallitus rakensi alueen suunnitelmallisesti saadakseen ihmisiä muuttamaan sinne. Väestö oli pakkautunut kaupungin halkaisevan joen pohjoispuolelle, ja myös Pohjois-Korean läheisyys huoletti. Eteläpuolelle tehtiin siltoja, teitä ja asuinalueita, ja kun muuttajia ei silti tullut, sinne siirrettiin arvostettuja lukioita. Lastensa koulutusta arvostavat perheet seurasivat, ja maan hinta nousi."
       },
-      "tip29": {
-        "title": "Punaisten valojen kirous",
-        "description": "Mitä enemmän liikennevaloristeyksiä, sitä enemmän matka-aikaa kuluu valoja odotellessa. Vältä liian tiheitä risteyksiä pääteillä. Jos teet tarkan ruutukaavan, aurinko voi laskea ennen kuin kukaan näkee vihreää valoa."
+      "sovietHousing": {
+        "title": "Neuvostoajan kerrostaloalueet",
+        "description": "Venäjällä, Ukrainassa ja muissa entisen Neuvostoliiton maissa on lähes joka kaupungissa rivi toisiaan muistuttavia viisikerroksisia taloja. 1950-luvun lopulta alkaen asuntoja tuotettiin kaikkialla suuria määriä samoilla piirustuksilla. Toisen maailmansodan jälkeen asunnoista oli pulaa, ja yhden asunnon jakoi usein monta perhettä. Rakentamista nopeutettiin valmistamalla seinät ja lattiat tehtaassa ja kokoamalla ne työmaalla. Viittä kerrosta korkeampi talo olisi vaatinut hissin, mikä olisi lisännyt kuluja ja aikaa. Nyt talot rapistuvat, ja Moskovassa niitä korvataan uusilla."
       },
-      "tip30": {
-        "title": "Näköala kunnossa",
-        "description": "Mitä korkeammalle ja mitä korkeampana radiomasto rakennetaan, sitä laajemman alueen se kattaa. Tarkista, onko maston ja katvealueen välissä vuoria tai muita esteitä. Estynyttä signaalia ei korjata pelkällä tahdonvoimalla."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "Rio de Janeirossa pienet talot kiipeävät päällekkäin rinteitä pitkin heti rannan luksusasuntojen takana. Ne, joilla ei ollut varaa vuokraan, asettuivat tyhjille jyrkille rinteille lähelle työpaikkojaan. Orjuus päättyi 1800-luvun lopussa, ja kaupunkiin tuli paljon työnhakijoita. 1900-luvun alussa keskustasta purettiin suuri määrä halpoja vuokrataloja leveän valtakadun tieltä. Kotinsa menettäneet rakensivat itse talonsa kukkuloille, joille oli vaikea rakentaa. Näitä alueita kutsutaan faveloiksi, ja niissä asuu nykyään noin 20 % kaupunkilaisista."
       },
-      "tip31": {
-        "title": "Meren antimet",
-        "description": "Vaikka lähellä ei olisi makean veden lähdettä, rannikolle rakennettu suolanpoistolaitos voi toimittaa kaupunkiin vettä. Se tarvitsee kuitenkin toimiakseen sähköä. Vedenlähteen jälkeen etsitään siis virtalähdettä."
+      "istanbul": {
+        "title": "Istanbul",
+        "description": "Istanbulin laitamilla kerrostalot seisovat kylki kyljessä mutkittelevien katujen varsilla. Alueet olivat alun perin ilman lupaa rakennettujen talojen ryhmiä. 1950-luvulta lähtien maaseudulta muutti paljon väkeä töiden perässä, mutta asuntoja ei riittänyt. Ihmiset rakensivat talonsa itse valtion joutomaalle. Kun talossa oli seinät ja katto, sen purkaminen vaati pitkän oikeudenkäynnin, joten jotkut pystyttivät kotinsa yhdessä yössä. Myöhemmin valtio tunnusti omistuksen, ja talot korvattiin vähitellen korkeammilla kerrostaloilla."
       },
-      "tip32": {
-        "title": "Toisenlaista rikostorjuntaa",
-        "description": "Työttömyys on yksi yleistä turvallisuutta heikentävistä tekijöistä. Pelkkä poliisien lisääminen ei riitä, vaan kaupunkilaiset tarvitsevat myös työpaikkoja. Jos työttömiä on paljon, tarkista avointen työpaikkojen määrä, vaadittu osaaminen ja se, pääsevätkö asukkaat työpaikoille."
+      "ulaanbaatar": {
+        "title": "Ulan Bator",
+        "description": "Mongolian pääkaupungissa Ulan Batorissa kerrostalokeskustaa ympäröivät kukkulat ovat täynnä siirrettäviä jurttia, joita paikalliset kutsuvat gereiksi. Aroilla eläneet paimentolaiset muuttivat pääkaupunkiin ja toivat jurttansa mukanaan. Jos ankara talvi tappaa karjan, arolla ei enää tule toimeen. Pääkaupungin asukas saa tietynkokoisen maapalan ilmaiseksi, joten tulijat aitasivat palan rinnettä ja pystyttivät jurttansa sinne. Nyt yli puolet asukkaista asuu tällaisilla alueilla. Lämmitysverkkoa ei ole, ja talvella poltetaan muun muassa hiiltä, joten ilmansaasteet ovat vakava ongelma."
       },
-      "tip33": {
-        "title": "Tulevaisuuden minän ongelma",
-        "description": "Rakennukset ja tiet vaativat korjauksia vielä valmistumisensa jälkeenkin. Jos laajennat vain siksi, että rakennuskustannukset ovat maksettavissa, tulevat budjetit voivat hukkua ylläpitoon. Muista, että tulevaisuuden pormestari olet myös sinä."
+      "kibera": {
+        "title": "Nairobin Kibera",
+        "description": "Kenian pääkaupungissa Nairobissa sijaitseva Kibera on Afrikan suurimpia slummeja, tiheä peltikattoisten talojen alue. Se on lähellä keskustaa, mutta vesijohtoja ja viemäreitä on liian vähän, sillä aluetta ei pitkään aikaan tunnustettu viralliseksi asuinalueeksi. Alku juontaa 1900-luvun alun brittiläiseen siirtomaa-aikaan, jolloin armeijassa palvelleiden nubialaisten sotilaiden sallittiin asettua tänne. Asiakirjoja oikeudesta maahan he eivät saaneet. Itsenäistymisen jälkeen maata pidettiin valtion omaisuutena, mutta halpa vuokra ja työpaikkojen läheisyys houkuttelivat yhä lisää väkeä."
       },
-      "tip34": {
-        "title": "Varo ylipumppausta",
-        "description": "Vedenlähteet uusiutuvat ajan myötä, mutta jos vettä otetaan enemmän kuin sitä uusiutuu, varannot pienenevät. Varmista uudet vedenlähteet ennen kuin kysyntä kasvaa. Lisäpumput eivät tuo lisää vettä."
+      "chongqing": {
+        "title": "Chongqing",
+        "description": "Sisämaan suurkaupungissa Chongqingissa Kiinassa voi käydä niin, että maan tasalla oleva aukio osoittautuukin korkean talon katoksi. Kaupunki on rakennettu jyrkille rinteille, ja saman talon ylä- ja alakerroksista pääsee eri kaduille. Se sijaitsee kahden suuren joen välisellä vuorella, eikä tasaista maata juuri ole. Siksi kadut kulkevat silloilla ja tunneleissa monessa tasossa. Juniksikin valittiin monorail, joka selviää hyvin jyrkistä nousuista ja tiukoista kaarteista ja pujottelee talojen lomassa."
       },
-      "tip35": {
-        "title": "Kohtalokas virhe",
-        "description": "Teitä ja rakennuksia ei voi helposti siirtää, kun rakentaminen on alkanut. Tarkista ennen vahvistamista suunta, liitännät ja ympärille jäävä maa. Toisaalta vahingossa vinoon mennyt tiekin alkaa ajan mittaan tuntua kaupungin omaleimaiselta piirteeltä."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "Bolivian La Pazissa rikkaat asuvat alhaalla ja köyhät ylhäällä. Kaupunki on laaksossa yli 3 000 metrin korkeudessa, ja mitä alempana asuu, sitä lämpimämpää on ja sitä helpompi on hengittää. Keskusta on noin 3 600 metrin korkeudessa, laakson yläpuolinen ylätasanko yli 4 000 metrissä. Ylhäällä on kylmää ja maa on halpaa, joten maaseudulta muuttaneet rakensivat talonsa sinne. Ylä- ja alakaupungin erottaa noin 400 metriä korkea jyrkänne. Nyt niitä yhdistää usea köysirata, joilla kuljetaan päivittäin töihin."
       },
-      "tip36": {
-        "title": "Pormestari valvoo",
-        "description": "Napsauttamalla jalankulkijaa tai autoa voit lisätä kaupunkilaisen seurantaluetteloon. Sen avulla voit seurata kiinnostavan asukkaan elämää. Koko kaupungin tilastojen lisäksi voit tarkastella kaupunkia yhden ihmisen arjen kautta."
+      "mexicoCity": {
+        "title": "Mexico City",
+        "description": "Mexico Cityn vanhassa keskustassa kirkot ja vanhat talot kallistuvat kukin eri suuntaan. Kaupunki on rakennettu entisen järven päälle, ja maa vajoaa jatkuvasti. Pääkaupunki sijaitsi alun perin järven saarella. Espanjalaisten valloituksen jälkeen järvi kuivattiin ja kaupunki laajeni. Maan alla on paksu kerros pehmeää, vettä sisältävää savea. Kun pohjavettä pumpataan juomavedeksi, savi kutistuu ja maanpinta laskee. Paikoin maa on vajonnut alle sadassa vuodessa yli 10 metriä, ja koska vauhti vaihtelee paikasta toiseen, talot kallistuvat."
       },
-      "tip37": {
-        "title": "Perusvoima",
-        "description": "Aurinko- ja tuulivoiman tuotanto vaihtelee sään mukaan. Jos mitoitat tarjonnan vain hyvän sään tuotannon mukaan, sähköä voi puuttua, kun sää muuttuu. Yhdistä niihin myös säästä vähemmän riippuvaisia voimanlähteitä, kuten lämpövoimaa tai ydinvoimaa."
+      "amsterdam": {
+        "title": "Amsterdam",
+        "description": "Amsterdamin kanavien varsilla on vieri vieressä taloja, jotka ovat edestä kapeita mutta hyvin syviä. Kanavan varren maa oli 1600-luvulla erittäin kallista. Kaupunki vaurastui kaupalla, ja kauppiaat halusivat talonsa paikkaan, johon tavarat saatiin suoraan laivasta. Yhdeksi syyksi sanotaan myös veroa, joka määräytyi julkisivun leveyden mukaan. Kapeassa talossa portaatkin ovat jyrkät, joten isot tavarat nostetaan sisään ikkunasta räystään alla olevaan koukkuun ripustetulla köydellä. Näin muutetaan vielä nykyäänkin."
       },
-      "tip38": {
-        "title": "Koolla on väliä",
-        "description": "Kaikki rakennukset eivät mahdu pienille tonteille. Jos haluat rakentaa tietyn laitoksen, tarkista sen vaatima pinta-ala ennen tonttien jakamista. Vaikka maata olisi vapaana, suuri rakennus ei mahdu, jos kaikki tontit ovat pieniä."
+      "chicago": {
+        "title": "Chicago",
+        "description": "Chicagon vanhoilla asuinalueilla on yhä pihoja ja ulko-ovia, jotka ovat yli metrin katua alempana. Kaupunki korotti 1800-luvulla kaikki katunsa. Chicago rakennettiin kosteikolle lähes järven pinnan tasolle, joten jätevesi ei virrannut pois ja kolera ja muut taudit levisivät. Kaivamalla viemäreille ei saatu riittävää kaltevuutta, joten putket peitettiin maalla ja kadut tehtiin niiden päälle. Keskustan suuret rakennukset nostettiin uuteen tasoon tuhansilla tunkeilla. Talot, joita ei nostettu, jäivät matalalle."
       },
-      "tip39": {
-        "title": "Palvelu on maksullinen",
-        "description": "Jäteveden käsittely, jätehuolto, tietoliikenne, terveydenhuolto ja muut julkiset palvelut voivat olla oletuksena maksuttomia. Asettamalla maksun saat käyttäjät kattamaan osan käyttökustannuksista. Pormestari päättää, ovatko hinnat kaupunkilaisystävällisiä vai rohkeita."
+      "tehran": {
+        "title": "Teheran",
+        "description": "Iranin pääkaupunki Teheran sijaitsee vuorten juurella rinteessä, ja mitä ylempänä pohjoisessa ollaan, sitä kalliimpia asuinalueet ovat. Ylhäällä on viileämpää ja ilma on puhtaampaa. Pohjoisen ja etelän korkeusero on satoja metrejä, ja se näkyy kesän helteessä. Ennen kuninkaat ja rikkaat rakensivat kesähuviloita pohjoisten vuorten juurelle. Vuorten vesi virtasi maanalaisissa kanavissa etelään, joten yläjuoksulla pohjoisessa sanotaan saadun puhtainta vettä. Nykyään pakokaasut kerääntyvät helposti matalaan etelään, ja alueiden erot ovat säilyneet."
       },
-      "tip40": {
-        "title": "Kopioi ja liitä -kaupunki",
-        "description": "Kun pormestari rakennuttaa rakennuksia, olemassa olevan rakennuksen voi kopioida. Jos tyyppi ja kerrosluku pysyvät samoina ja tontille mahtuu alkuperäinen rakennus, rakennuskustannukset pienenevät. Katukuva on yksitoikkoinen, mutta lompakko kiittää."
+      "shibam": {
+        "title": "Shibam",
+        "description": "Jemenin aavikolla sijaitseva Shibam on vanha kaupunki, jossa on noin 500 aurinkokuivatuista tiilistä tehtyä tornitaloa. Osassa on yli seitsemän kerrosta, ja kaupunkia kutsutaan ”aavikon Manhattaniksi”. Laajalla aavikollakin rakennettiin ylöspäin, koska turvallista asuinmaata oli vähän. Ympäröivä laakso tulvii rankkasateella, joten kaupungille kelpasi vain hieman korkeampi kohta. Lisäksi koko kaupunki piti ympäröidä muurilla hyökkäysten varalta. Sade vaurioittaa saviseiniä, ja asukkaat ovat pitäneet talot kunnossa rappaamalla niitä yhä uudelleen."
       },
-      "tip41": {
-        "title": "Ratkaiseeko vain vuokra?",
-        "description": "Asukkaat vertailevat uutta kotia valitessaan vuokraa, työ-, koulu- ja ostosmatkojen vaivaa, asunnon laatua ja asuinympäristöä. Myös melu, ilmansaasteet, yleinen turvallisuus ja auringonvalo ovat tärkeitä. Halpaa mutta hankalasti sijaitsevaa asuntoa ei helposti valita, ja kätevästikin sijaitsevan asunnon vuokran on sovittava kotitalouden budjettiin ja tilaa on oltava tarpeeksi."
+      "yazd": {
+        "title": "Yazd",
+        "description": "Keski-Iranin aavikkokaupungissa Yazdissa talojen kattojen yllä kohoaa savupiipun näköisiä torneja. Ne tuovat sisään tuulta kuumana kesänä. Vaikka maan lähellä olisi tyyntä, korkeammalla tuulee. Torni sieppaa tuulen, ohjaa sen alas huoneisiin ja päästää kuuman ilman ulos. Kaupungissa on myös maanalaisia kanavia, jotka tuovat vettä vuorilta, ja joissakin taloissa ilma jäähdytetään tällä kylmällä vedellä. Tämä ilmastointi oli käytössä jo ennen sähköä, ja torneja on kaupungissa jäljellä noin 700."
       },
-      "tip42": {
-        "title": "Karilla on myöhäistä",
-        "description": "Suuret satamat, kuten kontti-, bulkki- ja tankkerisatamat, tarvitsevat riittävän syvää vettä. Rannikot, joilla merenpohja viettää jyrkästi, sopivat satamille, koska syvä vesi on lähellä rantaa. Loivasti syvenevällä matalalla rannikollakin satama onnistuu, kun maata jatketaan täyttämällä syvään veteen asti."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "Suurin osa Las Vegasin kuuluisasta kasinohotellien kadusta on Las Vegasin kaupungin ulkopuolella. Hotellinomistajat halusivat välttää kaupungin verot. Kadun ensimmäinen hotelli rakennettiin 1940-luvulla aivan kaupungin rajan taakse. Kun kaupunki yritti liittää alueen itseensä vuonna 1950, omistajat saivat piirikunnan perustamaan paikalle erillisen taajaman. Siksi jopa kuuluisa ”Tervetuloa Las Vegasiin” -kyltti seisoo kaupungin ulkopuolella. Katua hallinnoi yhä piirikunta eikä kaupunki."
       },
-      "tip43": {
-        "title": "Ihan vain hetkeksi",
-        "description": "Kadunvarsipysäköinnin lisääntyminen hidastaa liikennettä ja lisää onnettomuuksia. Rakenna pysäköintipaikkoja, jotta kaduille levinneille autoille löytyy muu paikka. Pysäköinti ”ihan vain hetkeksi” voi pysäyttää koko kaupungin."
+      "berlin": {
+        "title": "Berliini",
+        "description": "Öisin avaruudesta katsottuna Berliinin itäosa hohtaa oranssina ja länsiosa valkeana. Kun kaupunki oli jaettu, sen puoliskoilla oli erilaiset katuvalot. Toisen maailmansodan jälkeen Berliini oli noin 40 vuotta jaettuna kahteen valtioon, ja kadut ja liikenne rakennettiin kummallakin puolella erikseen. Idässä käytettiin paljon natriumlamppuja, jotka hehkuvat oranssina. Raitiovaunutkin lakkautettiin lännessä, mutta idässä ne säilyivät. Yhdistymisestä on yli 30 vuotta, mutta erot näkyvät edelleen."
       },
-      "tip44": {
-        "title": "Mottiin jäänyt",
-        "description": "Rakennuksia voi rakentaa myös kauas teistä, mutta mitä pidempi matka tielle on, sitä huonommat ovat kulkuyhteydet. Tehtaille ja kaupoille tavaroiden hankinta vie enemmän aikaa, ja asukkaiden työ- ja ostosmatkat käyvät raskaammiksi. Rakenna rakennukset teiden varsille tai vedä tie aivan niiden viereen."
+      "londonGreenBelt": {
+        "title": "Lontoon vihervyöhyke",
+        "description": "Kun Lontoosta matkustaa junalla ulospäin, asuinalueet loppuvat yhtäkkiä ja tilalle tulee laitumia ja metsiä. Kaupungin ympärillä on vihervyöhyke, joka estää sitä laajenemasta. 1900-luvun alkupuoliskolla asutus levisi ratojen varsia pitkin ja nieli maaseutua. Siksi uusien talojen rakentamista kaupungin ympärille rajoitettiin tiukasti. Vyöhyke on noin kolme kertaa niin laaja kuin itse Lontoo. Arvostelijoiden mukaan se kuitenkin vähentää rakennusmaata ja on yksi syy asuntojen kalleuteen."
+      },
+      "japanUtilityPoles": {
+        "title": "Japanin sähköpylväät",
+        "description": "Japanin kaupungeissa katuja reunustavat pylväät, ja pään yläpuolella risteilee johtoja. Ilmajohdot ovat paljon halvempia ja nopeampia rakentaa kuin maakaapelit. 1900-luvun jälkipuoliskolla talous kasvoi vauhdilla, ja pylväitä pystytettiin tiuhaan, jotta sähkön ja puhelinten kysyntään pystyttiin vastaamaan. Johtojen kaivamisen maahan arvioidaan maksavan noin 500 miljoonaa jeniä kilometriltä. Myös vesi- ja kaasuputkia on väisteltävä, joten työ etenee hitaasti. Edes Tokion keskeisillä alueilla johdot ovat maan alla alle 10 prosentilla kaduista."
+      },
+      "districtSix": {
+        "title": "Kapkaupungin District Six",
+        "description": "Etelä-Afrikan Kapkaupungissa aivan keskustan vieressä on laaja tyhjä alue. Hallitus purki sieltä kokonaisen kaupunginosan. District Six -nimisessä kaupunginosassa asui noin 60 000 ihmistä, jotka kuuluivat moniin eri väestöryhmiin. Vuonna 1966, kun asuinalueita jaettiin rodun mukaan, hallitus määräsi alueen vain valkoisille ja siirsi asukkaat kaupungin laidoille. Kovan arvostelun vuoksi alueen rakentaminen ei juuri edennyt. Nyt entisille asukkaille rakennetaan ja palautetaan koteja, mutta työ on myöhässä."
+      },
+      "bucharest": {
+        "title": "Bukarestin kirkot",
+        "description": "Romanian pääkaupungissa Bukarestissa vanhoja kirkkoja on kuin piilossa suurten kerrostalojen takana. Ne siirrettiin 1980-luvulla kokonaisina, jotta ne säästyisivät purkamiselta. Silloinen diktaattori Ceaușescu hävitti laajalti vanhaa kaupunkia valtavan palatsin ja leveän valtakadun tieltä. Yli 20 kirkkoa menetettiin, mutta eräs insinööri keksi, miten kirkko voitiin nostaa perustuksineen kiskoille ja kuljettaa pois. Noin 12 kirkkoa pelastui, mutta useimmat sijoitettiin uusien kerrostalojen taakse, minne ne eivät näy valtakadulle."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "Kanadan Vancouverissa sijaitseva Vancouver House on asuintorni, joka on alhaalta kapea kolmio ja levenee ylöspäin. Sillan ja talon väliin piti jättää noin 30 metriä. Tontti on sillan haarautuvien ramppien välissä, ja kun vaadittu etäisyys vähennetään, jäljelle jää vain pieni kolmio. Sääntö koski kuitenkin vain sillan lähellä olevaa osaa, noin 30 metrin korkeuteen asti. Sitä ylemmät kerrokset työntyvät sillan suuntaan, ja niihin saatiin suorakulmaisia huoneita. Kannattamattomana pidetylle tontille mahtui lopulta paljon asuntoja."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "Alaskan pienessä satamakaupungissa Whittierissä yli 80 % asukkaista asuu samassa 14-kerroksisessa talossa. Whittier oli aiemmin sotilaskaupunki, ja rakennus, johon sotilaat perheineen majoitettiin, on yhä käytössä. Meri ei jäädy täällä talvellakaan, joten Yhdysvaltain armeija rakensi paikalle sataman toisen maailmansodan aikana. Talvella kova tuuli ja lumi vaikeuttavat ulkona liikkumista, joten asunnot koottiin suuriin rakennuksiin. Kun armeija lähti, jäljelle jääneet asukkaat ostivat talon. Siinä on myös kauppoja ja posti, ja kouluun pääsee tunnelia pitkin."
+      },
+      "gateTower": {
+        "title": "Gate Tower Building",
+        "description": "Japanin Osakassa sijaitsevassa Gate Tower Buildingissa moottoritie kulkee talon läpi kerroksissa 5–7. Talo ja tie oli saatava samaan paikkaan. Kun maanomistajat 1980-luvulla halusivat rakentaa tontilleen talon, samalle kohdalle oli suunniteltu moottoritien liittymää. He eivät myyneet maata, ja neuvottelut venyivät. Niihin aikoihin tuli voimaan uusi järjestelmä, joka salli rakentamisen tien ylä- ja alapuolelle. Sen avulla talo ja tie tehtiin päällekkäin. Tie lepää omilla pilareillaan, erillään talosta."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "New Yorkin Citigroup Center on 59-kerroksinen talo, joka seisoo noin yhdeksän kerroksen korkuisten pilarien varassa. Tontin kulmassa oli kirkko, jota rakennuksen piti väistää. Seurakunta myi maan ja sen yläpuolisen tilan oikeudet ehdolla, että samaan kulmaan rakennetaan uusi kirkko. Siksi pilarit sijoitettiin sivujen keskelle eikä kulmiin. Vuosi valmistumisen jälkeen selvisi, että talo kestää huonosti viistosta puhaltavaa kovaa tuulta, ja sitä vahvistettiin öisin. Asia tuli julkisuuteen vasta lähes 20 vuotta myöhemmin."
+      },
+      "lizibaStation": {
+        "title": "Liziban asema",
+        "description": "Liziban asemalla Chongqingissa Kiinassa monorail-juna ajaa 19-kerroksisen asuintalon läpi. Rata ja talo piti sijoittaa samaan paikkaan. Chongqing on vuorten ja jokien puristuksissa, ja käyttökelpoista maata on hyvin vähän. Asemalle varatulle paikalle oli suunniteltu myös asuintaloa. Kumpaakaan ei voitu siirtää, joten ne suunniteltiin yhdessä ja rakennettiin samaan aikaan. Asema on kerroksissa 6–8, ja asunnot ovat sen yläpuolella. Rata ja talo seisovat eri pilareilla, joten tärinä välittyy huonommin."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "Lontoolaisella Leinster Gardens -asuinkadulla on kaksi taloa, joista on vain julkisivu. Niiden takana kulkee metrorata, jota ei haluttu kadulle näkyviin. 1860-luvun metrojunia vetivät höyryveturit, ja savun poistamiseen tarvittiin kattamattomia rataosuuksia. Kaksi tällä paikalla ollutta taloa purettiin tätä varten. Jotta komeiden talojen riviin ei jäisi aukkoa, paikalle rakennettiin seinät, jotka näyttävät aivan naapuritaloilta. Takapuolelta voi yhä nähdä junien kulkevan."
+      },
+      "torontoSubstations": {
+        "title": "Toronton muuntoasemat",
+        "description": "Kanadan suurimman kaupungin Toronton asuinkaduilla on rakennuksia, jotka näyttävät tavallisilta taloilta mutta joiden sisällä on pelkkiä sähkölaitteita. Ne ovat muuntoasemia, jotka tehtiin ympäröivien talojen näköisiksi. Sähkö siirretään suurjännitteellä, ja jännite on laskettava lähellä käyttöpaikkaa. Kaupungin kasvaessa muuntoasemia tarvittiin myös asuinalueille, mutta asukkaat eivät halunneet naapuriinsa paljaita laitteita. Siksi sähköyhtiö teki rakennuksiin ikkunat ja jopa ulko-oven, jotta ne sulautuisivat naapuritaloihin. Niitä rakennettiin 1900-luvulla paljon."
+      },
+      "sembaCenter": {
+        "title": "Semba Center Building",
+        "description": "Japanin Osakan keskustassa sijaitseva Semba Center Building on noin kilometrin pituinen kapea rakennus, jonka katolla kulkee moottoritie. Rakennustöiden tieltä väistyneet kaupat sijoitettiin tien alle. Ennen vuoden 1970 maailmannäyttelyä kaupunki halusi rakentaa suuren tien, joka halkoisi kaupungin idästä länteen. Reitillä oli kuitenkin vanha liikekeskus, jossa toimi kankaiden ja vaatteiden tukkukauppoja. Niinpä korotettu tie ja talo yhdistettiin, ja kaupat saivat siitä uudet tilat. Tilojen myynnistä saadulla rahalla katettiin myös rakennuskuluja. Kauppoja on yhä noin 800."
+      },
+      "newShimbashi": {
+        "title": "New Shimbashi Building",
+        "description": "Tokion keskustassa, aseman edessä sijaitsevassa New Shimbashi Buildingissa on sokkeloittain pieniä ravintoloita, lippujen jälleenmyyjiä, hierontapaikkoja ja muita liikkeitä. Aseman edustalle ahtautuneet vanhat kaupat siirrettiin kaikki sen sisään. Toisen maailmansodan jälkeen paikalle syntyi suuri musta pörssi, jossa myytiin tavaraa ilman lupaa, ja siitä kehittyi pienten kauppojen kortteli. Kun Tokion hallinto korvasi sen talolla, vanhat kauppiaat saivat muuttaa sinne. Talo valmistui vuonna 1971, ja ajan tunnelma on yhä tallella. Nyt suunnitellaan sen korvaamista uudella."
+      },
+      "shirahigeHigashi": {
+        "title": "Shirahige-Higashin kerrostalot",
+        "description": "Itä-Tokiossa sijaitsevan Shirahige-Higashin kerrostaloalueen noin 40 metriä korkeat talot jatkuvat muurina yli kilometrin matkan. Ne rakennettiin palomuuriksi suojaamaan ihmisiä maanjäristyksen jälkeisiltä tulipaloilta. Alueella oli tiheässä puutaloja ja tehtaita, ja pelättiin, ettei pakopaikkaa olisi, jos tuli leviäisi suuren järistyksen jälkeen. Tokion hallinto rakensi talot entiselle tehdasalueelle ja teki niiden taakse joen varteen noin 9 hehtaarin evakuointialueen. Palon sattuessa talojen välit suljetaan ovilla, jotta liekit ja kuumuus eivät pääse evakuointialueelle."
+      },
+      "ohashiJunction": {
+        "title": "Ohashin eritasoliittymä",
+        "description": "Tokion keskustan lähellä sijaitsevassa Ohashin liittymässä moottoritie kiertää spiraalina stadionia muistuttavassa pyöreässä rakennuksessa. Se yhdistää pienellä tontilla kaksi moottoritietä, joiden korkeusero on noin 70 metriä. Toinen kulkee sillalla noin 35 metriä maanpinnan yläpuolella, toinen tunnelissa noin 35 metriä sen alapuolella. Loiva yhdystie vaatisi pitkän matkan, mutta ympäristö on täyteen rakennettu. Siksi tie kiertää samaa kohtaa yhä uudelleen. Melun ja pakokaasujen vuoksi koko rakennelma on suljettu seinien ja katon sisään, ja sen päällä on puisto."
+      },
+      "tokyoStation": {
+        "title": "Tokion asema",
+        "description": "Tokion aseman punatiilinen asemarakennus on kolmikerroksinen ja paljon ympäröiviä pilvenpiirtäjiä matalampi. Se voitiin säilyttää matalana, koska käyttämättä jäänyt korkeus myytiin lähitaloille. Keskustan parhaalle paikalle saisi muuten rakentaa paljon suuremman talon. 2000-luvun alussa luotiin järjestelmä, jossa oikeuden rakentaa kerrosalaa voi siirtää läheiselle tontille. Rautatieyhtiö myi tämän oikeuden ja rahoitti sillä entisöinnin, jonka hinnaksi sanotaan noin 50 miljardia jeniä. Ostajien talot ovat vastaavasti suurempia."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "Tokyo Skytree on 634 metriä korkea ja Japanin korkein radio- ja televisiotorni. Se on lähes kaksi kertaa niin korkea kuin vuonna 1958 rakennettu Tokyo Tower, jotta yhä lukuisammat pilvenpiirtäjät eivät estäisi lähetyksiä. Tokyo Tower on 333-metrinen, ja kun keskustaan nousi yhä enemmän yli 200 metrin taloja, signaali alkoi paikoin kuulua huonosti. Siksi lähetysyhtiöt halusivat uuden, noin 600 metrin tornin. Tilaa oli entisellä tavara-asemalla hieman keskustan ulkopuolella. Torni avattiin vuonna 2012, ja sen ympäristöstä tuli matkailukohde."
+      },
+      "hessTriangle": {
+        "title": "Hessin kolmio",
+        "description": "New Yorkin jalkakäytävällä on kolmionmuotoinen yksityismaan pala, jonka sivut ovat alle 70 senttimetriä pitkiä. Pieni pala jäi yli mittausvirheen takia. 1900-luvun alussa kaupunki purki yli 250 taloa valtakadun ja metron tieltä. Yksi niistä oli Hessin perheen kerrostalo, mutta tontin kulma ei ollutkaan siirtynyt kaupungille. Kaupunki pyysi sitä lahjoituksena. Perhe kieltäytyi ja upotti maahan laatan, jossa lukee, ettei maata ”ole koskaan luovutettu julkisiin tarkoituksiin”. Laatta on siellä yhä."
+      },
+      "berlinWallTreehouse": {
+        "title": "Berliinin muurin maja",
+        "description": "Berliinin keskustassa on romusta rakennettu kaksikerroksinen maja ja kasvimaa. Muurin aikana paikka oli maata, josta kumpikaan valtio ei pitänyt huolta. Muuria ei rakennettu tarkasti rajaa pitkin, ja osa Itä-Saksan maasta jäi sen länsipuolelle. Lännen viranomaisilla ei ollut siihen valtaa, ja idästä sen erotti muuri. 1980-luvun alussa Turkista muuttanut mies istutti joutomaalle vihanneksia ja rakensi majan. Sitä ei purettu muurin kadottuakaan, ja perhe huolehtii siitä yhä."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "Baarlen kaupungissa Etelä-Alankomaissa Belgian raja kulkee talojen ja kauppojen läpi. Kaupunkiin on hajallaan yli 20 Belgialle kuuluvaa palasta. Syy juontaa keskiajalle, jolloin kaksi feodaaliherraa jakoi seudun maat pieniin osiin. Myöhemmin maat päätyivät eri valtioille, ja monimutkainen raja jäi voimaan. Rajalla oleva talo kuuluu siihen maahan, jonka puolella sen ulko-ovi on. Koska verot ja säännöt ovat eri maissa erilaiset, jotkut ovat siirtäneet ulko-ovensa edullisemmalle puolelle."
+      },
+      "kowloonWalledCity": {
+        "title": "Kowloon Walled City",
+        "description": "Hongkongissa oli 1990-luvulle asti rakennusrykelmä nimeltä Kowloon Walled City, jossa asui yli 30 000 ihmistä noin 2,6 hehtaarilla. Luvattomia taloja pääsi kasautumaan, koska kumpikaan, Britannia tai Kiina, ei pystynyt kunnolla valvomaan paikkaa. Kun Britannia 1800-luvun lopulla vuokrasi ympäröivän maan, tämä kiinalainen linnoitus jätettiin sopimuksen ulkopuolelle. Sen hallinta jäi epäselväksi. Toisen maailmansodan jälkeen sinne kerääntyi pakolaisia, ja taloja nousi ilman piirustuksia ja lupia. Rykelmä purettiin 1990-luvulla, ja nyt paikalla on puisto."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "Etelä-Afrikan suurimmassa kaupungissa Johannesburgissa sijaitseva Ponte City on 54-kerroksinen lieriömäinen asuintalo, jonka keskusta on ontto. 1990-luvulla ontelo oli täynnä roskaa useiden kerrosten korkeudelta. Asukkaat olivat vaihtuneet, eikä talosta enää huolehdittu. Valmistuessaan vuonna 1975 se oli ylellinen talo, jossa saivat asua vain valkoiset. Kun valkoiset muuttivat esikaupunkeihin, pankit lopettivat lainojen antamisen alueelle ja kaupungin palvelut heikkenivät. Nyt talo on korjattu, ja siinä asuu toimistotyöntekijöitä ja opiskelijoita."
+      },
+      "torreDavid": {
+        "title": "Torre David",
+        "description": "Venezuelan pääkaupungissa Caracasissa noin 3 000 ihmistä asui aikoinaan keskeneräisessä 45-kerroksisessa talossa. Toimistotalon työmaa oli pysähtynyt ja jäänyt heitteille, ja samaan aikaan kaupungissa oli paljon asunnottomia. Talosta piti tulla rahoitusyhtiön pääkonttori, mutta 1990-luvun puolivälissä rakennuttajan kuolema ja pankkikriisi keskeyttivät työt. Ihmisiä alkoi muuttaa taloon vuonna 2007. He vetivät sähkön ja veden itse ja avasivat kauppoja. Hissiä ei ollut, joten 28. kerrokseen asti noustiin portaita. Vuodesta 2014 alkaen asukkaita siirrettiin muihin kaupunkeihin."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "Thaimaan pääkaupungin Bangkokin keskustassa seisoo autio 49-kerroksinen talo. Sen rakentaminen keskeytyi juuri ennen valmistumista vuoden 1997 talouskriisin vuoksi. Maassa oli ollut nousukausi, ja luksusasuintaloja rakennettiin tiuhaan. Tämäkin talo oli noin 80-prosenttisesti valmis, kun valuutan arvo romahti ja rakennuttaja joutui vaikeuksiin. Samaan aikaan pysähtyi satoja muitakin rakennustöitä. Suurin osa valmistui myöhemmin tai purettiin, mutta tämän talon raha- ja omistuskiistat eivät ole ratkenneet, ja se on jäänyt paikoilleen."
+      },
+      "johannesburg": {
+        "title": "Johannesburg",
+        "description": "Etelä-Afrikan suurimman kaupungin Johannesburgin keskustassa on paljon laittomasti vallattuja taloja, joissa ei ole sähköä eikä vettä. Yritykset ja asukkaat siirtyivät esikaupunkeihin, ja omistajat lakkasivat huolehtimasta taloista. Vielä 1990-luvun alkuun asti asuinpaikka määräytyi rodun mukaan, ja keskusta kuului valkoisille. Kun säännöt alkoivat höltyä, vuokranantajat perivät heikossa asemassa olleilta mustilta vuokralaisilta korkeaa vuokraa ja lopettivat korjaukset. Valkoiset ja yritykset muuttivat pohjoisiin esikaupunkeihin, ja rikollisryhmät ottivat hylätyt talot haltuunsa. Aluetta yritetään yhä elvyttää."
+      },
+      "lasVegasTunnels": {
+        "title": "Las Vegasin tunnelit",
+        "description": "Las Vegasin kasinoiden alla on sadevesitunneleita, joissa arvioidaan asuvan yli 1 000 ihmistä. Tunnelit ovat yleensä kuivia, ja niissä on suojassa aavikon kuumuudelta. Aavikon kova maa imee huonosti vettä, joten lyhytkin rankkasade voi tulvittaa kaupungin. Siksi sen alle rakennettiin pitkiä viemärikanavia. Vuokrien nousun tai työttömyyden vuoksi kotinsa menettäneitä alkoi asettua niihin. Sateella vesi kuitenkin syöksyy tunneleihin hetkessä, eivätkä kaikki ole ehtineet ajoissa ulos."
+      },
+      "seoulBanjiha": {
+        "title": "Soulin puolikellarit",
+        "description": "Soulissa on paljon puolikellariasuntoja, joiden ikkunat ovat lähes kadun tasolla. Väestönsuojiksi rakennettuja kellareita alettiin käyttää asuntoina. 1970-luvulla jännitteet Pohjois-Korean kanssa kasvoivat, ja taloihin vaadittiin kellari. Samaan aikaan Souliin muutti väkeä muualta maasta, eikä huoneita riittänyt. Talonomistajat alkoivat vuokrata kellareita, ja myöhemmin valtio hyväksyi sen. Vuokra on halpa, mutta rankkasateella vesi tulvii helposti sisään, ja vuonna 2022 ihmisiä kuoli. Kaupunki aikoo vähentää puolikellariasuntoja."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "Detroit oli aikoinaan Yhdysvaltain autoteollisuuden keskus. Nyt siellä levittäytyy ruohikkoa purettujen autiotalojen paikalla. Väkiluku on pudonnut vuoden 1950 noin 1,85 miljoonasta asukkaasta noin kolmannekseen. Autotehtaat tarvitsivat lisää tilaa, joten uusia rakennettiin esikaupunkeihin ja muihin osavaltioihin. Valtion tukemat asuntolainat ja uudet moottoritiet houkuttelivat valkoisia perheitä esikaupunkeihin. Mustille ei myyty sieltä taloja, ja he jäivät kaupunkiin, josta työpaikat katosivat. Verotulojen vähetessä kaupunki meni konkurssiin vuonna 2013. Viime vuosina yrityksiä on alkanut palata keskustaan."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "Suuri Pruitt-Igoen asuinalue St. Louisissa Yhdysvaltain keskiosassa räjäytettiin vain noin 20 vuotta valmistumisensa jälkeen. Talojen ylläpitoon ei ollut rahaa, ja alue rappeutui. 1950-luvulla sinne rakennettiin 33 yksitoistakerroksista taloa. Valtio maksoi rakentamisen, mutta ylläpito piti kattaa asukkaiden vuokrilla. Kaupungin väkiluku väheni ja asuntoja tyhjeni, joten vuokratulot hupenivat. Korjauksia ei pystytty tekemään, rikollisuus lisääntyi ja asukkaita lähti yhä enemmän. Kaikki talot purettiin 1970-luvulla."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "Amsterdamin laidalla sijaitseva Bijlmermeer rakennettiin tulevaisuuden kaupungiksi, mutta suuri osa taloista on purettu. Asuntoja jäi tyhjilleen ja alueesta tuli turvaton. 1960-luvun lopulta alkaen sinne nousi hunajakennon muotoon asettuvia korkeita taloja, autot kulkivat korotetuilla teillä ja kävelytiet vehreyden keskellä. Metro keskustaan ja kaupat valmistuivat myöhässä, ja keskiluokkaiset perheet valitsivat puutarhatalot. Tyhjiin asuntoihin muutti paljon maahanmuuttajia entisistä siirtomaista, mutta tuki ei riittänyt. Nyt tilalle rakennetaan matalampia taloja, ja alue on muuttunut paljon."
+      },
+      "parisBanlieue": {
+        "title": "Pariisin esikaupungit",
+        "description": "Pariisin ympärillä on suuria kerrostaloalueita, jotka ovat vastakohta kauniille keskustalle. Toisen maailmansodan jälkeinen asuntopula yritettiin ratkaista rakentamalla halvalle maalle valtavasti asuntoja. 1950-luvulta 1970-luvulle niihin muutti tehdastyöläisiä ja maahanmuuttajaperheitä. Sittemmin tehtaita suljettiin ja työttömyys kasvoi. Suunniteltuja teitä ja ratoja jäi rakentamatta, ja joiltakin alueilta on keskustaan yli tunnin matka. Vuonna 2005 nuorten mellakat näillä alueilla levisivät koko maahan. Nyt taloja uudistetaan ja uusia ratoja rakennetaan."
+      },
+      "southBronx": {
+        "title": "Etelä-Bronx",
+        "description": "New Yorkin pohjoisosassa sijaitseva Etelä-Bronx kärsi 1970-luvulla palosta palon perään, ja monesta korttelista jäi jäljelle vain raunioita. Usein talonomistaja itse sytytti talonsa vakuutusrahojen toivossa. Asukkaiden lähtiessä talojen hinnat laskivat, ja pankit karttoivat lainojen antamista alueelle. Korjaaminen ei enää kannattanut, ja yhä useampi talo oli vakuutettu yli myyntihintansa. Rahapulassa ollut kaupunki lakkautti lisäksi alueelta useita palokunnan yksiköitä. Myöhemmin asukkaiden järjestöt ottivat vetovastuun asuntojen uudelleenrakentamisesta."
+      },
+      "mumbai": {
+        "title": "Mumbain vanhat kerrostalot",
+        "description": "Intian suurimmassa kaupungissa Mumbaissa vanhoja kerrostaloja romahtaa sadekaudella. Vuokrat on pidetty ennallaan vuosikymmeniä, ja talonomistajat ovat lakanneet korjaamasta. Vuonna 1947 säädetty laki jäädytti vanhojen talojen vuokrat suunnilleen vuoden 1940 tasolle. Sen tarkoitus oli suojella asukkaita, mutta hintojen noustessa vuokrat pysyivät lähes paikallaan. Omistajilla ei ole rahaa eikä syytä korjata, eivätkä asukkaat lähde, koska eivät halua menettää halpaa kotia. Uuden talon rakentaminen vaatii asukkaiden suostumuksen, ja neuvottelut vievät aikaa."
+      },
+      "cairoCityOfTheDead": {
+        "title": "Kairon kuolleiden kaupunki",
+        "description": "Egyptin pääkaupungissa Kairossa on ”kuolleiden kaupunki”, vanha hautausmaa-alue, jolla asuu paljon ihmisiä. Keskustan vuokrat ovat korkeita, ja yhä useampi on ottanut asunnokseen rakennuksen hautojen lomasta. Monessa haudassa on huoneita ja sisäpiha, joissa perhe viettää aikaa vierailullaan, joten niissä voi asua katon alla. Aluksi asukkaina oli lähinnä haudanhoitajia, mutta 1900-luvulla maalta tuli väkeä ja asunnoista syntyi pula, jolloin tänne muutti muitakin. Nyt siellä on myös sähkö ja kauppoja. Osaa alueesta puretaan tietöiden tieltä."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Hongkongin jaetut asunnot",
+        "description": "Hongkongissa on noin 110 000 vain muutaman neliömetrin huonetta, jotka on tehty jakamalla yksi asunto osiin. Tavallisen asunnon vuokra on monelle liian korkea. Kunnalliset asunnot ovat halpoja, mutta niihin jonotetaan vuosia. Vanhan talon omistajakin saa enemmän tuloja, kun hän vuokraa jaettuja huoneita monelle eikä yhdelle perheelle. Joissakin huoneissa keittiö on aivan vessan vieressä, ja joistakin puuttuu ikkuna. Vuonna 2026 tuli voimaan uusia vaatimuksia, muun muassa kielto vuokrata alle 8 neliömetrin huoneita."
+      },
+      "jakarta": {
+        "title": "Jakarta",
+        "description": "Indonesian suurimman kaupungin Jakartan pohjoisosassa betonimuuri suojaa mereltä asuinalueita, jotka ovat painuneet merenpinnan alapuolelle. Maa vajoaa jatkuvasti, koska pohjavettä on pumpattu liikaa. Monilla alueilla ei ole vesijohtoa, joten kodit ja tehtaat ovat turvautuneet kaivoihin. Kun pohjavesi vähenee, maa puristuu kokoon ja pinta laskee. Pohjoisessa maa on paikoin vajonnut yli 2 metriä kymmenessä vuodessa. Meren valtaama, käytöstä jäänyt moskeijakin seisoo siellä yhä. Vajoava kaupunki oli yksi syy siihen, että hallitus päätti rakentaa uuden pääkaupungin toiselle saarelle."
+      },
+      "newOrleans": {
+        "title": "New Orleans",
+        "description": "Yhdysvaltain eteläosassa sijaitsevasta New Orleansista suuri osa on merenpinnan alapuolella, ja sadevesi on pumpattava pois. Kaupunkia laajennettiin kuivattamalla kosteikkoja, minkä jälkeen maa vajosi. Alun perin kaupunki oli vain joenvarren hieman korkeammalla maalla. Kun tehokkaita pumppuja saatiin 1900-luvun alussa, ympäröivät kosteikotkin muuttuivat asuinalueiksi. Kuivattu maa kuitenkin kutistui, ja siitä tuli matala kuin kulhon pohja. Vuoden 2005 hurrikaanissa kanavien suojavallit murtuivat, ja suurin osa kaupungista jäi veden alle. Joenvarren vanha kaupunki selvisi melko vähällä."
+      },
+      "venice": {
+        "title": "Venetsia",
+        "description": "Venetsian vanhassakaupungissa asui 1950-luvulla noin 170 000 ihmistä, nyt alle 50 000. Matkailijoiden lisääntyessä asukkaiden elämä on käynyt hankalammaksi. Asunto tuottaa enemmän matkailijoille kuin paikallisille vuokrattuna, joten vuokrat nousivat ja vuokra-asunnot vähenivät. Ruoka- ja päivittäistavarakaupat vaihtuivat matkamuistomyymälöiksi. Vilkkaana päivänä kaupunkiin tulee yli 80 000 matkailijaa, ja heille on nyt enemmän vuodepaikkoja kuin kaupungissa on asukkaita. Vuodesta 2024 päiväkävijöiltä on peritty ruuhkapäivinä pääsymaksu."
+      },
+      "ordos": {
+        "title": "Ordosin uusi kaupunki",
+        "description": "Pohjois-Kiinassa Sisä-Mongoliassa sijaitsevan Ordosin uusi kaupunginosa tunnettiin aluksi kaupunkina, jossa ei asunut juuri ketään. Kaupunki rakennettiin kerralla valmiiksi ennen kuin asukkaita oli tullut. Hiilellä vaurastunut Ordos rakensi 2000-luvulla leveitä katuja ja museon miljoonan asukkaan suunnitelman mukaan. Asuntoja myytiin, mutta moni ostaja odotti hintojen nousua, ja asunnot jäivät tyhjiksi. Myöhemmin paikalle siirtyivät kaupungintalo ja suosittuja lukioita, ja lapsiperheitä alkoi muuttaa. Nyt siellä asuu yli 100 000 ihmistä, silti selvästi vähemmän kuin suunniteltiin."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "Etelä-Malesiassa keinosaarille rakennettu Forest City suunniteltiin 700 000 asukkaalle, mutta lähes kaikki sen tornitalojen asunnot ovat tyhjillään. Kiinalaiset, joille asunnot oli tarkoitettu, eivät enää voineet ostaa niitä. Kiinalainen rakennusyhtiö rakensi kaupungin naapurimaan Singaporen lähelle ja myi asuntoja lähinnä sijoittajille Kiinassa. Sitten Kiinan hallitus rajoitti tiukasti rahan viemistä maasta. Lähistöllä on vähän työpaikkoja, eivätkä ostaneetkaan juuri asu siellä. Yhtiö on myös raskaasti velkaantunut, ja vuonna 2024 asukkaita oli noin 9 000."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "Yhdysvaltain länsiosan aavikolla sijaitsevassa California Cityssä karulla, talottomalla maalla risteilee pelkkiä katuja. Tiet rakennettiin ensin, koska uskottiin, että siitä tulisi suurkaupunki. Vuonna 1958 rakennuttaja osti laajan maa-alueen, mainosti sitä Los Angelesin vertaiseksi kaupungiksi ja myi tontteja. Hintojen nousua odottavat ostivat niitä kymmeniätuhansia. Kaupunki oli kuitenkin kaukana kaikesta ja työpaikkoja oli vähän, joten harva rakensi sinne. Pinta-alaltaan se on osavaltion kolmanneksi suurin kaupunki, mutta asukkaita on vain noin 15 000."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "Hiilikaupungissa Centraliassa Yhdysvaltain itäosassa on palanut maan alla yli 60 vuotta, ja lähes kaikki asukkaat ovat lähteneet. Maanalainen kivihiili syttyi tuleen. Vuonna 1962 kaupungin kaatopaikalla syttyneen palon uskotaan levinneen hiilikerrokseen. Vanhoja kaivoskäytäviä oli ristiin rastiin, joten palo eteni maan alla ja kaikki sammutusyritykset epäonnistuivat. Maa sortui ja myrkyllistä kaasua tuli esiin, minkä vuoksi viranomaiset siirsivät asukkaat muualle. Asukkaita oli aiemmin noin 1 000, vuonna 2020 viisi."
+      },
+      "moynaq": {
+        "title": "Moynaq",
+        "description": "Keski-Aasiassa Uzbekistanissa sijaitsevassa Moynaqissa ruostuneita kalastusaluksia seisoo keskellä aavikkoa. Paikka oli ennen satama, mutta sen rannalla ollut Araljärvi kuivui. Araljärvi oli aikoinaan maailman neljänneksi suurin järvi. 1960-luvulta alkaen Neuvostoliitto johti siihen laskevien kahden joen vettä puuvillapelloille. Kun järveen ei enää tullut vettä, se kutistui vuosi vuodelta ja ranta siirtyi yli 100 kilometrin päähän. Kalastus loppui, ja kalasäilyketehdas suljettiin. Jäljelle jääneistä aluksista on tullut matkailunähtävyys."
+      },
+      "mirabel": {
+        "title": "Mirabelin lentoasema",
+        "description": "Montrealin laitamilla Itä-Kanadassa sijaitseva Mirabelin lentoasema on pinta-alaltaan maailman suurimpia, mutta sieltä ei lähde yhtään matkustajalentoa. Se oli kaukana keskustasta ja vaihdot olivat hankalia, joten matkustajat hylkäsivät sen. Lentoasema avattiin vuonna 1975 korvaamaan vanhaa kenttää. Kotimaanlennot jäivät kuitenkin sinne, ja jatkolentojen matkustajat joutuivat kulkemaan pitkän matkan bussilla. Junayhteyttä keskustaan ei rakennettu. Matkustajalennot siirtyivät vähitellen takaisin vanhalle kentälle, ja viimeiset loppuivat vuonna 2004. Nyt Mirabelia käytetään rahtiin ja lentokoneiden valmistukseen."
+      },
+      "hopewell": {
+        "title": "Bangkokin pilarit",
+        "description": "Thaimaan pääkaupungissa Bangkokissa radan varrella seisoi kilometrien matkalla betonipilareita, jotka eivät kannatelleet mitään. Suuri hanke, jossa moottoritie ja rautatie oli tarkoitus rakentaa päällekkäin, oli pysähtynyt kesken. Hanke alkoi vuonna 1990, mutta linja muuttui jokaisen uuden hallituksen myötä, eivätkä työt edenneet. Valuuttakriisin jälkeen se peruttiin vuonna 1998. Jäljelle jääneitä pilareita alettiin kutsua ”Bangkokin Stonehengeksi” Englannin muinaismuiston mukaan. Myöhemmin suurin osa purettiin, ja vuonna 2021 paikalla avattiin toinen rautatie."
+      },
+      "yuzawa": {
+        "title": "Yuzawa",
+        "description": "Keski-Japanin vuorilla sijaitsevassa Yuzawassa on niin paljon asuintorneja, että on vaikea uskoa sen olevan noin 8 000 asukkaan kaupunki. Ne rakennettiin 1980-luvulla ja 1990-luvun alussa hiihtäjien loma-asunnoiksi. Luotijunalla pääsi Tokiosta perille reilussa tunnissa, ja nousukausi sattui samaan aikaan hiihtobuumin kanssa. Kun buumi hiipui, moni halusi päästä eroon asunnostaan, sillä tyhjästäkin asunnosta maksetaan hoitokuluja ja veroja. Kaukana asemasta olevia asuntoja on tarjottu 100 000 jenillä. Viime vuosina kaupunkiin on muuttanut väkeä, ja joidenkin asuntojen hinnat ovat nousseet."
+      },
+      "yubari": {
+        "title": "Yubari",
+        "description": "Pohjois-Japanissa sijaitseva Yubari vaurastui aikoinaan kivihiilestä, mutta vuonna 2007 kaupunki joutui maksukyvyttömäksi. Kaivosten sulkeuduttua yksi kerrallaan kaupunki käytti liikaa rahaa matkailuun. Väkiluku on vähentynyt jatkuvasti noin vuoden 1960 huipusta, noin 120 000 asukkaasta. Kaupunki yritti luoda työpaikkoja huvipuistolla, hiihtokeskuksella ja muilla kohteilla, mutta kävijöitä ei tullut tarpeeksi. Velan maksamiseksi kouluja, sairaalapalveluja ja muuta vähennettiin. Nyt kaupunki pyytää jäljellä olevia muutamaa tuhatta asukasta muuttamaan keskustan asuntoihin ja yrittää tiivistyä."
+      },
+      "sakishima": {
+        "title": "Osakan Sakishima",
+        "description": "Japanin Osakan edustalla sijaitsevalla täyttömaalla Sakishimassa 256-metrinen pilvenpiirtäjä kohoaa selvästi muiden rakennusten yläpuolelle. Suunnitelma rakentaa tänne uusi keskusta ei toteutunut toivotulla tavalla. Kaupunki aikoi 1980-luvulla koota täyttömaalle kauppa- ja tietotekniikka-alan yrityksiä. Torni valmistui vuonna 1995, mutta nousukausi oli jo ohi, eikä yrityksiä tullut paikkaan, joka oli kaukana keskustasta. Taloa pyörittänyt yhtiö meni konkurssiin, ja noin 120 miljardia jeniä maksaneen talon osti prefektuuri noin 8,5 miljardilla. Nyt siinä on virastoja ja hotelli."
+      },
+      "odaiba": {
+        "title": "Tokion Odaiba",
+        "description": "Tokion merenrannan täyttömaalla sijaitseva Odaiba tunnetaan matkailukohteena, mutta alun perin siitä piti tulla toimistoalue. Talous kääntyi laskuun kesken suunnitelman, eikä yrityksiä tullut. Kun Tokiossa oli 1980-luvun lopussa pulaa toimistoista, Tokion hallinto päätti rakentaa tänne uuden liikekeskuksen. Vuonna 1996 sen avaukseksi aiottiin järjestää suuri näyttely. Yritykset perääntyivät yksi toisensa jälkeen, ja näyttelykin peruttiin, kun sen perumista luvannut kuvernööri valittiin. Tyhjälle maalle rakennettiin kauppakeskuksia ja huvipaikkoja, ja matkailijoita alkoi tulla."
+      },
+      "naypyidaw": {
+        "title": "Naypyidaw",
+        "description": "Keski-Myanmarissa sijaitseva Naypyidaw on ollut maan pääkaupunki siitä lähtien, kun hallitus muutti sinne vuonna 2005. Kaupungissa on tie, jolla on kymmenen kaistaa kumpaankin suuntaan, mutta autoja on tuskin lainkaan. Hallitus rakensi sen alusta alkaen tyhjälle maalle, ja teistä tuli aivan liian suuria asukasmäärään nähden. Muuttoa se perusteli sillä, että entinen pääkaupunki Yangon oli ruuhkainen ja liian lähellä maan reunaa. Kauppa ja työpaikat jäivät kuitenkin Yangoniin, ja muuttajat olivat lähinnä virkamiehiä perheineen. Virastot ja asuinalueetkin ovat kaukana toisistaan, ja kävelijöitä näkyy vähän."
+      },
+      "canberra": {
+        "title": "Canberra",
+        "description": "Australian pääkaupungissa Canberrassa asuinalueiden välissä on laajoja metsiä ja ruohikoita, ja villejä kenguruja näkee usein. Kaupunki suunniteltiin kasvamaan luontoa säästäen. Sydney ja Melbourne kilpailivat pääkaupungin asemasta, joten uusi pääkaupunki päätettiin rakentaa niiden välille. Väkiluvun kasvaessa yhtä yhtenäistä kaupunkia ei vain laajennettu, vaan erilleen rakennettiin useita pieniä kaupunkeja, ja niiden välissä olevat mäet jätettiin luonnontilaan. Vielä nykyäänkin lähes puolet asukkaista asuu alle 500 metrin päässä luonnonsuojelualueesta."
+      },
+      "brasilia": {
+        "title": "Brasília",
+        "description": "Brasilian pääkaupunki Brasília on alusta alkaen suunniteltu kaupunki sisämaan ylängöllä. Ilmasta se näyttää lentokoneelta, mutta moni pääkaupungissa työskentelevä asuu sen muodon ulkopuolella olevissa kaupungeissa. Keskustaan ei varattu tarpeeksi asuintilaa kaikille siellä työskenteleville. 1950-luvun lopulla rakennustöihin tuli eri puolilta maata kymmeniätuhansia työläisiä, mutta heidän asumistaan valmistumisen jälkeen ei mietitty kunnolla. Siksi ympärille syntyi satelliittikaupunkeja toinen toisensa perään. Keskustassa vuokrat ovat kalliita, ja moni kulkee yhä töihin kaukaa."
+      },
+      "chandigarh": {
+        "title": "Chandigarh",
+        "description": "Pohjois-Intiassa sijaitsevan, alusta asti suunnitellun Chandigarhin suosituin nähtävyys on romusta rakennettu veistospuutarha. Se ei kuulunut kaupunkisuunnitelmaan, vaan tietarkastaja alkoi rakentaa sitä yksin salaa. 1950-luvulla paikalle nousi osavaltion uusi pääkaupunki, ja purettavista rakennuksista syntyi valtavasti jätettä. Mies keräsi sitä ja teki veistoksia 18 vuotta metsässä, jonne ei saanut rakentaa mitään. Kun puutarha löytyi vuonna 1975, se oli vähällä tulla puretuksi, mutta kaupunkilaisten tuki pelasti sen. Nyt se on virallinen, yleisölle avoin puisto."
+      },
+      "astana": {
+        "title": "Astana",
+        "description": "Kazakstanin pääkaupunki Astana on Keski-Aasian arolla, ja talvella pakkasta voi olla yli 30 astetta. Pääkaupunki siirrettiin ankaraan ilmastoon, koska entinen oli maan kaakkoiskulmassa ja maanjäristysvaara oli siellä suuri. Vuonna 1997 hallitus muutti sen eteläisestä Almatysta tähän kaupunkiin, joka on lähempänä maan keskiosaa. Sanotaan, että tarkoitus oli myös lujittaa siteitä pohjoiseen, jossa asuu paljon venäläistaustaisia. Sen jälkeen arolle nousi pilvenpiirtäjiä ja virastotaloja. Kylmän talven varalta siellä on myös jättimäinen teltan muotoinen ostoskeskus, jossa on uima-allas hiekkarantoineen."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "Länsiafrikkalaisen Nigerian pääkaupunki Abuja on uusi kaupunki lähes maan keskellä. Paikka valittiin, koska se ei ollut minkään yksittäisen kansan tai uskonnon ydinaluetta. Maassa elää yli 250 kansaa, ja pohjoisessa on paljon muslimeja ja etelässä kristittyjä. Entinen pääkaupunki Lagos on lounaiskulmassa, ja sen väkiluku oli kasvanut liian suureksi. Siirrosta päätettiin vuonna 1976, ja Abujasta tuli virallisesti pääkaupunki vuonna 1991. Keskustassa on sekä suuri moskeija että suuri kirkko."
+      },
+      "sejong": {
+        "title": "Sejong",
+        "description": "Etelä-Korean keskiosassa sijaitseva Sejong on hallintokaupunki, johon on keskitetty useita ministeriöitä, mutta se ei ole pääkaupunki. Tuomioistuin pysäytti pääkaupungin siirtoa koskevan suunnitelman. Hallitus halusi 2000-luvun alussa rakentaa uuden pääkaupungin vähentääkseen keskittymistä Souliin. Vuonna 2004 perustuslakituomioistuin kuitenkin katsoi, että Soulin asema pääkaupunkina on yhtä painava tapa kuin itse perustuslaki. Siksi siirrettiin vain osa ministeriöistä. Parlamentti jäi Souliin, ja moni virkamies matkustaa jokaiseen kokoukseen sinne noin 120 kilometrin päähän."
+      },
+      "egyptNewCapital": {
+        "title": "Egyptin uusi hallintopääkaupunki",
+        "description": "Kairon itäpuolisella aavikolla Egyptissä rakennetaan uutta kaupunkia, jossa on Afrikan korkein rakennus ja valtava moskeija. Tarkoitus on siirtää virastoja ja väkeä Kairon seudulta, jossa asuu lähes 20 miljoonaa ihmistä. Egypti on lähes kokonaan aavikkoa, ja suurin osa väestöstä on pakkautunut Niilin varren kapealle kaistaleelle. Aavikolle on rakennettu kaupunkeja aiemminkin, mutta työpaikkoja oli vähän, eikä väkeä tullut toivotusti. Tällä kertaa virastot siirretään ensin, ja vuodesta 2023 alkaen moni ministeriö on muuttanut. Kaupunkiin aiotaan saada noin 6,5 miljoonaa asukasta."
+      },
+      "saintPetersburg": {
+        "title": "Pietari",
+        "description": "Venäjän entisen pääkaupungin Pietarin keskustassa talot ovat samankorkuisia, ja vain kirkkojen tornit kohoavat niiden yläpuolelle. 1800-luvulla oli kiellettyä rakentaa keisarin palatsia korkeampaa taloa. Pietari Suuri perusti kaupungin 1700-luvun alussa jokisuun kosteikolle portiksi Eurooppaan. Yhtenäistä kaupunkikuvaa pidettiin tärkeänä, ja rakentamista säädeltiin tarkasti. Vuonna 1844 tavallisten talojen enimmäiskorkeudeksi määrättiin palatsin korkeus. Sääntö oli voimassa 1900-luvun alkuun saakka, ja siitä syntyi nykyisen kaupunkikuvan perusta."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "Italian koillisosassa sijaitseva Palmanova näyttää ilmasta katsottuna täydelliseltä tähdeltä. Se suunniteltiin linnoitukseksi, jonka muurien toisesta kohdasta voisi aina ampua viholliseen, tulipa se mistä suunnasta tahansa. Venetsian tasavalta rakensi sen rajansa turvaksi 1500-luvun lopulla. Siitä piti tulla ihannekaupunki, jossa asuu paljon väkeä, mutta kukaan ei halunnut muuttaa rajakaupunkiin, johon voisi tulla sota. Siksi tasavalta armahti vuonna 1622 rikollisia ja asutti heidät sinne antamalla maata ja rakennustarvikkeita. Tähden muotoiset muurit ovat tallella ja kuuluvat maailmanperintöluetteloon."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "Lounais-Saksassa sijaitsevassa Karlsruhessa palatsista lähtee säteittäin 32 tietä. Kaupunki rakennettiin keskelle asumatonta metsää palatsin ympärille. 1700-luvun alussa seudun ruhtinas riitautui entisen kotikaupunkinsa asukkaiden kanssa, rakennutti uuden palatsin ja muutti sinne. Palatsin tornista näkee jokaisen tien. Jotta metsään saataisiin väkeä, muuttajille annettiin maata ja vapautus veroista. Kaupunki rakennettiin palatsin eteläpuolelle, joten se muistuttaa avattua viuhkaa."
+      },
+      "jaipur": {
+        "title": "Jaipur",
+        "description": "Luoteis-Intiassa sijaitsevan Jaipurin vanhassakaupungissa kaikki talot ovat punertavan vaaleanpunaisia. Koko kaupunki maalattiin vuonna 1876 brittiläisen prinssin vastaanottoa varten. Intia oli tuolloin brittien hallinnassa, ja seudun kuninkaan sanotaan valinneen vaaleanpunaisen tervetulotoivotuksen väriksi. Sen jälkeenkin jäi voimaan sääntö, jonka mukaan vanhankaupungin talot maalataan tällä värillä. Jaipur on 1700-luvulla suunniteltu kaupunki, jonka leveät kadut muodostavat ruudukon. Säännönmukainen kaupunkikuva on maailmanperintökohde."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "Yhdysvaltain eteläosassa sijaitsevan Savannahin vanhassakaupungissa tulee muutaman minuutin välein vastaan puiden varjostama aukio. Kaupunki rakennettiin yksiköistä, joihin kuului aukio ja sen ympärillä oleva maa. Britanniasta tulleet siirtolaiset perustivat kaupungin 1700-luvulla, ja jokainen perhe sai samankokoisen tontin. Aukioilla pidettiin markkinoita, kokouksia ja sotilasharjoituksia. Kaupungin kasvaessa samanlaisia yksiköitä lisättiin vierekkäin, ja aukioita tuli lisää. Kun yksi aukio muuttui 1950-luvulla pysäköintitaloksi, syntyi liike vanhankaupungin suojelemiseksi. Aukioita on jäljellä 22."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "Yhdysvaltain länsiosassa sijaitsevan Salt Lake Cityn keskustassa kadut ovat noin 40 metriä leveitä, ja niiden ylittäminen kävellen vie aikaa. Ne noudattavat kaavaa, joka laadittiin ennen autoja. Kaupungin perusti kristillisen uskonsuunnan kannattajia, joilla oli jo ennen muuttoaan vuonna 1847 kirkkonsa suunnitelma ihannekaupungista. Korttelinkin sivu on noin 200 metriä, joten joka talolla oli tilaa kasvimaalle. Tunnetun tarinan mukaan kadut tehtiin leveiksi, jotta härkävaunut mahtuivat kääntymään, mutta sen arvellaan syntyneen myöhemmin."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "Lontoon luoteispuolella sijaitsevassa Milton Keynesissä on hyvin vähän liikennevaloja ja niiden sijasta yli 100 liikenneympyrää. Kaupunki suunniteltiin niin, että autojen tarvitsisi pysähtyä mahdollisimman harvoin. Sitä alettiin rakentaa 1960-luvun lopulla peltojen keskelle helpottamaan Lontoon asuntopulaa. Pääväylät kulkevat ruudukkona noin kilometrin välein, ja lähes kaikissa risteyksissä on liikenneympyrä. Jalankulkijoille ja pyöräilijöille on omat reitit, jotka kulkevat pääväylien ali tai yli. Maisema on kuitenkin niin samanlaista, että paikkaa tuntemattoman sanotaan eksyvän helposti."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "Etelä-Puolassa Krakovan itäpuolella sijaitseva Nowa Huta suunniteltiin kaupungiksi, johon ei rakenneta kirkkoa. Kommunistinen hallitus halusi luoda työläisille ihannekaupungin, joka ei nojaa uskontoon. Rakentaminen alkoi vuonna 1949 yhdessä valtavan terästehtaan kanssa. Moni työläinen oli kuitenkin muuttanut maalta ja oli katolilainen, ja he halusivat kirkon. Vuonna 1960 syntyi rajuja yhteenottoja, kun viranomaiset yrittivät poistaa asukkaiden pystyttämän ristin. Asukkaat rakensivat kirkon itse noin 10 vuodessa, ja se valmistui vuonna 1977."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "Ranskan Välimeren-rannikolla sijaitseva La Grande-Motte on rantalomakohde, jossa on rivi pyramidin muotoisia kerrostaloja. Valtio antoi koko kaupungin suunnittelun yhden arkkitehdin tehtäväksi saadakseen uuden matkailukohteen. 1960-luvulla yhä useampi lähti kesälomalla Espanjan rannoille, ja hallitus halusi matkailukohteita omillekin rannoilleen. Paikaksi valittiin lähes asumaton hyttysten vaivaama kosteikko. Hyttyset hävitettiin, puita istutettiin ja kaupunki rakennettiin alusta alkaen. Porrastettu muoto tuo aurinkoa moneen asuntoon ja hillitsee merituulta."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Yhdistyneissä arabiemiirikunnissa sijaitseva Masdar City suunniteltiin tulevaisuuden kaupungiksi ilman autoja, mutta nyt siellä ajetaan tavallisilla autoilla. Autoja korvaava järjestelmä tuli liian kalliiksi. Suunnittelu alkoi vuonna 2006, ja tavoitteena oli kaupunki, joka toimii pelkällä uusiutuvalla energialla. Koko kaupunki piti nostaa noin 7 metriä ylös, ja sen alla olisivat kulkeneet pienet kuljettajattomat sähköautot. Maailmanlaajuinen finanssikriisi pakotti kuitenkin säästämään, ja nostamisesta luovuttiin. Kuljettajattomat autot kulkevat vain noin 800 metrin osuudella."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "Syvällä Brasilian Amazonissa on Fordlândia-niminen paikkakunta, jossa on yhä amerikkalaistyylisiä taloja ja vesitorni. Yhdysvaltalainen autonvalmistaja Ford rakensi sen 1920-luvun lopussa tuottaakseen kumia renkaisiin. Yhtiö raivasi metsää, istutti kumipuita ja vaati työläisiltä amerikkalaista ruokaa ja elämäntapaa. Tyytymättömät työläiset mellakoivat vuonna 1930 ruokalassa. Puut oli istutettu niin tiheään, että taudit levisivät nopeasti. Kumia ei koskaan saatu autoihin riittävästi, ja vuonna 1945 Ford luopui paikasta."
       }
     }
   }

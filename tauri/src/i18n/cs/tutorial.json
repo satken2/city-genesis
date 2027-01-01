@@ -235,180 +235,449 @@
     "startGame": "Spustit hru",
     "nowLoading": "Načítání…",
     "startError": "Hru se nepodařilo spustit. Zkuste to prosím znovu.",
-    "todaysTips": "Tip dne",
+    "heading": "Urbanismus ve světě",
+    "showAnother": "Zobrazit jinou zajímavost",
     "gotIt": "Zavřít",
     "items": {
-      "tip1": {
-        "title": "Peníze musí obíhat",
-        "description": "Výdaje města na stavby a mzdy ve veřejných zařízeních se stávají příjmem firem a domácností a podporují nákupy i další výrobu. Samotné vybírání daní ekonomiku nerozhýbe. Dávejte rozpočet na potřebné služby a opravy a vracejte peníze zpět do města."
+      "hongKong": {
+        "title": "Hongkong",
+        "description": "Hned za řadami štíhlých obytných věžáků se v Hongkongu zvedají zelené nezastavěné hory. Město se do nich nezařezává a roste raději do výšky, protože pozemků vhodných ke stavbě je málo. Hory jsou většinou strmé, asi 40 % území je chráněno, mimo jiné jako parky, a zastavěná je jen zhruba čtvrtina. Téměř všechna půda navíc patří vládě, která právo k jejímu užívání po částech draží, takže ceny jsou vysoké. Aby se na tak drahý pozemek vešlo dost bytů, musí se stavět nahoru."
       },
-      "tip2": {
-        "title": "Dlouhý boj za bezpečnost",
-        "description": "Občanům, kteří vyrůstali v nebezpečném prostředí, zůstává sklon k trestné činnosti i v dospělosti. Pokračujte v policejním dohledu i ve zlepšování prostředí, ve kterém vyrůstají děti. Zlepšit bezpečnost od kořenů trvá nejméně jednu generaci."
+      "kowloon": {
+        "title": "Kowloon",
+        "description": "Ve starších čtvrtích hongkongského poloostrova Kowloon stojí domy, které mají něco přes deset podlaží a vypadají, jako by je někdo seřízl do stejné výšky. Do roku 1998 leželo hned vedle města letiště a kvůli bezpečnosti letadel byla výška budov omezena. Přistávající stroje prolétaly nízko přímo nad obytnými domy. O bydlení byl velký zájem, takže se každý dům stavěl až na povolenou hranici a střechy se srovnaly. Když se letiště přestěhovalo za město, omezení padlo a na místě starých domů teď přibývá mrakodrapů."
       },
-      "tip3": {
-        "title": "Uvolněte cestu!",
-        "description": "Hasiči pomohou, až když dorazí na místo. I když máte hasičskou stanici, škody se rozšíří, je-li příliš daleko nebo jsou-li silnice cestou ucpané. Spolu s rozpočtem prověřte i rozmístění stanic a příjezdové cesty."
+      "paris": {
+        "title": "Paříž",
+        "description": "V centru Paříže jsou domy zhruba stejně vysoké a mrakodrapy se kupí až těsně za hranicí města. Uvnitř města platí pro vysoké stavby přísná omezení. Podnětem k nim byla věž Montparnasse, vysoká asi 210 m a dokončená v roce 1973. Sklidila ostrou kritiku, že kazí pohled na město, a v roce 1977 byla výška budov na většině území Paříže omezena na 37 m. Poptávka po kancelářích ale trvala, a tak věže vyrostly hned za západní hranicí, ve čtvrti La Défense, kde omezení neplatí."
       },
-      "tip5": {
-        "title": "Strmá cesta",
-        "description": "Stavba silnic na strmých svazích je mnohem náročnější než na rovině. Nejkratší cesta na mapě nemusí být nejlevnější. Porovnejte terén s odhadem stavebních nákladů a zvažte i mírnou okliku."
+      "london": {
+        "title": "Londýn",
+        "description": "Londýnské mrakodrapy stojí v několika skupinách a mezi nimi zůstala nízká zástavba. Díky tomu je ze vzdálených kopců a mostů vidět katedrála svatého Pavla. Snahy chránit výhled na ni začaly ve 30. letech 20. století a dnes se omezují vysoké stavby na spojnicích mezi stanovenými místy a katedrálou. Jedním z takových míst je kopec v parku vzdáleném asi 16 km. Mrakodrapy se proto staví pohromadě tam, kudy žádná ze spojnic nevede."
       },
-      "tip6": {
-        "title": "S rozmyslem",
-        "description": "S přibývajícími obyvateli a továrnami roste i poptávka po elektřině a vodě. Když začnete stavět až při nedostatku, budete na dokončení čekat. Před rozvojem nové čtvrti si ověřte, zda máte v dodávkách rezervu."
+      "newYork": {
+        "title": "New York",
+        "description": "Na newyorském Manhattanu stojí spousta starých budov, které se směrem vzhůru zužují jako schody. Předpis z roku 1916 nařídil, aby vyšší patra ustupovala od ulice. O rok dříve byla dokončena obří budova přes celý pozemek, která okolní domy a ulice připravila o slunce. Nové stavby proto musely mít takový tvar, aby na ulici pronikalo světlo a vzduch. V roce 1961 se pravidla změnila a mnoho pozdějších mrakodrapů má podobu obyčejného kvádru, odshora dolů stejně širokého."
       },
-      "tip7": {
-        "title": "Spěchej pomalu",
-        "description": "Vyšší rychlostní limit zrychlí cestování, ale zvýší riziko nehod. Pozor i na ostré zatáčky. Kde je hodně nehod, prověřte tvar silnice a rychlostní limit."
+      "washingtonDc": {
+        "title": "Washington, D.C.",
+        "description": "V centru Washingtonu, hlavního města USA, nejsou žádné mrakodrapy. Výšku budov tam omezuje zákon podle šířky ulice, u které stojí. Když v roce 1894 vyrostl asi 50 m vysoký bytový dům, sousedé se začali bát, že na něj při požáru nedosáhnou hasičské žebříky, a vznikl zákon omezující výšku. Podle dnešního zákona smí být dům nanejvýš asi o 6 m vyšší, než je šířka ulice. Mimo hlavní město to neplatí, a tak na druhém břehu řeky, v sousedním státě, stojí jedna výšková budova vedle druhé."
       },
-      "tip8": {
-        "title": "Investice do budoucnosti",
-        "description": "Nedostatek personálu v nemocnicích a vyspělých továrnách samotný růst počtu obyvatel nevyřeší. Připravte vysokoškolské obory a kapacity, které vychovají potřebné odborníky, a počítejte s časem, než studenti dostudují."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "Ve Vancouveru na západním pobřeží Kanady jsou mezi obytnými věžemi v centru vidět hory za vodou. Aby výhled nezmizel, vymezilo město oblasti, kde se nesmí stavět do výšky. V roce 1989 stanovilo, odkud mají být hory vidět, například z parků a mostů, a omezilo výšku budov, které by do těchto průhledů zasahovaly. I bytové domy mají podobu štíhlých věží s rozestupy. Protože je ale bytů nedostatek, v roce 2024 se některá omezení uvolnila."
       },
-      "tip9": {
-        "title": "Ať to vydrží",
-        "description": "Zanedbané opravy vedou k chátrání budov i silnic a nakonec ke zřícení. Požáry a zřícení navíc kazí nálady občanů, takže utrácet jen za novou výstavbu je riskantní. Nechte v rozpočtu peníze i na opravy stávajících zařízení a na hasiče."
+      "kyoto": {
+        "title": "Kjóto",
+        "description": "Kjóto, dávné hlavní město Japonska, má asi 1,4 milionu obyvatel, ale v jeho centru nestojí žádné mrakodrapy. Město omezuje výšku budov, aby chránilo výhled na chrámy a okolní hory. Od 60. let 20. století vyvolala každá nová věž nebo vysoký hotel spor o podobu města. V roce 2007 se výškový limit v centru snížil ze 45 na 31 m a zakázaly se reklamy na střechách. Kvůli pravidlům se ale těžko přidávají byty a kanceláře, což je prý jeden z důvodů, proč se mladí stěhují pryč, a v poslední době se proto v některých částech uvolňují."
       },
-      "tip10": {
-        "title": "Velký požár",
-        "description": "V husté zástavbě se požár jedné budovy snadno rozšíří na okolní. Šíření ohně kromě hasičů zabrání i dostatečné rozestupy mezi budovami."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "Fukuoka na jihozápadě Japonska má přes 1,6 milionu obyvatel, ale v centru téměř žádné mrakodrapy. Letiště leží hned vedle středu města, takže se kvůli bezpečnosti letadel výška budov omezovala. Metrem je to z letiště do centra jen asi 10 minut, což je velmi pohodlné, jenže stavět do výšky se nedalo. Od roku 2014 platí zvláštní státní výjimka a omezení se uvolňují tam, kde to bezpečnost dovolí. V centru to spustilo vlnu přestaveb starých budov."
       },
-      "tip11": {
-        "title": "Kopej, co to dá",
-        "description": "U dolů a ropných vrtů nejdřív zjistěte rozložení surovin a podle něj vyberte místo. Těžbou zásoby ubývají. Město závislé na těžbě musí myslet i na pracovní místa a daňové příjmy po vyčerpání ložisek."
+      "shanghai": {
+        "title": "Šanghaj",
+        "description": "V Šanghaji stojí na západním břehu řeky protékající městem staré budovy v evropském stylu, zatímco na východním se tyčí mrakodrapy. Východní část, Pchu-tung, tvořila až do rozhodnutí o její výstavbě v roce 1990 hlavně pole a továrny. Přes řeku se jezdilo převážně lodí a bylo to tam tak nepohodlné, že se říkalo: „Lepší postel na západním břehu než pokoj v Pchu-tungu.“ Od roku 1991 se postupně otevíraly velké mosty a na rozlehlých volných plochách mohla od základů vzniknout finanční čtvrť, která ostře kontrastuje se starou zástavbou na západě."
       },
-      "tip12": {
-        "title": "Dojná kráva",
-        "description": "Když starosta postaví obytné nebo komerční budovy, získává od nájemníků nájemné. Prázdné prostory nic nevydělají, proto si ověřte, o jaké využití je zájem, kolik prostor je volných v okolí a jaká je poloha."
+      "frankfurt": {
+        "title": "Frankfurt nad Mohanem",
+        "description": "Frankfurt nad Mohanem na západě Německa má čtvrť mrakodrapů, jaká je v zemi vzácností. Po druhé světové válce se sem stáhly banky. Před válkou byl finančním centrem Berlín, po rozdělení země se ale ocitl uprostřed východního Německa. Západoněmecká centrální banka proto dostala sídlo ve Frankfurtu a velké komerční banky ji následovaly. Střed města navíc vyhořel při náletech, takže se tu výškové budovy stavěly snáz. I dnes stojí většina německých mrakodrapů právě zde."
       },
-      "tip13": {
-        "title": "Ždímejte",
-        "description": "Daňové sazby ovlivňují nejen příjmy města, ale i náklady a ziskovost firem. Dají se využít i v průmyslové politice, například nižším zdaněním odvětví, která chcete podpořit. Když daňové příjmy nestačí, prověřte situaci v jednotlivých odvětvích dřív, než plošně zvýšíte daně."
+      "auckland": {
+        "title": "Auckland",
+        "description": "V Aucklandu, největším městě Nového Zélandu, jsou mezi výškovými budovami vidět malé sopky podobné kopcům. Aby výhled na ně zůstal, omezuje se výška staveb. Město vzniklo na místě, kde je asi 50 sopek, a pro původní obyvatele, Maory, jsou to důležitá místa, která je spojují s předky. Od 70. let 20. století se proto na spojnicích mezi stanovenými body a sopkami nesmí stavět do výšky. Ozývají se ale i hlasy, že bez omezení by mohlo vzniknout mnohem víc bytů, a debata pokračuje."
       },
-      "tip14": {
-        "title": "Záloha",
-        "description": "Když nehoda nebo katastrofa vyřadí elektrárnu nebo elektrické vedení, dopad se rozšíří na továrny i domácnosti, které elektřinu potřebují. U důležité infrastruktury zajistěte rezervu jak ve zdrojích, tak v cestách, kudy se dodávky vedou, aby jedna porucha nezastavila celé město."
+      "barcelona": {
+        "title": "Barcelona",
+        "description": "Novější část Barcelony vypadá shora jako hustá mříž čtvercových bloků se seříznutými rohy. Stejný tvar jim všem dal plán z 19. století. Seříznuté rohy měly zlepšit výhled na křižovatkách a usnadnit vozidlům odbočování. Inženýr, který plán navrhl, chtěl mít uvnitř bloků zahrady. Majitelé pozemků ale chtěli postavit co nejvíc, a tak mnoho zahrad zaplnily domy a dílny. Město dnes vnitřky bloků postupně mění zpátky na parky."
       },
-      "tip15": {
-        "title": "Hledání domova",
-        "description": "Necháte-li v centru města ležet ladem prázdné pozemky, mohou se tam usadit lidé, kteří přišli o domov, a snadno vznikne slum. Když zajistíte bydlení s dostupným nájemným, obyvatelé se tam postupně přestěhují a slum se sám zmenší."
+      "sanFrancisco": {
+        "title": "San Francisco",
+        "description": "Ulice v San Franciscu stoupají do prudkých kopců rovně, bez zatáček. Vytyčeny byly v pravidelné mřížce bez ohledu na tvar terénu. V polovině 19. století se do města hrnuli lidé a pozemky šly rychle na odbyt. Stejně velké obdélníkové parcely se snadno měřily i prodávaly. Zeměměřič navrhoval i ulice přizpůsobené terénu, postavili se však proti tomu lidé, kteří už půdu vlastnili. Vzniklá stoupání byla pro koňské povozy příliš prudká, a později se proto postavily lanové tramvaje."
       },
-      "tip16": {
-        "title": "Průmyslové klastry",
-        "description": "Když jsou blízko sebe stejná odvětví nebo výrobci jejich surovin, je to pro výrobu výhodná poloha. Místo rozptýlení továren po celém městě zvažte seskupení souvisejících odvětví. U obytných oblastí ale myslete na hluk a znečištění ovzduší."
+      "tokyoMainRoads": {
+        "title": "Hlavní ulice v Tokiu",
+        "description": "Podél hlavních tokijských ulic stojí vysoké budovy jako zeď a hned za nimi se rozkládají jednopatrové domky. Jak velký dům se smí postavit, totiž závisí na ulici před ním. Pozemky u hlavních tříd jsou určeny pro velké budovy, ty za nimi pro nízké bydlení. Navíc platí, že čím užší ulice, tím menší podlahovou plochu smí dům mít. Od budov u hlavních tříd se také čeká, že po zemětřesení zastaví šířící se požár jako hradba."
       },
-      "tip17": {
-        "title": "Makat nonstop",
-        "description": "Delší pracovní doba nastavená v panelu regulací umožní stejnému počtu lidí zvládnout větší výrobu. Na druhou stranu trpí zdraví a volný čas a klesá útrata za zábavu. Kdo jen vydělává, nemá kdy utrácet."
+      "tokyoWoodenDistricts": {
+        "title": "Dřevěné čtvrti v Tokiu",
+        "description": "Kolem centra Tokia se dochovaly čtvrti, kde se dřevěné domy tísní v uličkách, jimiž neprojede auto. Stavěly se narychlo, dřív, než vznikly pořádné ulice. Po velkém zemětřesení v roce 1923 se lidé, kteří v centru přišli o domov, stěhovali do okolních vesnic a stavěli podél úzkých cest mezi poli. Po válce přibyly dřevěné nájemní domy pro příchozí z venkova. Ví se, že při požáru po zemětřesení jsou nebezpečné, jenže předpisy přestavbu na pozemcích u úzkých uliček ztěžují, a staré domy tak stojí dál."
       },
-      "tip18": {
-        "title": "Peklo dojíždění",
-        "description": "Dlouhé dojíždění ukrajuje z volného času a snižuje útratu za zábavu. Prověřte vzdálenost mezi domovy a pracovišti i zácpy cestou. Pro občany, kteří se domů vracejí jen přespat, je i to nejživější centrum jen kulisou za oknem."
+      "shutoExpressway": {
+        "title": "Městská dálnice Šuto v Tokiu",
+        "description": "Dálnice v centru Tokia vedou přímo nad řekami a znovu a znovu se stáčejí mezi budovami. Vybíraly se pro ně trasy, kde nebylo nutné kupovat pozemky. Před olympijskými hrami v roce 1964 musely vzniknout rychle a na výkup půdy v hustě zastavěném centru nebyl čas. Posloužil tedy prostor nad řekami, starými vodními příkopy a stávajícími ulicemi. Estakáda zakryla i historický most, který se považuje za počátek japonské silniční sítě, dnes se ale tento úsek překládá pod zem."
       },
-      "tip19": {
-        "title": "Prozíravost",
-        "description": "Dlouhé vlaky mohou jezdit, jen když se vejdou k nástupištím všech stanic na lince. Myslete na budoucí nárůst cestujících a plánujte délku nástupišť už při stavbě stanic. Prodloužit nástupiště jen v jedné stanici nepomůže, když jsou jinde krátká."
+      "houston": {
+        "title": "Houston",
+        "description": "V Houstonu, velkoměstě na jihu USA, může hned vedle přízemního domku stát obytný věžák. Město nemá pravidla, která by oddělovala obytné části od obchodních. Mezi velkými americkými městy je to velká výjimka. O jejich zavedení se několikrát hlasovalo, pokaždé však převážili odpůrci, protože mnoho lidí nechtělo, aby o využití jejich pozemků rozhodovalo město. V bohatších čtvrtích se místo toho obyvatelé mezi sebou smluvně zavazují, že nebudou stavět obchody ani bytové domy."
       },
-      "tip20": {
-        "title": "Pod zem s tím",
-        "description": "Silnice vedené pod zemí nevytvářejí hluk ani znečištění ovzduší, a jsou proto jednou z možností, jak chránit obytné oblasti. Některé problémy se opravdu dají zakopat."
+      "usDowntownParking": {
+        "title": "Parkoviště v centrech amerických měst",
+        "description": "V mnoha regionálních městech USA zabírají parkoviště velkou část centra. Kdo stavěl nový dům, musel po desetiletí zajistit předepsaný počet parkovacích míst. Toto pravidlo se po zemi rozšířilo v polovině 20. století, kdy rychle přibývalo aut. Ve stejné době se obyvatelé a obchody stěhovali na předměstí a nevyužité budovy v centru ustupovaly parkovištím. Když zástavba prořídne, chodí se pěšky hůř a auto je potřeba ještě víc. V posledních letech stále více měst tuto povinnost ruší."
       },
-      "tip21": {
-        "title": "Ve stínu mrakodrapů",
-        "description": "Vysoké budovy vrhají stín na sever a zhoršují obytné prostředí v okolí. Hlídejte výšku budov i jejich rozestupy. Stín vrhá i terén, například hory. Budoucnost města může být zářivá, a přitom pod nohama tma jako v pytli."
+      "tverskayaStreet": {
+        "title": "Tverská ulice v Moskvě",
+        "description": "Na Tverské ulici, která prochází středem Moskvy, stojí kamenné domy odsunuté z původního místa dozadu. Ve 30. letech 20. století se ulice rozšiřovala na více než dvojnásobek. Tehdejší vláda chtěla z Moskvy udělat hlavní město hodné socialismu. Mnoho domů podél ulice se zbouralo, některé však stavbaři oddělili od základů, naložili na kolejnice a odsunuli. Voda a elektřina zůstaly připojené, takže v některých domech lidé během přesunu dál bydleli."
       },
-      "tip22": {
-        "title": "Předplatné místo volantu",
-        "description": "Když veřejná doprava usnadní cestu do práce, do školy i za nákupy, domácnosti se snáz rozhodnou žít bez auta. Ušetřené náklady na auto pak mohou utratit za jiné věci."
+      "fez": {
+        "title": "Staré město ve Fèsu",
+        "description": "Staré město ve Fèsu, někdejší metropoli na severu Maroka, je bludiště uliček, kterých je podle některých údajů přes 9000 a do kterých auta nemohou. Vzniklo v době, kdy auta neexistovala, a tak se i zachovalo. Náklad nosili lidé, osli a muly, cesta tedy stačila tak široká, aby prošli. Úzké uličky mezi vysokými zdmi navíc poskytují stín před letním horkem. Osli a muly dodnes odvážejí odpadky a rozvážejí zboží do obchodů. Říká se, že jde o jednu z největších městských oblastí bez aut na světě."
       },
-      "tip23": {
-        "title": "Vozíme vzduch",
-        "description": "Autobus zatěžuje silnici, i když veze nula cestujících. Příliš mnoho spojů může zácpy naopak zhoršit. Podle počtu cestujících a intervalů zvažte, kolik spojů je opravdu potřeba."
+      "hanoi": {
+        "title": "Stará čtvrť v Hanoji",
+        "description": "Ve staré čtvrti Hanoje, hlavního města Vietnamu, se v každé ulici soustřeďují obchody stejného druhu, například železářství, hračkářství nebo prodejny léčivých bylin. Řemeslníci stejného oboru se tu kdysi usazovali ve stejné ulici. Přicházeli z okolních vesnic a zakládali cechy. I ulice se jmenují podle zboží, například stříbra, papíru nebo cukru. Každý obchod chtěl být obrácený do ulice, a domy jsou proto úzké a táhnou se daleko dozadu. Dnes se už v mnoha ulicích prodává něco jiného, než napovídá jejich jméno."
       },
-      "tip24": {
-        "title": "Krtek nájem neplatí",
-        "description": "Dostatečně hluboký tunel lze vést bez výkupu pozemků nad ním. Mělké úseky výkup vyžadují, proto kontrolujte hloubku a odhad nákladů. Pokud vyjednávání vázne, zavrtejte se hlouběji."
+      "hoChiMinhCity": {
+        "title": "Ho Či Minovo Město",
+        "description": "Ulice Ho Či Minova Města, největšího města Vietnamu, se ráno a večer zaplní záplavou motorek. Mnoho lidí totiž autem až ke svému domu nedojede. Když město prudce rostlo, stavba silnic nestačila a domy vznikaly jeden za druhým hluboko v úzkých uličkách. Ty se táhnou celým městem a řada domů je daleko i od autobusové zastávky. Motorek je přes 7 milionů, téměř desetkrát víc než aut. První linka městské železnice se otevřela až koncem roku 2024 a život se tu dál točí kolem motorek."
       },
-      "tip25": {
-        "title": "Do práce vzduchem",
-        "description": "Kde hory a strmé svahy brání stavbě silnic, můžete veřejnou dopravu zajistit lanovkou. Nezapomeňte na cesty ke stanicím a na přestupy. Je-li cestování po zemi příliš náročné, můžete občany nechat viset ve vzduchu."
+      "shenzhen": {
+        "title": "Šen-čen",
+        "description": "V Šen-čenu, velkoměstě na jihu Číny vedle Hongkongu, stojí hned u mrakodrapů činžáky natěsnané tak, že se dá rukou dosáhnout na okno sousedů. Jsou to bývalé vesnice, které město obrostlo. V Číně patří půda ve městech státu a na venkově vesnicím. Když se město v 80. letech 20. století rychle rozšiřovalo, vláda skupovala hlavně pole a vesnice nechala být. Vesničané své domy přestavěli na vyšší činžáky a levně je pronajímali lidem, kteří přicházeli za prací. Dodnes tam mnoho lidí bydlí."
       },
-      "tip26": {
-        "title": "Zácpa v drátech",
-        "description": "I když mají elektrárny výkon v rezervě, elektřina nedorazí, pokud nestačí kapacita vedení. Než postavíte další elektrárny, zkontrolujte připojení a přenosovou kapacitu až do čtvrti, kde elektřina chybí. Jedno slabé vedení cestou může omezovat dodávky pro celé město."
+      "chinaHousingEstates": {
+        "title": "Sídliště v Číně",
+        "description": "V čínských městech stojí na rozlehlých oplocených sídlištích řady stejných věžáků. Města prodávají developerům právo užívat půdu po velkých celcích. Je s tím méně práce než s dělením pozemků a stavbou ulic a výnosy tvoří důležitou část městských příjmů. Domy jsou dokonce natočené stejným směrem, protože podle norem musí mít každý byt i v zimě po určitou dobu slunce. Sídlištěm se ale nedá projet, a tak se auta hromadí na velkých ulicích kolem a přispívají k zácpám."
       },
-      "tip27": {
-        "title": "Nešťastná náhoda",
-        "description": "Budovu, která překáží rozvoji, můžete vyhodit do povětří a vydávat to za nehodu. Nálady občanů se tím ale výrazně zhorší. Když potřebujete uvolnit pozemek, zvažte náklady na výkup a demolici i stopy, které násilný postup ve městě zanechá."
+      "singapore": {
+        "title": "Singapur",
+        "description": "V Singapuru bydlí asi 80 % občanů ve vysokých domech na sídlištích, která postavil stát. Vláda tak chtěla naráz vyřešit vážný nedostatek bytů. Zhruba do roku 1960 žilo mnoho lidí v natěsnaných domech bez vodovodu a kanalizace. V roce 1961 připravil velký požár o střechu nad hlavou asi 16 000 lidí. Vláda přijala zákon, který jí umožnil levně vykupovat půdu, stavěla jedno sídliště za druhým a byty prodávala obyvatelům. Mnoho mladých manželů si i dnes kupuje takový byt jako své první bydlení."
       },
-      "tip28": {
-        "title": "Vyplujte na moře",
-        "description": "Pokud chybí pevnina, můžete navážkou vytvořit nové pozemky. Kde jsou pod mořským dnem suroviny, lze postavit i ropné plošiny."
+      "gangnam": {
+        "title": "Gangnam v Soulu",
+        "description": "Gangnam na jihu Soulu je čtvrť vysokých bytových domů a patří k nejdražším obytným oblastem Jižní Koreje. Ještě asi před 50 lety tu byla pole, stát ale oblast plánovitě zastavěl, aby sem přesunul obyvatele. Lidé se tehdy až příliš soustřeďovali na sever od řeky, která město dělí, a obavy budila i blízkost Severní Koreje. Na jižním břehu proto vznikly mosty, silnice a sídliště, a když se lidé přesto nestěhovali, přemístila sem vláda prestižní střední školy. Za nimi přišly rodiny, kterým záleží na vzdělání dětí, a ceny pozemků vzrostly."
       },
-      "tip29": {
-        "title": "Zase červená",
-        "description": "Čím víc světelných křižovatek, tím víc času se při cestě prostojí na semaforech. Na hlavních silnicích to s počtem křižovatek nepřehánějte. Když se ulice pečlivě kříží jedna přes druhou, může se setmít dřív, než někdo uvidí zelenou."
+      "sovietHousing": {
+        "title": "Sídliště z dob SSSR",
+        "description": "V Rusku, na Ukrajině a v dalších zemích bývalého SSSR stojí téměř v každém městě velmi podobné pětipodlažní domy. Od druhé poloviny 50. let 20. století se po celé zemi hromadně stavělo podle stejných projektů. Po druhé světové válce byla nouze o byty a o jeden se často dělilo několik rodin. Aby šla výstavba rychleji, stěny a stropy se vyráběly v továrnách a na místě se skládaly. Pět podlaží bylo obvyklých proto, že vyšší dům by potřeboval výtah, a tím i víc peněz a času. Domy dnes chátrají a v Moskvě je nahrazují nové."
       },
-      "tip30": {
-        "title": "Krásný výhled",
-        "description": "Vysílač pokryje větší oblast, čím výš stojí a čím je vyšší. Ověřte, zda mezi ním a místy bez signálu nestojí hory nebo jiné překážky. Zablokovaný signál neprorazí ani sebevětší nadšení pro vyšší výkon."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "V Riu de Janeiro se na svazích hned za luxusními domy u pláže vrší malé domky. Lidé, kteří neměli na nájem, se usazovali na volných strmých svazích blízko práce. Po zrušení otroctví koncem 19. století přicházeli do města lidé hledající obživu. Na začátku 20. století se kvůli nové velké třídě v centru zbouralo množství levných činžáků. Kdo přišel o bydlení, postavil si vlastní dům na kopcích, kde se staví těžko. Těmto čtvrtím se říká favely a žije v nich asi 20 % obyvatel města."
       },
-      "tip31": {
-        "title": "Dary moře",
-        "description": "I město bez blízkého zdroje vody může zásobovat pobřežní odsolovací stanice. K provozu však potřebuje elektřinu. Po hledání vody přijde na řadu hledání elektřiny."
+      "istanbul": {
+        "title": "Istanbul",
+        "description": "Na okrajích Istanbulu se podél klikatých ulic tísní jeden činžák vedle druhého. Mnohé z těchto čtvrtí začínaly jako shluky domů postavených bez povolení. Od 50. let 20. století přicházelo z venkova za prací mnoho lidí, ale bytů bylo málo. Stavěli si proto sami na volné státní půdě. Jakmile měl dům stěny a střechu, dal se zbourat jen po dlouhém soudním řízení, a tak ho někteří postavili za jedinou noc. Později stát vlastnictví uznal a domy postupně nahradily vyšší činžáky."
       },
-      "tip32": {
-        "title": "Prevence jinak",
-        "description": "Nezaměstnanost je jednou z příčin zhoršení bezpečnosti. Kromě policie potřebují občané i místa, kde mohou pracovat. Při vysoké nezaměstnanosti zkontrolujte počet volných míst, požadovanou kvalifikaci a to, zda se lidé do práce vůbec dostanou."
+      "ulaanbaatar": {
+        "title": "Ulánbátar",
+        "description": "Kopce kolem zastavěného centra Ulánbátaru, hlavního města Mongolska, pokrývají jurty, přenosné stany, kterým se tu říká ger. Kočovníci ze stepi si je do hlavního města přivezli s sebou. Kdo při kruté zimě přijde o dobytek, ve stepi se už neuživí. Obyvatelé hlavního města mají nárok na pozemek určité velikosti zdarma, a tak si příchozí oplotí kus svahu a postaví na něm jurtu. V takových čtvrtích dnes žije víc než polovina obyvatel. Není tam rozvod tepla, v zimě se proto pálí uhlí a další paliva a znečištěný vzduch je velký problém."
       },
-      "tip33": {
-        "title": "Účet pro budoucnost",
-        "description": "Budovy i silnice vyžadují po dokončení neustálé opravy. Když se budete rozšiřovat jen proto, že na stavbu máte, budoucí rozpočty spolkne údržba. Budoucím starostou jste také vy."
+      "kibera": {
+        "title": "Kibera v Nairobi",
+        "description": "Kibera v Nairobi, hlavním městě Keni, je hustá změť domů s plechovými střechami a jeden z největších slumů Afriky. Leží blízko centra, a přesto jí chybí dostatek vodovodů a kanalizace, protože dlouho nebyla uznána za oficiální obytnou čtvrť. Vznikla na začátku 20. století za britské nadvlády, kdy se tu směli usadit núbijští vojáci, kteří sloužili v armádě. Doklady o právu k půdě ale nedostali. Po vyhlášení nezávislosti připadla půda státu, lidé však přicházeli dál, protože nájmy byly nízké a práce blízko."
       },
-      "tip34": {
-        "title": "Pozor na přečerpání",
-        "description": "Zdroje vody se časem obnovují, ale pokud čerpáte víc, než stihnou doplnit, zásoby ubývají. Zajistěte si další zdroj dřív, než poptávka vzroste. Přidáním čerpadel vody nepřibude."
+      "chongqing": {
+        "title": "Čchung-čching",
+        "description": "V Čchung-čchingu, velkoměstě ve vnitrozemí Číny, se může stát, že náměstí pod nohama je ve skutečnosti střecha vysoké budovy. Město stojí na strmých svazích a horní a dolní patra téhož domu ústí do různých ulic. Rozkládá se na hoře mezi dvěma velkými řekami a rovné půdy tu skoro není. Silnice se proto vrství nad sebou po mostech a v tunelech. Pro kolejovou dopravu si město zvolilo jednokolejku, která dobře zvládá prudká stoupání a ostré zatáčky, a její vlaky kličkují mezi budovami."
       },
-      "tip35": {
-        "title": "Fatální chyba",
-        "description": "Silnice a budovy po zahájení stavby jen tak nepřesunete. Před potvrzením stavby zkontrolujte orientaci, napojení i pozemky, které kolem zbudou. Ale i nechtěně zahnutá silnice se časem stane osobitým rysem města."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "V bolivijském La Pazu platí, že čím je kdo bohatší, tím níž bydlí, a čím chudší, tím výš. Město leží v údolí ve výšce přes 3000 m n. m. a níže je tepleji a lépe se dýchá. Centrum je asi ve 3600 m a náhorní plošina nad údolím přesahuje 4000 m. Nahoře je zima a půda je levná, a tak si tam stavěli domy lidé přicházející z venkova. Horní a dolní město dělí asi 400 m vysoký sráz. Dnes je spojuje několik linek lanovky, kterou lidé denně jezdí do práce."
       },
-      "tip36": {
-        "title": "Starosta vidí všechno",
-        "description": "Kliknutím na chodce nebo auto přidáte občana do seznamu sledovaných. Hodí se to, když chcete nahlédnout do života obyvatele, který vás zaujal. Město můžete sledovat nejen přes celkové statistiky, ale i očima jednoho člověka."
+      "mexicoCity": {
+        "title": "Ciudad de México",
+        "description": "V historickém centru Ciudad de México se kostely a staré budovy naklánějí každá jiným směrem. Město stojí na dně bývalého jezera a půda pod ním stále klesá. Původní metropole ležela na ostrově a po španělském dobytí se jezero vysušilo a město se rozrostlo. Pod povrchem je silná vrstva měkkého jílu nasáklého vodou. Když se podzemní voda čerpá k pití, jíl se smršťuje a povrch klesá. Některá místa poklesla za necelých 100 let o více než 10 m, a protože rychlost se liší místo od místa, domy se křiví."
       },
-      "tip37": {
-        "title": "Základní zatížení",
-        "description": "Výkon solárních a větrných elektráren se mění s počasím. Pokud vycházíte jen z dodávek za hezkého počasí, při jeho změně může elektřina chybět. Kombinujte je se zdroji, které na počasí tolik nezávisí, například s tepelnými nebo jadernými elektrárnami."
+      "amsterdam": {
+        "title": "Amsterdam",
+        "description": "Podél amsterdamských kanálů stojí bez mezer domy, které jsou zepředu úzké a táhnou se daleko dozadu. V 17. století byla půda u kanálu velmi drahá. Město bohatlo z obchodu a kupci chtěli mít domy tam, kde se dalo zboží složit rovnou z lodi. Jedním z důvodů byla prý i daň podle šířky průčelí. V úzkém domě jsou strmé schody, a velké věci se proto vytahují na laně zavěšeném na háku pod střechou a dovnitř se dostanou oknem. Při stěhování se to tak dělá dodnes."
       },
-      "tip38": {
-        "title": "Kdo má velké, má i malé",
-        "description": "Některé budovy na malé parcely nepostavíte. Pokud chcete postavit konkrétní zařízení, ověřte si potřebnou plochu dřív, než parcely rozdělíte. I když máte půdy dost, velká budova se na samé malé parcely nevejde."
+      "chicago": {
+        "title": "Chicago",
+        "description": "Ve starých obytných čtvrtích Chicaga leží některé zahrádky a vchody víc než 1 m pod úrovní ulice. V 19. století totiž město všechny své ulice zvýšilo. Chicago vzniklo na mokřadu skoro ve stejné výšce jako jezero, splašky neměly kam odtékat a šířily se nemoci, například cholera. Kopáním do hloubky se potřebný spád získat nedal, a tak se potrubí zasypalo zeminou a ulice se zvedly. Velké budovy v centru vyzvedly na novou úroveň tisíce zvedáků. Domy, které se nezvedly, zůstaly nízko."
       },
-      "tip39": {
-        "title": "Tahle služba je placená",
-        "description": "Veřejné služby jako čištění odpadních vod, likvidace odpadu, telekomunikace nebo zdravotní péče mohou být ve výchozím nastavení zdarma. Nastavením poplatků přenesete část provozních nákladů na uživatele. Zda zvolíte vlídné ceny, nebo sebevědomé cenovky, je jen na vás."
+      "tehran": {
+        "title": "Teherán",
+        "description": "Teherán, hlavní město Íránu, leží na svahu pod horami a nejdražší bydlení je v jeho vyšší, severní části. Nahoře je chladněji a čistší vzduch. Mezi severem a jihem je výškový rozdíl několik set metrů a liší se i letní horko. Králové a bohaté rodiny si kdysi pod severními horami stavěli letní sídla. Voda z hor tekla podzemními kanály na jih, takže na severu, blíž k pramenům, byla prý nejčistší. Dnes se výfukové plyny drží v níže položené jižní části a rozdíly mezi čtvrtěmi trvají."
       },
-      "tip40": {
-        "title": "Město metodou Ctrl+C",
-        "description": "Při výstavbě může starosta zkopírovat stávající budovu. Pokud nezměníte typ ani počet podlaží a postavíte ji na parcele, kam se původní budova vejde, ušetříte na stavebních nákladech. Ulice budou vypadat jednotvárně, ale peněžence se to bude líbit."
+      "shibam": {
+        "title": "Šibám",
+        "description": "Šibám v jemenské poušti je staré město s asi 500 výškovými domy z nepálených cihel. Některé mají víc než sedm podlaží a městu se říká „Manhattan pouště“. Uprostřed rozlehlé pouště rostlo do výšky, protože míst, kde se dalo bezpečně žít, bylo málo. Okolní údolí při prudkých deštích zaplavuje voda, stavět se tedy dalo jen na mírně vyvýšeném místě. Celé město také musela chránit hradba proti nájezdům. Hliněné stěny poškozuje déšť, a obyvatelé je proto stále znovu omítají."
       },
-      "tip41": {
-        "title": "Rozhoduje jen nájemné?",
-        "description": "Obyvatelé při stěhování porovnávají nájemné, náročnost dojíždění do práce, do školy i za nákupy, kvalitu bydlení a obytné prostředí. Důležitý je i hluk, znečištění ovzduší, bezpečnost a oslunění. Levné, ale nepraktické bydlení láká méně – a i praktické bydlení potřebuje nájemné, na které domácnost má, a dost místa, aby se do něj mohla nastěhovat."
+      "yazd": {
+        "title": "Jazd",
+        "description": "V Jazdu, pouštním městě ve středu Íránu, stojí nad střechami domů věže podobné komínům. V horkém létě přivádějí dovnitř vítr. I když je u země bezvětří, ve výšce fouká. Věže vítr zachytí a svedou dolů do místností, zatímco horký vzduch odchází ven. Město má také podzemní kanály, které přivádějí vodu z hor, a v některých domech tato studená voda vzduch ochlazuje. Takové chlazení sloužilo dávno před zavedením elektřiny a ve městě se zachovalo asi 700 věží."
       },
-      "tip42": {
-        "title": "Na mělčině už je pozdě",
-        "description": "Velké přístavy – kontejnerové, pro sypké náklady nebo tankerové – potřebují dostatečnou hloubku vody. Pobřeží se strmě klesajícím dnem má hlubokou vodu blízko a pro přístavy se hodí. I u plochého pobřeží s mělčinou daleko od břehu můžete přístav postavit, pokud navážkou protáhnete pevninu až k hluboké vodě."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "Většina slavné třídy s hotely a kasiny v Las Vegas leží mimo hranice města. Majitelé hotelů se chtěli vyhnout městským daním. První hotel na ní vznikl ve 40. letech 20. století hned za hranicí města. Když se město v roce 1950 pokusilo oblast připojit, přesvědčili majitelé okres, aby zřídil samostatnou obec. I známá cedule „Vítejte v Las Vegas“ tak stojí mimo město. Třídu dodnes spravuje okres, ne město."
       },
-      "tip43": {
-        "title": "Jen na chviličku",
-        "description": "Parkování na ulici zpomaluje projíždějící auta a zvyšuje riziko nehod. Postavte parkoviště, aby auta z ulic měla kde stát. Z „jen na chviličku“ se snadno stane zastavené město."
+      "berlin": {
+        "title": "Berlín",
+        "description": "Berlín při nočním pohledu z vesmíru svítí na východě oranžově a na západě bělavě. V době rozdělení používala každá část jiné pouliční lampy. Po druhé světové válce byl Berlín asi 40 let rozdělen mezi dva státy a silnice i doprava se budovaly odděleně. Na východě se hojně používaly sodíkové výbojky s oranžovým světlem. Také tramvaje na západě zmizely, zatímco na východě zůstaly. Od sjednocení uplynulo přes 30 let a rozdíly jsou stále vidět."
       },
-      "tip44": {
-        "title": "Odříznuté místo",
-        "description": "Budovy lze stavět i daleko od silnic, ale čím je silnice dál, tím horší je dostupnost. Továrny a obchody déle shánějí zásoby a domácnostem se prodlužuje dojíždění i cesty za nákupy. Stavte budovy podél silnic, nebo k nim silnici prodlužte."
+      "londonGreenBelt": {
+        "title": "Zelený pás kolem Londýna",
+        "description": "Cestou vlakem z Londýna domy najednou skončí a začnou pastviny a lesy. Město obklopuje zeleň, aby se dál nerozrůstalo. V první polovině 20. století se zástavba šířila podél železnic a pohlcovala venkov. Výstavba nových domů kolem města se proto přísně omezila. Zelený pás je asi třikrát větší než samotný Londýn. Podle kritiků ale kvůli němu chybí půda pro výstavbu a je to jeden z důvodů, proč je bydlení tak drahé."
+      },
+      "japanUtilityPoles": {
+        "title": "Sloupy elektrického vedení v Japonsku",
+        "description": "V japonských městech lemují ulice sloupy a nad hlavami visí spousta drátů. Nadzemní vedení je mnohem levnější a rychlejší na stavbu než kabely v zemi. Když ve druhé polovině 20. století rychle rostla ekonomika, sloupy přibývaly jeden za druhým, aby stačily poptávce po elektřině a telefonech. Uložit vedení do země prý stojí asi 500 milionů jenů na kilometr. Stavbaři se navíc musí vyhýbat vodovodům a plynovodům, takže to jde pomalu. I v centrálních obvodech Tokia má kabely v zemi méně než 10 % silnic."
+      },
+      "districtSix": {
+        "title": "District Six v Kapském Městě",
+        "description": "V Kapském Městě v Jihoafrické republice leží hned vedle centra velká prázdná plocha. Čtvrť, která tu stávala, dala vláda celou zbourat. Jmenovala se District Six (Šestý obvod) a žilo v ní asi 60 000 lidí různých ras. V roce 1966 ji vláda v rámci politiky odděleného bydlení podle rasy vyhlásila za území jen pro bělochy a obyvatele vystěhovala na okraj města. Kvůli silné kritice se tu pak postavilo jen málo. Dnes se tu staví domy a vracejí se původním obyvatelům, práce ale mají zpoždění."
+      },
+      "bucharest": {
+        "title": "Kostely v Bukurešti",
+        "description": "V Bukurešti, hlavním městě Rumunska, stojí staré kostely jako schované za velkými paneláky. V 80. letech 20. století byly celé přesunuty, aby unikly demolici. Tehdejší diktátor Ceaușescu nechal zničit velkou část starého města kvůli obřímu paláci a široké třídě. Zaniklo přes 20 kostelů, jeden inženýr však přišel na to, jak kostel i se základy naložit na kolejnice a odvézt. Zachránilo se jich asi 12, většina ale skončila za novými paneláky, kam z třídy není vidět."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "Vancouver House v kanadském Vancouveru je obytný věžák, který dole začíná jako úzký trojúhelník a nahoru se rozšiřuje. V blízkosti mostu se muselo stavět asi 30 m od něj. Pozemek leží mezi rozvětvenými nájezdy na most a po odečtení odstupu zbyl jen malý trojúhelník. Pravidlo ale platilo jen do výšky asi 30 m, tedy blízko mostu. Vyšší podlaží se proto vysunula směrem k němu a vznikly v nich pravoúhlé místnosti. Na pozemku, který se zdál nevýdělečný, tak přibylo mnoho bytů."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "V přístavním městečku Whittier na Aljašce bydlí přes 80 % obyvatel v jediném 14podlažním domě. Whittier býval vojenským městečkem a zbyl po něm dům, kde vojáci a jejich rodiny bydleli pohromadě. Moře tu nezamrzá ani v zimě, a tak tu americká armáda za druhé světové války postavila přístav. V zimě se kvůli silnému větru a sněhu špatně vychází ven, proto armáda soustředila bydlení do velkých budov. Když odešla, zbylí obyvatelé dům koupili. Uvnitř jsou obchody a pošta a do školy vede podzemní chodba."
+      },
+      "gateTower": {
+        "title": "Gate Tower Building",
+        "description": "Budovou Gate Tower v japonské Ósace prochází v pátém až sedmém podlaží dálnice. Na stejném místě musely vzniknout obě stavby. V 80. letech 20. století chtěli majitelé pozemku postavit výškovou budovu tam, kde se plánoval i sjezd z dálnice. Pozemek odmítli prodat a jednání se táhla. V té době vznikla nová pravidla, která dovolila stavět v prostoru nad silnicí a pod ní. Díky nim se obě stavby spojily. Silnice stojí na vlastních pilířích, oddělených od budovy."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "Citigroup Center v New Yorku je 59podlažní budova, která stojí na sloupech vysokých asi jako devět pater. Na rohu pozemku byl kostel a stavba se mu musela vyhnout. Církev prodala půdu i právo k prostoru nad ní pod podmínkou, že na stejném rohu vyroste nový kostel. Sloupy proto nestojí v rozích, ale uprostřed každé strany. Rok po dokončení se však ukázalo, že budova špatně odolává silnému větru, který fouká šikmo, a po nocích se zpevňovala. Téměř 20 let se o tom veřejnost nedozvěděla."
+      },
+      "lizibaStation": {
+        "title": "Stanice Liziba",
+        "description": "Ve stanici Liziba v čínském Čchung-čchingu projíždí jednokolejka skrz 19podlažní obytný dům. Trať i dům se musely vejít na stejné místo. Čchung-čching leží mezi horami a řekami a využitelné půdy má velmi málo. Na pozemku určeném pro stanici se plánoval i bytový dům. Ani jedno se nedalo posunout, proto se obě stavby navrhly společně a postavily zároveň. Stanice je v šestém až osmém podlaží a nad ní jsou byty. Trať a dům stojí na samostatných sloupech, takže se otřesy tolik nepřenášejí."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "V Leinster Gardens, ulici v obytné části Londýna, jsou ze dvou domů jen průčelí, za kterými nic není. Zakrývají z ulice pohled na trať metra. V 60. letech 19. století jezdily v metru parní lokomotivy a potřebovaly nezakrytá místa, kde mohl unikat kouř. Dva domy, které tu stály, se kvůli tomu zbouraly. Aby v honosné ulici nezůstala mezera, postavily se zdi, které vypadají úplně stejně jako sousední domy. Zezadu jsou dodnes vidět projíždějící vlaky."
+      },
+      "torontoSubstations": {
+        "title": "Transformovny v Torontu",
+        "description": "V obytných čtvrtích Toronta, největšího města Kanady, některé budovy vypadají jako běžné domy, ale uvnitř mají jen elektrická zařízení. Jsou to transformovny přizpůsobené okolní zástavbě. Elektřina se přenáší pod vysokým napětím, které se musí blízko místa spotřeby snížit. Jak město rostlo, byly transformovny potřeba i mezi domy. O odhalené stroje ale obyvatelé nestáli. Energetická společnost proto budovám dala okna, a dokonce i domovní dveře, aby ladily s okolím. Během 20. století jich vzniklo mnoho."
+      },
+      "sembaCenter": {
+        "title": "Semba Center Building",
+        "description": "Semba Center Building v centru japonské Ósaky je úzká budova dlouhá asi 1 km, po jejíž střeše vede dálnice. Obchody, které musely ustoupit silnici, dostaly místo pod ní. Před světovou výstavou v roce 1970 chtělo město vybudovat širokou silnici, která by ho protnula od východu na západ. Trasa však vedla starou obchodní čtvrtí plnou velkoobchodů s látkami a oděvy. Estakáda se proto spojila s budovou a obchody se přestěhovaly do ní. Část nákladů zaplatil prodej podlahové plochy. Dodnes tu sídlí asi 800 obchodů."
+      },
+      "newShimbashi": {
+        "title": "New Shimbashi Building",
+        "description": "V budově New Shimbashi před nádražím v centru Tokia se jako v bludišti tísní bistra, prodejny zlevněných lístků, masážní salony a další malé podniky. Nastěhovaly se sem společně staré krámky, které se dřív tlačily před nádražím. Po druhé světové válce tu vznikl velký černý trh a z něj se postupně stal shluk malých obchůdků. Když je tokijská správa nahrazovala budovou, rozhodla se nastěhovat původní obchodníky dovnitř. Dům byl dokončen v roce 1971 a atmosféra té doby v něm zůstala. V posledních letech se připravuje jeho nahrazení novou stavbou."
+      },
+      "shirahigeHigashi": {
+        "title": "Sídliště Širahige-Higaši",
+        "description": "Sídliště Širahige-Higaši na východě Tokia tvoří asi 40 m vysoké domy, které se jako zeď táhnou víc než 1 km. Vznikly jako protipožární hradba, která má chránit lidi před ohněm po zemětřesení. V okolí se tísnily dřevěné domy a továrny a panovala obava, že až se po silném otřesu rozšíří požár, nebude kam utéct. Tokijská správa proto na místě továren postavila sídliště a za ním u řeky zřídila únikovou plochu asi 9 ha. Při požáru se mezery mezi domy uzavřou vraty, aby tam plameny a žár nepronikly."
+      },
+      "ohashiJunction": {
+        "title": "Dálniční křižovatka Óhaši",
+        "description": "Na křižovatce Óhaši nedaleko centra Tokia se dálnice stáčí ve spirále uvnitř kulaté budovy podobné stadionu. Na malém pozemku se tu spojují dvě dálnice s výškovým rozdílem asi 70 m. Jedna vede po estakádě asi 35 m nad zemí, druhá v tunelu asi 35 m pod ní. Mírný sjezd potřebuje dlouhou trasu, okolí je ale hustě zastavěné. Vozovka proto krouží stále na stejném místě. Celou stavbu kryjí zdi a střecha, které zadržují hluk a výfukové plyny, a nahoře je park."
+      },
+      "tokyoStation": {
+        "title": "Tokijské nádraží",
+        "description": "Budova tokijského nádraží z červených cihel má tři podlaží a je mnohem nižší než mrakodrapy kolem. Nízká mohla zůstat proto, že nevyužitá výška se prodala okolním budovám. Na tak lukrativním místě by se jinak smělo stavět mnohem víc. Na začátku nového tisíciletí vznikl systém, který dovoluje převést právo na podlahovou plochu na blízké pozemky. Železniční společnost ho prodala a zaplatila tím obnovu, která prý stála asi 50 miliard jenů. Budovy kupujících jsou o to větší."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "Tokyo Skytree je s výškou 634 m nejvyšší vysílací věž v Japonsku. Je téměř dvakrát vyšší než Tokijská věž z roku 1958, aby signál neblokovaly stále četnější mrakodrapy. Tokijská věž měří 333 m, a když v centru přibylo budov vyšších než 200 m, na některých místech se příjem zhoršil. Vysílací společnosti proto žádaly novou věž vysokou kolem 600 m. Dost místa se našlo na bývalém nákladovém nádraží kousek od centra. Věž se otevřela v roce 2012 a z okolí se stal turistický cíl."
+      },
+      "hessTriangle": {
+        "title": "Hessův trojúhelník",
+        "description": "V newyorském chodníku je trojúhelníkový kousek soukromé půdy se stranami kratšími než 70 cm. Zbyl tu kvůli opomenutí při zaměřování. Na začátku 20. století město zbouralo přes 250 budov, aby uvolnilo místo nové třídě a metru. Byl mezi nimi i činžovní dům rodiny Hessových, ale samotný roh pozemku městu nepřipadl. Město požádalo, aby mu ho rodina darovala. Ta odmítla a nechala do něj zasadit dlaždice s nápisem, že půda „nikdy nebyla věnována veřejným účelům“. Dlaždice jsou tu dodnes."
+      },
+      "berlinWallTreehouse": {
+        "title": "Domek u Berlínské zdi",
+        "description": "V centru Berlína stojí patrový domek postavený z odpadu a u něj zeleninová zahrádka. V dobách Berlínské zdi to byla půda, o kterou se nestaral ani jeden stát. Zeď nevedla přesně po hranici a kousek východoněmeckého území zůstal na její západní straně. Západní úřady na něj neměly právo a od východu ho oddělovala zeď. Na začátku 80. let 20. století tu muž, který přišel z Turecka, zasadil zeleninu a postavil domek. Po pádu zdi ho nikdo nezboural a dodnes se o něj stará rodina."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "V městečku Baarle na jihu Nizozemska vede hranice s Belgií přímo přes domy a obchody. Po městě je rozeseto více než 20 belgických enkláv. Začalo to ve středověku, kdy si dva páni zdejší půdu rozdělili na malé kousky. Jejich území později připadla různým státům a spletitá hranice zůstala. Dům na hranici patří té zemi, na jejíž straně má vchod. Daně a předpisy se liší, a někteří majitelé proto dveře přesunuli na výhodnější stranu."
+      },
+      "kowloonWalledCity": {
+        "title": "Opevněné město Kowloon",
+        "description": "Do 90. let 20. století stál v Hongkongu celistvý shluk budov zvaný Opevněné město Kowloon, kde na asi 2,6 ha žilo přes 30 000 lidí. Domy bez povolení se tu mohly vršit, protože místo nedokázala pořádně kontrolovat ani Británie, ani Čína. Když si Británie koncem 19. století pronajala okolní území, jen tato čínská pevnost zůstala mimo dohodu. Kdo tu vládne, pak nebylo jasné. Po válce sem přišli uprchlíci a domy vyrůstaly jeden za druhým bez plánů a povolení. V 90. letech se vše zbouralo a dnes je tu park."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "Ponte City v Johannesburgu, největším městě Jihoafrické republiky, je válcový obytný věžák s 54 podlažími a dutým středem. V 90. letech 20. století v dutině ležely odpadky do výšky několika pater. Obyvatelé se vyměnili a o dům se nikdo nestaral. Když byl v roce 1975 dokončen, šlo o luxusní bydlení jen pro bělochy. Ti se později odstěhovali na předměstí, banky tu přestaly půjčovat a městské služby vázly. Dnes je dům opravený a bydlí v něm zaměstnanci firem a studenti."
+      },
+      "torreDavid": {
+        "title": "Torre David",
+        "description": "V Caracasu, hlavním městě Venezuely, kdysi žilo v nedostavěném 45podlažním mrakodrapu asi 3000 lidí. Stavba kancelářské budovy se zastavila a zůstala opuštěná, zatímco mnoho lidí ve městě nemělo kde bydlet. Mělo tu být sídlo finanční společnosti, v polovině 90. let 20. století ale práce ukončila smrt developera a bankovní krize. V roce 2007 se sem začali stěhovat lidé, sami si zavedli elektřinu a vodu a otevřeli i obchody. Výtahy chyběly, a tak se až do 28. podlaží chodilo po schodech. Od roku 2014 byli obyvatelé přesunuti do jiných měst."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "V centru Bangkoku, hlavního města Thajska, stojí opuštěný mrakodrap se 49 podlažími. Stavbu krátce před dokončením zastavila hospodářská krize v roce 1997. Thajsko do té doby zažívalo rozmach a luxusní obytné věže rostly jedna za druhou. Tato byla hotová asi z 80 %, když měna prudce ztratila hodnotu a developer se dostal do potíží. Ve stejné době se v zemi zastavily stovky dalších staveb. Většina se později dokončila nebo zbourala, zde se ale problémy s penězi a vlastnictvím nevyřešily, a budova tak zůstala, jak byla."
+      },
+      "johannesburg": {
+        "title": "Johannesburg",
+        "description": "V centru Johannesburgu, největšího města Jihoafrické republiky, je řada nelegálně obsazených budov bez elektřiny a vody. Firmy i obyvatelé odešli na předměstí a majitelé se o domy přestali starat. Do začátku 90. let 20. století tu museli lidé různých ras bydlet odděleně a centrum patřilo bělochům. Když pravidla začala slábnout, domácí vybírali od černošských nájemníků s malými právy vysoké nájmy a přestali opravovat. Běloši a firmy se přesunuli na severní předměstí a opuštěné domy ovládly zločinecké gangy. Snahy o oživení trvají dodnes."
+      },
+      "lasVegasTunnels": {
+        "title": "Tunely pod Las Vegas",
+        "description": "Pod kasiny v Las Vegas vedou tunely na dešťovou vodu, v nichž podle některých odhadů žije přes 1000 lidí. Obvykle jsou suché a chrání před pouštním horkem. Tvrdá pouštní půda déšť špatně vsakuje, takže město zaplaví i krátký liják. Proto pod ním vznikly dlouhé odvodňovací kanály. Začali v nich bydlet lidé, kteří kvůli rostoucím nájmům nebo ztrátě práce přišli o domov. Když ale zaprší, voda se do tunelů přivalí naráz a někteří lidé zahynuli, protože nestihli utéct."
+      },
+      "seoulBanjiha": {
+        "title": "Polosuterény v Soulu",
+        "description": "V Soulu je mnoho bytů v polosuterénu s okny téměř na úrovni ulice. K bydlení tu začaly sloužit sklepy, které vznikly jako nouzové kryty. V 70. letech 20. století rostlo napětí se Severní Koreou a domy musely mít sklep. Do Soulu se tehdy hrnuli lidé z celé země a pokojů bylo málo. Majitelé začali sklepy pronajímat a stát to později povolil. Nájmy jsou nízké, při silných deštích ale byty snadno zaplaví voda a v roce 2022 tu zemřeli lidé. Město chce počet takových bytů snižovat."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "V Detroitu, někdejším srdci amerického automobilového průmyslu, se rozkládají travnaté plochy po zbouraných prázdných domech. Počet obyvatel klesl z asi 1,85 milionu v roce 1950 zhruba na třetinu. Automobilky hledaly prostor a nové továrny stavěly na předměstích a v jiných státech. Na předměstí zlákaly bílé rodiny i státem podporované hypotéky a nové dálnice. Černošským rodinám tam domy odmítali prodat, a tak zůstaly ve městě, kde práce ubývalo. Daňové příjmy klesaly a v roce 2013 město zbankrotovalo. V posledních letech se firmy do centra začínají vracet."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "Pruitt-Igoe, obří sídliště v St. Louis ve střední části USA, bylo vyhozeno do povětří jen asi 20 let po dokončení. Na údržbu chyběly peníze a domy zpustly. V 50. letech 20. století tu vyrostlo 33 domů po 11 podlažích. Stavbu zaplatil stát, údržbu však měly pokrýt nájmy obyvatel. Když se město vylidňovalo a přibývalo prázdných bytů, vybralo se na nájmech stále méně. Opravy ustaly, vzrostla kriminalita a odcházeli další lidé. V 70. letech byly zbourány všechny domy."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "Bijlmermeer na okraji Amsterdamu je sídliště, které vzniklo jako město budoucnosti, ale velká část jeho domů už nestojí. Přibývalo tu prázdných bytů a zhoršila se bezpečnost. Od konce 60. let 20. století tu rostly vysoké domy uspořádané do tvaru včelí plástve, s auty na vyvýšených silnicích a pěšinami v zeleni. Metro do centra a obchody však měly zpoždění a střední vrstva dala přednost domům se zahradou. Do prázdných bytů se nastěhovalo mnoho přistěhovalců z bývalých kolonií, podpory ale bylo málo. Dnes domy nahrazuje nižší zástavba a čtvrť se hodně změnila."
+      },
+      "parisBanlieue": {
+        "title": "Sídliště kolem Paříže",
+        "description": "Kolem Paříže jsou roztroušena velká sídliště, která se od krásných ulic v centru velmi liší. Po druhé světové válce měla hromadná výstavba na levné půdě vyřešit nedostatek bytů. Od 50. do 70. let 20. století se sem stěhovaly rodiny dělníků a přistěhovalců. Později továren ubývalo a rostla nezaměstnanost. Některé plánované silnice a železnice nevznikly a z části sídlišť trvá cesta do centra přes hodinu. V roce 2005 tu vypukly nepokoje mladých, které se rozšířily po celé zemi. Dnes probíhá přestavba a budují se nové železniční tratě."
+      },
+      "southBronx": {
+        "title": "Jižní Bronx",
+        "description": "V Jižním Bronxu na severu New Yorku vypukal v 70. letech 20. století jeden požár za druhým a z mnoha bloků zůstala spáleniště. Domy často zapalovali sami majitelé kvůli pojistce. Obyvatel ubývalo, ceny domů klesaly a banky tu nechtěly půjčovat. Opravy se nevyplácely a přibývalo budov pojištěných proti ohni na víc, než za kolik by se prodaly. Město, které nemělo peníze, tu navíc zrušilo řadu hasičských jednotek. Obnovu bydlení pak vedly především spolky obyvatel."
+      },
+      "mumbai": {
+        "title": "Staré činžáky v Bombaji",
+        "description": "V Bombaji, největším městě Indie, se v období dešťů občas zřítí starý činžovní dům. Nájmy se už desítky let nemění a majitelé přestali domy opravovat. Zákon z roku 1947 zmrazil nájemné ve starých domech zhruba na úrovni roku 1940. Měl chránit nájemníky, ale ceny rostly a tyto nájmy zůstaly téměř stejné. Majitelé nemají na opravy peníze ani důvod a nájemníci neodcházejí, protože nechtějí přijít o levné bydlení. K přestavbě je potřeba souhlas obyvatel a jednání trvají dlouho."
+      },
+      "cairoCityOfTheDead": {
+        "title": "Město mrtvých v Káhiře",
+        "description": "V Káhiře, hlavním městě Egypta, je „Město mrtvých“, starý hřbitov, na kterém žije mnoho lidí. Nájmy v centru jsou vysoké, a tak si stále více lidí zařizovalo bydlení v budovách mezi hroby. Mnohé zdejší hrobky mají místnosti a dvory, kde rodiny tráví čas při návštěvě, takže se tu dá žít pod střechou. Zpočátku tu bydleli hlavně správci hrobů, když však ve 20. století přišli lidé z venkova a byty nestačily, stěhovalo se jich sem stále víc. Dnes tu je elektřina i obchody. Část hřbitova se ale bourá kvůli stavbě silnic."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Dělené byty v Hongkongu",
+        "description": "V Hongkongu je asi 110 000 miniaturních bytů o pouhých několika metrech čtverečních, které vznikly rozdělením běžných bytů. Nájem za obyčejný byt je pro mnoho lidí příliš vysoký. Obecní bydlení je levné, čeká se na něj ale několik let. I majitelům bytů ve starých domech se víc vyplatí byt rozdělit a pronajmout více lidem než jedné rodině. Kuchyň tu někdy sousedí se záchodem a některé pokoje nemají okno. V roce 2026 začaly platit nové normy, které mimo jiné zakazují pokoje menší než 8 metrů čtverečních."
+      },
+      "jakarta": {
+        "title": "Jakarta",
+        "description": "Na severu Jakarty, největšího města Indonésie, chrání betonová zeď před mořem čtvrti, které dnes leží pod jeho hladinou. Půda tu neustále klesá, protože se čerpá příliš mnoho podzemní vody. Do mnoha míst nevede vodovod a domácnosti i továrny spoléhaly na studny. Když vody v podzemí ubude, zemina se stlačí a povrch klesne. Některá místa na severu klesla za 10 let o víc než 2 m. Stojí tu i opuštěná mešita zatopená mořem. Klesající město bylo jedním z důvodů, proč vláda rozhodla postavit nové hlavní město na jiném ostrově."
+      },
+      "newOrleans": {
+        "title": "New Orleans",
+        "description": "New Orleans na jihu USA leží z velké části pod hladinou moře a dešťová voda se odtud musí odčerpávat. Město se rozšiřovalo vysoušením mokřadů a půda pak klesla. Původně stálo jen na mírně vyvýšeném místě u řeky. Když se na začátku 20. století objevila výkonná čerpadla, změnily se v obytné čtvrti i okolní mokřady. Vysušená zemina se ale smrštila a terén klesl jako dno mísy. Při hurikánu v roce 2005 se protrhly hráze kanálů a voda zaplavila většinu města. Stará část u řeky vyvázla s poměrně malými škodami."
+      },
+      "venice": {
+        "title": "Benátky",
+        "description": "Počet obyvatel historického centra Benátek klesl z asi 170 000 v 50. letech 20. století na méně než 50 000. Turistů přibývalo a místním se tu žilo čím dál hůř. Pronajímat turistům vynáší víc než místním, takže nájmy rostly a bytů k pronájmu ubylo. Obchody s potravinami a běžným zbožím se změnily v prodejny suvenýrů. V nejrušnější dny přijede přes 80 000 turistů a lůžek pro ně je dnes víc než obyvatel. Od roku 2024 město v nejvytíženějších dnech vybírá vstupné od jednodenních návštěvníků."
+      },
+      "ordos": {
+        "title": "Nová čtvrť města Ordos",
+        "description": "Nová čtvrť Ordosu ve Vnitřním Mongolsku na severu Číny se po dokončení proslavila jako město, kde skoro nikdo nebydlí. Postavila se totiž najednou, dřív, než přišli lidé. Město zbohatlo na uhlí a po roce 2000 tu vybudovalo široké třídy a muzeum s plánem pro milion obyvatel. Byty se prodávaly, mnohé ale koupili lidé, kteří čekali růst cen, a zůstaly prázdné. Později se sem přestěhovala radnice a vyhledávané střední školy a za nimi přišly rodiny. Dnes tu žije přes 100 000 lidí, stále mnohem méně, než se plánovalo."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "Forest City na umělých ostrovech na jihu Malajsie se plánovalo pro 700 000 lidí, většina bytů v jeho věžácích je však prázdná. Číňané, kteří je měli kupovat, o tuto možnost přišli. Město vybudoval čínský developer nedaleko sousedního Singapuru a byty prodával hlavně investorům z Číny. Čínská vláda pak ale přísně omezila vyvážení peněz ze země. V okolí je málo práce a většina těch, kdo byt koupili, tu nebydlí. Developer má navíc obrovské dluhy a v roce 2024 tu žilo asi 9000 lidí."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "V California City v poušti na západě USA se pustou krajinou bez domů táhne síť ulic. Vznikly předem, protože se čekalo, že tu vyroste velkoměsto. V roce 1958 koupil jeden developer rozlehlé území, propagoval ho jako budoucího rivala Los Angeles a prodával parcely. Lidé jich v naději na růst cen nakoupili desítky tisíc. Místo ale leželo daleko od velkých měst a práce tu bylo málo, takže dům si nepostavil skoro nikdo. Rozlohou jde o třetí největší město státu, obyvatel má však jen asi 15 000."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "Pod Centralií, hornickým městečkem na východě USA, hoří už přes 60 let oheň a téměř všichni odešli. Vznítilo se tu podzemní uhlí. Předpokládá se, že se do sloje rozšířil požár městské skládky z roku 1962. Staré chodby dolu tvořily hustou síť, oheň se jimi pod zemí šířil a žádný pokus o uhašení nevyšel. Země se propadala a unikal jedovatý plyn, a vláda proto obyvatele přestěhovala. Z původních asi 1000 lidí jich v roce 2020 zbývalo 5."
+      },
+      "moynaq": {
+        "title": "Mujnak",
+        "description": "V uzbeckém Mujnaku ve Střední Asii stojí uprostřed pouště zrezivělé rybářské lodě. Kdysi to byl přístav, Aralské jezero, u kterého ležel, ale vyschlo. Dříve bylo čtvrtým největším jezerem světa. Od 60. let 20. století odváděl Sovětský svaz vodu ze dvou řek, které ho napájely, na bavlníková pole. Bez přítoku se jezero stále zmenšovalo a břeh se vzdálil o víc než 100 km. Rybolov skončil a zavřela se i továrna na rybí konzervy. Opuštěné lodě dnes lákají turisty."
+      },
+      "mirabel": {
+        "title": "Letiště Mirabel",
+        "description": "Letiště Mirabel u Montrealu na východě Kanady má jeden z největších areálů na světě, ale nelétá z něj ani jeden osobní let. Leželo daleko od města a přestupy byly nepohodlné, takže cestující dali přednost jinému. Otevřelo se v roce 1975 jako náhrada za staré letiště. Vnitrostátní lety ale zůstaly na starém a přestupující čekala dlouhá jízda autobusem. Nevznikla ani železnice do centra. Osobní lety se postupně vracely na staré letiště a v roce 2004 skončily úplně. Mirabel dnes slouží nákladní dopravě a výrobě letadel."
+      },
+      "hopewell": {
+        "title": "Sloupy v Bangkoku",
+        "description": "V Bangkoku, hlavním městě Thajska, stály podél železniční trati v délce mnoha kilometrů betonové sloupy, které nic nenesly. Velký projekt dálnice a železnice nad sebou se zastavil v půli. Začal v roce 1990, s každou novou vládou se ale měnil jeho směr a stavba nepostupovala. Pak přišla měnová krize a v roce 1998 byl projekt zrušen. Zbylým sloupům se podle pravěké stavby v Anglii říkalo „bangkokské Stonehenge“. Většina se později zbourala a v roce 2021 se otevřela jiná železnice."
+      },
+      "yuzawa": {
+        "title": "Juzawa",
+        "description": "Juzawa v horách středního Japonska má asi 8000 obyvatel, a přesto tu stojí nečekaně mnoho obytných věžáků. V 80. a na začátku 90. let 20. století se stavěly ve velkém jako rekreační byty pro lyžaře. Rychlovlakem šinkansen se sem dalo z Tokia dojet za něco přes hodinu a k tomu se sešel hospodářský rozmach s lyžařskou horečkou. Když opadla, přibývalo majitelů, kteří chtěli byt prodat, protože poplatky a daně se platí i za nevyužitý. Některé byty daleko od nádraží se nabízely za 100 000 jenů. V posledních letech přibývá nových obyvatel a ceny části bytů stouply."
+      },
+      "yubari": {
+        "title": "Júbari",
+        "description": "Júbari na severu Japonska kdysi prosperovalo díky uhelným dolům, v roce 2007 se ale město dostalo do platební neschopnosti. Když se doly jeden po druhém zavřely, utratilo příliš mnoho peněz za cestovní ruch. Počet obyvatel stále klesá zhruba od roku 1960, kdy jich tu bylo asi 120 000. Aby vznikla práce, investovalo město do zábavního parku, lyžařského areálu a dalších atrakcí, návštěvníků ale přijelo málo. Kvůli splácení dluhů se omezily školy, nemocnice a další služby. Několik tisíc zbylých obyvatel dnes město vybízí, aby se přestěhovali do bytů v centru, a chce tak zástavbu soustředit na menší plochu."
+      },
+      "sakishima": {
+        "title": "Sakišima v Ósace",
+        "description": "Na Sakišimě, uměle navršeném území na pobřeží japonské Ósaky, vyčnívá nad okolí mrakodrap vysoký 256 m. Plán vybudovat tu nové centrum nevyšel podle představ. V 80. letech 20. století sem město chtělo přilákat obchodní a informační firmy. Věž byla dokončena v roce 1995, rozmach už ale skončil a do centra bylo daleko, takže firem přišlo málo. Provozní společnost zkrachovala a budovu, která stála asi 120 miliard jenů, koupila prefektura zhruba za 8,5 miliardy. Dnes v ní jsou úřady a hotel."
+      },
+      "odaiba": {
+        "title": "Odaiba v Tokiu",
+        "description": "Odaiba, uměle navršené území na tokijském pobřeží, je známá jako turistické místo, původně ale měla být kancelářskou čtvrtí. Během příprav se zhoršila ekonomika a firmy nepřišly. Koncem 80. let 20. století bylo v Tokiu málo kanceláří a město se rozhodlo vybudovat tu novou obchodní čtvrť. Zahájit ji měla v roce 1996 velká výstava. Firmy však jedna po druhé odstupovaly a guvernérem byl zvolen kandidát, který slíbil výstavu zrušit, a také to udělal. Na volných pozemcích vznikla nákupní centra a zábavní podniky a začali sem jezdit turisté."
+      },
+      "naypyidaw": {
+        "title": "Neipyijto",
+        "description": "Neipyijto ve střední části Myanmaru je hlavním městem od roku 2005, kdy se sem přestěhovala vláda. Má silnici s deseti pruhy v každém směru, ale auta po ní skoro nejezdí. Vláda město naplánovala a postavila od základů na prázdné půdě a silnice vyměřila mnohem větší, než odpovídá počtu obyvatel. Stěhování vysvětlila tím, že dosavadní metropole Rangún je přeplněná a leží příliš na okraji země. Obchod a práce ale zůstaly v Rangúnu a přestěhovali se hlavně úředníci s rodinami. Úřady a obytné čtvrti jsou navíc daleko od sebe a chodců je vidět málo."
+      },
+      "canberra": {
+        "title": "Canberra",
+        "description": "V Canbeře, hlavním městě Austrálie, zůstaly mezi zastavěnými částmi rozlehlé lesy a louky a divocí klokani jsou tu běžně k vidění. Město se plánovalo tak, aby rostlo a přitom si zachovalo přírodu. O titul hlavního města soupeřily Sydney a Melbourne, a nové proto vzniklo mezi nimi. S růstem počtu obyvatel se nerozšiřovala jedna souvislá zástavba, ale stavěla se menší města v určité vzdálenosti od sebe a kopce mezi nimi zůstaly v přirozeném stavu. Téměř polovina obyvatel dnes bydlí do 500 m od přírodní rezervace."
+      },
+      "brasilia": {
+        "title": "Brasília",
+        "description": "Brasília, hlavní město Brazílie, je plánované město postavené od základů na náhorní plošině ve vnitrozemí. Shora má tvar letadla, mnoho lidí, kteří v něm pracují, ale bydlí mimo tento obrys. V centru se nepočítalo s dostatkem místa pro všechny, kdo tam budou pracovat. Koncem 50. let 20. století přišly na stavbu z celé země desítky tisíc dělníků, o tom, kde budou bydlet po jejím dokončení, se ale pořádně neuvažovalo. V okolí proto vznikalo jedno satelitní město za druhým. Nájmy v centru jsou vysoké a mnoho lidí dodnes dojíždí zdaleka."
+      },
+      "chandigarh": {
+        "title": "Čandígarh",
+        "description": "Nejoblíbenějším turistickým cílem Čandígarhu, plánovaného města na severu Indie, je zahrada soch z odpadu. V plánu města nebyla, začal ji tajně a sám budovat silniční inspektor. V 50. letech 20. století se tu stavělo nové hlavní město státu a ze zbouraných domů zbývalo množství suti. Muž ji sbíral a v lese, kde se stavět nesmělo, z ní 18 let vytvářel sochy. Když byla zahrada v roce 1975 objevena, málem ji zbourali, lidé se jí ale zastali. Dnes je z ní oficiální park přístupný veřejnosti."
+      },
+      "astana": {
+        "title": "Astana",
+        "description": "Astana, hlavní město Kazachstánu ve Střední Asii, leží ve stepi, kde může v zimě klesnout teplota pod −30 °C. Do tak drsného podnebí se metropole přesunula proto, že ta předchozí ležela na jihovýchodním okraji země a velmi jí hrozila zemětřesení. V roce 1997 se vláda přestěhovala z Almaty na jihu do tohoto města blíž středu země. Chtěla prý také posílit vazby se severem, kde žije mnoho Rusů. Ve stepi pak vyrostly mrakodrapy a ministerstva. Pro chladné zimy je tu i obří nákupní centrum ve tvaru stanu s bazénem a písečnou pláží."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "Abuja, hlavní město Nigérie v západní Africe, je nové město postavené téměř uprostřed země. Místo bylo vybráno proto, že nebylo centrem žádného konkrétního etnika ani náboženství. V Nigérii žije přes 250 etnik, na severu mnoho muslimů a na jihu mnoho křesťanů. Předchozí metropole Lagos leží na jihozápadním okraji a měla už příliš mnoho obyvatel. O přesunu se rozhodlo v roce 1976 a v roce 1991 se Abuja oficiálně stala hlavním městem. V jejím centru stojí velká mešita i velký kostel."
+      },
+      "sejong": {
+        "title": "Sedžong",
+        "description": "Sedžong ve střední části Jižní Koreje je správní město, kde sídlí řada ministerstev, hlavním městem ale není. Plán přesunout sem metropoli zastavil soud. Na začátku nového tisíciletí chtěla vláda postavit nové hlavní město, aby ulevila přeplněnému Soulu. V roce 2004 však ústavní soud rozhodl, že postavení Soulu jako hlavního města je zvyklost se stejnou vahou jako ústava. Přesunula se tedy jen část ministerstev. Parlament zůstal v Soulu a mnoho úředníků tam na každé jednání jezdí asi 120 km."
+      },
+      "egyptNewCapital": {
+        "title": "Nové správní hlavní město Egypta",
+        "description": "V poušti na východ od Káhiry, hlavního města Egypta, vzniká nové město s nejvyšší budovou Afriky a obří mešitou. Mají se sem přesunout úřady a lidé z káhirské aglomerace, kde žije téměř 20 milionů obyvatel. Skoro celý Egypt je poušť a většina lidí se tísní na úzkém pruhu země podél Nilu. Vláda už dříve města v poušti stavěla, práce v nich ale bylo málo a nerostla podle představ. Tentokrát jdou první úřady a od roku 2023 se přestěhovalo mnoho ministerstev. Podle plánu tu má žít asi 6,5 milionu lidí."
+      },
+      "saintPetersburg": {
+        "title": "Petrohrad",
+        "description": "V centru Petrohradu, bývalého hlavního města Ruska, jsou domy podobně vysoké a nad střechy vyčnívají jen věže chrámů. V 19. století se nesmělo stavět výš než carský palác. Město založil na začátku 18. století car Petr I. v mokřadech u ústí řeky jako bránu Ruska do Evropy. Dbalo se na uspořádaný vzhled a způsob výstavby podrobně určovala pravidla. V roce 1844 se výška paláce stala horní hranicí pro běžné domy. Pravidlo platilo do začátku 20. století a položilo základ dnešního pohledu na město."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "Palmanova na severovýchodě Itálie má při pohledu shora tvar dokonalé hvězdy. Byla navržena jako pevnost, aby se nepřítel přicházející z kterékoli strany dal ostřelovat z jiné části hradeb. Koncem 16. století ji postavila Benátská republika na obranu hranic. Mělo to být i ideální město s mnoha obyvateli, do pohraničí, kde hrozily boje, se ale nikomu nechtělo. V roce 1622 proto republika omilostnila vězně a dala jim půdu a stavební materiál, aby se tu usadili. Hvězdicové hradby stojí dodnes a jsou zapsány na seznamu světového dědictví."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "V Karlsruhe na jihozápadě Německa se od zámku paprskovitě rozbíhá 32 cest. Město vzniklo uprostřed prázdného lesa a zámek byl jeho středem. Na začátku 18. století se místní panovník znesvářil s obyvateli města, kde do té doby sídlil, postavil si nový zámek a přestěhoval se. Z jeho věže je vidět na všechny cesty. Aby do lesa přišli lidé, dostávali noví obyvatelé půdu a nemuseli platit daně. Zástavba vznikla na jižní straně zámku, a město má proto tvar rozevřeného vějíře."
+      },
+      "jaipur": {
+        "title": "Džajpur",
+        "description": "Domy ve starém městě v Džajpuru na severozápadě Indie mají všechny stejnou načervenale růžovou barvu. Celé město se natřelo v roce 1876 na uvítanou britskému princi. Indie byla tehdy pod britskou nadvládou a místní panovník prý růžovou zvolil jako barvu přivítání. Pravidlo, že se domy ve starém městě natírají touto barvou, pak zůstalo. Džajpur je plánované město z 18. století se širokými ulicemi v pravidelné mřížce. Jeho uspořádaná zástavba je zapsána na seznamu světového dědictví."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "V historické části Savannah na jihu USA narazíte každých pár minut chůze na náměstí ve stínu stromů. Město se stavělo po stejných dílech, z nichž každý tvořilo náměstí a půda kolem něj. V 18. století ho založili osadníci z Británie a každá rodina dostala stejně velký pozemek. Na náměstích se konaly trhy, shromáždění i vojenský výcvik. Jak město rostlo, přidávaly se vedle další stejné díly, a přibývalo tak i náměstí. Když se v 50. letech 20. století jedno z nich změnilo v parkoviště, vzniklo hnutí za ochranu staré zástavby. Dnes zbývá 22 náměstí."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "Ulice v centru Salt Lake City na západě USA jsou široké asi 40 m a přejít je pěšky chvíli trvá. Odpovídají plánu města z doby, kdy neexistovala auta. Město založili příslušníci jedné křesťanské církve, kteří ještě před příchodem v roce 1847 měli církevní plán ideálního města. Také bloky jsou velké, se stranou asi 200 m, aby se ke každému domu vešla zeleninová zahrada. Oblíbená historka tvrdí, že ulice jsou široké, aby se v nich mohl otočit vůz tažený voly, ta se ale zřejmě rozšířila až později."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "Milton Keynes severozápadně od Londýna má velmi málo semaforů a místo nich přes 100 kruhových objezdů. Plánovalo se tak, aby auta co nejméně zastavovala. Stavět se začalo koncem 60. let 20. století na zemědělské půdě, aby se zmírnil nedostatek bytů v Londýně. Hlavní silnice tvoří mřížku s rozestupy asi 1 km a téměř všude se kříží na kruhových objezdech. Chodci a cyklisté mají vlastní stezky, které vedou pod hlavními silnicemi nebo nad nimi. Okolí je si ale všude tak podobné, že kdo to tu nezná, prý snadno zabloudí."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "Nowa Huta na východ od historického Krakova na jihu Polska se plánovala jako město bez kostela. Komunistická vláda chtěla vybudovat ideální město pro dělníky, kteří se neopírají o náboženství. Stavba začala v roce 1949 spolu s obřími ocelárnami. Mnoho dělníků ale přišlo z venkova, byli to katolíci a kostel chtěli. V roce 1960 došlo k prudkým střetům, když se úřady pokusily odstranit kříž, který tu obyvatelé vztyčili. Lidé pak asi 10 let stavěli kostel vlastními silami a v roce 1977 ho dokončili."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "La Grande-Motte na francouzském pobřeží Středozemního moře je přímořské letovisko s řadami bytových domů ve tvaru pyramid. Stát chtěl vytvořit nový turistický cíl a návrh celého města svěřil jedinému architektovi. V 60. letech 20. století jezdilo stále víc lidí na letní dovolenou na španělské pobřeží a vláda chtěla mít letoviska i na svém. Vybrala mokřad plný komárů, kde téměř nikdo nežil. Komáry vyhubila, vysázela stromy a postavila město od základů. Díky stupňovitému tvaru svítí slunce do mnoha bytů a vítr od moře je mírnější."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Masdar City ve Spojených arabských emirátech se plánovalo jako město budoucnosti bez aut, dnes tu ale jezdí i běžné vozy. Systém, který je měl nahradit, vyšel příliš draho. Plánovat se začalo v roce 2006 a cílem bylo město jen na obnovitelnou energii. Celé mělo stát asi 7 m nad zemí a pod ním měla jezdit malá elektrická vozidla bez řidiče. Světová finanční krize ale donutila šetřit a od zvednutí města se upustilo. Vozidla bez řidiče jezdí jen na úseku dlouhém asi 800 m."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "Hluboko v brazilské Amazonii leží městečko Fordlândia, kde dodnes stojí domy v americkém stylu a vodárenská věž. Koncem 20. let 20. století ho postavila americká automobilka Ford, aby tu získávala kaučuk na pneumatiky. Firma vykácela les, vysázela kaučukovníky a od dělníků chtěla, aby jedli a žili po americku. V roce 1930 se nespokojení dělníci v jídelně vzbouřili. Stromy rostly natěsno, takže se mezi nimi rychle rozšířila i choroba. Kaučuk použitelný pro auta se tu nikdy nepodařilo získat a v roce 1945 se Ford městečka zbavil."
       }
     }
   }

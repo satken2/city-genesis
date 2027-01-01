@@ -235,180 +235,449 @@
     "startGame": "Spel starten",
     "nowLoading": "Bezig met laden…",
     "startError": "Starten is mislukt. Probeer het opnieuw.",
-    "todaysTips": "Tip van de dag",
+    "heading": "Stedenbouw over de hele wereld",
+    "showAnother": "Ander verhaal tonen",
     "gotIt": "Sluiten",
     "items": {
-      "tip1": {
-        "title": "Geld moet rollen",
-        "description": "Wat de gemeente uitgeeft aan bouwwerk en aan salarissen in openbare voorzieningen, wordt inkomen voor bedrijven en huishoudens. Daarmee doen ze boodschappen en financieren ze nieuwe productie. Alleen belasting innen houdt de economie niet draaiende. Besteed je begroting aan de diensten en het onderhoud die nodig zijn, en laat het geld terugvloeien naar de stad."
+      "hongKong": {
+        "title": "Hongkong",
+        "description": "In Hongkong beginnen vlak achter de rijen smalle woontorens groene, onbebouwde bergen. De stad gaat de hoogte in en laat de hellingen met rust, omdat er maar weinig grond is om op te bouwen. De meeste bergen zijn steil, zo'n 40% van het gebied is beschermd als park of iets dergelijks, en slechts ongeveer een kwart is bebouwd. Bovendien is bijna alle grond van de overheid, die het gebruiksrecht beetje bij beetje veilt. Dat houdt de prijzen hoog. Om zulke dure grond rendabel te maken zijn veel woningen nodig, en die passen alleen boven op elkaar."
       },
-      "tip2": {
-        "title": "Een lange adem",
-        "description": "Burgers die opgroeien in een onveilige omgeving, blijven ook als volwassene vatbaarder voor criminaliteit. Blijf handhaven met de politie en blijf de omgeving verbeteren waarin kinderen opgroeien. Om de openbare veiligheid bij de wortel aan te pakken, heb je minstens een generatie nodig."
+      "kowloon": {
+        "title": "Kowloon",
+        "description": "In de oude wijken van het schiereiland Kowloon in Hongkong staan gebouwen van ruim tien verdiepingen, allemaal bijna even hoog, alsof ze zijn bijgeknipt. Tot 1998 lag er een vliegveld pal naast de stad, en voor de veiligheid van de vliegtuigen gold een maximale bouwhoogte. Toestellen die gingen landen, scheerden laag over de woonblokken. De vraag naar woningen was zo groot dat elk gebouw tot de toegestane hoogte werd opgetrokken, en zo kwamen alle daken gelijk te liggen. Toen het vliegveld naar buiten de stad verhuisde, verviel de limiet. Waar oude panden worden vervangen, verrijzen nu steeds meer wolkenkrabbers."
       },
-      "tip3": {
-        "title": "Aan de kant!",
-        "description": "De brandweer helpt pas als ze ter plaatse is. Ook met een brandweerkazerne loopt de schade op als die te ver weg ligt of als de wegen ernaartoe vaststaan. Kijk niet alleen naar de begroting, maar ook naar de ligging van kazernes en de routes naar de brand."
+      "paris": {
+        "title": "Parijs",
+        "description": "In het centrum van Parijs zijn de gebouwen ongeveer even hoog, terwijl de wolkenkrabbers net over de stadsgrens bij elkaar staan. Binnen de stad gelden namelijk strenge regels voor hoogbouw. De aanleiding was de Tour Montparnasse, een toren van zo'n 210 m die in 1973 werd voltooid. Die kreeg het verwijt dat hij het stadsbeeld verpestte, en in 1977 werd de bouwhoogte in het grootste deel van Parijs beperkt tot 37 m. De vraag naar kantoren bleef groot. De torens kwamen daarom terecht in La Défense, direct ten westen van de stad, waar de limiet niet geldt."
       },
-      "tip5": {
-        "title": "Een zware klim",
-        "description": "Een weg over een steile helling kost veel meer bouwwerk dan een weg over vlak terrein. De kortste route op de kaart is niet altijd de goedkoopste. Vergelijk het terrein met de geraamde bouwkosten en overweeg ook een kleine omweg."
+      "london": {
+        "title": "Londen",
+        "description": "De wolkenkrabbers van Londen staan in een paar groepen bij elkaar, met laagbouw ertussen. Zo blijft St Paul's Cathedral zichtbaar vanaf verre heuvels en bruggen. In de jaren 30 begon men het uitzicht op de kathedraal te beschermen. Tegenwoordig gelden er beperkingen voor hoogbouw op de lijnen tussen vaste uitkijkpunten en de kathedraal. Een van die punten is een heuvel in een park, ongeveer 16 km verderop. Hoge gebouwen komen daarom bij elkaar te staan op plekken waar geen zichtlijn loopt."
       },
-      "tip6": {
-        "title": "Plan vooruit",
-        "description": "Meer inwoners en fabrieken betekent meer vraag naar stroom en water. Begin je pas met bouwen als er een tekort is, dan moet je wachten tot het klaar is. Controleer of er reservecapaciteit is voordat je een nieuwe wijk ontwikkelt."
+      "newYork": {
+        "title": "New York",
+        "description": "Manhattan telt veel oude wolkenkrabbers die naar boven toe smaller worden, als een trap. Vanaf 1916 moesten hogere verdiepingen namelijk verder van de straat af liggen. Een jaar eerder was een gigantisch gebouw voltooid dat zijn hele kavel vulde en de panden en straten eromheen in de schaduw zette. Nieuwe gebouwen moesten daarom een vorm krijgen die licht en lucht tot op straat liet komen. In 1961 veranderde de regel. Veel latere torens zijn rechte dozen, van onder tot boven even breed."
       },
-      "tip7": {
-        "title": "Haastige spoed is zelden goed",
-        "description": "Een hogere maximumsnelheid maakt ritten sneller, maar vergroot ook de kans op ongelukken. Pas ook op met scherpe bochten. Gebeuren er op een plek veel ongelukken, kijk dan opnieuw naar de vorm van de weg en de maximumsnelheid."
+      "washingtonDc": {
+        "title": "Washington D.C.",
+        "description": "In het centrum van Washington D.C., de hoofdstad van de Verenigde Staten, staat geen enkele wolkenkrabber. De wet koppelt de hoogte van een gebouw aan de breedte van de straat ervoor. Toen er in 1894 een appartementengebouw van zo'n 50 m verrees, waren buurtbewoners bang dat de ladders van de brandweer bij brand niet hoog genoeg zouden reiken. Daarop kwam er een wet die de hoogte beperkte. Nu is het maximum de breedte van de straat plus ongeveer 6 m. Buiten de hoofdstad geldt dat niet, dus in de staat aan de overkant van de rivier staan de torens op een rij."
       },
-      "tip8": {
-        "title": "Investeren in de toekomst",
-        "description": "Personeelstekorten in ziekenhuizen en geavanceerde fabrieken los je niet op met alleen meer inwoners. Richt universitaire studierichtingen en plaatsen in om de benodigde specialisten op te leiden, en houd in je planning rekening met de tijd tot ze afstuderen."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "In Vancouver, aan de westkust van Canada, zie je tussen de woontorens van het centrum door de bergen aan de overkant van het water. Om dat uitzicht te bewaren heeft de stad zones vastgelegd waar geen hoogbouw mag komen. In 1989 werd bepaald vanuit welke parken, bruggen en andere plekken de bergen zichtbaar moeten blijven. Voor gebouwen die in die zichtlijnen zouden steken, geldt een maximale hoogte. Ook de woontorens zelf zijn slank en staan ruim uit elkaar. Omdat er te weinig woningen zijn, werd een deel van de beperkingen in 2024 versoepeld."
       },
-      "tip9": {
-        "title": "Gebouwd om te blijven",
-        "description": "Verwaarloos je het onderhoud, dan raken gebouwen en wegen in verval, tot ze uiteindelijk instorten. Branden en instortingen bederven ook de stemming onder de burgers, dus je hele begroting aan nieuwbouw besteden is riskant. Houd geld achter voor onderhoud van wat er al staat en voor de brandweer."
+      "kyoto": {
+        "title": "Kyoto",
+        "description": "Kyoto, de oude keizerstad van Japan, heeft zo'n 1,4 miljoen inwoners, maar in het centrum staan geen wolkenkrabbers. De stad beperkt de bouwhoogte om het uitzicht op tempels en bergen te beschermen. Sinds de jaren 60 leidde elke nieuwe toren en elk hoog hotel tot discussie over het stadsbeeld. In 2007 ging het maximum in het centrum van 45 m naar 31 m en werden reclameborden op daken verboden. Nieuwe woningen en kantoren zijn daardoor wel lastig toe te voegen. Dat zou een van de redenen zijn waarom jongeren vertrekken, en in sommige buurten zijn de regels onlangs versoepeld."
       },
-      "tip10": {
-        "title": "Grote brand",
-        "description": "Staan gebouwen dicht op elkaar, dan slaat een brand in één gebouw makkelijk over naar de buren. Naast een goede brandweer helpt ook ruimte tussen gebouwen om te voorkomen dat een brand overslaat."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "Fukuoka, in het zuidwesten van Japan, telt meer dan 1,6 miljoen inwoners, maar in het centrum staan nauwelijks wolkenkrabbers. Het vliegveld ligt er vlakbij, en voor de veiligheid van de vliegtuigen was de bouwhoogte lang beperkt. Met de metro sta je in een minuut of 10 in het centrum. Dat is heel handig, maar de prijs was dat er niet hoog gebouwd kon worden. Sinds 2014 geldt een landelijke uitzondering die de limiet versoepelt waar dat veilig kan. In het centrum werd daarna het ene na het andere oude gebouw vervangen door nieuwbouw."
       },
-      "tip11": {
-        "title": "Graven maar",
-        "description": "Bekijk waar de grondstoffen liggen voordat je een plek voor een mijn of olieveld kiest. Hoe langer je wint, hoe minder er over is. Een stad die op mijnbouw leunt, moet ook nadenken over banen en belastinginkomsten als de voorraad op is."
+      "shanghai": {
+        "title": "Shanghai",
+        "description": "Aan de westkant van de rivier door Shanghai staan oude gebouwen in westerse stijl, aan de oostkant wolkenkrabbers. Pudong, de oostkant, bestond vooral uit akkers en fabrieken, totdat in 1990 werd besloten het gebied te ontwikkelen. De rivier stak je meestal per boot over, en Pudong lag zo onhandig dat men zei: “Liever een bed in het westen dan een kamer in Pudong.” Vanaf 1991 kwam er de ene grote brug na de andere. Op het uitgestrekte lege terrein kon nu een compleet nieuw financieel district verrijzen, in scherp contrast met de oude westkant."
       },
-      "tip12": {
-        "title": "Melkkoe van de stad",
-        "description": "Bouwt de burgemeester woningen of bedrijfsruimte, dan ontvangt de gemeente huur van de huurders. Leegstand brengt niets op, dus kijk welke functies gevraagd zijn, hoeveel leegstand er in de buurt is en hoe goed de locatie is."
+      "frankfurt": {
+        "title": "Frankfurt",
+        "description": "Frankfurt, in het westen van Duitsland, heeft een wijk vol wolkenkrabbers, iets wat je in dat land zelden ziet. Na de Tweede Wereldoorlog streken de banken hier neer. Voor de oorlog was Berlijn het financiële centrum, maar na de deling lag die stad midden in Oost-Duitsland. De centrale bank van West-Duitsland kwam daarom in Frankfurt, en de grote banken volgden. Omdat het centrum was platgebombardeerd, was er ook makkelijker hoog te bouwen. Nog altijd staan de meeste wolkenkrabbers van Duitsland in deze stad."
       },
-      "tip13": {
-        "title": "Uitknijpen",
-        "description": "Belastingtarieven bepalen niet alleen de inkomsten van de gemeente, maar ook de lasten en de rendabiliteit van bedrijven. Je kunt ze ook als industriebeleid inzetten, bijvoorbeeld door een sector die je wilt laten groeien minder te belasten. Komen de inkomsten tekort, kijk dan eerst per sector hoe het ervoor staat voordat je de tarieven over de hele linie verhoogt."
+      "auckland": {
+        "title": "Auckland",
+        "description": "In Auckland, de grootste stad van Nieuw-Zeeland, zie je tussen de hoogbouw kleine vulkanen die op heuvels lijken. Om dat uitzicht te beschermen is de bouwhoogte beperkt. De stad is gebouwd op een veld van zo'n 50 vulkanen. Voor de Maori, de inheemse bevolking, zijn dat ook belangrijke plekken die hen met hun voorouders verbinden. Sinds de jaren 70 mag er op de lijnen tussen vaste punten en de vulkanen niet hoog worden gebouwd. Sommigen vinden dat er zonder die regel veel meer woningen zouden kunnen komen, en de discussie loopt nog."
       },
-      "tip14": {
-        "title": "Altijd een plan B",
-        "description": "Valt een centrale of hoogspanningsleiding uit door een ongeluk of ramp, dan raakt dat ook fabrieken en inwoners die van stroom afhankelijk zijn. Zorg bij belangrijke infrastructuur voor reserve, zowel bij de voorzieningen die leveren als bij de routes waarlangs geleverd wordt, zodat één storing niet de hele stad platlegt."
+      "barcelona": {
+        "title": "Barcelona",
+        "description": "Vanuit de lucht bestaan de nieuwere wijken van Barcelona uit vierkante bouwblokken met afgesneden hoeken, dicht op elkaar. Een stadsplan uit de 19e eeuw gaf elk blok dezelfde vorm. De schuine hoeken moesten kruispunten overzichtelijker maken en afslaan makkelijker. De ingenieur achter het plan had de binnenkant van de blokken als tuin bedoeld. De grondeigenaren wilden echter zoveel mogelijk bouwen, en veel tuinen raakten vol met huizen en werkplaatsen. Nu maakt de stad van die binnenterreinen stukje bij beetje weer parken."
       },
-      "tip15": {
-        "title": "Op zoek naar een thuis",
-        "description": "Laat je braakliggende grond in het centrum liggen, dan trekken mensen die hun huis kwijt zijn daarheen en ontstaat er makkelijk een sloppenwijk. Zorg voor woningen met een betaalbare huur, dan verhuizen de bewoners geleidelijk en krimpt de sloppenwijk vanzelf."
+      "sanFrancisco": {
+        "title": "San Francisco",
+        "description": "De straten van San Francisco gaan kaarsrecht omhoog, ook op de steilste heuvels. Ze zijn aangelegd als een raster, zonder rekening te houden met het reliëf. Halverwege de 19e eeuw stroomden de mensen naar de stad en ging de grond vlot van de hand. Rechthoekige kavels van gelijke grootte waren makkelijk op te meten en te verkopen. De landmeter stelde ook straten voor die het terrein volgden, maar wie al grond had, was daartegen. De hellingen bleken te steil voor paard en wagen, en later kwamen er kabeltrams om ze te beklimmen."
       },
-      "tip16": {
-        "title": "Industriële clusters",
-        "description": "Liggen gelijksoortige bedrijven en hun grondstofleveranciers dicht bij elkaar, dan is dat een gunstige plek om te produceren. Groepeer verwante bedrijven liever dan fabrieken over de hele stad te verspreiden. Let in de buurt van woonwijken wel op geluidsoverlast en luchtvervuiling."
+      "tokyoMainRoads": {
+        "title": "Hoofdstraten van Tokio",
+        "description": "Langs de hoofdstraten van Tokio staan hoge gebouwen als een muur, en vlak daarachter liggen wijken met huizen van twee bouwlagen. Hoe groot je mag bouwen, hangt namelijk af van de straat ervoor. Grond aan een hoofdstraat is bestemd voor grote gebouwen, de grond erachter voor lage woningen. Bovendien geldt: hoe smaller de straat, hoe minder vloeroppervlak er is toegestaan. De gebouwen langs de hoofdstraten moeten ook dienen als brandmuur wanneer het vuur zich na een aardbeving verspreidt."
       },
-      "tip17": {
-        "title": "Dag en nacht doorwerken",
-        "description": "Verleng je in het paneel Voorschriften de arbeidstijd, dan kan hetzelfde aantal mensen meer productie dragen. Maar het gaat ten koste van gezondheid en vrije tijd, en er wordt minder aan ontspanning uitgegeven. Wie alleen nog tijd heeft om te verdienen, heeft geen tijd meer om uit te geven."
+      "tokyoWoodenDistricts": {
+        "title": "Houten woonwijken in Tokio",
+        "description": "Rond het centrum van Tokio liggen nog buurten waar houten huizen dicht op elkaar staan, aan steegjes waar geen auto door kan. Ze werden haastig gebouwd, nog voordat er echte straten waren. Na de grote aardbeving van 1923 trokken veel mensen die in het centrum hun huis kwijt waren naar de dorpen eromheen, en langs de smalle paden tussen de akkers verrezen huizen. Na de oorlog kwamen er houten appartementen bij voor nieuwkomers uit de provincie. Het brandgevaar na een beving is bekend, maar aan smalle straten maken de regels herbouw lastig. Zo blijven de oude huizen staan."
       },
-      "tip18": {
-        "title": "Eten, forenzen, slapen",
-        "description": "Lange reistijden naar het werk kosten vrije tijd en drukken de uitgaven aan onder meer ontspanning. Kijk opnieuw naar de afstand tussen wonen en werken en naar files onderweg. Voor burgers die thuiskomen om meteen te gaan slapen, is je bruisende uitgaansgebied niet meer dan uitzicht vanuit het raam."
+      "shutoExpressway": {
+        "title": "Stadssnelweg van Tokio",
+        "description": "De snelweg in het centrum van Tokio loopt boven rivieren en slingert met veel bochten tussen de gebouwen door. Er werd gekozen voor een route waarvoor geen grond hoefde te worden aangekocht. Voor de Olympische Spelen van 1964 moest de weg er snel komen, en in het dichtbebouwde centrum was geen tijd om grond op te kopen. Daarom gebruikte men de ruimte boven rivieren, oude grachten en bestaande wegen. Zelfs de historische brug die geldt als het beginpunt van het Japanse wegennet verdween onder een viaduct. Dat deel van de snelweg wordt nu ondergronds gebracht."
       },
-      "tip19": {
-        "title": "Vooruitziende blik",
-        "description": "Een lange trein kan alleen rijden als hij langs de perrons van alle stations op de lijn past. Houd bij de bouw van stations al rekening met de perronlengte voor toekomstige groei. Eén station verlengen helpt niet als de andere te kort blijven."
+      "houston": {
+        "title": "Houston",
+        "description": "In Houston, een grote stad in het zuiden van de Verenigde Staten, kan naast een laag huis zonder verdieping zomaar een woontoren staan. De stad heeft geen regels die bijvoorbeeld woongebieden scheiden van winkelgebieden. Voor een grote Amerikaanse stad is dat heel ongewoon. Over de invoering ervan is meermaals gestemd, maar telkens wonnen de tegenstanders. Veel mensen wilden niet dat de stad bepaalt wat ze met hun grond doen. In rijke buurten spreken bewoners in plaats daarvan onderling in contracten af dat er geen winkels en flats komen."
       },
-      "tip20": {
-        "title": "Onder het tapijt",
-        "description": "Ondergrondse wegen maken geen lawaai en vervuilen de lucht niet, en zijn dus een manier om de woonomgeving in woonwijken te beschermen. Sommige problemen los je echt op door ze te begraven."
+      "usDowntownParking": {
+        "title": "Parkeerterreinen in Amerikaanse binnensteden",
+        "description": "In veel regionale steden in de Verenigde Staten wordt een groot deel van het centrum in beslag genomen door parkeerterreinen. Wie iets nieuws bouwde, was lange tijd verplicht een vast aantal parkeerplaatsen aan te leggen. Die regel verspreidde zich halverwege de 20e eeuw over het hele land, toen het autobezit snel toenam. In diezelfde tijd verhuisden bewoners en winkels naar de buitenwijken, en ongebruikte gebouwen in het centrum maakten plaats voor parkeerruimte. Hoe meer gaten er vallen, hoe lastiger lopen wordt en hoe harder je een auto nodig hebt. De laatste jaren schaffen steeds meer steden de verplichting af."
       },
-      "tip21": {
-        "title": "In de schaduw van de vooruitgang",
-        "description": "Hoge gebouwen werpen schaduw naar het noorden en verslechteren de woonomgeving in de buurt. Let op de hoogte van gebouwen en de ruimte ertussen. Ook bergen en ander terrein zorgen voor schaduw. De toekomst van je stad mag dan zonnig zijn, aan de voet kan het pikdonker zijn."
+      "tverskayaStreet": {
+        "title": "Tverskajastraat in Moskou",
+        "description": "Aan de Tverskajastraat, midden in Moskou, staan stenen gebouwen die van hun oorspronkelijke plek naar achteren zijn geschoven. In de jaren 30 werd de straat meer dan twee keer zo breed gemaakt. De toenmalige regering wilde Moskou ombouwen tot een waardige hoofdstad van het socialisme. Veel panden langs de straat werden gesloopt, maar sommige werden losgemaakt van hun fundering, op rails gezet en naar achteren gereden. Water en stroom bleven daarbij aangesloten, en in sommige gebouwen bleven de bewoners tijdens de verplaatsing gewoon wonen."
       },
-      "tip22": {
-        "title": "Liever een abonnement dan een auto",
-        "description": "Maakt het openbaar vervoer werk, school en winkels goed bereikbaar, dan kiezen huishoudens sneller voor een leven zonder auto. Wat ze besparen op autokosten, kunnen ze aan andere dingen uitgeven."
+      "fez": {
+        "title": "Oude stad van Fez",
+        "description": "De oude stad van Fez, een vroegere hoofdstad in het noorden van Marokko, is een doolhof van stegen waar geen auto in kan. Volgens sommigen zijn het er meer dan 9000. De stad stamt uit de tijd vóór de auto en is zo gebleven. Goederen werden vervoerd door mensen, ezels en muildieren, en alleen daarvoor moesten de straten breed genoeg zijn. Smalle stegen tussen hoge muren geven ook schaduw in de hete zomer. Nog altijd halen ezels en muildieren het vuilnis op en bevoorraden ze de winkels. De oude stad geldt als een van de grootste autovrije stadsgebieden ter wereld."
       },
-      "tip23": {
-        "title": "Lucht vervoeren",
-        "description": "Ook een lege bus telt mee in het verkeer op de weg. Te veel bussen kunnen een maatregel tegen files juist averechts laten werken. Kijk naar het aantal reizigers en het interval om te bepalen hoeveel ritten echt nodig zijn."
+      "hanoi": {
+        "title": "Oude wijk van Hanoi",
+        "description": "In de oude wijk van Hanoi, de hoofdstad van Vietnam, vind je per straat steeds dezelfde soort winkels: ijzerwaren, speelgoed, geneeskrachtige kruiden enzovoort. Vroeger gingen ambachtslieden met hetzelfde beroep bij elkaar in één straat wonen. Ze kwamen uit de dorpen in de omgeving en vormden per vak een gilde. De straten zijn ook naar de koopwaar genoemd, zoals “Zilver”, “Papier” en “Suiker”. Omdat elke winkel aan de straat wilde liggen, zijn de panden smal en heel diep. Tegenwoordig wordt in veel straten iets anders verkocht dan de naam aangeeft."
       },
-      "tip24": {
-        "title": "Mollen betalen geen grondprijs",
-        "description": "Een tunnel die diep genoeg ligt, kan worden aangelegd zonder de grond erboven te kopen. Op ondiepe stukken is grondverwerving wel nodig, dus controleer de diepte en de raming. Lopen de onderhandelingen vast, graaf dan gewoon wat dieper."
+      "hoChiMinhCity": {
+        "title": "Ho Chi Minhstad",
+        "description": "Elke ochtend en avond stromen de straten van Ho Chi Minhstad, de grootste stad van Vietnam, vol met motorfietsen. Veel mensen kunnen met de auto niet eens tot hun voordeur komen. Toen de stad snel groeide, hield de wegenbouw het niet bij en verrees het ene na het andere huis diep in smalle steegjes. Zulke steegjes lopen door de hele stad, en veel huizen liggen ook ver van een bushalte. Er zijn meer dan 7 miljoen motorfietsen, bijna tien keer zoveel als auto's. De eerste stadsspoorlijn ging pas eind 2024 open, en het dagelijks leven draait nog steeds om de motorfiets."
       },
-      "tip25": {
-        "title": "Forenzen door de lucht",
-        "description": "Waar bergen en steile hellingen een weg lastig maken, kun je met een kabelbaan toch openbaar vervoer bieden. Zorg ook voor wegen naar de stations en aansluitingen op ander vervoer. Is reizen over de grond te lastig, laat je burgers dan gewoon in de lucht hangen."
+      "shenzhen": {
+        "title": "Shenzhen",
+        "description": "In Shenzhen, een miljoenenstad in het zuiden van China naast Hongkong, liggen vlak bij de wolkenkrabbers wijken waar de flats zo dicht op elkaar staan dat je het raam van de buren kunt aanraken. Het zijn vroegere boerendorpen, waar de stad omheen is gegroeid. In China is stadsgrond van de staat en plattelandsgrond van de dorpen. Toen de stad in de jaren 80 snel groeide, kocht de overheid vooral landbouwgrond op en liet ze de dorpen zelf ongemoeid. De dorpelingen vervingen hun huizen door hogere flats en verhuurden die goedkoop aan arbeiders van elders. Nog steeds wonen er veel mensen."
       },
-      "tip26": {
-        "title": "Stroomfile",
-        "description": "Reservecapaciteit bij de centrales helpt niet als de hoogspanningsleidingen niet genoeg stroom kunnen vervoeren. Controleer voordat je centrales bijbouwt de verbindingen en de transportcapaciteit naar de wijk met het tekort. Misschien beperkt één dunne leiding onderweg de levering aan de hele stad."
+      "chinaHousingEstates": {
+        "title": "Wooncomplexen in China",
+        "description": "In Chinese steden staan op grote, ommuurde wooncomplexen rijen identieke woontorens. Steden verkopen het gebruiksrecht van de grond namelijk in heel grote stukken aan projectontwikkelaars. Dat kost minder moeite dan de grond opdelen en straten aanleggen, en de opbrengst is een belangrijke bron van inkomsten. De torens staan zelfs allemaal dezelfde kant op, want volgens de bouwnormen moet elke woning ook in de winter een bepaalde tijd zon krijgen. Maar doordat je niet dwars door zo'n complex kunt rijden, komt het verkeer op de grote wegen eromheen terecht, wat bijdraagt aan de files."
       },
-      "tip27": {
-        "title": "Een noodlottig ongeluk",
-        "description": "Een gebouw dat de ontwikkeling in de weg staat, kun je opblazen en laten lijken op een ongeluk. Maar de stemming onder de burgers lijdt er flink onder. Wil je grond vrijmaken, weeg dan de kosten van aankoop en sloop af tegen de sporen die een harde aanpak in de stad achterlaat."
+      "singapore": {
+        "title": "Singapore",
+        "description": "In Singapore woont zo'n 80% van de staatsburgers in hoge flats die door de overheid zijn gebouwd. Die wilde daarmee de ernstige woningnood in één klap oplossen. Tot rond 1960 leefden veel mensen in dicht opeengepakte huizen zonder waterleiding en riolering. In 1961 raakten bij een grote brand ongeveer 16.000 mensen hun huis kwijt. De regering maakte een wet waarmee ze goedkoop grond kon opkopen, bouwde de ene na de andere flatwijk en verkocht de woningen aan de bewoners. Ook nu kopen veel jonge echtparen zo'n flat als eerste huis."
       },
-      "tip28": {
-        "title": "De zee op",
-        "description": "Te weinig land? Win nieuwe grond op de zee. Waar grondstoffen onder de zeebodem liggen, kun je ook olieplatforms bouwen."
+      "gangnam": {
+        "title": "Gangnam in Seoul",
+        "description": "Gangnam, in het zuiden van Seoul, is een wijk vol hoge appartementengebouwen en een van de duurste woongebieden van Zuid-Korea. Zo'n 50 jaar geleden waren hier nog akkers. De overheid ontwikkelde het gebied planmatig om een deel van de bevolking hierheen te krijgen. In die tijd woonden er te veel mensen ten noorden van de rivier die de stad doorsnijdt, en ook de nabijheid van Noord-Korea baarde zorgen. Aan de zuidkant kwamen bruggen, wegen en flatwijken, en toen er nog steeds weinig mensen verhuisden, verplaatste de overheid vooraanstaande middelbare scholen daarheen. Gezinnen die onderwijs belangrijk vonden, volgden, en de grondprijs steeg."
       },
-      "tip29": {
-        "title": "Rood, rood en nog eens rood",
-        "description": "Hoe meer kruispunten met verkeerslichten, hoe meer wachttijd zich bij elke rit opstapelt. Beperk het aantal kruispunten op hoofdwegen. Met een keurig dicht stratenraster gaat de zon misschien onder voordat je inwoners ooit groen zien."
+      "sovietHousing": {
+        "title": "Flatwijken uit de Sovjettijd",
+        "description": "In Rusland, Oekraïne en andere landen van de voormalige Sovjet-Unie staan in elke stad rijen flats van vijf bouwlagen die sterk op elkaar lijken. Vanaf de tweede helft van de jaren 50 werden ze in het hele land in groten getale gebouwd, naar hetzelfde ontwerp. Na de Tweede Wereldoorlog was er woningnood en deelden vaak meerdere gezinnen één woning. Om sneller te bouwen werden muren en vloeren in fabrieken gemaakt en ter plekke in elkaar gezet. Bij meer dan vijf bouwlagen zou een lift nodig zijn, en die kost geld en tijd. Inmiddels zijn de flats versleten, en in Moskou worden ze vervangen."
       },
-      "tip30": {
-        "title": "Vrij uitzicht",
-        "description": "Hoe hoger een zendmast staat en hoe hoger hij is, hoe groter het gebied dat hij bestrijkt. Controleer of er bergen of andere obstakels staan tussen de mast en plekken zonder bereik. Tegen een berg helpt nog zoveel enthousiasme voor meer vermogen niet."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "In Rio de Janeiro klimmen vlak achter de luxe appartementen aan zee kleine, opeengestapelde huisjes tegen de heuvels op. Wie geen huur kon betalen, ging op de lege, steile hellingen dicht bij het werk wonen. Na de afschaffing van de slavernij aan het eind van de 19e eeuw trokken veel werkzoekenden naar de stad. Begin 20e eeuw werden grote aantallen goedkope huurkazernes gesloopt om in het centrum een brede laan aan te leggen. De bewoners bouwden daarop zelf een huis op heuvels waar bouwen lastig was. Deze wijken heten favela's. Nu woont er zo'n 20% van de inwoners."
       },
-      "tip31": {
-        "title": "Geschenk van de zee",
-        "description": "Ook een stad zonder zoetwaterbron in de buurt kan water krijgen van een ontziltingsinstallatie aan de kust. Die heeft wel stroom nodig om te draaien. Eerst zoek je water, dan zoek je stroom."
+      "istanbul": {
+        "title": "Istanbul",
+        "description": "Aan de rand van Istanbul staan de flats schouder aan schouder langs kronkelende straten. Deze wijken zijn ontstaan uit huizen die zonder vergunning waren gebouwd. Vanaf de jaren 50 kwamen veel mensen van het platteland om werk te zoeken, maar er waren te weinig woningen. Ze bouwden zelf een huis op ongebruikte staatsgrond. Zodra de muren en het dak er stonden, was voor sloop een lange rechtszaak nodig, dus sommigen zetten hun huis in één nacht neer. Later erkende de overheid het eigendom, en geleidelijk maakten de huizen plaats voor hogere flats."
       },
-      "tip32": {
-        "title": "Veiligheid door werk",
-        "description": "Werkloosheid is een van de factoren die de openbare veiligheid ondermijnen. Naast meer politie hebben burgers ook plekken nodig waar ze kunnen werken. Is de werkloosheid hoog, kijk dan naar het aantal vacatures, de gevraagde vaardigheden en of mensen hun werk kunnen bereiken."
+      "ulaanbaatar": {
+        "title": "Ulaanbaatar",
+        "description": "Rond het centrum van Ulaanbaatar, de hoofdstad van Mongolië, zijn de heuvels bezaaid met joerten, de verplaatsbare tenten die hier “ger” heten. Nomaden van de steppe verhuisden naar de hoofdstad en namen hun tent mee. Wie in een strenge winter zijn vee verliest, kan op de steppe niet meer leven. Inwoners van de hoofdstad kunnen gratis een stuk grond krijgen, dus zetten de nieuwkomers een deel van de helling af en plaatsten daar hun joert. Nu woont meer dan de helft van de inwoners in zulke wijken. Centrale verwarming is er niet, en doordat mensen 's winters onder meer kolen stoken, is de luchtvervuiling een groot probleem."
       },
-      "tip33": {
-        "title": "Zorg voor later",
-        "description": "Gebouwen en wegen blijven na de oplevering onderhoud kosten. Breid je uit alleen omdat je de bouw kunt betalen, dan verdwijnt je toekomstige begroting in onderhoudskosten. De burgemeester van later ben jij ook."
+      "kibera": {
+        "title": "Kibera in Nairobi",
+        "description": "Kibera, in de Keniaanse hoofdstad Nairobi, is een van de grootste sloppenwijken van Afrika, met huizen onder golfplaten daken, dicht op elkaar. De wijk ligt dicht bij het centrum, maar waterleiding en riolering schieten tekort, omdat ze lange tijd niet als officieel woongebied werd erkend. Het begon in de Britse koloniale tijd, begin 20e eeuw, toen Nubische soldaten die in het leger hadden gediend hier mochten gaan wonen. Papieren met hun recht op de grond kregen ze niet. Na de onafhankelijkheid gold het als staatsgrond, maar de huren waren laag en het werk was dichtbij, dus bleven er mensen komen."
       },
-      "tip34": {
-        "title": "Niet te veel oppompen",
-        "description": "Waterbronnen vullen zich na verloop van tijd weer aan, maar pomp je meer op dan er bijkomt, dan slinkt de voorraad. Zorg voor andere bronnen voordat de vraag groeit. Meer pompen betekent niet meer water."
+      "chongqing": {
+        "title": "Chongqing",
+        "description": "In Chongqing, een miljoenenstad in het binnenland van China, kan het plein waarover je loopt het dak van een hoog gebouw blijken te zijn. De stad ligt op steile hellingen, en de bovenste en onderste verdiepingen van hetzelfde gebouw komen uit op verschillende straten. Ze is gebouwd op een berg tussen twee grote rivieren, en vlakke grond is er bijna niet. Daarom zijn de wegen met bruggen en tunnels in lagen boven elkaar gelegd. Voor het spoor koos men monorails, die steile hellingen en scherpe bochten goed aankunnen. Ze slingeren tussen de gebouwen door."
       },
-      "tip35": {
-        "title": "Oeps",
-        "description": "Wegen en gebouwen zijn niet makkelijk te verplaatsen als de bouw eenmaal begonnen is. Controleer voor je bevestigt de richting, de aansluitingen en de grond die eromheen overblijft. Al wordt die per ongeluk scheve weg op den duur misschien gewoon een kenmerk van je stad."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "In La Paz, in Bolivia, wonen de rijken laag en de armen hoog. De stad ligt in een dal op meer dan 3000 m hoogte, en hoe lager je woont, hoe warmer het is en hoe makkelijker je ademt. Het centrum ligt op ongeveer 3600 m, de hoogvlakte boven het dal op meer dan 4000 m. Daar is het koud en de grond goedkoop, en mensen die van het platteland kwamen, bouwden er hun huis. Een steile wand van zo'n 400 m scheidt de bovenstad van de benedenstad. Nu zijn de twee verbonden door kabelbanen, waarmee veel mensen elke dag naar hun werk gaan."
       },
-      "tip36": {
-        "title": "Big Mayor is watching you",
-        "description": "Klik op een voetganger of auto om een burger aan je volglijst toe te voegen. Handig als je wilt zien hoe een inwoner leeft. Naast statistieken over de hele stad kun je je stad ook bekijken door het dagelijks leven van één persoon."
+      "mexicoCity": {
+        "title": "Mexico-Stad",
+        "description": "In het oude centrum van Mexico-Stad hellen kerken en oude gebouwen elk een andere kant op. De stad is gebouwd op een voormalig meer, en de bodem blijft zakken. De oude hoofdstad lag op een eiland in dat meer. Na de Spaanse verovering werd het drooggelegd en breidde de stad zich uit. In de ondergrond zit een dikke laag zachte, waterrijke klei. Als er grondwater wordt opgepompt om te drinken, krimpt de klei en daalt de bodem. Sommige plekken zijn in nog geen 100 jaar meer dan 10 m gezakt, en omdat het niet overal even snel gaat, komen de gebouwen scheef te staan."
       },
-      "tip37": {
-        "title": "Basislast",
-        "description": "Hoeveel stroom zon en wind leveren, hangt af van het weer. Reken je alleen met wat ze op mooie dagen opbrengen, dan kom je tekort als het weer omslaat. Combineer ze met bronnen die minder van het weer afhangen, zoals fossiele centrales of kernenergie."
+      "amsterdam": {
+        "title": "Amsterdam",
+        "description": "Langs de Amsterdamse grachten staan smalle, diepe huizen zij aan zij. In de 17e eeuw was grond aan de gracht peperduur. De stad bloeide door de handel, en kooplieden wilden een huis waar de lading rechtstreeks uit het schip naar binnen kon. Ook een belasting op de breedte van de gevel zou een rol hebben gespeeld. In een smal huis is de trap steil, dus worden grote spullen met een touw aan de hijshaak onder het dak omhooggetrokken en door het raam naar binnen gehaald. Bij verhuizingen gebeurt dat nog steeds."
       },
-      "tip38": {
-        "title": "Beter te groot dan te klein",
-        "description": "Sommige gebouwen passen niet op kleine percelen. Wil je een bepaalde voorziening bouwen, kijk dan hoeveel ruimte die nodig heeft voordat je de grond opdeelt. Ook met genoeg vrije grond past een groot gebouw er niet als alles uit kleine percelen bestaat."
+      "chicago": {
+        "title": "Chicago",
+        "description": "In de oude woonwijken van Chicago liggen sommige tuinen en voordeuren meer dan 1 m lager dan de straat. In de 19e eeuw zijn de straten van de stad namelijk allemaal opgehoogd. Chicago werd gebouwd op moerasgrond, nauwelijks hoger dan het meer. Rioolwater bleef staan, en ziekten als cholera verspreidden zich. Ook door te graven kreeg het riool niet genoeg verval, dus kwam er aarde over de buizen en werden de straten hoger gelegd. Grote gebouwen in het centrum werden met duizenden vijzels opgekrikt tot het nieuwe niveau. Huizen die niet werden opgetild, bleven laag liggen."
       },
-      "tip39": {
-        "title": "Die dienst kost geld",
-        "description": "Openbare diensten zoals rioolwaterzuivering, afvalverwerking, telecom en zorg zijn standaard soms gratis. Stel je een tarief in, dan betalen gebruikers een deel van de exploitatiekosten. Een vriendelijke prijs voor de burger of een stevig prijskaartje? Dat bepaalt de burgemeester."
+      "tehran": {
+        "title": "Teheran",
+        "description": "Teheran, de hoofdstad van Iran, ligt op een helling aan de voet van de bergen, en hoe hoger je naar het noorden gaat, hoe chiquer de wijken. Hoger is het koeler en is de lucht schoner. Tussen noord en zuid zit een hoogteverschil van een paar honderd meter, en ook de zomerhitte verschilt. Vroeger bouwden koningen en rijke families zomervilla's aan de voet van de noordelijke bergen. Het bergwater stroomde door ondergrondse kanalen naar het zuiden, waardoor het noorden het schoonste water zou hebben gehad. Nu blijven uitlaatgassen eerder in het lage zuiden hangen, en het verschil tussen de wijken bestaat nog steeds."
       },
-      "tip40": {
-        "title": "Kopieer-en-plak-stad",
-        "description": "Als burgemeester kun je een bestaand gebouw kopiëren en opnieuw bouwen. Houd type en aantal verdiepingen gelijk en kies een perceel waar het origineel op past, dan blijven de bouwkosten laag. Het straatbeeld wordt eentonig, maar je portemonnee geniet van het uitzicht."
+      "shibam": {
+        "title": "Shibam",
+        "description": "Shibam, in de woestijn van Jemen, is een oude stad met zo'n 500 torenhuizen van in de zon gedroogde kleistenen. Sommige tellen meer dan zeven verdiepingen, en de stad wordt het “Manhattan van de woestijn” genoemd. Midden in de uitgestrekte woestijn ging men de hoogte in, omdat er weinig grond was waar je veilig kon wonen. Het dal eromheen overstroomt bij zware regen, dus alleen een iets hogere plek was geschikt. Ook moest de hele stad ommuurd worden tegen aanvallen. Regen tast de lemen muren aan, en de bewoners houden ze in stand door ze steeds opnieuw aan te smeren."
       },
-      "tip41": {
-        "title": "Alleen de huur telt?",
-        "description": "Inwoners vergelijken bij een verhuizing de huur, de reistijd naar werk, school en winkels, de kwaliteit van de woning en de woonomgeving. Ook geluid, luchtvervuiling, openbare veiligheid en zonlicht tellen mee. Een goedkope maar onhandig gelegen woning wordt minder snel gekozen, en ook een handige woning moet een huur hebben die bij het huishoudbudget past en groot genoeg zijn om in te trekken."
+      "yazd": {
+        "title": "Yazd",
+        "description": "In Yazd, een woestijnstad in het midden van Iran, steken torens die op schoorstenen lijken boven de daken uit. In de hete zomer halen ze wind in huis. Ook als het bij de grond bijna windstil is, waait het hogerop wel. De torens vangen die wind, leiden hem omlaag de kamers in en laten de warme lucht naar buiten. Door ondergrondse kanalen stroomt bovendien koud water uit de bergen naar de stad, en sommige huizen koelen daar de wind mee. Deze airconditioning stamt uit de tijd vóór de elektriciteit, en in de stad zijn nog zo'n 700 torens over."
       },
-      "tip42": {
-        "title": "Voorkomen is beter dan vastlopen",
-        "description": "Grote havens zoals containerhavens, bulkhavens en tankerhavens hebben voldoende diepgang nodig. Een kust waar de zeebodem steil afloopt, ligt dicht bij diep water en is daarom geschikt voor een haven. Ook aan een vlakke, ondiepe kust kun je een haven bouwen als je het land met landaanwinning tot aan het diepe water doortrekt."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "De beroemde boulevard van Las Vegas met al zijn casinohotels ligt grotendeels buiten de stad Las Vegas. De hoteleigenaren wilden geen gemeentebelasting betalen. Het eerste hotel aan de boulevard kwam er in de jaren 40, net over de stadsgrens. Toen de stad het gebied in 1950 wilde inlijven, wendden de eigenaren zich tot de county en kregen ze voor elkaar dat er een aparte plaats werd gevormd. Zo staat zelfs het bekende bord “Welcome to Las Vegas” buiten de stad. De boulevard wordt nog steeds beheerd door de county, niet door de stad."
       },
-      "tip43": {
-        "title": "Heel even maar…",
-        "description": "Veel geparkeerde auto’s langs de weg remmen het doorgaande verkeer af en maken ongelukken waarschijnlijker. Leg parkeerplaatsen aan, zodat die auto’s ergens anders kunnen staan. Dat “heel even maar…” legt uiteindelijk de hele stad stil."
+      "berlin": {
+        "title": "Berlijn",
+        "description": "Vanuit de ruimte gezien kleurt het oosten van Berlijn 's nachts oranje en het westen witachtig. In de tijd van de deling gebruikten beide kanten andere straatlantaarns. Na de Tweede Wereldoorlog was Berlijn zo'n 40 jaar verdeeld over twee landen, en ook wegen en vervoer ontwikkelden zich apart. In het oosten hingen veel natriumlampen, die oranje licht geven. Ook de tram verdween in het westen, terwijl die in het oosten bleef rijden. Meer dan 30 jaar na de hereniging zijn die verschillen nog altijd te zien."
       },
-      "tip44": {
-        "title": "Afgesneden van de weg",
-        "description": "Je kunt ook bouwen op plekken ver van de weg, maar hoe verder een gebouw van de weg staat, hoe slechter de bereikbaarheid. Fabrieken en winkels doen langer over hun bevoorrading, en voor woningen worden woon-werkverkeer en boodschappen zwaarder. Bouw langs de weg of trek een weg tot vlak bij het gebouw."
+      "londonGreenBelt": {
+        "title": "Groene gordel van Londen",
+        "description": "Als je met de trein Londen uit rijdt, houden de huizen ineens op en kom je tussen de weilanden en bossen. Rond de stad ligt een ring van groen die moet voorkomen dat ze verder uitdijt. In de eerste helft van de 20e eeuw groeiden de woonwijken langs het spoor steeds verder en slokten ze het platteland op. Daarom werd nieuwbouw rond de stad streng beperkt. De groene gordel is ongeveer drie keer zo groot als Londen zelf. Volgens critici is hij wel een van de oorzaken van de hoge woonkosten, omdat er weinig grond overblijft om huizen op te bouwen."
+      },
+      "japanUtilityPoles": {
+        "title": "Elektriciteitspalen in Japan",
+        "description": "In Japanse steden staan palen langs de straten en hangen er allerlei draden boven je hoofd. Dat is veel goedkoper en sneller dan kabels onder de grond leggen. Toen de economie in de tweede helft van de 20e eeuw hard groeide, kwam er paal na paal bij om aan de vraag naar stroom en telefoon te voldoen. Kabels ingraven kost naar schatting zo'n 500 miljoen yen per kilometer. Je moet daarbij ook om water- en gasleidingen heen werken, dus het gaat langzaam. Zelfs in de centrale wijken van Tokio liggen de kabels bij nog geen 10% van de straten onder de grond."
+      },
+      "districtSix": {
+        "title": "District Six in Kaapstad",
+        "description": "In Kaapstad, in Zuid-Afrika, ligt pal naast het centrum een grote lege vlakte. De wijk die daar stond, is door de regering volledig gesloopt. In District Six woonden zo'n 60.000 mensen van verschillende huidskleuren. In 1966 bestemde de regering het gebied voor alleen witte mensen, als onderdeel van het beleid om iedereen naar ras gescheiden te laten wonen, en werden de bewoners naar de stadsrand verplaatst. Door de felle kritiek kwam de herontwikkeling nauwelijks van de grond. Nu worden er huizen gebouwd en teruggegeven aan de oud-bewoners, maar het project loopt achter op schema."
+      },
+      "bucharest": {
+        "title": "Kerken van Boekarest",
+        "description": "In Boekarest, de hoofdstad van Roemenië, staan oude kerken verscholen achter grote flatgebouwen. In de jaren 80 werden ze in hun geheel verplaatst om ze van de sloop te redden. Dictator Ceaușescu liet in die tijd een groot deel van de oude stad afbreken voor een reusachtig paleis en een brede boulevard. Meer dan 20 kerken gingen verloren, maar een ingenieur bedacht een manier om een kerk met fundering en al op rails te zetten en weg te rijden. Een stuk of twaalf zijn zo gered. Veel ervan kwamen achter nieuwe flats terecht, uit het zicht van de boulevard."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "Vancouver House, in de Canadese stad Vancouver, is een woontoren die onderaan een smalle driehoek is en naar boven toe steeds breder wordt. Vlak bij de brug moest namelijk ongeveer 30 m afstand worden gehouden. Het terrein ligt ingeklemd tussen de vertakkingen van de brug, en als je die afstand ervan aftrekt, blijft er maar een klein driehoekje over. De regel gold echter alleen tot een hoogte van zo'n 30 m, dicht bij de brug. Daarboven steken de verdiepingen uit naar de kant van de brug, zodat er rechthoekige kamers ontstonden. Grond die als onrendabel gold, leverde zo een groot aantal woningen op."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "In Whittier, een havenplaatsje in Alaska, woont meer dan 80% van de inwoners in hetzelfde gebouw van 14 verdiepingen. Het was ooit een militaire plaats, en het gebouw waarin soldaten met hun gezinnen waren ondergebracht, is blijven staan. De zee vriest hier ook in de winter niet dicht, dus legde het Amerikaanse leger er in de Tweede Wereldoorlog een haven aan. Door harde wind en zware sneeuwval kun je 's winters moeilijk naar buiten. Daarom bracht het leger de woningen samen in grote gebouwen. Na zijn vertrek kochten de achtergebleven bewoners dit pand. Er zitten ook winkels en een postkantoor in, en een tunnel leidt naar de school."
+      },
+      "gateTower": {
+        "title": "Gate Tower Building",
+        "description": "Dwars door het Gate Tower Building in het Japanse Osaka loopt een snelweg, van de vijfde tot en met de zevende bouwlaag. Gebouw en weg moesten op dezelfde plek komen. In de jaren 80 wilden de eigenaren van de grond hier een gebouw neerzetten, maar op diezelfde plek was een afrit van de snelweg gepland. Ze weigerden te verkopen, en het overleg sleepte zich voort. Rond die tijd kwam er een nieuwe regeling waardoor je boven en onder wegen mocht bouwen. Zo konden de twee door elkaar heen worden gebouwd. De weg rust op eigen pijlers, los van het gebouw."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "Het Citigroup Center in New York is een toren van 59 verdiepingen op kolommen die zo'n negen verdiepingen hoog zijn. Op een hoek van het terrein stond een kerk waar het gebouw omheen moest. De kerk verkocht de grond en de rechten op de ruimte erboven, op voorwaarde dat er op dezelfde hoek een nieuwe kerk kwam. De kolommen staan daarom niet op de hoeken, maar in het midden van elke zijde. Een jaar na de voltooiing bleek het gebouw echter kwetsbaar voor harde wind die er schuin op staat. 's Nachts werd het versterkt, en dat bleef bijna 20 jaar geheim."
+      },
+      "lizibaStation": {
+        "title": "Station Liziba",
+        "description": "Bij station Liziba in de Chinese stad Chongqing rijdt een monorail dwars door een flatgebouw van 19 verdiepingen. Spoor en flat moesten op dezelfde plek komen. Chongqing ligt ingeklemd tussen bergen en rivieren, en bruikbare grond is er schaars. Op het terrein dat voor het station was bedoeld, stond ook een flatgebouw gepland. Geen van beide kon ergens anders heen, dus werden ze samen ontworpen en tegelijk gebouwd. Het station ligt op de zesde tot en met de achtste bouwlaag, met woningen erboven. Spoor en flat staan op aparte kolommen, zodat trillingen minder worden doorgegeven."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "In Leinster Gardens, een straat in een Londense woonwijk, bestaan twee huizen alleen uit een voorgevel, met niets erachter. Ze verbergen het metrospoor dat je anders vanaf de straat zou zien. In de jaren 60 van de 19e eeuw reed de metro op stoomlocomotieven, en om de rook te laten ontsnappen waren stukken zonder dak nodig. Twee huizen die hier stonden, werden daarvoor gesloopt. Om geen gat te laten vallen in de deftige straat, werden er gevels gebouwd die sprekend op die van de buren lijken. Als je achterom loopt, zie je er nog steeds de metro rijden."
+      },
+      "torontoSubstations": {
+        "title": "Onderstations in Toronto",
+        "description": "In de woonstraten van Toronto, de grootste stad van Canada, staan gebouwen die op gewone huizen lijken, maar waar alleen elektrische apparatuur in zit. Het zijn onderstations, gebouwd in de stijl van de huizen eromheen. Stroom wordt onder hoge spanning vervoerd, en dicht bij de gebruiker moet die spanning omlaag. Toen de stad groeide, waren er ook in woonwijken onderstations nodig. Maar de bewoners zaten niet te wachten op zichtbare machines. Het energiebedrijf gaf de gebouwen daarom ramen en zelfs een voordeur, zodat ze op de huizen in de buurt leken. In de loop van de 20e eeuw zijn er heel wat gebouwd."
+      },
+      "sembaCenter": {
+        "title": "Semba Center Building",
+        "description": "Het Semba Center Building in het centrum van Osaka, in Japan, is een smal gebouw van ongeveer 1 km lang met een snelweg op het dak. De winkels die voor de weg moesten wijken, kregen een plek eronder. In de aanloop naar de wereldtentoonstelling van 1970 wilde de stad een grote weg van oost naar west door het centrum aanleggen. Maar die liep door een oud handelsdistrict vol groothandels in stoffen en kleding. Dus werden de verhoogde weg en het gebouw gecombineerd en verhuisden de winkels erheen. Met de verkoop van de vloerruimte werd ook een deel van de bouw betaald. Er zitten nog steeds zo'n 800 winkels."
+      },
+      "newShimbashi": {
+        "title": "New Shimbashi Building",
+        "description": "In het New Shimbashi Building, bij een station in het centrum van Tokio, zitten eettentjes, ticketwinkels, massagesalons en andere kleine zaken als in een doolhof bij elkaar. De oude winkeltjes die zich voor het station verdrongen, zijn er samen in getrokken. Na de Tweede Wereldoorlog ontstond op het plein een grote zwarte markt, die later een buurtje vol piepkleine winkels werd. Toen het stadsbestuur van Tokio dat verving door een groot gebouw, kregen de bestaande winkels daarin een plek. Het werd in 1971 voltooid en ademt nog altijd de sfeer van toen. Inmiddels wordt er gewerkt aan plannen voor nieuwbouw."
+      },
+      "shirahigeHigashi": {
+        "title": "Wooncomplex Shirahige-Higashi",
+        "description": "Het wooncomplex Shirahige-Higashi, in het oosten van Tokio, bestaat uit flats van zo'n 40 m hoog die als een muur van meer dan 1 km doorlopen. Het is gebouwd als brandmuur, om mensen te beschermen tegen branden na een aardbeving. In deze buurt stonden houten huizen en fabrieken dicht op elkaar, en men vreesde dat je geen kant op kon als het vuur zich na een zware beving zou verspreiden. Op oud fabrieksterrein bouwde de stad daarom de flats, met daarachter aan de rivier een evacuatieterrein van ongeveer 9 ha. Bij brand gaan de openingen tussen de flats met deuren dicht, zodat vlammen en hitte het terrein niet bereiken."
+      },
+      "ohashiJunction": {
+        "title": "Knooppunt Ohashi",
+        "description": "Bij knooppunt Ohashi, vlak bij het centrum van Tokio, draait de snelweg als een spiraal door een rond gebouw dat op een stadion lijkt. Op een klein stuk grond verbindt het twee snelwegen met een hoogteverschil van zo'n 70 m. De ene ligt ongeveer 35 m boven de grond, de andere in een tunnel ongeveer 35 m eronder. Voor een flauwe helling is een lange weg nodig, maar de omgeving is dichtbebouwd. Daarom maakt de weg op dezelfde plek een aantal rondjes. Muren en een dak houden lawaai en uitlaatgassen binnen, en bovenop ligt een park."
+      },
+      "tokyoStation": {
+        "title": "Station Tokio",
+        "description": "Het rode bakstenen gebouw van station Tokio heeft drie bouwlagen en is veel lager dan de wolkenkrabbers eromheen. Het kon zo laag blijven doordat de ongebruikte hoogte aan gebouwen in de buurt is verkocht. Op zo'n toplocatie zou je normaal veel groter mogen bouwen. Begin deze eeuw kwam er een regeling waarmee je het recht op vloeroppervlak kunt overdragen aan grond in de omgeving. Het spoorbedrijf verkocht dat recht en betaalde daarmee de restauratie, die zo'n 50 miljard yen zou hebben gekost. De kopers konden hun gebouwen precies zoveel groter maken."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "Met 634 m is de Tokyo Skytree de hoogste zendtoren van Japan. Hij is bijna twee keer zo hoog als de Tokyo Tower uit 1958, zodat het groeiende aantal wolkenkrabbers het signaal niet tegenhoudt. De Tokyo Tower is 333 m hoog, en toen er in het centrum steeds meer gebouwen van boven de 200 m kwamen, werd de ontvangst op sommige plekken slecht. De omroepen vroegen daarom om een nieuwe toren van een meter of 600. Genoeg ruimte was er op een oud goederenemplacement, iets buiten het centrum. De toren ging in 2012 open, en de omgeving is een trekpleister geworden."
+      },
+      "hessTriangle": {
+        "title": "Hess-driehoek",
+        "description": "In een stoep in New York ligt een driehoekig stukje privégrond waarvan de zijden nog geen 70 cm lang zijn. Bij het opmeten was dit piepkleine stukje over het hoofd gezien. Begin 20e eeuw sloopte de stad meer dan 250 gebouwen voor een brede avenue en een metrolijn. Een daarvan was een appartementengebouw van de familie Hess, maar de uiterste hoek van de kavel was niet in handen van de stad gekomen. De stad vroeg om een schenking, maar de familie weigerde en liet er tegels leggen met de tekst dat de grond “nooit voor openbaar gebruik is afgestaan”. De tegels liggen er nog."
+      },
+      "berlinWallTreehouse": {
+        "title": "Hutje bij de Berlijnse Muur",
+        "description": "Midden in Berlijn staat een hutje van twee verdiepingen, gebouwd van afvalmateriaal, met een moestuin erbij. In de tijd van de Muur was dit grond waar geen van beide landen naar omkeek. De Muur volgde de grens niet precies, waardoor stukjes Oost-Duitsland aan de westkant waren komen te liggen. Het westelijke bestuur kon er niets doen, en vanuit het oosten stond de Muur ertussen. Begin jaren 80 plantte een man die uit Turkije was gekomen groente op het lege terrein en bouwde er een hutje. Ook na de val van de Muur werd het niet gesloopt. Zijn familie zorgt er nog steeds voor."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "In het Brabantse Baarle loopt de grens tussen Nederland en België dwars door huizen en winkels. Verspreid over het dorp liggen namelijk meer dan 20 stukjes België. Dat gaat terug tot de middeleeuwen, toen twee heren de grond hier in kleine stukken verdeelden. Die stukken kwamen later in verschillende landen te liggen, en de ingewikkelde grenzen bleven. Een huis op de grens hoort bij het land waar de voordeur zit. Belastingen en regels verschillen, dus sommige eigenaren hebben hun voordeur verplaatst naar de kant die hun beter uitkwam."
+      },
+      "kowloonWalledCity": {
+        "title": "Kowloon Walled City",
+        "description": "Tot in de jaren 90 stond in Hongkong de Kowloon Walled City: één massief blok gebouwen waar op ongeveer 2,6 ha meer dan 30.000 mensen woonden. Er kon zoveel zonder vergunning worden gebouwd doordat Groot-Brittannië noch China er goed kon ingrijpen. Toen de Britten eind 19e eeuw het omliggende gebied pachtten, bleef alleen deze plek, een Chinees fort, erbuiten. Wie er de baas was, bleef onduidelijk. Na de oorlog trokken er vluchtelingen heen en verrees het ene na het andere gebouw, zonder tekening of vergunning. In de jaren 90 is alles gesloopt. Nu is het een park."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "Ponte City, in Johannesburg, de grootste stad van Zuid-Afrika, is een ronde woontoren van 54 verdiepingen met een holle kern. In de jaren 90 lag het afval in die holte verdiepingen hoog. Er waren andere bewoners gekomen en het gebouw werd niet meer beheerd. Bij de oplevering in 1975 was het een luxe flat waar alleen witte mensen mochten wonen. Toen zij naar de buitenwijken trokken, gaven banken in dit gebied geen leningen meer en liet ook de dienstverlening van de stad te wensen over. Inmiddels is de toren opgeknapt en wonen er kantoormensen en studenten."
+      },
+      "torreDavid": {
+        "title": "Torre David",
+        "description": "In Caracas, de hoofdstad van Venezuela, woonden ooit zo'n 3000 mensen in een onvoltooide toren van 45 verdiepingen. De bouw was stilgelegd en het kantoorgebouw stond er verlaten bij, terwijl veel mensen in de stad geen huis hadden. Het had het hoofdkantoor van een financieel bedrijf moeten worden, maar halverwege de jaren 90 stokte de bouw door de dood van de ontwikkelaar en een financiële crisis. In 2007 trokken de eerste mensen erin. Ze legden zelf stroom en water aan en openden winkels. Liften waren er niet, dus gingen ze met de trap, tot de 28e verdieping aan toe. Vanaf 2014 moesten de bewoners naar andere plaatsen verhuizen."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "Midden in Bangkok, de hoofdstad van Thailand, staat een verlaten gebouw van 49 verdiepingen. Door de economische crisis van 1997 viel de bouw vlak voor de voltooiing stil. Tot dan toe ging het Thailand voor de wind en verrees de ene luxe woontoren na de andere. Deze was voor zo'n 80% klaar toen de munt ineens kelderde en de ontwikkelaar in de problemen kwam. Rond dezelfde tijd kwamen in het land honderden bouwprojecten stil te liggen. Veel ervan zijn later afgebouwd of gesloopt, maar hier zijn de kwesties rond geld en eigendom nooit opgelost. Daarom staat de toren er nog net zo bij."
+      },
+      "johannesburg": {
+        "title": "Johannesburg",
+        "description": "In het centrum van Johannesburg, de grootste stad van Zuid-Afrika, staan heel wat gekraakte gebouwen zonder stroom en water. Bedrijven en bewoners vertrokken naar de buitenwijken, en de eigenaren keken niet meer naar hun panden om. Tot begin jaren 90 woonden mensen in dit land verplicht gescheiden naar ras, en het centrum was voor witte mensen. Toen de regels losser werden, lieten huisbazen zwarte huurders, die zwak stonden, hoge huren betalen en repareerden ze niets meer. Witte bewoners en bedrijven trokken naar de noordelijke voorsteden, en criminele bendes namen de verlaten gebouwen over. Er wordt nog steeds aan herstel gewerkt."
+      },
+      "lasVegasTunnels": {
+        "title": "Tunnels onder Las Vegas",
+        "description": "Onder de casino's van Las Vegas liggen tunnels voor regenwater, waar volgens sommigen meer dan 1000 mensen wonen. Meestal staan ze droog en bieden ze beschutting tegen de hitte van de woestijn. De harde woestijngrond neemt nauwelijks regen op, dus zelfs een korte stortbui zet de stad al blank. Daarom zijn er lange afvoerkanalen onder de stad aangelegd. Mensen die door huurverhogingen of werkloosheid hun huis kwijtraakten, gingen er wonen. Maar als het regent, stromen de tunnels in één keer vol. Er zijn ook mensen omgekomen die niet op tijd weg konden komen."
+      },
+      "seoulBanjiha": {
+        "title": "Souterrains in Seoul",
+        "description": "Seoul telt veel souterrainwoningen waarvan de ramen bijna op straathoogte zitten. Het waren kelders, bedoeld als schuilplaats in noodgevallen, die als woning in gebruik raakten. In de jaren 70 liep de spanning met Noord-Korea op en werd een kelder bij woonhuizen verplicht. In die tijd stroomden er mensen uit het hele land naar Seoul en was er een tekort aan kamers. Huisbazen gingen hun kelder verhuren, en later stond ook de staat dat toe. De huur is laag, maar bij zware regen lopen de woningen snel onder, en in 2022 vielen er doden. De stad wil het aantal souterrainwoningen terugbrengen."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "In Detroit, ooit het hart van de Amerikaanse auto-industrie, liggen grasvelden op de plekken waar leegstaande huizen zijn gesloopt. In 1950 telde de stad zo'n 1,85 miljoen inwoners, nu nog ongeveer een derde daarvan. Op zoek naar ruimte bouwden de autobedrijven nieuwe fabrieken in de voorsteden en in andere staten. Door hypotheken van de overheid en nieuwe snelwegen trokken ook witte gezinnen daarheen. Zwarte mensen mochten er geen huis kopen en bleven achter in een stad met steeds minder werk. De belastinginkomsten liepen terug, en in 2013 ging de stad failliet. De laatste jaren keren de eerste bedrijven terug naar het centrum."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "Pruitt-Igoe, een enorm flatcomplex in St. Louis, midden in de Verenigde Staten, werd al zo'n 20 jaar na de oplevering opgeblazen. Er was te weinig geld voor onderhoud en de gebouwen raakten in verval. In de jaren 50 waren er 33 flats van 11 verdiepingen neergezet. De staat betaalde de bouw, maar het onderhoud moest uit de huren komen. Toen de stad inwoners verloor en er steeds meer woningen leegstonden, kwam er te weinig huur binnen. Reparaties bleven uit, de criminaliteit steeg en nog meer mensen vertrokken. In de jaren 70 is alles gesloopt."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "De Bijlmermeer, aan de rand van Amsterdam, werd gebouwd als de stad van de toekomst, maar veel van de flats zijn weer gesloopt. Steeds meer woningen stonden leeg en de buurt werd onveilig. Vanaf eind jaren 60 verrezen hier flats in een honingraatpatroon, met verhoogde wegen voor auto's en voetpaden door het groen. Maar de metro naar het centrum en de winkels lieten op zich wachten, en de middenklasse koos liever een huis met een tuin. In de lege woningen trokken veel migranten uit de voormalige koloniën, maar er was te weinig steun voor hen. Nu komt er laagbouw voor in de plaats, en de wijk is flink veranderd."
+      },
+      "parisBanlieue": {
+        "title": "Flatwijken rond Parijs",
+        "description": "Rond Parijs liggen grote flatwijken verspreid, een contrast met de mooie straten van het centrum. Na de Tweede Wereldoorlog wilde men de woningnood oplossen door op goedkope grond massaal te bouwen. Van de jaren 50 tot en met de jaren 70 trokken er fabrieksarbeiders en migrantengezinnen in. Daarna verdwenen er fabrieken en steeg de werkloosheid. Geplande wegen en spoorlijnen kwamen er niet, en vanuit sommige wijken ben je meer dan een uur onderweg naar het centrum. In 2005 braken hier rellen onder jongeren uit, die zich over het hele land verspreidden. Nu wordt er gewerkt aan nieuwbouw en nieuwe spoorlijnen."
+      },
+      "southBronx": {
+        "title": "South Bronx",
+        "description": "In de South Bronx, in het noorden van New York, was er in de jaren 70 brand na brand, en veel huizenblokken werden ruïnes. Vaak staken huiseigenaren hun pand zelf in brand voor het verzekeringsgeld. Doordat bewoners vertrokken, daalden de prijzen, en banken leenden er liever geen geld meer uit. Reparaties betaalden zich niet terug, en steeds meer panden waren voor een hoger bedrag verzekerd dan ze bij verkoop zouden opbrengen. De stad zat krap bij kas en hief er ook nog een aantal brandweerploegen op. Later namen vooral bewonersgroepen het voortouw bij de wederopbouw van de woningen."
+      },
+      "mumbai": {
+        "title": "Oude woongebouwen in Mumbai",
+        "description": "In Mumbai, de grootste stad van India, storten in het regenseizoen soms oude woongebouwen in. De huren zijn al tientallen jaren bevroren en de eigenaren repareren niets meer. Een wet uit 1947 legde de huren in oude gebouwen vast op het niveau van rond 1940. Die wet moest de bewoners beschermen, maar terwijl alles duurder werd, gingen deze huren nauwelijks omhoog. Eigenaren hebben geen geld en geen reden om te repareren, en huurders blijven zitten omdat ze hun goedkope woning niet kwijt willen. Voor nieuwbouw is hun toestemming nodig, en het overleg kost veel tijd."
+      },
+      "cairoCityOfTheDead": {
+        "title": "Dodenstad van Caïro",
+        "description": "In Caïro, de hoofdstad van Egypte, ligt de “Dodenstad”, een oude begraafplaats waar veel mensen wonen. In het centrum zijn de huren hoog, en steeds meer mensen trokken in de gebouwen tussen de graven. Veel graven hebben hier kamers en binnenplaatsen waar de familie bij een bezoek verblijft, dus je hebt er een dak boven je hoofd. Eerst woonden er vooral grafbewakers. Toen er in de 20e eeuw veel mensen van het platteland kwamen en er te weinig woningen waren, kwamen er steeds meer bewoners bij. Nu zijn er ook stroom en winkels. Wel wordt een deel gesloopt voor de aanleg van wegen."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Opgedeelde woningen in Hongkong",
+        "description": "Hongkong telt ongeveer 110.000 kamertjes van maar een paar vierkante meter, ontstaan door gewone woningen in stukjes op te delen. De huur van een hele woning is voor veel mensen te hoog. Sociale huurwoningen zijn goedkoop, maar je moet er jaren op wachten. Ook voor eigenaren in oude gebouwen levert verhuur aan veel losse huurders meer op dan verhuur aan één gezin. Soms zit de keuken direct naast het toilet, en er zijn kamers zonder raam. Sinds 2026 gelden er nieuwe normen, waaronder een verbod op kamers kleiner dan 8 vierkante meter."
+      },
+      "jakarta": {
+        "title": "Jakarta",
+        "description": "In het noorden van Jakarta, de grootste stad van Indonesië, beschermt een betonnen muur woonwijken die inmiddels onder zeeniveau liggen. De bodem blijft zakken doordat er te veel grondwater wordt opgepompt. Veel buurten hebben geen waterleiding, en huishoudens en fabrieken zijn aangewezen op putten. Als het water verdwijnt, wordt de grond samengedrukt en zakt het oppervlak. In het noorden ging dat op sommige plekken met meer dan 2 m in tien jaar. Er staat nog een moskee die onder water liep en onbruikbaar werd. De zakkende stad was een van de redenen voor de regering om op een ander eiland een nieuwe hoofdstad te bouwen."
+      },
+      "newOrleans": {
+        "title": "New Orleans",
+        "description": "New Orleans, in het zuiden van de Verenigde Staten, ligt voor een groot deel onder zeeniveau, en het regenwater moet worden weggepompt. Om de stad uit te breiden werden moerassen drooggelegd, en daarna zakte de bodem. Eerst lag de stad alleen op de iets hogere grond langs de rivier. Toen er begin 20e eeuw krachtige pompen kwamen, werden ook de moerassen eromheen woongebied. Maar de drooggelegde grond kromp, en het land kwam zo laag te liggen als de bodem van een kom. Bij de orkaan van 2005 braken de dijken langs de kanalen en liep het grootste deel van de stad onder. De oude stad langs de rivier kwam er relatief goed vanaf."
+      },
+      "venice": {
+        "title": "Venetië",
+        "description": "In de oude stad van Venetië woonden in de jaren 50 zo'n 170.000 mensen, nu zijn het er geen 50.000 meer. Door het groeiende toerisme werd het voor bewoners steeds moeilijker om er te leven. Verhuren aan toeristen levert meer op dan verhuren aan bewoners, dus gingen de huren omhoog en bleven er minder woningen over. Winkels met levensmiddelen en dagelijkse spullen werden souvenirwinkels. Op drukke dagen komen er meer dan 80.000 toeristen, en er zijn nu meer toeristenbedden dan inwoners. Sinds 2024 vraagt de stad op drukke dagen entreegeld aan dagjesmensen."
+      },
+      "ordos": {
+        "title": "Nieuwe stad van Ordos",
+        "description": "De nieuwe stad van Ordos, in Binnen-Mongolië in het noorden van China, werd na de oplevering bekend als een stad waar bijna niemand woonde. Ze was in één keer neergezet, nog voordat er mensen waren. Ordos was rijk geworden met steenkool en bouwde begin deze eeuw brede wegen en een museum, voor een geplande bevolking van 1 miljoen. De appartementen werden wel verkocht, maar vaak aan mensen die op een prijsstijging hoopten en ze leeg lieten staan. Later verhuisden het stadhuis en populaire middelbare scholen hierheen, en gezinnen volgden. Nu wonen er meer dan 100.000 mensen, veel minder dan gepland."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "Forest City, op kunstmatige eilanden in het zuiden van Maleisië, was bedoeld voor 700.000 mensen, maar de meeste appartementen in de torens staan leeg. De Chinese kopers op wie was gerekend, konden niet meer kopen. Een Chinese ontwikkelaar bouwde de stad vlak bij buurland Singapore en verkocht de woningen vooral aan beleggers in China. Toen stelde de Chinese regering strenge grenzen aan het geld dat je het land uit mag brengen. Er is in de buurt weinig werk, en ook wie wel kocht, woont er meestal niet. De ontwikkelaar heeft bovendien enorme schulden. In 2024 telde de stad ongeveer 9000 inwoners."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "In California City, in de woestijn in het westen van de Verenigde Staten, loopt een netwerk van straten door kaal land zonder huizen. Men rekende op een grote stad en legde de wegen alvast aan. In 1958 kocht een ontwikkelaar een enorme lap grond, beloofde dat hier een stad als Los Angeles zou komen en verkocht kavels. Tienduizenden gingen van de hand aan mensen die op een hogere prijs hoopten. Maar de grote stad was ver weg en er was weinig werk, dus bijna niemand bouwde er een huis. Qua oppervlakte is het de op twee na grootste stad van de staat, maar er wonen slechts zo’n 15.000 mensen."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "In het mijnstadje Centralia, in het oosten van de Verenigde Staten, brandt het al meer dan 60 jaar onder de grond, en bijna alle inwoners zijn weg. De steenkool in de bodem heeft vlam gevat. Vermoedelijk sloeg in 1962 een brand op de vuilstort van het stadje over naar een kolenlaag. Oude mijngangen liepen alle kanten op, zodat het vuur zich ondergronds verspreidde en elke bluspoging mislukte. De grond zakte in en er kwamen giftige gassen vrij, dus liet de overheid de bewoners verhuizen. Ooit woonden er zo'n 1000 mensen. In 2020 waren het er nog vijf."
+      },
+      "moynaq": {
+        "title": "Moynaq",
+        "description": "In Moynaq, in het Centraal-Aziatische Oezbekistan, staan roestige vissersboten midden in de woestijn. Ooit was dit een havenstad, maar het Aralmeer, waaraan ze lag, is opgedroogd. Dat was vroeger het op drie na grootste meer ter wereld. Vanaf de jaren 60 leidde de Sovjet-Unie het water van de twee rivieren die erin uitkwamen om naar katoenvelden. Zonder dat water kromp het meer steeds verder, en de oever kwam meer dan 100 km verderop te liggen. Vissen kon niet meer, en ook de visconservenfabriek ging dicht. De achtergebleven boten trekken nu toeristen."
+      },
+      "mirabel": {
+        "title": "Luchthaven Mirabel",
+        "description": "Luchthaven Mirabel, bij Montreal in het oosten van Canada, heeft een van de grootste luchthaventerreinen ter wereld, maar geen enkele passagiersvlucht. Het vliegveld lag ver van de stad, overstappen was onhandig en de reizigers bleven weg. In 1975 ging het open als vervanger van de oude luchthaven. De binnenlandse vluchten bleven echter daar, en wie moest overstappen, zat lang in de bus. Ook de spoorlijn naar de stad kwam er niet. Geleidelijk gingen de passagiersvluchten terug naar de oude luchthaven, en sinds 2004 zijn er geen meer. Nu wordt Mirabel gebruikt voor vracht en vliegtuigbouw."
+      },
+      "hopewell": {
+        "title": "Pijlers van Bangkok",
+        "description": "Langs een spoorlijn in Bangkok, de hoofdstad van Thailand, stonden kilometerslang betonnen pijlers die niets droegen. Een groot project om een snelweg en een spoorlijn boven elkaar te bouwen was halverwege gestrand. Het begon in 1990, maar bij elke nieuwe regering veranderde de koers, en het werk schoot niet op. Toen kwam er ook nog een valutacrisis, en in 1998 werd het project geschrapt. De pijlers die overbleven, kregen de bijnaam “Stonehenge van Bangkok”, naar het oude monument in Engeland. Later zijn er veel gesloopt, en in 2021 ging er een andere spoorlijn open."
+      },
+      "yuzawa": {
+        "title": "Yuzawa",
+        "description": "In Yuzawa, in de bergen van Midden-Japan, staan veel meer woontorens dan je verwacht in een plaats met zo'n 8000 inwoners. In de jaren 80 en begin jaren 90 werden ze in groten getale gebouwd als vakantiewoning voor skiërs. Met de hogesnelheidstrein was je er vanuit Tokio in ruim een uur, en de economische bloei viel samen met een skirage. Toen die voorbij was, wilden steeds meer eigenaren ervan af, want servicekosten en belasting betaal je ook voor een ongebruikt appartement. Ver van het station werden sommige voor 100.000 yen aangeboden. De laatste jaren komen er meer mensen wonen, en sommige woningen zijn duurder geworden."
+      },
+      "yubari": {
+        "title": "Yubari",
+        "description": "Yubari, in het noorden van Japan, was ooit een bloeiende mijnstad, maar in 2007 ging de gemeente failliet. Nadat de kolenmijnen een voor een waren gesloten, gaf ze te veel geld uit aan toerisme. De bevolking daalt al sinds de piek van zo'n 120.000 inwoners rond 1960. Om werk te creëren investeerde de stad in onder meer een pretpark en een skigebied, maar er kwamen minder bezoekers dan gehoopt. Om de schuld af te lossen werd er gesneden in scholen, ziekenhuiszorg en andere voorzieningen. Nu vraagt de stad de paar duizend overgebleven inwoners om in het centrum te gaan wonen, zodat ze compacter wordt."
+      },
+      "sakishima": {
+        "title": "Sakishima in Osaka",
+        "description": "Op Sakishima, opgespoten land aan de kust van de Japanse stad Osaka, steekt een wolkenkrabber van 256 m ver boven alles uit. Hier had een nieuw stadscentrum moeten komen, maar dat plan liep anders. In de jaren 80 wilde de stad bedrijven in handel en informatietechnologie naar het nieuwe land trekken. De toren was in 1995 klaar, maar toen was de hoogconjunctuur al voorbij, en zo ver van het centrum bleven de bedrijven weg. De beheermaatschappij ging failliet, en de prefectuur kocht het gebouw, dat ongeveer 120 miljard yen had gekost, voor zo'n 8,5 miljard. Nu zitten er overheidskantoren en een hotel in."
+      },
+      "odaiba": {
+        "title": "Odaiba in Tokio",
+        "description": "Odaiba, opgespoten land aan de kust van Tokio, is een bekende trekpleister, maar het was bedoeld als kantorenwijk. Halverwege de plannen zakte de economie in en bleven de bedrijven weg. Eind jaren 80 had Tokio een tekort aan kantoren, en het stadsbestuur besloot hier een nieuw zakendistrict te bouwen. Een grote tentoonstelling in 1996 moest het begin worden. Maar het ene na het andere bedrijf haakte af, en ook de tentoonstelling ging niet door, omdat er een gouverneur werd gekozen die had beloofd haar te schrappen. Op de lege grond kwamen winkelcentra en pretparken, en daar kwamen de toeristen op af."
+      },
+      "naypyidaw": {
+        "title": "Naypyidaw",
+        "description": "Naypyidaw, midden in Myanmar, is sinds 2005 de nieuwe hoofdstad van het land. Er ligt een weg met tien rijstroken in elke richting, maar er rijden bijna geen auto's. De regering liet de stad vanaf nul bouwen op leeg land, met wegen die veel te groot zijn voor het aantal inwoners. Volgens de officiële uitleg was de oude hoofdstad Yangon overvol en lag die te dicht bij de rand van het land. Maar handel en werk bleven in Yangon, en het waren vooral ambtenaren en hun gezinnen die verhuisden. Kantoren en woonwijken liggen bovendien ver uit elkaar, en je ziet er maar weinig voetgangers."
+      },
+      "canberra": {
+        "title": "Canberra",
+        "description": "In Canberra, de hoofdstad van Australië, liggen tussen de bebouwde delen uitgestrekte bossen en graslanden, en wilde kangoeroes zie je er vaak. De stad is zo gepland dat ze kon groeien zonder de natuur te verliezen. Sydney en Melbourne wilden allebei hoofdstad worden, dus kwam er een nieuwe stad tussenin. Toen de bevolking groeide, werd niet één stadsgebied steeds verder uitgebreid. In plaats daarvan kwamen er op enige afstand een aantal kleinere steden, en bleven de heuvels ertussen ongerept. Bijna de helft van de inwoners woont nu binnen 500 m van een natuurreservaat."
+      },
+      "brasilia": {
+        "title": "Brasilia",
+        "description": "Brasilia, de hoofdstad van Brazilië, is een geplande stad die op een hoogvlakte in het binnenland vanaf nul is gebouwd. Van bovenaf heeft ze de vorm van een vliegtuig, maar veel mensen die in de hoofdstad werken, wonen in plaatsen daarbuiten. In het centrum was niet genoeg ruimte voorzien voor iedereen die er werkt. Eind jaren 50 kwamen tienduizenden arbeiders uit het hele land voor de bouw, maar over waar ze daarna moesten wonen, was nauwelijks nagedacht. Zo verrees eromheen de ene na de andere satellietstad. In het centrum zijn de huren hoog, en veel mensen reizen nog altijd van ver naar hun werk."
+      },
+      "chandigarh": {
+        "title": "Chandigarh",
+        "description": "De populairste bezienswaardigheid van Chandigarh, een geplande stad in het noorden van India, is een beeldentuin van sloopafval. In het stadsplan kwam die niet voor: een wegeninspecteur begon er in zijn eentje stiekem aan. In de jaren 50 werd hier een nieuwe hoofdstad voor de deelstaat gebouwd, en van de gesloopte gebouwen bleef veel afval over. Dat verzamelde hij, en in een bos waar niet gebouwd mocht worden, maakte hij er 18 jaar lang beelden van. Toen de tuin in 1975 werd ontdekt, dreigde sloop, maar dankzij de steun van de inwoners bleef hij bestaan. Nu is het een officieel park dat voor iedereen open is."
+      },
+      "astana": {
+        "title": "Astana",
+        "description": "Astana, de hoofdstad van Kazachstan in Centraal-Azië, ligt op een steppe waar het in de winter kouder dan −30 °C kan worden. Ondanks dat barre klimaat koos men voor deze plek, omdat de oude hoofdstad in de zuidoosthoek van het land lag en er een groot risico op aardbevingen was. In 1997 verhuisde de regering van Almaty, in het zuiden, naar deze stad dichter bij het midden. Nauwere banden met het noorden, waar veel etnische Russen wonen, zouden ook een doel zijn geweest. Daarna verrezen er wolkenkrabbers en ministeries op de steppe. Voor de koude winters is er zelfs een reusachtig winkelcentrum in de vorm van een tent, met zwembad en zandstrand."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "Abuja, de hoofdstad van Nigeria in West-Afrika, is een nieuw gebouwde stad, ongeveer in het midden van het land. De keus viel op deze plek omdat die niet het centrum van één bevolkingsgroep of religie was. Nigeria telt meer dan 250 bevolkingsgroepen, met in het noorden veel moslims en in het zuiden veel christenen. De vorige hoofdstad Lagos ligt in de zuidwesthoek en was te sterk gegroeid. In 1976 werd tot de verhuizing besloten, en in 1991 werd Abuja officieel de hoofdstad. In het centrum staan zowel een grote moskee als een grote kerk."
+      },
+      "sejong": {
+        "title": "Sejong",
+        "description": "Sejong, midden in Zuid-Korea, is een bestuursstad met veel ministeries, maar niet de hoofdstad. Het plan om de hoofdstad te verplaatsen werd door de rechter tegengehouden. Begin deze eeuw wilde de regering een nieuwe hoofdstad bouwen, omdat te veel zich in Seoul concentreerde. In 2004 oordeelde het Constitutioneel Hof echter dat de status van Seoul als hoofdstad een gewoonte is die even zwaar weegt als de grondwet. Daarom verhuisde maar een deel van de ministeries. Het parlement bleef in Seoul, en veel ambtenaren reizen voor elke vergadering de ongeveer 120 km daarheen."
+      },
+      "egyptNewCapital": {
+        "title": "Nieuwe bestuurlijke hoofdstad van Egypte",
+        "description": "In de woestijn ten oosten van Caïro, de hoofdstad van Egypte, wordt een nieuwe stad gebouwd met de hoogste toren van Afrika en een reusachtige moskee. Het doel is overheidskantoren en mensen weg te krijgen uit de agglomeratie Caïro, waar bijna 20 miljoen mensen wonen. Egypte bestaat bijna helemaal uit woestijn, en het grootste deel van de bevolking woont op de smalle strook langs de Nijl. De overheid bouwde eerder al steden in de woestijn, maar er was weinig werk en ze groeiden niet zoals gehoopt. Deze keer gaan de ministeries voorop: sinds 2023 zijn er al veel verhuisd. Volgens het plan komen er zo'n 6,5 miljoen mensen te wonen."
+      },
+      "saintPetersburg": {
+        "title": "Sint-Petersburg",
+        "description": "In het centrum van Sint-Petersburg, een vroegere hoofdstad van Rusland, zijn de gebouwen ongeveer even hoog en steken alleen de kerktorens erbovenuit. In de 19e eeuw was het verboden hoger te bouwen dan het paleis van de tsaar. Peter de Grote had de stad begin 18e eeuw gesticht in het moeras van een riviermonding, als Ruslands poort naar Europa. Een ordelijk stadsbeeld werd belangrijk gevonden, en ook de manier van bouwen lag tot in detail vast. In 1844 werd de hoogte van het paleis het maximum voor gewone gebouwen. Die regel gold tot begin 20e eeuw en legde de basis voor het stadsbeeld van nu."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "Vanuit de lucht heeft het stadje Palmanova, in het noordoosten van Italië, de vorm van een perfecte ster. Het is ontworpen als vesting: van welke kant de vijand ook kwam, je kon hem altijd vanaf een ander deel van de muren beschieten. De Republiek Venetië bouwde het eind 16e eeuw om haar grens te verdedigen. Het moest ook een ideale stad met veel inwoners worden, maar niemand stond te springen om in een grensstad te gaan wonen waar gevochten kon worden. In 1622 verleende de republiek daarom gratie aan gevangenen en gaf ze hun grond en bouwmateriaal om zich daar te vestigen. De stervormige muren staan er nog en zijn werelderfgoed."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "In Karlsruhe, in het zuidwesten van Duitsland, lopen vanaf het paleis 32 wegen als stralen alle kanten op. De stad is midden in een leeg bos gebouwd, met het paleis als middelpunt. Begin 18e eeuw had de plaatselijke vorst ruzie gekregen met de burgers van de stad waar hij woonde, en liet hij een nieuw paleis bouwen. Vanuit de toren daarvan kun je alle wegen overzien. Om mensen naar het bos te lokken kregen nieuwkomers grond en hoefden ze geen belasting te betalen. De stad kwam aan de zuidkant van het paleis te liggen en heeft daardoor de vorm van een opengevouwen waaier."
+      },
+      "jaipur": {
+        "title": "Jaipur",
+        "description": "In de oude stad van Jaipur, in het noordwesten van India, hebben alle gebouwen dezelfde roodachtig roze kleur. In 1876 werd de hele stad geverfd om een Britse prins te ontvangen. India stond toen onder Brits bestuur, en de plaatselijke koning zou roze hebben gekozen als kleur van gastvrijheid. Daarna bleef het een regel dat gebouwen in de oude stad in deze kleur worden geschilderd. Jaipur is een geplande stad uit de 18e eeuw, met brede straten in een schaakbordpatroon. Het ordelijke stadsbeeld staat op de Werelderfgoedlijst."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "In de oude binnenstad van Savannah, in het zuiden van de Verenigde Staten, kom je lopend om de paar minuten op een plein met schaduwrijke bomen. De stad is opgebouwd uit eenheden, elk met een plein en de grond eromheen. Kolonisten uit Groot-Brittannië stichtten de stad in de 18e eeuw, en elk gezin kreeg een even groot stuk grond. De pleinen werden gebruikt voor markten, bijeenkomsten en militaire oefeningen. Als de stad groeide, kwam er weer zo'n eenheid naast, en dus ook een plein bij. Toen een van de pleinen in de jaren 50 een parkeergarage werd, ontstond er een beweging om de oude binnenstad te beschermen. Nu zijn er nog 22 pleinen."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "In het centrum van Salt Lake City, in het westen van de Verenigde Staten, zijn de straten zo'n 40 m breed, en lopend ben je wel even bezig om over te steken. Ze volgen een stadsplan uit de tijd vóór de auto. De stad is gesticht door aanhangers van een christelijke geloofsgemeenschap, die al voordat ze hier in 1847 aankwamen een plan van hun kerk hadden voor de ideale stad. Ook de bouwblokken zijn met zijden van ongeveer 200 m zo groot dat elk huis een eigen moestuin kon hebben. Bekend is het verhaal dat de straten zo breed zijn om ossenkarren te laten keren, maar dat zou pas later zijn ontstaan."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "Milton Keynes, ten noordwesten van Londen, heeft heel weinig verkeerslichten en in plaats daarvan meer dan 100 rotondes. De stad is zo ontworpen dat auto's zo min mogelijk hoeven te stoppen. Vanaf eind jaren 60 werd ze op landbouwgrond gebouwd om de woningnood in Londen te verlichten. De hoofdwegen vormen een raster van ongeveer 1 km en kruisen elkaar bijna overal met een rotonde. Voetgangers en fietsers hebben eigen paden, die onder of over de hoofdwegen gaan. Wel lijkt alles er zo op elkaar dat je als nieuwkomer makkelijk zou verdwalen."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "Nowa Huta, ten oosten van de historische stad Krakau in het zuiden van Polen, was gepland als een stad zonder kerk. De communistische regering wilde een ideale stad bouwen voor arbeiders die geen religie nodig hadden. In 1949 begon de bouw, samen met een gigantische staalfabriek. Maar veel arbeiders kwamen van het platteland, waren katholiek en wilden een kerk. In 1960 kwam het tot hevige botsingen toen de autoriteiten een kruis wilden weghalen dat bewoners hadden neergezet. De bewoners bouwden zo'n 10 jaar lang zelf aan een kerk, die in 1977 klaar was."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "La Grande-Motte, aan de Franse Middellandse Zeekust, is een badplaats vol appartementengebouwen in de vorm van piramides. De staat wilde een nieuwe toeristische trekpleister en liet één architect de hele stad ontwerpen. In de jaren 60 gingen steeds meer mensen in de zomer naar de Spaanse kust, en de regering wilde ook aan de eigen kust vakantieoorden. De keus viel op een moeras vol muggen, waar bijna niemand woonde. De muggen werden uitgeroeid, er werden bomen geplant en de stad verrees vanaf nul. Dankzij de trapvorm krijgen veel woningen zon en wordt de zeewind getemperd."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Masdar City, in de Verenigde Arabische Emiraten, was gepland als autovrije stad van de toekomst, maar nu rijden er ook gewone auto's. Het systeem dat die overbodig moest maken, was te duur. De planning begon in 2006, met als doel een stad die volledig op duurzame energie draait. De hele stad zou zo'n 7 m worden opgetild, met daaronder kleine elektrische auto's zonder bestuurder. Maar door de wereldwijde financiële crisis moest er worden bezuinigd, en het optillen ging niet door. De zelfrijdende wagentjes rijden alleen op een traject van ongeveer 800 m."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "Diep in het Braziliaanse Amazonegebied ligt Fordlândia, een plaatsje waar nog huizen in Amerikaanse stijl en een watertoren staan. De Amerikaanse autofabrikant Ford bouwde het eind jaren 20 van de vorige eeuw om rubber voor banden te produceren. Het bedrijf kapte het bos, plantte rubberbomen en eiste van de arbeiders dat ze op z'n Amerikaans aten en leefden. In 1930 kwamen ontevreden arbeiders in de eetzaal in opstand. De bomen stonden dicht op elkaar, waardoor ook ziekten zich snel verspreidden. Genoeg rubber voor auto's kwam er nooit, en in 1945 deed Ford de plaats van de hand."
       }
     }
   }

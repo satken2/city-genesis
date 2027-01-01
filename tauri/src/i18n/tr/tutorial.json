@@ -235,180 +235,449 @@
     "startGame": "Oyunu başlat",
     "nowLoading": "Yükleniyor...",
     "startError": "Başlatılamadı. Lütfen tekrar deneyin.",
-    "todaysTips": "Günün ipuçları",
+    "heading": "Dünyadan şehir planlaması örnekleri",
+    "showAnother": "Başka bir tane göster",
     "gotIt": "Kapat",
     "items": {
-      "tip1": {
-        "title": "Para döner dolaşır",
-        "description": "Belediyenin inşaat harcamaları ve kamu tesislerinin personel giderleri, şirketlerin ve hanelerin gelirine dönüşerek alışverişi ve bir sonraki üretimi destekler. Yalnızca vergi toplamakla ekonomi dönmez. Gerekli hizmetlere ve onarımlara bütçe ayırarak parayı şehre geri döndürün."
+      "hongKong": {
+        "title": "Hong Kong",
+        "description": "Hong Kong'da ince uzun konut kulelerinin hemen arkasında, el değmemiş yeşil dağlar yükselir. Şehrin dağlara yayılmak yerine yukarı doğru büyümesinin nedeni, yapılaşmaya uygun arazinin az olmasıdır. Dağların çoğu dik yamaçlıdır, toprakların yaklaşık %40'ı park ve benzeri alanlar olarak korunur ve yalnızca dörtte biri kadarı yerleşime açılmıştır. Üstelik arazinin neredeyse tamamı hükümete aittir. Kullanım hakkı azar azar ihaleye çıkarıldığı için fiyatlar yüksek kalır. Bu kadar pahalı bir arsaya yetecek sayıda daire sığdırmak için de yukarı çıkmak gerekir."
       },
-      "tip2": {
-        "title": "Kamu güvenliği için uzun soluklu mücadele",
-        "description": "Kamu güvenliğinin zayıf olduğu bir ortamda büyüyen vatandaşlarda suça yatkınlık yetişkinlikte de sürer. Polis denetimini ve çocukların büyüdüğü ortamın iyileştirilmesini sürdürün. Kamu güvenliğini kökten iyileştirmek en az bir kuşak sürer."
+      "kowloon": {
+        "title": "Kowloon",
+        "description": "Hong Kong'un Kowloon Yarımadası'ndaki eski mahallelerde on küsur katlı binalar, sanki aynı hizadan kesilmiş gibi yan yana dizilir. 1998'e kadar şehrin hemen yanında bir havalimanı vardı ve uçuş güvenliği için bina yükseklikleri sınırlanmıştı. İnişe geçen uçaklar apartmanların tam üzerinden alçaktan geçerdi. Konut talebi yüksek olduğundan her bina izin verilen son sınıra kadar yükseldi, böylece çatılar aynı hizaya geldi. Havalimanı şehir dışına taşınınca sınır kalktı. Bugün yenilenen binaların yerinde gökdelenler çoğalıyor."
       },
-      "tip3": {
-        "title": "Yol açın!",
-        "description": "İtfaiye ancak olay yerine ulaşabildiğinde işe yarar. İtfaiye istasyonu olsa bile çok uzaktaysa ya da oraya giden yollar tıkalıysa hasar büyür. Bütçeyle birlikte tesislerin yerleşimini ve olay yerine giden yolları da gözden geçirin."
+      "paris": {
+        "title": "Paris",
+        "description": "Paris'in merkezinde binalar aşağı yukarı aynı yüksekliktedir, gökdelenler ise şehir sınırının hemen dışında toplanır. Şehir içinde yüksek yapılaşma uzun süredir sıkı biçimde kısıtlanıyor. Bunun fitilini, 1973'te tamamlanan yaklaşık 210 metrelik Montparnasse Kulesi ateşledi. Kule, şehrin görünümünü bozduğu gerekçesiyle sert eleştiriler aldı ve 1977'de Paris'in büyük bölümünde bina yüksekliği 37 metre ile sınırlandı. Ofis talebi azalmayınca gökdelenler, sınırlamanın geçerli olmadığı batıdaki La Défense'ta yoğunlaştı."
       },
-      "tip5": {
-        "title": "Sarp bir yol",
-        "description": "Dik yamaçlardan geçen yolların inşası, düz arazidekilere göre çok daha zahmetlidir. Haritadaki en kısa mesafe her zaman en ucuz rota değildir. Araziyi ve inşaat maliyeti tahminlerini karşılaştırın, biraz dolambaçlı bir seçeneği de değerlendirin."
+      "london": {
+        "title": "Londra",
+        "description": "Londra'nın gökdelenleri birkaç ayrı noktada kümelenir, aralarında ise alçak yapılı sokaklar uzanır. Böylece Aziz Paul Katedrali uzaktaki tepelerden ve köprülerden görülebilir. Katedral manzarasını koruma çabaları 1930'larda başladı. Bugün belirli seyir noktalarını katedrale bağlayan hatlar üzerinde yüksek bina yapılması kısıtlanıyor. Bu noktalardan biri, yaklaşık 16 kilometre uzaktaki bir parkın tepesi. Gökdelenler de bu hatların geçmediği yerlerde bir araya getiriliyor."
       },
-      "tip6": {
-        "title": "Planlı olun",
-        "description": "Nüfus ve fabrikalar arttıkça elektrik ve su talebi de artar. Tesisleri ancak sıkıntı başladıktan sonra yapmaya başlarsanız tamamlanmalarını beklemek zorunda kalırsınız. Yeni bir mahalleyi geliştirmeden önce arzda yeterli pay olup olmadığını da kontrol edin."
+      "newYork": {
+        "title": "New York",
+        "description": "New York'un Manhattan bölgesinde, yukarı çıktıkça basamak basamak daralan pek çok eski bina vardır. Bu biçim, üst katların yoldan geriye çekilmesini şart koşan 1916 tarihli bir kuraldan doğdu. Ondan bir yıl önce, arsasını tümüyle kaplayan dev bir bina tamamlanmış, çevredeki sokaklar ve binalar gölgede kalmıştı. Bunun üzerine yeni binaların, sokağa ışık ve hava ulaşacak biçimde yapılması zorunlu kılındı. Kural 1961'de değişti. Sonraki binaların çoğu, baştan aşağı aynı genişlikte kutular şeklinde yapıldı."
       },
-      "tip7": {
-        "title": "Acele işe şeytan karışır",
-        "description": "Hız sınırını yükseltmek ulaşımı hızlandırır ama kaza riskini de artırır. Keskin virajlara da dikkat etmek gerekir. Kazaların sık olduğu yerlerde yolun şeklini ve hız sınırını gözden geçirin."
+      "washingtonDc": {
+        "title": "Washington",
+        "description": "ABD'nin başkenti Washington'ın merkezinde gökdelen yoktur. Yasaya göre bir binanın yüksekliği, önündeki caddenin genişliğine bağlıdır. 1894'te yaklaşık 50 metre yüksekliğinde bir apartman yapılınca komşular, yangında itfaiye merdivenlerinin üst katlara yetişmeyeceğinden kaygılandı ve yüksekliği sınırlayan bir yasa çıkarıldı. Bugünkü yasada üst sınır, cadde genişliğine yaklaşık 6 metre eklenerek bulunur. Yasa başkentin dışında geçerli olmadığı için nehrin karşı yakasındaki komşu eyalette yüksek binalar sıralanır."
       },
-      "tip8": {
-        "title": "Geleceğe yatırım",
-        "description": "Hastanelerdeki ve ileri teknoloji fabrikalarındaki personel açığı yalnızca nüfusu artırarak çözülmez. Gereken alanlarda nitelikli insan gücü yetiştirecek üniversite bölümlerini ve kontenjanları düzenleyin, mezuniyete kadar geçecek süreyi de hesaba katarak plan yapın."
+      "vancouver": {
+        "title": "Vancouver",
+        "description": "Kanada'nın batı kıyısındaki Vancouver'da, şehir merkezindeki konut kulelerinin arasından denizin ötesindeki dağlar görünür. Belediye bu manzarayı korumak için yüksek bina yapılamayacak alanlar belirlemiştir. 1989'da parklar ve köprüler gibi noktalardan dağların göründüğü açılar saptandı, bu açılara giren binaların yüksekliği sınırlandı. Apartmanlar da ince kuleler hâlinde, aralarında boşluk bırakılarak yapılıyor. Öte yandan konut açığı nedeniyle 2024'te sınırlamaların bir kısmı gevşetildi."
       },
-      "tip9": {
-        "title": "Uzun ömürlü olsun",
-        "description": "Onarım ihmal edilirse binalar ve yollar yıpranır ve sonunda çöker. Yangınlar ve çökmeler vatandaşların memnuniyetini de düşürdüğünden bütçeyi yalnızca yeni yapılara harcamak tehlikelidir. Mevcut tesislerin onarımı ve itfaiye için de bütçe ayırın."
+      "kyoto": {
+        "title": "Kyoto",
+        "description": "Japonya'nın eski başkenti Kyoto'nun nüfusu yaklaşık 1,4 milyondur, ama merkezinde tek bir gökdelen bile yoktur. Belediye, tapınakların ve dağların görünümünü korumak için bina yüksekliğini sınırlar. 1960'lardan beri her yeni kule ve yüksek otel, şehrin görünümü üzerine bir tartışma başlattı. 2007'de merkezdeki sınır 45 metreden 31 metreye indirildi, çatılardaki reklam panoları da yasaklandı. Ancak bu yüzden yeni konut ve ofis yapmak zorlaştı. Bunun gençlerin şehirden ayrılmasının bir nedeni olduğu da söyleniyor. Son yıllarda bazı bölgelerde sınırlar gevşetildi."
       },
-      "tip10": {
-        "title": "Büyük yangın",
-        "description": "Binalar sık yerleştiğinde tek bir binadaki yangın çevreye kolayca yayılır. İtfaiye hizmetlerinin yanı sıra binalar arasında boşluk bırakmak da yangının yayılmasını önler."
+      "fukuoka": {
+        "title": "Fukuoka",
+        "description": "Japonya'nın güneybatısındaki Fukuoka 1,6 milyonu aşkın nüfusuyla büyük bir şehirdir, ama merkezinde neredeyse hiç gökdelen yoktur. Havalimanı merkezin hemen yanında olduğundan, uçuş güvenliği için bina yükseklikleri sınırlanmıştır. Havalimanından merkeze metroyla yaklaşık 10 dakikada varılır. Bu çok kullanışlıdır, ama karşılığında binalar yükselememiştir. 2014'ten beri devletin tanıdığı özel bir istisnayla sınırlar, güvenliği etkilemeyecek ölçüde gevşetiliyor. Bu da merkezdeki eski binaların topluca yenilenmesinin önünü açtı."
       },
-      "tip11": {
-        "title": "Kazdıkça kaz",
-        "description": "Madenlerin ve petrol sahalarının yerini kaynakların dağılımına bakarak seçin. Çıkarmaya devam ettikçe kalan miktar azalır. Madenciliğe dayanan bir şehirde, kaynaklar tükendikten sonraki işleri ve vergi gelirlerini de düşünmeniz gerekir."
+      "shanghai": {
+        "title": "Şanghay",
+        "description": "Şanghay'ın ortasından geçen nehrin batı yakasında Batı tarzı eski binalar, doğu yakasında ise gökdelenler sıralanır. Doğudaki Pudong, 1990'da imara açılmasına karar verilene kadar çoğunlukla tarla ve fabrikalardan oluşuyordu. Nehir genellikle tekneyle geçiliyordu. Pudong o kadar elverişsizdi ki “Batıda bir yatak, Pudong'da bir odadan iyidir” denirdi. 1991'den itibaren büyük köprüler art arda açılınca, geniş boş arazide sıfırdan bir finans merkezi kurulabildi. Eski dokusunu koruyan batı yakasıyla bugün tam bir karşıtlık oluşturuyor."
       },
-      "tip12": {
-        "title": "Para ağacı",
-        "description": "Belediye başkanı olarak konut veya ticari bina yaptırırsanız kiracılardan kira geliri elde edebilirsiniz. Boş birimler gelir getirmez; bu yüzden hangi kullanımlara talep olduğunu, çevredeki boş birimleri ve konumu kontrol edin."
+      "frankfurt": {
+        "title": "Frankfurt",
+        "description": "Almanya'nın batısındaki Frankfurt'ta, bu ülkede pek rastlanmayan bir gökdelen bölgesi vardır. II. Dünya Savaşı'ndan sonra bankalar bu şehirde toplandı. Savaştan önce finansın merkezi Berlin'di, ancak ülke bölününce Berlin, Doğu Almanya'nın ortasında kaldı. Batı Almanya'nın merkez bankası Frankfurt'ta kuruldu, büyük bankalar da onu izledi. Bombardımanda şehir merkezinin yanmış olması da yüksek bina yapmayı kolaylaştırdı. Bugün de Almanya'daki gökdelenlerin çoğu bu şehirdedir."
       },
-      "tip13": {
-        "title": "Son damlasına kadar sağın",
-        "description": "Vergi oranları yalnızca belediyenin gelirini değil, şirketlerin yükünü ve kârlılığını da etkiler. Geliştirmek istediğiniz sektörün vergi yükünü hafifletmek gibi, sanayi politikası aracı olarak da kullanılabilir. Vergi geliri yetmediğinde de hepsini birden artırmadan önce her sektörün durumuna bakın."
+      "auckland": {
+        "title": "Auckland",
+        "description": "Yeni Zelanda'nın en büyük şehri Auckland'da yüksek binaların arasından, tepeyi andıran küçük yanardağlar görünür. Bu manzara kaybolmasın diye bina yükseklikleri sınırlanır. Şehir, yaklaşık 50 yanardağın bulunduğu bir alanda kuruldu. Yerli halk Maoriler için bu yanardağlar, atalarıyla bağ kurdukları önemli yerlerdir. 1970'lerden beri, belirli noktaları yanardağlara bağlayan hatlar üzerinde yüksek bina yapılamıyor. Öte yandan sınırlama olmasa çok daha fazla konut yapılabileceğini savunanlar da var ve tartışma sürüyor."
       },
-      "tip14": {
-        "title": "Yedek plan",
-        "description": "Kaza ya da afet nedeniyle santraller veya elektrik hatları devre dışı kalırsa, etkisi elektrik kullanan fabrikalara ve vatandaşların günlük yaşamına da yayılır. Önemli altyapılarda hem arz eden tesisler hem de iletim yolları için yedek hazırlayın; tek bir noktadaki arıza tüm şehri durdurmasın."
+      "barcelona": {
+        "title": "Barselona",
+        "description": "Barselona'nın yeni kesimi havadan bakıldığında, köşeleri kesilmiş kare yapı adalarıyla doludur. 19. yüzyılda hazırlanan şehir planı bütün adalara aynı biçimi verdi. Köşeler, kavşaklarda görüşü açmak ve araçların dönüşünü kolaylaştırmak için kesildi. Planı yapan mühendis, adaların iç kısmını bahçe olarak düşünmüştü. Ancak arsa sahipleri olabildiğince çok bina yapmak istedi ve bahçelerin çoğu binalarla, atölyelerle doldu. Belediye bugün bu iç kısımları azar azar yeniden parka dönüştürüyor."
       },
-      "tip15": {
-        "title": "Bir yuva arayışı",
-        "description": "Şehir merkezindeki boş arsaları kendi hâline bırakırsanız evini kaybeden insanlar oraya toplanır ve kolayca gecekondu bölgesi oluşur. Kirası karşılanabilir konutlar sağlarsanız sakinler yavaş yavaş oraya taşınır ve gecekondu bölgesi kendiliğinden küçülür."
+      "sanFrancisco": {
+        "title": "San Francisco",
+        "description": "San Francisco'nun sokakları en dik yokuşları bile kıvrılmadan, dümdüz tırmanır. Sokaklar, tepelerin biçimi gözetilmeden ızgara düzeninde çizilmiştir. 19. yüzyılın ortasında şehre insan akıyor, arsalar kapışılıyordu. Aynı boydaki dikdörtgen parselleri ölçmek de satmak da kolaydı. Ölçümü yapan mühendis araziye uyan sokaklar da önerdi, ama hâlihazırda arsası olanlar buna karşı çıktı. Ortaya çıkan dik yokuşları at arabaları tırmanamadı, sonradan bunun için kablolu tramvay yapıldı."
       },
-      "tip16": {
-        "title": "Sanayi kümelenmesi",
-        "description": "Aynı sektördeki işletmeler ya da onların hammaddesini üreten sektörler bir araya toplandığında üretim için avantajlı bir konum oluşur. Fabrikaları şehrin dört bir yanına dağıtmak yerine ilgili sektörleri bir araya getirmeyi düşünün. Ancak konut bölgelerinin yakınında gürültüye ve hava kirliliğine de dikkat etmek gerekir."
+      "tokyoMainRoads": {
+        "title": "Tokyo'nun ana caddeleri",
+        "description": "Tokyo'nun ana caddelerinde yüksek binalar bir duvar gibi dizilir, hemen arkalarında ise iki katlı evler uzanır. Yapılabilecek binanın büyüklüğü, önündeki yola göre değişir. Ana cadde kenarları büyük binalara, arka taraf ise az katlı konutlara ayrılmıştır. Ayrıca öndeki yol ne kadar darsa, izin verilen toplam inşaat alanı da o kadar küçülür. Ana cadde üzerindeki binaların, depremden sonra yayılan yangınları durduran bir duvar görevi görmesi de bekleniyor."
       },
-      "tip17": {
-        "title": "24 saat çalışabilir misiniz?",
-        "description": "Yönetmelikler panelinden çalışma saatlerini uzatırsanız aynı sayıda çalışanla daha fazla üretim yapılabilir. Öte yandan sağlık ve boş zaman zarar görür, eğlence harcamaları azalır. Para kazanmaya çok fazla zaman ayrılırsa harcamaya zaman kalmaz."
+      "tokyoWoodenDistricts": {
+        "title": "Tokyo'nun ahşap mahalleleri",
+        "description": "Tokyo'nun merkezini çevreleyen bölgelerde, araba girmeyen dar sokaklarda ahşap evlerin sıkış tıkış durduğu mahalleler hâlâ vardır. Buradaki evler, yollar düzenlenmeden aceleyle yapıldı. 1923'teki büyük depremde evini yitirenler çevredeki köylere taşındı ve tarlaların arasındaki dar yollar boyunca evler yükseldi. II. Dünya Savaşı'ndan sonra taşradan gelenler için ahşap apartmanlar da eklendi. Deprem sonrası yangınlara karşı zayıf oldukları biliniyor. Ancak dar yola bakan arsalarda evi yenilemek kurallar yüzünden zor olduğundan eski evler yerinde duruyor."
       },
-      "tip18": {
-        "title": "İşe gidiş cehennemi",
-        "description": "İşe gidiş-geliş süresi uzadıkça boş zaman azalır, eğlence gibi harcamalar da düşer. Konutlarla iş yerleri arasındaki mesafeyi ve işe giden yollardaki trafik sıkışıklığını gözden geçirin. Eve yalnızca uyumaya dönen vatandaşlar için o canlı çarşı, pencereden geçip giden bir manzaradan ibarettir."
+      "shutoExpressway": {
+        "title": "Tokyo'nun şehir içi otoyolları",
+        "description": "Tokyo'nun merkezindeki otoyollar nehirlerin tam üstünden geçer, binaların arasında kıvrılıp durur. Güzergâh için, arsa satın almayı gerektirmeyen yerler seçilmiştir. 1964 Tokyo Olimpiyatları öncesinde otoyolların kısa sürede yapılması gerekiyordu, ama sık yapılaşmış merkezde arsa toplayacak zaman yoktu. Bu yüzden nehirlerin, eski hendeklerin ve mevcut yolların üstü kullanıldı. Japonya'da yolların başlangıç noktası sayılan tarihî köprü bile viyadüğün altında kaldı. Bugün bu kesimi yer altına alma çalışmaları sürüyor."
       },
-      "tip19": {
-        "title": "İleri görüşlülük",
-        "description": "Uzun trenler ancak hattaki her istasyonun peronuna sığıyorsa kullanılabilir. Gelecekte artacak yolculara hazırlıklı olmak için peron uzunluğunu istasyonu yaparken düşünün. Tek bir istasyonu uzatsanız bile diğer istasyonlar kısaysa kısıtlama devam eder."
+      "houston": {
+        "title": "Houston",
+        "description": "ABD'nin güneyindeki büyük şehir Houston'da, tek katlı bir evin yanı başında bir konut kulesi görebilirsiniz. Şehirde konut ve ticaret alanlarını birbirinden ayıran imar kuralları yoktur. Büyük bir Amerikan şehri için bu çok ender bir durumdur. Kuralların getirilmesi birkaç kez oylandı, ama her seferinde reddedildi, çünkü pek çok kişi arazisini nasıl kullanacağına belediyenin karar vermesini istemiyordu. Varlıklı mahallelerde ise sakinler, dükkân ve apartman yapmama konusunda aralarında sözleşme yapıyor."
       },
-      "tip20": {
-        "title": "Halının altına süpürün",
-        "description": "Yeraltına alınan yollar gürültü ve hava kirliliği yaymaz; konut bölgelerinin yaşam çevresini korumak için iyi bir seçenektir. Bazı sorunlar gerçekten de gömülerek çözülebilir."
+      "usDowntownParking": {
+        "title": "ABD şehir merkezlerindeki otoparklar",
+        "description": "ABD'nin taşra şehirlerinde merkezin geniş bir bölümünü otoparklar kaplar. Uzun yıllar boyunca her yeni binada belirli sayıda otopark yeri yapılması zorunluydu. Bu kural, otomobilin hızla yaygınlaştığı 20. yüzyılın ortalarında bütün ülkeye yayıldı. Aynı dönemde sakinler ve dükkânlar banliyölere taşındı, merkezde boş kalan binaların yerini otoparklar aldı. Binalar seyrekleştikçe yürümek zorlaşıyor, otomobile duyulan ihtiyaç daha da artıyor. Son yıllarda bu zorunluluğu kaldıran şehirlerin sayısı artıyor."
       },
-      "tip21": {
-        "title": "Binaların gölgesinde",
-        "description": "Yüksek binalar kuzey taraflarına gölge düşürerek komşu binaların yaşam çevresini kötüleştirir. Binaların yüksekliğine ve aralarındaki mesafeye de dikkat edin. Dağlar gibi arazi şekilleri de gölge oluşturur. Şehrinizin geleceği parlak olsa da ayağının altı zifiri karanlık olabilir."
+      "tverskayaStreet": {
+        "title": "Moskova'daki Tverskaya Caddesi",
+        "description": "Moskova'nın merkezinden geçen Tverskaya Caddesi'nde, ilk yerinden geriye kaydırılmış taş binalar vardır. 1930'larda cadde, iki katından fazlasına genişletildi. Dönemin hükümeti Moskova'yı sosyalizme yaraşır bir başkente dönüştürmek istiyordu. Cadde üzerindeki binaların çoğu yıkıldı, ama bir kısmı temelinden ayrılıp rayların üzerine alındı ve geriye çekildi. Su ve elektrik bağlantıları kesilmediği için bazı binalarda insanlar, taşınma boyunca içeride yaşamayı sürdürdü."
       },
-      "tip22": {
-        "title": "Otomobil yerine abonman",
-        "description": "Toplu taşımayla iş yerlerine, okullara ve alışveriş yerlerine ulaşmak kolaylaştığında haneler arabasız bir yaşamı daha kolay seçer. Araba sahibi olmanın masrafından tasarruf edilen para başka harcamalara aktarılabilir."
+      "fez": {
+        "title": "Fes'in eski şehri",
+        "description": "Fas'ın kuzeyindeki eski başkent Fes'in tarihî kesimi, sayısının 9.000'i aştığı söylenen sokaklardan oluşan bir labirenttir ve buraya araba giremez. Otomobilden önceki çağda kurulan şehir, olduğu gibi günümüze ulaştı. Yükü insanlar, eşekler ve katırlar taşıdığından, sokağın onların geçebileceği kadar geniş olması yetiyordu. Yüksek duvarlar arasındaki dar sokaklar yaz sıcağında gölge de sağlar. Çöp toplamada ve dükkânlara mal taşımada bugün de eşek ve katır kullanılıyor. Burası, dünyanın araç girmeyen en büyük yerleşimlerinden biri sayılıyor."
       },
-      "tip23": {
-        "title": "Havayı taşımak",
-        "description": "Otobüsler hiç yolcu taşımasalar da yoldaki trafiğe eklenir. Sefer sayısını aşırı artırırsanız trafik sıkışıklığına karşı aldığınız önlem ters tepebilir. Yolcu sayısına ve sefer aralığına bakarak gereken sefer sayısını belirleyin."
+      "hanoi": {
+        "title": "Hanoi'nin eski mahallesi",
+        "description": "Vietnam'ın başkenti Hanoi'nin eski mahallesinde her sokakta aynı türden dükkânlar bir aradadır: birinde hırdavat, birinde oyuncak, birinde şifalı ot satılır. Eskiden aynı işi yapan zanaatkârlar aynı sokağa yerleşirdi. Çevre köylerden gelen bu insanlar, her meslek için bir lonca kurdu. Sokaklara da “Gümüş”, “Kâğıt”, “Şeker” gibi satılan malın adı verildi. Her dükkân sokağa bakmak istediğinden binaların cephesi dardır, içerisi ise arkaya doğru uzanır. Bugün adından başka bir mal satan sokaklar çoğaldı."
       },
-      "tip24": {
-        "title": "Köstebekler kira ödemez",
-        "description": "Belirli bir derinliğin altındaki tüneller, üstteki araziyi edinmeden geçirilebilir. Sığ kesimlerde arazi edinimi gerektiği için derinliği ve maliyet tahminini kontrol edin. Pazarlık zorlaşırsa daha derine inin."
+      "hoChiMinhCity": {
+        "title": "Ho Chi Minh",
+        "description": "Vietnam'ın en büyük şehri Ho Chi Minh'in yolları sabah ve akşam saatlerinde motosiklet seliyle dolar. Birçok kişi arabayla evinin kapısına kadar gidemez. Şehir hızla genişlerken yol yapımı buna yetişemedi, evler dar sokakların içlerine doğru art arda yükseldi. Araba giremeyen bu sokaklar şehrin her yanını sarar ve birçok ev otobüs durağına da uzaktır. 7 milyondan fazla motosiklet vardır. Bu sayı, otomobillerin neredeyse 10 katıdır. Şehrin ilk kentsel raylı hattı ancak 2024'ün sonunda açıldı, hayat hâlâ motosiklet üstünde geçiyor."
       },
-      "tip25": {
-        "title": "Yol yoksa işe havadan",
-        "description": "Dağlar ve dik yamaçlar yüzünden yol yapmanın zor olduğu yerlerde bile teleferikle toplu taşıma sağlanabilir. İstasyonlara giden yolları ve aktarmaları da düzenleyin. Yerde gitmek zahmetliyse vatandaşlarınızı havada asılı bırakmak da bir seçenek."
+      "shenzhen": {
+        "title": "Shenzhen",
+        "description": "Çin'in güneyinde, Hong Kong'un komşusu olan büyük şehir Shenzhen'de gökdelenlerin yanı başında, elinizi uzatsanız karşı pencereye değecek kadar sık apartman mahalleleri vardır. Bunlar, şehrin ortasında kalmış eski köylerdir. Çin'de şehir toprakları devlete, kırsal topraklar köylere aittir. 1980'lerde şehir hızla genişlerken devlet daha çok tarlaları satın aldı, evlerin bulunduğu köylere dokunmadı. Köylüler evlerinin yerine yüksek apartmanlar yapıp çalışmaya gelenlere ucuza kiraladı. Burası bugün de pek çok kişinin evi."
       },
-      "tip26": {
-        "title": "Elektrik trafiği",
-        "description": "Üretimde fazlalık olsa bile elektrik hatlarının kapasitesi yetmezse elektrik ulaşmaz. Yeni santral kurmadan önce sıkıntı yaşanan mahalleye kadar olan bağlantıları ve iletim kapasitesini kontrol edin. Aradaki tek bir zayıf elektrik hattı tüm şehrin arzını kısıtlıyor olabilir."
+      "chinaHousingEstates": {
+        "title": "Çin'deki konut siteleri",
+        "description": "Çin şehirlerinde, duvarlarla çevrili geniş sitelerin içinde birbirinin aynı konut kuleleri sıralanır. Belediyeler arazi kullanım hakkını inşaat şirketlerine büyük parseller hâlinde satmıştır. Bu, araziyi bölüp yol yapmaktan daha zahmetsizdir ve satış geliri belediyeler için önemli bir kaynaktır. Kuleler aynı yöne bile bakar, çünkü yönetmelikler her dairenin kışın da belirli bir süre güneş almasını şart koşar. Ancak sitelerin içinden geçilemediği için araçlar çevredeki büyük caddelerde toplanır, bu da trafik sıkışıklığını artırır."
       },
-      "tip27": {
-        "title": "Talihsiz bir kaza",
-        "description": "Kalkınmanın önünde duran bir binayı kaza süsü vererek havaya uçurmanız da mümkün. Ancak vatandaşların memnuniyeti ciddi biçimde düşer. Araziyi boşaltmak istediğinizde, satın alıp yıkmanın maliyetini ve zorba yöntemlerin şehirde bırakacağı etkiyi tartın."
+      "singapore": {
+        "title": "Singapur",
+        "description": "Singapur'da vatandaşların yaklaşık %80'i, devletin yaptırdığı yüksek katlı toplu konutlarda oturur. Devlet, ağır konut sıkıntısını tek hamlede çözmek istedi. 1960 dolaylarına kadar birçok insan, suyu ve kanalizasyonu olmayan sıkışık evlerde yaşıyordu. 1961'de büyük bir yangın yaklaşık 16.000 kişiyi evsiz bıraktı. Devlet, araziyi ucuza satın almasını sağlayan bir yasa çıkardı, art arda konut siteleri yaptı ve daireleri sakinlere sattı. Bugün de evlenen genç çiftlerin çoğu ilk evleri olarak bu dairelerden alıyor."
       },
-      "tip28": {
-        "title": "Denize açılın",
-        "description": "Kara yetmiyorsa dolguyla yeni arazi oluşturabilirsiniz. Deniz tabanında kaynak bulunan yerlere petrol platformu da kurabilirsiniz."
+      "gangnam": {
+        "title": "Seul'ün Gangnam semti",
+        "description": "Seul'ün güneyindeki Gangnam, yüksek apartmanların sıralandığı ve Güney Kore'de arsanın en pahalı olduğu konut bölgelerinden biridir. 50 yıl kadar önce tarlalarla kaplı bir köydü. Devlet, insanları buraya çekmek için bölgeyi planlı biçimde geliştirdi. O dönemde nüfus, şehrin ortasından geçen nehrin kuzeyinde fazlasıyla yoğunlaşmıştı ve Kuzey Kore'ye yakınlık da kaygı veriyordu. Güneye köprüler, yollar ve siteler yapıldı. İnsanlar yine de taşınmayınca seçkin liseler buraya nakledildi. Çocuklarının eğitimine önem veren aileler ardından geldi, arsa fiyatları da yükseldi."
       },
-      "tip29": {
-        "title": "Kırmızı ışık cehennemi",
-        "description": "Işıklı kavşak sayısı arttıkça yolculuklarda ışıkta bekleme süresi birikir. Ana yollarda kavşak sayısını fazla artırmamaya özen gösterin. Yolları titizlikle birbirine kesiştirirseniz bir kez bile yeşil ışık göremeden gün batabilir."
+      "sovietHousing": {
+        "title": "Sovyet döneminden kalma konutlar",
+        "description": "Rusya ve Ukrayna gibi eski Sovyet ülkelerinde hemen her şehirde, birbirine çok benzeyen beş katlı apartmanlar sıralanır. 1950'lerin sonundan itibaren aynı projeye göre ülke çapında çok sayıda konut üretildi. II. Dünya Savaşı'ndan sonra ev yetmiyor, bir daireyi birkaç aile paylaşıyordu. Devlet inşaatı hızlandırmak için duvarları ve döşemeleri fabrikada üretip şantiyede birleştirdi. Beş katın yeğlenmesinin nedeni, daha yüksek binada asansörün gerekmesi, bunun da maliyeti ve süreyi artırmasıydı. Binalar artık eskidi. Moskova'da yerlerine yenileri yapılıyor."
       },
-      "tip30": {
-        "title": "Görüş açık",
-        "description": "Verici kuleleri ne kadar yüksek bir yere ve ne kadar yüksek inşa edilirse o kadar geniş bir alanı kapsayabilir. Sinyalin ulaşmadığı yerlerle kule arasında dağ gibi engeller olup olmadığını kontrol edin. Engellenen sinyal, gücü artırma hevesiyle düzelmez."
+      "rioDeJaneiro": {
+        "title": "Rio de Janeiro",
+        "description": "Rio de Janeiro'da sahildeki lüks apartmanların hemen arkasındaki tepelerde, küçük evler üst üste yığılmış gibi durur. Ev kiralayamayan insanlar, işlerine yakın olan boş ve dik yamaçlara yerleşti. 19. yüzyılın sonunda kölelik kaldırılınca iş arayanlar şehre akın etti. 20. yüzyılın başında merkezde bir bulvar açmak için çok sayıda ucuz kira binası yıkıldı. Evini yitirenler, yapılaşmanın zor olduğu tepelerde kendi evlerini yaptı. Favela denen bu mahallelerde bugün de şehir halkının yaklaşık %20'si yaşıyor."
       },
-      "tip31": {
-        "title": "Denizin nimeti",
-        "description": "Yakınında su kaynağı olmayan şehirlere bile kıyıdaki deniz suyu arıtma tesisleriyle su sağlanabilir. Ancak bu tesislerin çalışması için elektrik gerekir. Su kaynağı arayışının ardından sıra enerji kaynağı arayışına gelir."
+      "istanbul": {
+        "title": "İstanbul",
+        "description": "İstanbul'un çeperlerinde, kıvrımlı sokaklar boyunca apartmanların bitişik nizam dizildiği mahalleler uzanır. Bunların çoğu, ruhsatsız yapılmış gecekondulardan doğdu. 1950'lerden itibaren iş bulmak için köyden çok sayıda insan geldi, ama konut yetmiyordu. İnsanlar boş hazine arazisine kendi evlerini yaptı. Duvarları ve çatısı tamamlanan bir evi yıkmak uzun bir mahkeme süreci gerektirdiğinden evini bir gecede kuranlar da oldu. Sonradan devlet mülkiyeti tanıdı ve evler zamanla yerini daha yüksek apartmanlara bıraktı."
       },
-      "tip32": {
-        "title": "Suçla mücadelenin öbür yolu",
-        "description": "İşsizlik, kamu güvenliğini kötüleştiren etkenlerden biridir. Polisi artırmanın yanı sıra vatandaşların çalışabileceği yerler de gerekir. İşsiz sayısı yüksekse açık iş sayısını, aranan becerileri ve iş yerlerine ulaşılıp ulaşılamadığını da kontrol edin."
+      "ulaanbaatar": {
+        "title": "Ulan Batur",
+        "description": "Moğolistan'ın başkenti Ulan Batur'da, binaların sıralandığı merkezi çevreleyen tepeler, “ger” denen taşınabilir çadırlarla kaplıdır. Bozkırda yaşayan göçebeler, gerlerini yanlarına alıp başkente taşındı. Sert bir kışta hayvanlarını yitiren bir aile bozkırda geçinemez. Başkentte yaşayan herkes belirli büyüklükte bir araziyi ücretsiz alabildiğinden gelenler, tepelerin yamaçlarını çitle çevirip gerlerini kurdu. Bugün şehir halkının yarısından fazlası bu mahallelerde oturuyor. Merkezî ısıtma yok. Kışın kömür gibi yakıtlar yakıldığı için hava kirliliği büyük bir sorun."
       },
-      "tip33": {
-        "title": "Gelecekteki faturalar",
-        "description": "Binalar da yollar da tamamlandıktan sonra onarım masrafı çıkarmaya devam eder. İnşaat maliyetini karşılayabiliyorum diye şehri çok fazla genişletirseniz gelecekteki bütçeniz bakım masraflarıyla dolar. Geleceğin belediye başkanı da sizsiniz."
+      "kibera": {
+        "title": "Nairobi'nin Kibera mahallesi",
+        "description": "Kenya'nın başkenti Nairobi'deki Kibera, sac çatılı evlerin sıkış tıkış dizildiği, Afrika'nın en büyük gecekondu mahallelerinden biridir. Merkeze yakın olduğu hâlde su ve kanalizasyonu yetersizdir, çünkü uzun süre resmî bir yerleşim alanı sayılmadı. Geçmişi, bölgenin İngiliz sömürgesi olduğu 20. yüzyılın başına uzanır. Orduda görev yapan Nübyeli askerlere burada yaşama izni verildi, ama araziye ilişkin haklarını gösteren bir belge verilmedi. Bağımsızlıktan sonra burası devlet arazisi sayıldı. Yine de kiralar ucuz, iş yerleri yakın olduğu için insanlar gelmeye devam etti."
       },
-      "tip34": {
-        "title": "Aşırı çekime dikkat",
-        "description": "Su kaynakları zamanla yenilenir; ancak yenilenen miktardan fazlasını çekmeye devam ederseniz kalan miktar azalır. Talep artmadan önce başka su kaynakları da edinin. Pompa sayısını artırmak suyu artırmaz."
+      "chongqing": {
+        "title": "Chongqing",
+        "description": "Çin'in iç kesimindeki dev şehir Chongqing'de, yer seviyesinde sanıp yürüdüğünüz bir meydan, aslında yüksek bir binanın çatısı olabilir. Şehir dik yamaçlara kurulmuştur ve aynı binanın üst ve alt katları ayrı caddelere açılır. İki büyük nehrin arasındaki dağda düz arazi neredeyse yoktur. Bu yüzden yollar, köprüler ve tünellerle kat kat üst üste bindirildi. Raylı sistem olarak da dik yokuşlara ve keskin virajlara elverişli olan monoray seçildi. Trenler binaların arasından süzülerek ilerliyor."
       },
-      "tip35": {
-        "title": "Acı bir hata",
-        "description": "Yollar ve binalar, inşaatına başlandıktan sonra kolayca taşınamaz. İnşaatı onaylamadan önce yönü, bağlantıları ve çevrede kalacak araziyi kontrol edin. Yine de yanlışlıkla eğri yapılmış bir yol, alışınca şehrin karakterinin bir parçası olur."
+      "laPaz": {
+        "title": "La Paz",
+        "description": "Bolivya'nın La Paz şehrinde insanlar ne kadar varlıklıysa o kadar aşağıda, ne kadar yoksulsa o kadar yukarıda oturur. Şehir, rakımı 3.000 metreyi aşan bir vadidedir. Aşağılar daha sıcaktır ve nefes almak da kolaydır. Merkez yaklaşık 3.600 metre, vadinin üstündeki yayla ise 4.000 metrenin üzerindedir. Yukarısı soğuk, arsası ucuz olduğundan köylerden gelenler evlerini oraya yaptı. Üst ve alt şehri yaklaşık 400 metre yüksekliğinde bir uçurum ayırır. Bugün ikisi arasında çok sayıda teleferik hattı var ve halk işe bunlarla gidip geliyor."
       },
-      "tip36": {
-        "title": "Gözetim toplumu",
-        "description": "Bir yayaya veya otomobile tıklayarak o vatandaşı takip listesine ekleyebilirsiniz. Merak ettiğiniz bir sakinin yaşamını izlemek istediğinizde kullanın. Şehrin genel istatistiklerinin yanı sıra şehre tek bir kişinin yaşamından da bakabilirsiniz."
+      "mexicoCity": {
+        "title": "Meksiko",
+        "description": "Meksiko'nun tarihî merkezinde kiliseler ve eski binalar, her biri ayrı bir yöne eğilmiş durur. Şehir bir göl yatağına kurulmuştur ve zemin durmadan çöküyor. Eski başkent gölün ortasındaki bir adadaydı. İspanyollar fethettikten sonra gölün suyu boşaltıldı ve şehir genişletildi. Altında su dolu, yumuşak ve kalın bir kil tabakası yatar. İçme suyu için yer altı suyu çekildikçe kil büzülür ve zemin alçalır. 100 yıldan kısa sürede 10 metreden fazla çöken yerler var. Çökme hızı yerden yere değiştiğinden binalar eğiliyor."
       },
-      "tip37": {
-        "title": "Baz yük santralleri",
-        "description": "Güneş ve rüzgâr enerjisinin üretimi havaya göre değişir. Yalnızca güzel havadaki arzı esas alırsanız hava değiştiğinde elektrik yetmeyebilir. Termik veya nükleer gibi havadan pek etkilenmeyen enerji kaynaklarını da birlikte kullanın."
+      "amsterdam": {
+        "title": "Amsterdam",
+        "description": "Amsterdam'ın kanal kıyılarında, cephesi dar ama içeriye doğru derin evler yan yana bitişik dizilir. 17. yüzyılda kanala bakan arsalar çok pahalıydı. Şehir ticaretle zenginleşiyordu, tüccarlar da mallarını gemiden doğrudan içeri alabilecekleri yerlere ev yapmak istiyordu. Cephe genişliğine göre vergi alınmasının da bir neden olduğu söylenir. Ev dar olunca merdiven de dikleşir. Bu yüzden büyük eşyalar, çatının altındaki kancaya asılan halatla pencereden içeri alınır. Taşınırken bu yöntem bugün de kullanılıyor."
       },
-      "tip38": {
-        "title": "Büyük olan küçüğü de kapsar",
-        "description": "Bazı binalar küçük parsellere inşa edilemez. Yapmak istediğiniz bir tesis varsa araziyi parsellere bölmeden önce gereken alanı kontrol edin. Ne kadar boş arazi olursa olsun, hepsi küçük parsellerden oluşuyorsa büyük binalar sığmaz."
+      "chicago": {
+        "title": "Chicago",
+        "description": "Chicago'nun eski konut bölgelerinde, yoldan 1 metreden fazla aşağıda kalan bahçeler ve kapılar vardır. 19. yüzyılda şehrin bütün yolları topluca yükseltildi. Chicago, gölle neredeyse aynı seviyede bir bataklığa kurulmuştu. Atık su akıp gidemiyor, kolera gibi hastalıklar yayılıyordu. Kazmak, kanalizasyona yeterli eğim kazandırmıyordu. Bunun üzerine borular toprakla örtüldü, yollar onların üstünde yükseltildi. Merkezdeki büyük binalar binlerce krikoyla kaldırılıp yolla aynı hizaya getirildi. Kaldırılmayan evler ise aşağıda kaldı."
       },
-      "tip39": {
-        "title": "Bu hizmet ücretlidir",
-        "description": "Atık su arıtma, atık işleme, iletişim ve sağlık gibi kamu hizmetleri varsayılan olarak ücretsiz olabilir. Ücret belirlerseniz işletme maliyetinin bir kısmını kullanıcılar üstlenir. Vatandaş dostu bir fiyat mı, yoksa iddialı bir etiket mi koyacağınız belediye başkanına kalmış."
+      "tehran": {
+        "title": "Tahran",
+        "description": "İran'ın başkenti Tahran, dağların eteğindeki yamaçta kuruludur. Kuzeye, yukarıya çıktıkça mahalleler pahalılaşır. Yüksek yerler daha serindir, havası da daha temizdir. Kuzey ile güney arasında birkaç yüz metre yükseklik farkı vardır, yaz sıcağı da buna göre değişir. Eskiden krallar ve zenginler, kuzeydeki dağ eteklerine yazlık konaklar yaptırırdı. Dağ suyu yer altı kanallarından güneye aktığından, akışın başındaki kuzeyin en temiz suyu kullandığı söylenir. Bugün egzoz gazı alçaktaki güneyde birikiyor ve bölgeler arasındaki fark sürüyor."
       },
-      "tip40": {
-        "title": "Kopyala-yapıştır şehir",
-        "description": "Belediye başkanı olarak bina yaptırırken mevcut bir binayı kopyalayarak inşa edebilirsiniz. Türünü ve kat sayısını değiştirmeden, orijinal binanın sığdığı bir parsele yaparsanız inşaat maliyetini düşürebilirsiniz. Görünüm tekdüze olur ama cebinizi rahatlatan bir sokak dokusu ortaya çıkar."
+      "shibam": {
+        "title": "Şibam",
+        "description": "Yemen'in çölündeki Şibam, kerpiçten yapılmış yaklaşık 500 yüksek evin bir arada bulunduğu eski bir şehirdir. Yedi katı aşan evler de vardır ve şehre “Çölün Manhattan'ı” denir. Uçsuz bucaksız çölde yukarı doğru yükselmesi, güvenle yaşanacak arazinin az olmasındandır. Çevredeki vadi şiddetli yağmurda sel aldığından şehir ancak biraz yüksekçe bir yere kurulabildi. Saldırılara karşı bütün şehri surla çevirmek de gerekiyordu. Yağmur çamur duvarları aşındırır. Halk, duvarları yeniden sıvayarak evleri bugüne kadar kullandı."
       },
-      "tip41": {
-        "title": "Ev seçimi sadece kiraya mı bağlı?",
-        "description": "Sakinler taşınacakları yeri kiraya, işe, okula ve alışverişe gidip gelmenin zahmetine, konutun kalitesine ve yaşam çevresine göre karşılaştırır. Gürültü, hava kirliliği, kamu güvenliği ve güneş alma da önemlidir. Ucuz ama elverişsiz konutlar pek tercih edilmez; elverişli konutlarda da kiranın bütçeye uygun olması ve hanenin sığabileceği kadar alan bulunması gerekir."
+      "yazd": {
+        "title": "Yezd",
+        "description": "İran'ın orta kesimindeki çöl şehri Yezd'de, evlerin damlarında bacayı andıran kuleler yükselir. Bu kuleler, sıcak yazlarda rüzgârı evin içine alır. Yere yakın yerde hava durgun olsa bile yukarıda rüzgâr eser. Kule onu yakalayıp odalara indirir, sıcak havayı da dışarı atar. Şehirde dağlardan su getiren yer altı kanalları da vardır. Bazı evlerde hava bu soğuk suyla serinletilir. Elektriğin olmadığı dönemlerden beri kullanılan bu soğutma yönteminden şehirde yaklaşık 700 kule kaldı."
       },
-      "tip42": {
-        "title": "Karaya oturduktan sonra iş işten geçer",
-        "description": "Konteyner limanı, dökme yük limanı ve tanker limanı gibi büyük limanlar yeterli su derinliği gerektirir. Deniz tabanının dik eğimli olduğu kıyılar derin suya yakındır ve limana uygundur. Sığlığın açıklara kadar uzandığı düz kıyılarda bile, dolguyla karayı derin suya kadar uzatırsanız liman kurabilirsiniz."
+      "lasVegas": {
+        "title": "Las Vegas",
+        "description": "Las Vegas'ın gazinolu otelleriyle ünlü bulvarının büyük bölümü, Las Vegas şehrinin sınırları dışındadır. Otel sahipleri belediye vergilerinden kaçınmak istemişti. Bulvardaki ilk otel, 1940'larda şehir sınırının hemen dışında yapıldı. 1950'de belediye bu bölgeyi kendine katmaya kalkınca otelciler ilçe yönetimini etkiledi ve şehirden ayrı bir kasaba kurdurdu. Bu yüzden ünlü “Las Vegas'a Hoş Geldiniz” tabelası bile şehrin dışında durur. Bulvarı bugün de belediye değil, ilçe yönetimi işletiyor."
       },
-      "tip43": {
-        "title": "Bir dakikalığına park ediyorum",
-        "description": "Yol kenarına park eden araçlar arttıkça trafiğin akış hızı düşer, kazalar da daha kolay olur. Otoparklar yaparak yollara taşan araçlara park yeri sağlayın. “Bir dakikalığına park ediyorum” diye başlayan şey bütün şehri durdurabilir."
+      "berlin": {
+        "title": "Berlin",
+        "description": "Geceleyin uzaydan bakıldığında Berlin'in doğusu turuncu, batısı ise beyazımsı ışık saçar. Şehir bölünmüşken iki taraf farklı türde sokak lambaları kullanıyordu. II. Dünya Savaşı'ndan sonra Berlin yaklaşık 40 yıl boyunca iki ülkeye ayrıldı, yolları ve ulaşımı da ayrı ayrı geliştirildi. Doğuda daha çok turuncu ışık veren sodyum lambaları kullanıldı. Tramvay da batıda kaldırıldı, doğuda ise aynen sürdü. Birleşmenin üzerinden 30 yıldan fazla geçti, ama farklar hâlâ görülüyor."
       },
-      "tip44": {
-        "title": "Kara ortasında ada",
-        "description": "Yoldan uzak yerlere de bina yapılabilir; ancak yola olan mesafe arttıkça erişim büyük ölçüde zorlaşır. Fabrikalar ve dükkânlar malzeme tedarikinde zaman kaybeder, konutlarda ise işe gidip gelme ve alışveriş yükü artar. Binaları yol kenarına yapın ya da yolu binaların hemen yanına kadar uzatın."
+      "londonGreenBelt": {
+        "title": "Londra'nın yeşil kuşağı",
+        "description": "Londra'dan trenle dışarı doğru giderseniz evler birden biter, yerini otlaklar ve ormanlar alır. Şehir, daha fazla yayılmasın diye çepeçevre yeşil alanla kuşatılmıştır. 20. yüzyılın ilk yarısında konut alanları demiryolu boyunca genişliyor, kırsal bölgeyi yutuyordu. Bunun üzerine şehrin çevresinde yeni bina yapımı sıkı biçimde kısıtlandı. Bu yeşil kuşak, Londra'nın yaklaşık üç katı büyüklüğündedir. Konut yapılabilecek araziyi azalttığı ve evlerin pahalı olmasının nedenlerinden biri olduğu da dile getirilir."
+      },
+      "japanUtilityPoles": {
+        "title": "Japonya'daki elektrik direkleri",
+        "description": "Japonya'nın şehirlerinde yollar boyunca direkler sıralanır, başınızın üstünde çok sayıda kablo uzanır. Havai hat çekmek, kabloyu yer altına gömmekten çok daha ucuz ve hızlıdır. 20. yüzyılın ikinci yarısında ekonomi hızla büyürken elektrik ve telefon talebine yetişmek için direkler art arda dikildi. Kabloları yer altına almanın kilometre başına yaklaşık 500 milyon yen tuttuğu belirtiliyor. Su ve doğal gaz borularından da kaçınmak gerektiğinden iş yavaş ilerliyor. Başkent Tokyo'nun merkez ilçelerinde bile kabloları yer altında olan yollar %10'u bulmuyor."
+      },
+      "districtSix": {
+        "title": "Cape Town'daki District Six",
+        "description": "Güney Afrika'nın Cape Town şehrinde, merkezin hemen yanında geniş bir boş arazi vardır. Burada eskiden bir mahalle bulunuyordu ve hükümet onu tümüyle yıktı. “District Six” (Altıncı Bölge) denen mahallede, farklı ırklardan yaklaşık 60.000 kişi yaşıyordu. 1966'da, insanların nerede oturacağını ırka göre belirleyen politika uyarınca hükümet burayı yalnızca beyazlara ayırdı ve sakinleri şehrin dışına gönderdi. Sert eleştiriler yüzünden arazi pek gelişmedi. Bugün eski sakinlere ev yapılıp geri veriliyor, ama iş gecikiyor."
+      },
+      "bucharest": {
+        "title": "Bükreş'in kiliseleri",
+        "description": "Romanya'nın başkenti Bükreş'te eski kiliseler, büyük apartmanların arkasına saklanmış gibi durur. Bunlar 1980'lerde yıkımdan kurtarılmak için bina olarak bütün hâlde taşındı. Dönemin diktatörü Çavuşesku, devasa bir saray ve geniş bir bulvar yapmak için eski dokunun büyük bölümünü yıktı. 20'den fazla kilise yok oldu. Bir mühendis ise kiliseyi temeliyle birlikte rayların üzerine alıp taşımanın yolunu buldu. Bir düzine kadar kilise kurtuldu, ama çoğu, bulvardan görünmeyecek biçimde yeni apartmanların arkasına yerleştirildi."
+      },
+      "vancouverHouse": {
+        "title": "Vancouver House",
+        "description": "Kanada'nın Vancouver şehrindeki Vancouver House, altta ince bir üçgen olan ve yukarı çıktıkça genişleyen bir konut kulesidir. Köprünün yakınındaki binaların köprüden yaklaşık 30 metre uzakta durması gerekiyordu. Arsa, köprüden ayrılan yolların arasındadır ve bu mesafe düşülünce elde yalnızca küçük bir üçgen kalır. Ama kural, köprüye yakın kısımda yaklaşık 30 metre yüksekliğe kadar geçerliydi. Daha yukarıdaki katlar köprüye doğru uzatıldı ve dikdörtgen odalar yapıldı. Kazançlı görülmeyen arsadan pek çok daire çıktı."
+      },
+      "whittier": {
+        "title": "Whittier",
+        "description": "Alaska'nın küçük liman kasabası Whittier'da nüfusun %80'inden fazlası aynı 14 katlı binada oturur. Burası eskiden askerî bir kasabaydı ve askerlerle ailelerini bir araya toplayan bina bugün de kullanılıyor. Deniz kışın da donmadığı için II. Dünya Savaşı sırasında burada bir ABD askerî limanı kuruldu. Kışın sert rüzgâr ve yoğun kar dışarı çıkmayı zorlaştırdığından ordu, konutları büyük binalarda topladı. Ordu çekilince kalanlar binayı satın aldı. İçinde dükkân ve postane var. Okula ise yer altı geçidinden gidiliyor."
+      },
+      "gateTower": {
+        "title": "Gate Tower Binası",
+        "description": "Japonya'nın Osaka şehrindeki Gate Tower Binası'nın 5. kattan 7. kata kadar olan bölümünün içinden otoyol geçer. Aynı yere hem bina hem otoyol yapılması gerekiyordu. 1980'lerde arsa sahiplerinin bina yapmak istediği yer, otoyol çıkışı için de ayrılmıştı. Sahipleri arsayı satmadı, görüşmeler uzadı. O sıralarda yolun üstünde ve altında bina yapılmasına izin veren yeni bir düzenleme geldi. Bundan yararlanılarak ikisi üst üste yapıldı. Yol, binadan bağımsız sütunlar üzerinde durur."
+      },
+      "citigroupCenter": {
+        "title": "Citigroup Center",
+        "description": "New York'taki Citigroup Center, yaklaşık dokuz kat yüksekliğindeki sütunlar üzerinde duran 59 katlı bir binadır. Arsanın köşesinde bir kilise vardı ve binanın ona yer bırakması gerekiyordu. Kilise, arsasını ve üstündeki hava hakkını, aynı köşede yeni bir kilise yapılması koşuluyla sattı. Bu yüzden sütunlar köşelere değil, kenarların ortasına yerleştirildi. Ancak tamamlandıktan bir yıl sonra binanın çaprazdan esen sert rüzgâra dayanıksız olduğu anlaşıldı ve geceleri güçlendirme yapıldı. Bu, neredeyse 20 yıl boyunca kamuoyuna açıklanmadı."
+      },
+      "lizibaStation": {
+        "title": "Liziba İstasyonu",
+        "description": "Çin'in Chongqing şehrindeki Liziba İstasyonu'nda monoray, 19 katlı bir apartmanın içinden geçer. Ray ile apartmanın aynı yere yapılması gerekmişti. Chongqing dağlarla nehirler arasına sıkışmıştır ve kullanılabilir arazi çok azdır. İstasyon için ayrılan yerde bir apartman projesi de vardı. İkisini de kaydıracak yer olmadığından birlikte tasarlanıp aynı anda yapıldılar. İstasyon 6.–8. katlardadır, üstü konuttur. Ray ve apartman ayrı sütunlar üzerinde durduğundan titreşim az hissedilir."
+      },
+      "leinsterGardens": {
+        "title": "Leinster Gardens",
+        "description": "Londra'nın Leinster Gardens adlı konut sokağında, yalnızca ön duvarı olan ve arkasında hiçbir şey bulunmayan iki ev vardır. Bunlar, arkadaki metro hattının sokaktan görünmesini engeller. 1860'larda metroyu buharlı lokomotifler çekiyordu, dumanın dışarı çıkması için üstü açık yerler gerekiyordu. Buradaki iki ev bu yüzden yıkıldı. Gösterişli evler dizisinde boşluk kalmasın diye, yandaki evlere tıpatıp benzeyen duvarlar örüldü. Arkaya dolanırsanız trenlerin geçtiğini bugün de görebilirsiniz."
+      },
+      "torontoSubstations": {
+        "title": "Toronto'nun trafo merkezleri",
+        "description": "Kanada'nın en büyük şehri Toronto'nun konut sokaklarında, sıradan bir eve benzeyen ama içinde yalnızca elektrik donanımı bulunan binalar vardır. Bunlar, çevredeki evlere benzetilerek yapılmış trafo merkezleridir. Elektrik yüksek gerilimle taşınır, kullanılacağı yerin yakınında gerilimi düşürmek gerekir. Şehir büyüyünce konut bölgelerinde de trafo merkezi gerekti. Oysa insanlar açıktaki makineleri yanı başında istemiyordu. Elektrik şirketi de binalara pencere, hatta kapı koyup onları komşu evlere benzetti. 20. yüzyıl boyunca çok sayıda yapıldı."
+      },
+      "sembaCenter": {
+        "title": "Semba Center Binası",
+        "description": "Japonya'nın Osaka şehrinin merkezindeki Semba Center Binası yaklaşık 1 kilometre uzunluğunda, ince uzun bir yapıdır ve çatısından otoyol geçer. Yol yapılırken yerinden olan dükkânlar yolun altına yerleştirilmiştir. 1970 Dünya Fuarı'ndan önce belediye, şehri doğudan batıya kesen büyük bir yol yapmak istedi. Ancak güzergâh, kumaş ve giysi toptancılarının toplandığı köklü bir ticaret semtinden geçiyordu. Bu yüzden viyadük ile bina bir arada yapıldı, dükkânlar da buraya taşındı. Binadaki alanların satışından gelen para inşaat giderine de katkı sağladı. Bugün hâlâ yaklaşık 800 dükkân var."
+      },
+      "newShimbashi": {
+        "title": "New Shimbashi Binası",
+        "description": "Tokyo'nun merkezinde bir istasyonun önündeki New Shimbashi Binası'nda lokantalar, indirimli bilet satıcıları, masaj salonları ve başka küçük dükkânlar labirent gibi yan yana dizilir. İstasyonun önünde sıkışan eski dükkânların hepsi binanın içine alınmıştır. II. Dünya Savaşı'ndan sonra burada izinsiz mal satan büyük bir karaborsa oluştu, sonra burası küçük dükkânlarla dolu bir köşeye dönüştü. Tokyo yönetimi burayı binaya çevirirken eski dükkânları içeri alma yolunu seçti. Bina 1971'de tamamlandı ve o günlerin havası hâlâ sürüyor. Son yıllarda yerine yeni bir bina yapma planı ilerliyor."
+      },
+      "shirahigeHigashi": {
+        "title": "Shirahige-Higashi Apartmanları",
+        "description": "Tokyo'nun doğusundaki Shirahige-Higashi Apartmanları, yaklaşık 40 metre yüksekliğindeki blokları 1 kilometreden uzun bir duvar gibi süren bir sitedir. Deprem yangınlarından insanları korumak için yangın duvarı olarak yapıldı. Bu bölgede ahşap evler ve fabrikalar iç içeydi. Büyük bir depremde yangın yayılırsa kaçacak yer kalmayacağından korkuluyordu. Tokyo yönetimi, siteyi eski fabrika arazisine kurdu, arkasında nehir boyunca yaklaşık 9 hektarlık bir toplanma alanı açtı. Yangında blokların arasındaki boşluklar kapılarla kapatılır, böylece alev ve ısı toplanma alanına ulaşmaz."
+      },
+      "ohashiJunction": {
+        "title": "Ohashi Kavşağı",
+        "description": "Tokyo'nun merkezine yakın Ohashi Kavşağı'nda otoyol, stadyuma benzeyen yuvarlak bir binanın içinde sarmal biçiminde döner. Yükseklik farkı yaklaşık 70 metre olan iki otoyol, dar bir arazide bu yolla birbirine bağlanıyor. Biri yerden yaklaşık 35 metre yüksekteki viyadükten, öbürü yaklaşık 35 metre derindeki tünelden geçer. Bunları yumuşak bir eğimle birleştirmek uzun bir yol gerektirir, ama çevre sıkı yapılaşmıştır. Bu yüzden yol aynı yerde döne döne yükselir. Gürültü ve egzozu önlemek için her yanı duvar ve çatıyla kapatılmıştır, çatısında bir park vardır."
+      },
+      "tokyoStation": {
+        "title": "Tokyo İstasyonu",
+        "description": "Tokyo İstasyonu'nun kırmızı tuğlalı binası üç katlıdır ve çevresindeki gökdelenlerden çok daha alçaktır. Alçak kalabilmesi, kullanılmayan yüksekliğin çevredeki binalara satılması sayesinde oldu. Merkezin en değerli yerinde normalde çok daha büyük bir bina yapılabilirdi. 2000'lerin başında, yapılabilecek inşaat alanı hakkını yakındaki arsalara aktarmaya izin veren bir düzenleme çıktı. Demiryolu şirketi bu hakkı sattı ve yaklaşık 50 milyar yen tuttuğu belirtilen restorasyonu bununla karşıladı. Hakkı alan binalar da o ölçüde büyük yapıldı."
+      },
+      "tokyoSkytree": {
+        "title": "Tokyo Skytree",
+        "description": "634 metre yüksekliğindeki Tokyo Skytree, Japonya'nın en yüksek yayın kulesidir. 1958'de yapılan Tokyo Tower'ın neredeyse iki katı olmasının nedeni, sayısı artan gökdelenlerin yayını engellemesini önlemektir. Tokyo Tower 333 metredir. Merkezde 200 metreyi aşan binalar çoğalınca yayının zayıf ulaştığı yerler oluştu. Yayıncılar da 600 metrelik yeni bir kule istedi. Geniş arazi, merkezden biraz uzaktaki eski bir yük istasyonunda vardı. Kule 2012'de açıldı ve çevresi bir turizm bölgesine dönüştü."
+      },
+      "hessTriangle": {
+        "title": "Hess Üçgeni",
+        "description": "New York'un bir kaldırımında, kenarları 70 santimetreyi bulmayan üçgen biçiminde bir özel mülk vardır. Arazi ölçümünde gözden kaçtığı için bu küçücük toprak geride kalmıştır. 20. yüzyılın başında belediye, bir cadde ve metro hattı için 250'den fazla binayı yıktı. Hess ailesinin apartmanı da bunlardan biriydi, ama arsanın yalnızca köşesi belediyenin malı olmamıştı. Belediye bunu bağış olarak istedi. Aile reddetti ve buraya “hiçbir zaman kamu kullanımına verilmemiştir” yazan bir karo yerleştirdi. Karo bugün de duruyor."
+      },
+      "berlinWallTreehouse": {
+        "title": "Berlin Duvarı'nın dibindeki kulübe",
+        "description": "Berlin'in merkezinde hurda malzemeden yapılmış iki katlı bir kulübe ve bir bostan vardır. Berlin Duvarı döneminde burası hiçbir ülkenin bakmadığı bir araziydi. Duvar sınırı tam izlemiyordu, Doğu Alman toprağı olan bir yer duvarın batısında kalmıştı. Batı yönetiminin burada yetkisi yoktu, doğudan ise duvar ayırıyordu. 1980'lerin başında Türkiye'den göçen bir adam bu boş araziye sebze ekti ve kulübeyi yaptı. Duvar yıkıldıktan sonra da kaldırılmadı, bakımını bugün ailesi üstleniyor."
+      },
+      "baarle": {
+        "title": "Baarle",
+        "description": "Hollanda'nın güneyindeki Baarle kasabasında Belçika sınırı evlerin ve dükkânların içinden geçer. Kasabanın içine Belçika'ya ait 20'den fazla parça toprak dağılmıştır. Başlangıcı Orta Çağ'a uzanır: iki derebeyi buradaki toprakları küçük parçalara böldü. Sonradan bu topraklar ayrı ülkelere ait oldu ve karmaşık sınır olduğu gibi kaldı. Sınır üzerindeki bir ev, kapısının bulunduğu tarafın ülkesine aittir. Vergi ve kurallar iki ülkede farklı olduğundan, kapısını işine gelen tarafa taşıyan evler de vardır."
+      },
+      "kowloonWalledCity": {
+        "title": "Kowloon Walled City",
+        "description": "Hong Kong'da 1990'lara kadar, yaklaşık 2,6 hektarlık bir alanda 30.000'den fazla kişinin yaşadığı, Kowloon Walled City adlı bir bina yığını vardı. Burayı İngiltere de Çin de doğru dürüst denetleyemediği için ruhsatsız binalar çoğaldı. 19. yüzyılın sonunda İngiltere çevredeki araziyi kiralarken eskiden bir Çin kalesi olan bu yer kapsam dışında bırakıldı. Kimin yöneteceği belirsiz kaldı. II. Dünya Savaşı'ndan sonra buraya sığınmacılar gelince projesiz, ruhsatsız binalar art arda yükseldi. 1990'larda yıkıldı, bugün yerinde bir park var."
+      },
+      "ponteCity": {
+        "title": "Ponte City",
+        "description": "Güney Afrika'nın en büyük şehri Johannesburg'daki Ponte City, ortası boş, 54 katlı silindir biçiminde bir apartmandır. 1990'larda o boşlukta, birkaç kat yüksekliğinde çöp yığılıydı. Oturanlar değişmiş, bina bakımsız kalmıştı. 1975'te tamamlandığında yalnızca beyazların oturabildiği lüks bir apartmandı. Zamanla beyazlar banliyölere taşınınca bankalar bu bölgeye kredi vermeyi kesti, belediye hizmetleri de aksadı. Bugün bina onarılmış durumda ve içinde çalışanlar ile öğrenciler yaşıyor."
+      },
+      "torreDavid": {
+        "title": "Torre David",
+        "description": "Venezuela'nın başkenti Karakas'ta, yapımı yarım kalmış 45 katlı bir binada bir zamanlar yaklaşık 3.000 kişi yaşadı. Ofis binasının inşaatı durup yapı terk edilmişti, şehirde ise evsiz insan çoktu. Bina bir finans şirketinin merkezi olacaktı, ama 1990'ların ortasında yatırımcının ölümü ve finansal kriz inşaatı yarım bıraktı. İnsanlar 2007'de girmeye başladı. Elektriği ve suyu kendileri bağladılar, dükkân da açtılar. Asansör yoktu, 28. kata kadar merdivenle çıkıyorlardı. 2014'ten itibaren başka şehirlere yerleştirildiler."
+      },
+      "sathornUnique": {
+        "title": "Sathorn Unique",
+        "description": "Tayland'ın başkenti Bangkok'un merkezinde 49 katlı terk edilmiş bir bina durur. 1997'deki ekonomik kriz, tamamlanmasına az kala inşaatı durdurdu. O zamanlar Tayland'da ekonomi canlıydı ve lüks konut kuleleri art arda yapılıyordu. Bu binanın da yaklaşık %80'i bitmişti. Ama para birimi aniden değer yitirince şirket zor duruma düştü. Aynı dönemde ülkede yüzlerce inşaat durdu. Çoğu sonradan tamamlandı ya da yıkıldı. Bu binanın para ve mülkiyet sorunları ise çözülmedi, olduğu gibi kaldı."
+      },
+      "johannesburg": {
+        "title": "Johannesburg",
+        "description": "Güney Afrika'nın en büyük şehri Johannesburg'un merkezinde, elektriği ve suyu kesik, yasa dışı biçimde işgal edilmiş pek çok bina vardır. Şirketler ve sakinler banliyölere taşındı, sahipleri de binalarla ilgilenmeyi bıraktı. 1990'ların başına kadar ülkede insanların nerede oturacağı ırka göre belirleniyordu, merkez beyazlara aitti. Kurallar gevşemeye başlayınca ev sahipleri, zayıf durumdaki siyah kiracılardan yüksek kira aldı, onarımı ise bıraktı. Beyazlar ve şirketler kuzeydeki banliyölere gitti, suç örgütleri boş kalan binaları ele geçirdi. Bölgeyi canlandırma çabaları sürüyor."
+      },
+      "lasVegasTunnels": {
+        "title": "Las Vegas'ın tünelleri",
+        "description": "Las Vegas'ın gazinolarının altında, yağmur suyunu taşıyan tüneller vardır ve buralarda 1.000'den fazla insanın yaşadığı söylenir. Çoğu zaman kurudurlar ve çöl sıcağından korunulacak bir yer sunarlar. Sert çöl toprağı yağmuru zor emer, kısa bir sağanak bile şehri su altında bırakabilir. Bu yüzden altına uzun drenaj kanalları yapıldı. Kira artışı ya da işsizlik yüzünden evini yitirenler buralara yerleşti. Ama yağmur yağınca tünellere bir anda su dolar. Zamanında çıkamayıp ölenler de oluyor."
+      },
+      "seoulBanjiha": {
+        "title": "Seul'ün yarı bodrum evleri",
+        "description": "Seul'de, pencereleri neredeyse yol hizasında olan çok sayıda yarı bodrum daire vardır. Acil durumlarda sığınak olsun diye yapılan bodrumlar zamanla konut olarak kullanılmaya başladı. 1970'lerde Kuzey Kore ile gerilim artınca evlere bodrum yapılması istendi. O sırada Seul'e taşradan insan akıyor, oda yetmiyordu. Ev sahipleri bodrumlarını kiraya verdi, devlet de sonradan buna izin verdi. Kirası ucuzdur, ama sağanakta kolayca su basar. 2022'de ölenler oldu. Belediye yarı bodrum konutları azaltmayı planlıyor."
+      },
+      "detroit": {
+        "title": "Detroit",
+        "description": "Bir zamanlar Amerikan otomotiv sanayisinin merkezi olan Detroit'te, yıkılan boş evlerin yerini çimenlikler almıştır. Nüfus, 1950'deki yaklaşık 1,85 milyonun üçte biri dolayına geriledi. Otomobil şirketleri geniş arazi bulmak için yeni fabrikalarını banliyölere ve başka eyaletlere kurdu. Devlet destekli konut kredileri ve otoyollar beyaz aileleri de banliyölere çekti. Siyahların ise banliyöde ev alması engellendi. İş olanaklarının azaldığı şehirde kaldılar. Vergi geliri azalan şehir 2013'te iflas etti. Son yıllarda merkeze şirketler dönmeye başladı."
+      },
+      "pruittIgoe": {
+        "title": "Pruitt-Igoe",
+        "description": "ABD'nin orta kesimindeki St. Louis'de bulunan büyük konut sitesi Pruitt-Igoe, tamamlanmasının üzerinden yalnızca 20 yıl kadar geçmişken havaya uçuruldu. Binaları ayakta tutacak para yetmedi, site harap oldu. 1950'lerde 11 katlı 33 blok yapıldı. Yapımın parasını devlet ödedi, bakım ise sakinlerin kirasıyla karşılanacaktı. Ancak şehrin nüfusu azalıp daireler boşalınca kira toplanamaz oldu. Onarım yapılamadı, suç arttı ve daha çok kişi ayrıldı. 1970'lerde blokların tümü yıkıldı."
+      },
+      "bijlmermeer": {
+        "title": "Bijlmermeer",
+        "description": "Amsterdam'ın kenarındaki Bijlmermeer, geleceğin şehri olarak yapıldı, ama binalarının çoğu yıkıldı. Daireler boş kaldı, bölge güvensizleşti. 1960'ların sonundan itibaren bal peteği biçiminde dizilen yüksek konutlar yükseldi. Araba yolları viyadükte, yaya yolları ise yeşilliklerin içindeydi. Ancak merkeze giden metro ve dükkânlar geç tamamlandı, orta sınıf aileler bahçeli evleri yeğledi. Boş dairelere eski sömürgelerden gelen pek çok göçmen yerleşti, ama destek yetersizdi. Bugün bloklar yerini alçak konutlara bırakıyor ve bölgenin görünümü çok değişti."
+      },
+      "parisBanlieue": {
+        "title": "Paris'in banliyölerindeki siteler",
+        "description": "Paris'in çevresinde, merkezin güzel sokaklarıyla taban tabana zıt büyük toplu konut siteleri dağılmıştır. II. Dünya Savaşı sonrasındaki konut açığını, ucuz arazide çok sayıda ev yaparak kapatma çabasıyla ortaya çıktılar. 1950'lerden 1970'lere kadar fabrika işçileri ve göçmen aileler yerleşti. Sonradan fabrikalar azaldı, işsizlik arttı. Planlanan yol ve raylı hatların bazıları yapılmadı. Merkeze bir saatten fazla uzak siteler var. 2005'te bu bölgelerde gençler ayaklandı ve olaylar bütün ülkeye yayıldı. Bugün yenileme ve yeni raylı hat yapımı sürüyor."
+      },
+      "southBronx": {
+        "title": "Güney Bronx",
+        "description": "New York'un kuzeyindeki Güney Bronx'ta 1970'lerde yangın üstüne yangın çıktı, pek çok yapı adası kül oldu. Bina sahiplerinin sigorta parasını almak için kundakladığı binalar çoktu. Sakinler ayrıldıkça bina değerleri düştü, bankalar da bölgeye kredi vermekten kaçındı. Onarım masrafını çıkarmaz oldu, satış değerinden yüksek bedelle sigortalı binaların sayısı arttı. Para sıkıntısındaki şehir ayrıca bölgedeki birkaç itfaiye birliğini kapattı. Sonraları mahalle dernekleri öne geçerek konutların yeniden yapılmasını üstlendi."
+      },
+      "mumbai": {
+        "title": "Mumbai'nin eski apartmanları",
+        "description": "Hindistan'ın en büyük şehri Mumbai'de yağmurlu mevsimde eski apartmanların çöktüğü olur. Kiralar onlarca yıldır sabit tutuldu, ev sahipleri de onarımı bıraktı. 1947 tarihli yasa, eski binaların kirasını 1940 dolaylarındaki düzeyde dondurdu. Yasa kiracıyı korumak için çıkarılmıştı, ama fiyatlar yükselirken kiralar neredeyse hiç artmadı. Ev sahibinin onarım için ne parası ne de nedeni var. Kiracı da ucuz evini yitirmek istemediğinden çıkmıyor. Yenileme için oturanların onayı gerekiyor ve görüşmeler uzun sürüyor."
+      },
+      "cairoCityOfTheDead": {
+        "title": "Kahire'deki Ölüler Şehri",
+        "description": "Mısır'ın başkenti Kahire'de, eski bir mezarlığın içinde pek çok insanın yaşadığı “Ölüler Şehri” vardır. Merkezdeki kiralar yüksek olduğundan mezarlıktaki binaları ev edinenlerin sayısı arttı. Buradaki mezarların çoğunda, ailelerin ziyarette vakit geçirdiği oda ve avlular bulunur. Bu sayede bir çatı altında yaşanabilir. Önceleri daha çok mezar bekçileri oturuyordu. 20. yüzyılda köyden insanlar gelip konut yetmeyince buraya taşınanlar çoğaldı. Bugün elektrik ve dükkân da var. Yol yapımı için bir bölümü yıkılıyor."
+      },
+      "hongKongSubdividedFlats": {
+        "title": "Hong Kong'da bölünmüş daireler",
+        "description": "Hong Kong'da, tek bir dairenin bölünmesiyle ortaya çıkan ve birkaç metrekarelik odalar hâlinde kiralanan yaklaşık 110.000 konut vardır. Sıradan bir dairenin kirası pek çok kişi için çok yüksektir. Kamu konutlarının kirası ucuzdur, ama yıllarca sıra beklemek gerekir. Eski binaların sahipleri de tek aileye kiralamaktansa daireyi bölüp birçok kişiye kiralayınca daha çok kazanır. Mutfağı tuvaletin dibinde olan, penceresiz odalar da vardır. 2026'da, 8 metrekareden küçük odaları yasaklamak gibi yeni kurallar yürürlüğe girdi."
+      },
+      "jakarta": {
+        "title": "Cakarta",
+        "description": "Endonezya'nın en büyük şehri Cakarta'nın kuzeyinde, deniz seviyesinin altına inen mahalleleri denizden beton bir duvar korur. Yer altı suyu aşırı çekildiği için zemin durmadan çöküyor. Borulu suyun ulaşmadığı pek çok bölge var, evler de fabrikalar da kuyu suyuyla yetindi. Yer altındaki su azalınca toprak sıkışır, üstteki zemin de alçalır. Kuzeyde 10 yılda 2 metreden fazla çöken yerler var. Denizin bastığı, kullanılmayan bir cami bile duruyor. Batan şehir, hükümetin yeni başkenti başka bir adada kurma kararının nedenlerinden biri oldu."
+      },
+      "newOrleans": {
+        "title": "New Orleans",
+        "description": "ABD'nin güneyindeki New Orleans'ın büyük bölümü deniz seviyesinin altındadır ve yağmur suyunun pompalarla dışarı atılması gerekir. Şehir, sulak alanlar kurutularak genişletildi, bunun sonucunda zemin çöktü. Başlangıçta yalnızca nehir kıyısındaki biraz yüksek arazide yerleşim vardı. 20. yüzyılın başında güçlü pompalar çıkınca çevredeki sulak alanlar da konut bölgesi oldu. Ancak suyu çekilen toprak büzüldü, arazi bir kâsenin dibi gibi alçaldı. 2005'teki kasırgada kanal setleri yıkıldı ve şehrin büyük bölümünü su bastı. Nehir kıyısındaki eski şehir ise görece az zarar gördü."
+      },
+      "venice": {
+        "title": "Venedik",
+        "description": "Venedik'in tarihî merkezinde yaşayanların sayısı 1950'lerdeki yaklaşık 170.000'den 50.000'in altına düştü. Turist arttıkça halk için burada yaşamak zorlaştı. Evi turiste kiralamak şehirde oturana kiralamaktan kazançlı olduğundan kiralar yükseldi, kiralık evler azaldı. Yiyecek ve günlük ihtiyaç satan dükkânlar da hediyelik eşyacıya dönüştü. Kalabalık günlerde 80.000'i aşkın turist gelir, turistlere ayrılan yatak sayısı ise artık yaşayanlardan fazladır. Belediye 2024'ten beri kalabalık günlerde günübirlik gelenlerden giriş ücreti alıyor."
+      },
+      "ordos": {
+        "title": "Ordos'un yeni şehri",
+        "description": "Çin'in kuzeyinde İç Moğolistan'daki Ordos'un yeni şehri, tamamlandığı ilk yıllarda kimsenin yaşamadığı bir şehir olarak tanındı. Yaşayacak insanlar gelmeden önce şehrin kendisi bir kerede yapılmıştı. Kömürle zenginleşen Ordos, 2000'lerde 1 milyon kişinin yaşayacağı plana göre geniş yollar ve bir müze yaptı. Daireler de satıldı, ama çoğunu değer artışı bekleyenler aldı ve boş kaldı. Sonradan belediye ve gözde liseler buraya taşınınca aileler çoğaldı. Bugün 100.000'den fazla kişi yaşıyor, ama bu sayı planlananın çok altında."
+      },
+      "forestCity": {
+        "title": "Forest City",
+        "description": "Malezya'nın güneyindeki yapay adalarda bulunan Forest City, 700.000 kişi için planlandı, ama yüksek konut kulelerinin neredeyse tamamı boş. Daireleri alması beklenen Çinliler artık alamaz oldu. Çinli bir şirket şehri komşu Singapur'a yakın bir yere kurdu ve ağırlıklı olarak Çin'deki yatırımcılara satışa çıkardı. Ancak Çin hükümeti yurt dışına para çıkışını sıkı biçimde kısıtladı. Çevrede iş az, daire alanlar da burada pek oturmuyor. Şirket de ağır borç altında. 2024'te şehirde yaklaşık 9.000 kişi yaşıyordu."
+      },
+      "californiaCity": {
+        "title": "California City",
+        "description": "ABD'nin batısındaki çölde yer alan California City'de, evsiz çorak arazi üzerine yalnızca yollar bir ağ gibi çizilmiştir. Büyük bir şehir olması beklendiği için önce yollar yapıldı. 1958'de bir yatırımcı geniş bir arazi aldı, buranın Los Angeles'a denk bir şehir olacağını duyurup parseller sattı. Değer artışı bekleyenlere on binlerce parsel gitti. Oysa burası büyük şehirlere uzaktı, iş de azdı. Ev yapan neredeyse hiç çıkmadı. Yüz ölçümüyle eyaletin üçüncü büyük şehridir, ama nüfusu yalnızca yaklaşık 15.000 kişidir."
+      },
+      "centralia": {
+        "title": "Centralia",
+        "description": "ABD'nin doğusundaki kömür madeni kasabası Centralia'da yer altında 60 yılı aşkın süredir ateş yanıyor ve halkın neredeyse tamamı kasabadan ayrıldı. Yer altındaki kömür tutuşmuştu. 1962'de kasabanın çöplüğünde çıkan yangının kömür katmanına sıçradığı düşünülüyor. Eski maden galerileri her yana uzandığından ateş yer altında yayıldı ve bütün söndürme girişimleri başarısız oldu. Zemin çöktü, zehirli gaz çıktı, devlet de halkı başka yere yerleştirdi. Bir zamanlar yaklaşık 1.000 kişi yaşıyordu, 2020'de beş kişi kalmıştı."
+      },
+      "moynaq": {
+        "title": "Moynak",
+        "description": "Orta Asya ülkesi Özbekistan'daki Moynak'ta, çölün ortasında paslı balıkçı tekneleri dizilidir. Burası eskiden bir liman kasabasıydı, ama kıyısındaki Aral Gölü kurudu. Aral Gölü bir zamanlar dünyanın dördüncü büyük gölüydü. 1960'lardan itibaren Sovyetler Birliği, pamuk yetiştirmek için göle dökülen iki nehrin suyunu tarlalara yönlendirdi. Suyu kesilen göl küçüldükçe küçüldü, kıyısı 100 kilometreden fazla uzaklaştı. Balıkçılık bitti, balık konservesi fabrikası kapandı. Geride kalan tekneler bugün turistlerin görmeye geldiği bir yer oldu."
+      },
+      "mirabel": {
+        "title": "Mirabel Havalimanı",
+        "description": "Kanada'nın doğusundaki büyük şehir Montreal'in dışındaki Mirabel Havalimanı, dünyanın en geniş arazili havalimanlarından biridir, ama buradan tek bir yolcu uçuşu yapılmaz. Merkeze uzak ve aktarması zahmetli olduğundan yolcular onu terk etti. 1975'te eski havalimanının yerini alsın diye açılmıştı. Ancak iç hatlar eskisinde kaldı, aktarma yapanlar uzun süre otobüse binmek zorunda kaldı. Merkeze demiryolu da yapılmadı. Yolcu uçuşları azar azar eski havalimanına döndü ve 2004'te bitti. Bugün burası yük taşımacılığında ve uçak üretiminde kullanılıyor."
+      },
+      "hopewell": {
+        "title": "Bangkok'un sütunları",
+        "description": "Tayland'ın başkenti Bangkok'ta bir demiryolu boyunca, üzerinde hiçbir şey olmayan beton sütunlar kilometrelerce sıralanırdı. Otoyol ile demiryolunu üst üste kuracak büyük proje yarıda kalmıştı. 1990'da başlayan projede her hükümet değişikliğinde yön değişti ve iş ilerlemedi. Döviz krizi de gelince 1998'de iptal edildi. Kalan sütunlar, İngiltere'deki antik anıta benzetilerek “Bangkok'un Stonehenge'i” diye anıldı. Sonradan çoğu yıkıldı ve 2021'de buraya başka bir demiryolu açıldı."
+      },
+      "yuzawa": {
+        "title": "Yuzawa",
+        "description": "Japonya'nın orta kesiminde, dağların arasındaki Yuzawa'da, 8.000 nüfuslu bir kasabadan beklenmeyecek kadar çok yüksek apartman sıralanır. Bunlar, 1980'lerden 1990'ların başına kadar kayağa gelenlere ikinci ev olsun diye art arda yapıldı. Hızlı trenle Tokyo'dan buraya bir saati biraz aşan sürede gelinebiliyordu, ekonomik canlılık da kayak modasıyla aynı döneme denk geldi. Moda geçince kullanılmayan ev için de aidat ve vergi ödendiğinden satmak isteyenler arttı. İstasyona uzak dairelerden 100.000 yene satışa çıkanlar oldu. Son yıllarda taşınanlar çoğaldı, bazı dairelerin fiyatı yükseldi."
+      },
+      "yubari": {
+        "title": "Yubari",
+        "description": "Japonya'nın kuzeyindeki Yubari, bir zamanlar kömürle gelişen bir şehirdi, ama belediye 2007'de iflas etti. Madenler birer birer kapandıktan sonra belediye turizme çok fazla para harcadı. Nüfus, 1960 dolaylarındaki en yüksek düzeyi olan yaklaşık 120.000'den bu yana hep azaldı. Belediye iş alanı açmak için eğlence parkına, kayak merkezine yatırım yaptı, ama beklenen ziyaretçi gelmedi. Borcu ödemek için okullar, hastaneler azaltıldı. Bugün sayısı birkaç bine inen halktan merkezdeki konutlara taşınması isteniyor ve şehir derli toplu hâle getirilmeye çalışılıyor."
+      },
+      "sakishima": {
+        "title": "Sakishima, Osaka",
+        "description": "Japonya'nın Osaka şehrinin kıyısındaki dolgu alanı Sakishima'da, 256 metrelik bir gökdelen çevresindeki her şeyin üzerinde yükselir. Burada yeni bir merkez kurma planı beklendiği gibi yürümedi. Belediye 1980'lerde dolgu alanına ticaret ve bilgi teknolojisi şirketlerini toplamayı planladı. Kule 1995'te tamamlandı, ama ekonomik canlılık çoktan bitmişti ve merkeze uzak olan bu yere şirket gelmedi. İşleten şirket iflas etti, yaklaşık 120 milyar yene mal olan binayı valilik yaklaşık 8,5 milyar yene aldı. Bugün içinde resmî daireler ve bir otel var."
+      },
+      "odaiba": {
+        "title": "Odaiba, Tokyo",
+        "description": "Tokyo kıyısındaki dolgu alanı Odaiba, turistik bir yer olarak bilinir, ama aslında ofis bölgesi olacaktı. Plan sürerken ekonomi bozuldu ve şirketler gelmedi. 1980'lerin sonunda Tokyo'da ofis sıkıntısı vardı. Tokyo yönetimi burada yeni bir iş bölgesi kurmaya karar verdi. Bunun başlangıcı olarak 1996'da büyük bir fuar düzenlenecekti. Ancak şirketler birbiri ardına vazgeçti. Fuarı iptal edeceğine söz veren bir vali seçilince o da yapılmadı. Boş kalan yerlere alışveriş merkezleri ve eğlence tesisleri açıldı, turistler gelmeye başladı."
+      },
+      "naypyidaw": {
+        "title": "Naypyidaw",
+        "description": "Myanmar'ın orta kesimindeki Naypyidaw, hükümetin 2005'te buraya taşınmasıyla başkent oldu. Her yönde on şeritli geniş bir yolu vardır, ama arabaya neredeyse rastlanmaz. Hükümet burayı boş arazi üzerine sıfırdan planlayıp kurdu ve yaşayan insan sayısına göre fazlasıyla büyük yollar yaptı. Taşınma nedenini, eski başkent Yangon'un kalabalık olması ve ülkenin kenarına fazla yakın durmasıyla açıkladı. Ancak ticaret ve iş Yangon'da kaldı, gelenler çoğunlukla memurlar ve aileleriydi. Resmî daireler ile konutlar da birbirinden uzaktır, yürüyen insan azdır."
+      },
+      "canberra": {
+        "title": "Canberra",
+        "description": "Avustralya'nın başkenti Canberra'da yerleşim alanlarının arasında geniş ormanlar ve otlaklar durur, yabani kangurulara sık rastlanır. Şehir, doğayı koruyarak büyüyecek biçimde planlandı. Sidney ve Melbourne başkent olmak için yarışınca aralarında yeni bir başkent kurulması kararlaştırıldı. Nüfus artınca tek bir yerleşimi genişletmek yerine, birbirinden uzak birkaç küçük şehir yapıldı ve aralarındaki tepeler doğal hâliyle bırakıldı. Bugün de halkın neredeyse yarısı, bir doğa koruma alanına 500 metreden yakın oturuyor."
+      },
+      "brasilia": {
+        "title": "Brasília",
+        "description": "Brezilya'nın başkenti Brasília, iç bölgedeki bir yaylada sıfırdan kurulmuş planlı bir şehirdir. Havadan bir uçağa benzer, ama başkentte çalışanların çoğu bu biçimin dışındaki şehirlerde oturur. Merkezde çalışan herkese yetecek yer ayrılmamıştı. 1950'lerin sonunda inşaat için ülkenin dört bir yanından on binlerce işçi geldi, ama iş bittikten sonra nerede yaşayacakları yeterince düşünülmemişti. Bunun üzerine çevrede art arda uydu kentler kuruldu. Merkezde kiralar yüksektir, bugün de pek çok kişi uzaktan gidip gelir."
+      },
+      "chandigarh": {
+        "title": "Chandigarh",
+        "description": "Hindistan'ın kuzeyindeki planlı şehir Chandigarh'ta en gözde turistik yer, hurdadan yapılmış bir heykel bahçesidir. Bahçe şehir planında yoktu. Yolları denetleyen bir görevli onu tek başına, gizlice yapmaya başladı. 1950'lerde burada eyaletin yeni başkenti kuruluyordu ve yıkılan binalardan bol miktarda atık çıkıyordu. Adam bunları topladı, bina yapmanın yasak olduğu bir ormanda 18 yıl boyunca heykel yaptı. 1975'te ortaya çıkınca yıkılacak gibi oldu, ama halkın desteğiyle kurtuldu. Bugün resmî bir park olarak ziyarete açık."
+      },
+      "astana": {
+        "title": "Astana",
+        "description": "Orta Asya ülkesi Kazakistan'ın başkenti Astana, kışın sıcaklığın −30 °C'nin altına inebildiği bozkırda kuruludur. Başkent bu sert iklime taşındı, çünkü önceki başkent ülkenin güneydoğu ucundaydı ve deprem tehlikesi yüksekti. 1997'de hükümet başkenti güneydeki Almatı'dan ülkenin ortasına daha yakın olan bu şehre aldı. Rus nüfusun yoğun olduğu kuzeyle bağı güçlendirmenin de amaçlandığı söylenir. Sonra bozkırda gökdelenler ve resmî binalar art arda yükseldi. Soğuk kışlar için, plajlı havuzu olan dev bir çadır biçiminde alışveriş merkezi bile var."
+      },
+      "abuja": {
+        "title": "Abuja",
+        "description": "Batı Afrika ülkesi Nijerya'nın başkenti Abuja, neredeyse ülkenin tam ortasında kurulmuş yeni bir şehirdir. Burası, belirli bir etnik grubun ya da dinin merkezi olmadığı için seçildi. Ülkede 250'den fazla etnik grup vardır. Kuzeyde çok sayıda Müslüman, güneyde çok sayıda Hristiyan yaşar. Eski başkent Lagos güneybatı ucundaydı, nüfusu da aşırı artmıştı. Taşınma kararı 1976'da alındı, 1991'de Abuja resmen başkent oldu. Merkezinde hem büyük bir cami hem de büyük bir kilise var."
+      },
+      "sejong": {
+        "title": "Sejong",
+        "description": "Güney Kore'nin ortasındaki Sejong, birçok bakanlığın bulunduğu bir yönetim şehridir, ama başkent değildir. Başkenti taşıma planını mahkeme durdurdu. 2000'lerin başında hükümet, Seul'deki yığılmayı hafifletmek için yeni bir başkent kurmak istedi. Ancak 2004'te Anayasa Mahkemesi, Seul'ün başkentliğinin anayasayla aynı ağırlıkta bir teamül olduğuna karar verdi. Bu yüzden bakanlıkların yalnızca bir kısmı taşındı. Parlamento Seul'de kaldı ve birçok memur her toplantıda yaklaşık 120 kilometre uzaktaki Seul'e gidiyor."
+      },
+      "egyptNewCapital": {
+        "title": "Mısır'ın yeni idari başkenti",
+        "description": "Mısır'ın başkenti Kahire'nin doğusundaki çölde, Afrika'nın en yüksek binasının ve dev bir caminin bulunduğu yeni bir şehir kuruluyor. Amaç, 20 milyona yakın kişinin yaşadığı Kahire metropolünden resmî kurumları ve insanları taşımak. Mısır'ın neredeyse tamamı çöldür, nüfusun büyük bölümü Nil kıyısındaki dar şeride sıkışmıştır. Devlet daha önce de çölde şehirler kurdu, ama iş azdı ve nüfus umulduğu gibi artmadı. Bu kez önce bakanlıklar taşınıyor, 2023'ten beri birçoğu buraya geçti. Plana göre burada yaklaşık 6,5 milyon kişi yaşayacak."
+      },
+      "saintPetersburg": {
+        "title": "St. Petersburg",
+        "description": "Rusya'nın eski başkenti St. Petersburg'un merkezinde binalar aynı hizadadır, yalnızca kilise kuleleri yukarı uzanır. 19. yüzyılda çarın sarayından yüksek bina yapılması yasaklandı. Şehri 18. yüzyılın başında Çar I. Petro, Avrupa'ya açılan kapı olarak nehir ağzındaki bir bataklıkta kurdu. Düzenli bir görünüm önemsendi, yapılaşma da ayrıntılı kurallara bağlandı. 1844'te sarayın yüksekliği, sıradan binalar için üst sınır sayıldı. Bu kural 20. yüzyılın başına kadar sürdü ve bugünkü görünümün temelini oluşturdu."
+      },
+      "palmanova": {
+        "title": "Palmanova",
+        "description": "İtalya'nın kuzeydoğusundaki Palmanova kasabası havadan bakıldığında kusursuz bir yıldız biçimindedir. Düşman hangi yönden gelirse gelsin, surların başka bir noktasından ateş edilebilsin diye kale olarak tasarlandı. 16. yüzyılın sonunda Venedik Cumhuriyeti onu sınırını korumak için yaptı. Çok sayıda insanın yaşayacağı ideal bir şehir olması da planlanmıştı, ama savaş çıkabilecek bir sınır kasabasına kimse gelmek istemedi. Cumhuriyet de 1622'de suçluları affetti, arsa ve inşaat malzemesi verip buraya yerleştirdi. Yıldız biçimindeki surlar bugün de duruyor ve Dünya Mirası listesinde."
+      },
+      "karlsruhe": {
+        "title": "Karlsruhe",
+        "description": "Almanya'nın güneybatısındaki Karlsruhe'de saraydan 32 yol, ışınlar gibi dağılır. Şehir, boş bir ormanın ortasında saray merkez alınarak kuruldu. 18. yüzyılın başında buranın hükümdarı yaşadığı şehrin halkıyla anlaşmazlığa düştü, yeni bir saray yaptırıp oraya taşındı. Sarayın kulesinden bütün yollar görülebilir. Ormana insan çekmek için gelenlere arsa verildi, vergi de alınmadı. Yerleşim sarayın güneyinde kurulduğundan şehir açılmış bir yelpazeye benzer."
+      },
+      "jaipur": {
+        "title": "Jaipur",
+        "description": "Hindistan'ın kuzeybatısındaki Jaipur'un eski şehrinde bütün binalar kızıla çalan pembe renktedir. 1876'da bir İngiliz prensini karşılamak için bütün şehir boyandı. O zamanlar Hindistan İngiliz yönetimindeydi ve bölgenin kralının pembeyi hoş geldin rengi olarak seçtiği söylenir. Sonrasında da eski şehirdeki binaların bu renge boyanması kural olarak kaldı. 18. yüzyılda planlı olarak kurulan şehirde geniş yollar ızgara biçimindedir. Düzenli görünümü Dünya Mirası listesindedir."
+      },
+      "savannah": {
+        "title": "Savannah",
+        "description": "ABD'nin güneyindeki Savannah'nın tarihî merkezinde yürürken birkaç dakikada bir ağaç gölgeli bir meydana çıkarsınız. Şehir, bir meydan ve çevresindeki arazinin bir birim sayılmasıyla kuruldu. Şehri 18. yüzyılda İngiltere'den gelen göçmenler kurdu, her aileye aynı büyüklükte arazi verildi. Meydanlar pazar, toplantı ve asker eğitimi için kullanıldı. Şehir büyüdükçe aynı birimler yan yana eklendi, meydan sayısı da arttı. 1950'lerde meydanlardan biri otoparka dönüşünce tarihî dokuyu koruma hareketi doğdu. Bugün 22 meydan kalmıştır."
+      },
+      "saltLakeCity": {
+        "title": "Salt Lake City",
+        "description": "ABD'nin batısındaki Salt Lake City'nin merkezinde caddeler yaklaşık 40 metre genişliktedir ve karşıya yürümek zaman alır. Yollar, otomobilden önceki dönemde çizilmiş bir şehir planına göre açıldı. Şehri bir Hristiyan mezhebinin üyeleri kurdu. 1847'de buraya gelmeden önce de ellerinde kiliselerinin hazırladığı bir ideal şehir planı vardı. Her yapı adasının kenarı da yaklaşık 200 metredir ve her evin bir bostanı olabilecek büyüklüktedir. “Öküz arabaları dönebilsin diye geniş yapıldı” hikâyesi ünlüdür, ama sonradan yayıldığı düşünülüyor."
+      },
+      "miltonKeynes": {
+        "title": "Milton Keynes",
+        "description": "Londra'nın kuzeybatısındaki Milton Keynes'te çok az trafik ışığı, buna karşılık 100'den fazla dönel kavşak vardır. Şehir, arabalar olabildiğince durmadan gidebilsin diye böyle planlandı. Londra'nın konut açığını hafifletmek için 1960'ların sonundan itibaren tarlaların ortasında yeni kuruldu. Ana yollar yaklaşık 1 kilometre aralıklı bir ızgara oluşturur, kesiştikleri yerlerin neredeyse tamamı dönel kavşaktır. Yaya ve bisiklet yolları ayrıdır, ana yolların altından ya da üstünden geçer. Ancak her yer birbirine benzediğinden, yöreyi bilmeyenlerin kolayca yolunu kaybettiği söylenir."
+      },
+      "nowaHuta": {
+        "title": "Nowa Huta",
+        "description": "Polonya'nın güneyindeki tarihî şehir Krakov'un doğusunda kurulan Nowa Huta, kilisesi olmayan bir şehir olarak planlandı. Komünist hükümet, dine dayanmayan ideal bir işçi şehri kurmak istiyordu. 1949'da dev bir çelik fabrikasıyla birlikte yapımına başlandı. Ancak köyden gelen işçilerin çoğu Katolikti ve kilise istedi. 1960'ta yetkililer halkın diktiği haçı kaldırmaya kalkınca şiddetli çatışmalar çıktı. Halk yaklaşık 10 yılda kendi kilisesini yaptı ve 1977'de tamamladı."
+      },
+      "laGrandeMotte": {
+        "title": "La Grande-Motte",
+        "description": "Fransa'nın Akdeniz kıyısındaki La Grande-Motte, piramit biçimli apartmanların sıralandığı bir sahil tatil beldesidir. Devlet, yeni bir turizm bölgesi yaratmak için bütün şehrin tasarımını tek bir mimara verdi. 1960'larda yaz tatilinde İspanya kıyılarına gidenler çoğalıyordu, hükümet de kendi kıyılarında turizm bölgeleri istedi. Seçilen yer, sivrisineği bol, neredeyse kimsenin yaşamadığı bir sulak alandı. Sivrisinekler yok edildi, ağaçlar dikildi ve şehir sıfırdan kuruldu. Basamaklı biçim birçok daireye güneş sağlar, deniz rüzgârını da yumuşatır."
+      },
+      "masdarCity": {
+        "title": "Masdar City",
+        "description": "Orta Doğu'daki Birleşik Arap Emirlikleri'nde kurulan Masdar City, arabasız bir gelecek şehri olarak planlandı, ama bugün burada sıradan arabalar da kullanılıyor. Arabanın yerini alacak sistem çok pahalıya geldi. 2006'da başlayan plan, yalnızca yenilenebilir enerjiyle yaşayan bir şehir hedefliyordu. Bütün şehir yaklaşık 7 metre yükseltilecek, altında küçük sürücüsüz elektrikli arabalar işleyecekti. Ancak küresel finans krizi masrafları kısmaya zorladı, şehri yükseltme planından vazgeçildi. Sürücüsüz arabalar yalnızca yaklaşık 800 metrelik bir kesimde çalışıyor."
+      },
+      "fordlandia": {
+        "title": "Fordlândia",
+        "description": "Brezilya'nın Amazon ormanlarının derinlerinde, Amerikan tarzı evlerin ve bir su kulesinin hâlâ durduğu Fordlândia adlı bir yerleşim vardır. 1920'lerin sonunda Amerikan otomobil şirketi Ford, burayı lastik için kauçuk üretmek amacıyla kurdu. Şirket ormanı açıp kauçuk ağaçları dikti, işçilerden de Amerikan tarzı yemek yemelerini ve yaşamalarını istedi. Hoşnutsuz işçiler 1930'da yemekhanede ayaklandı. Ağaçlar sık dikildiğinden hastalıklar da hızla yayıldı. Otomobile yetecek kauçuk hiç elde edilemedi, 1945'te Ford burayı bıraktı."
       }
     }
   }

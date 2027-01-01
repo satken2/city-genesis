@@ -50,7 +50,9 @@ Spanish uses distinct codes for Spain (`es-ES`) and Latin America (`es-419`). Br
 For right-to-left languages such as Arabic, the content of each window is mirrored, while window placement on screen is not. Write horizontal spacing, positions, and text alignment with logical properties. Charts, maps, canvases, and components that place elements by physical coordinates are not mirrored.
 Request names and descriptions of master data such as building types and products from the core's master data API using the current display language.
 
-Player-facing explanations should give concrete causes, consequences of actions, and things to check when making decisions. Treat loading-screen Tips as part of the manual, explaining what city-building choices lead to without exposing internal formulas or processing steps. Each item should introduce the context needed to understand it on its own, without familiarity with other Tips or earlier wording. When expanding an explanation, preserve its subject and original humor instead of padding it with obvious cautions.
+Player-facing explanations should give concrete causes, consequences of actions, and things to check when making decisions, without exposing internal formulas or processing steps. Do not pad them with obvious cautions.
+
+Loading-screen Tips are short reads about real cityscapes and how they came to be; they do not explain game mechanics. Write each one so that someone who has never been to the country can understand it on its own: start with where and what the place is, then the unusual sight, its direct cause, and the background. Use only the name of the subject as the title, not a maxim or a lesson.
 
 Scenario descriptions and goal texts are author-entered multilingual data, separate from UI translation resources. Use common input and resolution mechanisms, falling back to mandatory English when the display language is missing. The language of city proper names is also independent of UI language.
 
