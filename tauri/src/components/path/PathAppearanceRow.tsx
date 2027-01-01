@@ -6,21 +6,29 @@ import type { PathData } from "../../types";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { IPC_EVENT_PATH_APPEARANCES, queryPathAppearances, sendSessionReload, type PathAppearances } from "../../utils/ipc";
 import { PATH_APPEARANCE_STANDARD } from "../../constants";
+import appearanceNames from "../../data/pathAppearances.json";
 
 import "./PathDetailPanel.css";
 
+/** An appearance to choose, with its key under `path.appearanceNames`. Models of an asset pack have no name. */
+export type PathAppearanceOption = { number: number; name?: string };
+
+const NAMES: Record<string, Record<string, string>> = appearanceNames;
+
 /**
- * Appearance numbers the variant has in the open city (asked from Unity, which alone knows the models).
+ * Appearances the variant has in the open city (asked from Unity, which alone knows the models).
  * Empty until Unity replies, and stays empty when Unity is not connected.
  */
-export function usePathAppearances(windowType: string, variant: number | undefined): number[] {
-  const [appearances, setAppearances] = useState<number[]>([]);
+export function usePathAppearances(windowType: string, variant: number | undefined): PathAppearanceOption[] {
+  const [appearances, setAppearances] = useState<PathAppearanceOption[]>([]);
   useEffect(() => {
     setAppearances([]);
     if (variant === undefined) return;
     let disposed = false;
     const unlisten = listen<PathAppearances>(IPC_EVENT_PATH_APPEARANCES, event => {
-      if (!disposed && event.payload.variant === variant) setAppearances(event.payload.appearances);
+      if (disposed || event.payload.variant !== variant) return;
+      const names = event.payload.bundled ? NAMES[variant] : undefined;
+      setAppearances(event.payload.appearances.map(number => ({ number, name: names?.[number] })));
     });
     void unlisten.then(() => disposed ? undefined : queryPathAppearances(windowType, variant)).catch(() => undefined);
     return () => { disposed = true; void unlisten.then(off => off()); };
@@ -33,15 +41,19 @@ export function usePathAppearances(windowType: string, variant: number | undefin
  * pack, or a rebuilt variant) stays selectable so the player can see and change it; Unity draws it as standard.
  */
 export function PathAppearanceSelect({ value, appearances, disabled, onChange }: {
-  value: number; appearances: number[]; disabled: boolean; onChange: (appearance: number) => void;
+  value: number; appearances: PathAppearanceOption[]; disabled: boolean; onChange: (appearance: number) => void;
 }) {
   const { t } = useTranslation();
-  const options = [...new Set([PATH_APPEARANCE_STANDARD, ...appearances, value])].sort((a, b) => a - b);
+  const names = new Map(appearances.map(({ number, name }) => [number, name]));
+  const label = (number: number) => {
+    if (number === PATH_APPEARANCE_STANDARD) return t("path.appearanceStandard");
+    const name = names.get(number);
+    return name ? t(`path.appearanceNames.${name}`) : t("path.appearanceNumber", { number });
+  };
+  const options = [...new Set([PATH_APPEARANCE_STANDARD, ...names.keys(), value])].sort((a, b) => a - b);
   return <select id="path-appearance" className="zone-change-select" value={value} disabled={disabled}
     onChange={e => onChange(Number(e.target.value))}>
-    {options.map(number => <option key={number} value={number}>
-      {number === PATH_APPEARANCE_STANDARD ? t("path.appearanceStandard") : t("path.appearanceNumber", { number })}
-    </option>)}
+    {options.map(number => <option key={number} value={number}>{label(number)}</option>)}
   </select>;
 }
 
@@ -50,7 +62,7 @@ export function PathAppearanceSelect({ value, appearances, disabled, onChange }:
  * The choice is saved immediately, and Unity redraws the path.
  */
 export function PathAppearanceRow({ path, appearances, apiBaseUrl, onSaved, disabled = false }: {
-  path: PathData; appearances: number[]; apiBaseUrl: string; onSaved: (path: PathData) => void; disabled?: boolean;
+  path: PathData; appearances: PathAppearanceOption[]; apiBaseUrl: string; onSaved: (path: PathData) => void; disabled?: boolean;
 }) {
   const { t } = useTranslation();
   const [saving, setSaving] = useState(false);

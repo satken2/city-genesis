@@ -41,8 +41,11 @@ export async function sendClockSettings(cycleSeconds: number, stopped: boolean, 
 export async function sendClockExtension(seconds: number): Promise<void> {
   await invoke("send_window_action", { windowType: "cockpit", entity: null, action: "clock:extend", params: { seconds } });
 }
-/** appearances: the variant's appearance numbers, ascending, in the open city's pack or standard assets (standard itself is not listed). */
-export type PathAppearances = { variant: number; appearances: number[] };
+/**
+ * appearances: the variant's appearance numbers, ascending, in the open city's pack or standard assets (standard itself is not listed).
+ * bundled: the models are the standard assets, so data/pathAppearances.json names their numbers.
+ */
+export type PathAppearances = { variant: number; appearances: number[]; bundled: boolean };
 export const IPC_EVENT_PATH_APPEARANCES = "path:appearances";
 /** Ask Unity which appearances the variant has; only Unity knows the models. Unity replies with `path:appearances`. */
 export async function queryPathAppearances(windowType: string, variant: number): Promise<void> {

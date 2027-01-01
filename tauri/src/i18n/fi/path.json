@@ -22,6 +22,18 @@
     "appearance": "Ulkoasu",
     "appearanceStandard": "Vakio",
     "appearanceNumber": "Ulkoasu {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Ristikkosilta",
+      "archBridge": "Kaarisilta",
+      "curvedTrussBridge": "Kaarevapaarteinen ristikkosilta",
+      "blockSidewalk": "Betonikivetyt jalkakäytävät",
+      "lawnSidewalk": "Nurmikaistaiset jalkakäytävät",
+      "stoneSidewalk": "Luonnonkiviset jalkakäytävät",
+      "stonePaving": "Mukulakivi",
+      "glass": "Lasi",
+      "retro": "Retro",
+      "openAir": "Avoin"
+    },
     "durability": "Kunto",
     "noise": "Melu",
     "airPollution": "Ilmansaasteet",

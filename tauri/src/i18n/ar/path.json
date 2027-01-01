@@ -22,6 +22,18 @@
     "appearance": "المظهر",
     "appearanceStandard": "قياسي",
     "appearanceNumber": "المظهر {{number}}",
+    "appearanceNames": {
+      "trussBridge": "جسر جملوني",
+      "archBridge": "جسر قوسي",
+      "curvedTrussBridge": "جسر جملوني بوتر منحنٍ",
+      "blockSidewalk": "أرصفة مبلطة بالبلاط",
+      "lawnSidewalk": "أرصفة معشبة",
+      "stoneSidewalk": "أرصفة حجرية",
+      "stonePaving": "طريق مرصوف بالحجر",
+      "glass": "زجاجي",
+      "retro": "عتيق",
+      "openAir": "مفتوح"
+    },
     "durability": "المتانة",
     "noise": "الضوضاء",
     "airPollution": "تلوث الهواء",

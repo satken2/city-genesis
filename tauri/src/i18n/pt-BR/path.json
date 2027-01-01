@@ -22,6 +22,18 @@
     "appearance": "Aparência",
     "appearanceStandard": "Padrão",
     "appearanceNumber": "Aparência {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Ponte em treliça",
+      "archBridge": "Ponte em arco",
+      "curvedTrussBridge": "Ponte em treliça com banzo curvo",
+      "blockSidewalk": "Calçadas de blocos",
+      "lawnSidewalk": "Calçadas com gramado",
+      "stoneSidewalk": "Calçadas de pedra",
+      "stonePaving": "Paralelepípedos",
+      "glass": "Vidro",
+      "retro": "Retrô",
+      "openAir": "Aberta"
+    },
     "durability": "Durabilidade",
     "noise": "Ruído",
     "airPollution": "Poluição do ar",

@@ -22,6 +22,18 @@
     "appearance": "외관",
     "appearanceStandard": "표준",
     "appearanceNumber": "외관 {{number}}",
+    "appearanceNames": {
+      "trussBridge": "트러스교",
+      "archBridge": "아치교",
+      "curvedTrussBridge": "곡현 트러스교",
+      "blockSidewalk": "블록 포장 보도",
+      "lawnSidewalk": "잔디가 있는 보도",
+      "stoneSidewalk": "석재 포장 보도",
+      "stonePaving": "돌길",
+      "glass": "유리 외벽",
+      "retro": "레트로",
+      "openAir": "개방형"
+    },
     "durability": "내구도",
     "noise": "소음",
     "airPollution": "대기 오염",

@@ -22,6 +22,18 @@
     "appearance": "Внешний вид",
     "appearanceStandard": "Стандартный",
     "appearanceNumber": "Внешний вид {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Ферменный мост",
+      "archBridge": "Арочный мост",
+      "curvedTrussBridge": "Ферменный мост с криволинейным поясом",
+      "blockSidewalk": "Тротуары из плитки",
+      "lawnSidewalk": "Тротуары с газоном",
+      "stoneSidewalk": "Каменные тротуары",
+      "stonePaving": "Брусчатка",
+      "glass": "Стеклянный",
+      "retro": "Ретро",
+      "openAir": "Открытый"
+    },
     "durability": "Прочность",
     "noise": "Шум",
     "airPollution": "Загрязнение воздуха",

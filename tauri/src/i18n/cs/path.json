@@ -22,6 +22,18 @@
     "appearance": "Vzhled",
     "appearanceStandard": "Standardní",
     "appearanceNumber": "Vzhled {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Příhradový most",
+      "archBridge": "Obloukový most",
+      "curvedTrussBridge": "Příhradový most se zakřiveným pásem",
+      "blockSidewalk": "Chodníky ze zámkové dlažby",
+      "lawnSidewalk": "Chodníky s trávníkem",
+      "stoneSidewalk": "Kamenné chodníky",
+      "stonePaving": "Kamenná dlažba",
+      "glass": "Prosklený",
+      "retro": "Retro",
+      "openAir": "Otevřený"
+    },
     "durability": "Životnost",
     "noise": "Hluk",
     "airPollution": "Znečištění ovzduší",

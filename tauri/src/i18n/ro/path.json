@@ -22,6 +22,18 @@
     "appearance": "Aspect",
     "appearanceStandard": "Standard",
     "appearanceNumber": "Aspect {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Pod cu zăbrele",
+      "archBridge": "Pod în arc",
+      "curvedTrussBridge": "Pod cu zăbrele cu talpă curbă",
+      "blockSidewalk": "Trotuare din pavele",
+      "lawnSidewalk": "Trotuare cu gazon",
+      "stoneSidewalk": "Trotuare din piatră",
+      "stonePaving": "Piatră cubică",
+      "glass": "Sticlă",
+      "retro": "Retro",
+      "openAir": "Deschis"
+    },
     "durability": "Durabilitate",
     "noise": "Zgomot",
     "airPollution": "Poluarea aerului",

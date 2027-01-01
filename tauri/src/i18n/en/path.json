@@ -22,6 +22,18 @@
     "appearance": "Appearance",
     "appearanceStandard": "Standard",
     "appearanceNumber": "Appearance {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Truss bridge",
+      "archBridge": "Arch bridge",
+      "curvedTrussBridge": "Curved-chord truss bridge",
+      "blockSidewalk": "Block-paved sidewalks",
+      "lawnSidewalk": "Sidewalks with lawns",
+      "stoneSidewalk": "Stone-paved sidewalks",
+      "stonePaving": "Cobblestone",
+      "glass": "Glass",
+      "retro": "Retro",
+      "openAir": "Open-air"
+    },
     "durability": "Durability",
     "noise": "Noise",
     "airPollution": "Air Pollution",

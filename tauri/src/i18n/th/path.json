@@ -22,6 +22,18 @@
     "appearance": "รูปลักษณ์",
     "appearanceStandard": "มาตรฐาน",
     "appearanceNumber": "รูปลักษณ์ {{number}}",
+    "appearanceNames": {
+      "trussBridge": "สะพานโครงถัก",
+      "archBridge": "สะพานโค้ง",
+      "curvedTrussBridge": "สะพานโครงถักคอร์ดโค้ง",
+      "blockSidewalk": "ทางเท้าปูบล็อก",
+      "lawnSidewalk": "ทางเท้ามีสนามหญ้า",
+      "stoneSidewalk": "ทางเท้าปูหิน",
+      "stonePaving": "ถนนปูหิน",
+      "glass": "กระจก",
+      "retro": "ย้อนยุค",
+      "openAir": "เปิดโล่ง"
+    },
     "durability": "ความทนทาน",
     "noise": "เสียงรบกวน",
     "airPollution": "มลพิษทางอากาศ",

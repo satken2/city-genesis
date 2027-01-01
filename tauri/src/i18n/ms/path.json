@@ -22,6 +22,18 @@
     "appearance": "Rupa",
     "appearanceStandard": "Standard",
     "appearanceNumber": "Rupa {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Jambatan kekuda",
+      "archBridge": "Jambatan gerbang",
+      "curvedTrussBridge": "Jambatan kekuda lengkung",
+      "blockSidewalk": "Kaki lima blok turapan",
+      "lawnSidewalk": "Kaki lima berumput",
+      "stoneSidewalk": "Kaki lima batu",
+      "stonePaving": "Jalan berbatu",
+      "glass": "Kaca",
+      "retro": "Retro",
+      "openAir": "Terbuka"
+    },
     "durability": "Ketahanan",
     "noise": "Bunyi bising",
     "airPollution": "Pencemaran udara",

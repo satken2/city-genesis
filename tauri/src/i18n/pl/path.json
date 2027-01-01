@@ -22,6 +22,18 @@
     "appearance": "Wygląd",
     "appearanceStandard": "Standardowy",
     "appearanceNumber": "Wygląd {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Most kratownicowy",
+      "archBridge": "Most łukowy",
+      "curvedTrussBridge": "Most kratownicowy z zakrzywionym pasem",
+      "blockSidewalk": "Chodniki z kostki",
+      "lawnSidewalk": "Chodniki z trawnikiem",
+      "stoneSidewalk": "Chodniki kamienne",
+      "stonePaving": "Bruk kamienny",
+      "glass": "Szklany",
+      "retro": "Retro",
+      "openAir": "Otwarty"
+    },
     "durability": "Trwałość",
     "noise": "Hałas",
     "airPollution": "Zanieczyszczenie powietrza",

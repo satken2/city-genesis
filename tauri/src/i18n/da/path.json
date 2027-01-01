@@ -22,6 +22,18 @@
     "appearance": "Udseende",
     "appearanceStandard": "Standard",
     "appearanceNumber": "Udseende {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Gitterbro",
+      "archBridge": "Buebro",
+      "curvedTrussBridge": "Gitterbro med krum overflange",
+      "blockSidewalk": "Fortove med belægningssten",
+      "lawnSidewalk": "Fortove med græs",
+      "stoneSidewalk": "Fortove af natursten",
+      "stonePaving": "Brosten",
+      "glass": "Glas",
+      "retro": "Retro",
+      "openAir": "Åben"
+    },
     "durability": "Holdbarhed",
     "noise": "Støj",
     "airPollution": "Luftforurening",

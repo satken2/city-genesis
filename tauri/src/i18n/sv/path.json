@@ -22,6 +22,18 @@
     "appearance": "Utseende",
     "appearanceStandard": "Standard",
     "appearanceNumber": "Utseende {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Fackverksbro",
+      "archBridge": "Bågbro",
+      "curvedTrussBridge": "Fackverksbro med krökt överram",
+      "blockSidewalk": "Trottoarer med marksten",
+      "lawnSidewalk": "Trottoarer med gräsremsor",
+      "stoneSidewalk": "Trottoarer av natursten",
+      "stonePaving": "Gatsten",
+      "glass": "Glas",
+      "retro": "Retro",
+      "openAir": "Öppen"
+    },
     "durability": "Hållbarhet",
     "noise": "Buller",
     "airPollution": "Luftföroreningar",

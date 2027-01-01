@@ -22,6 +22,18 @@
     "appearance": "Aspeto",
     "appearanceStandard": "Normal",
     "appearanceNumber": "Aspeto {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Ponte em treliça",
+      "archBridge": "Ponte em arco",
+      "curvedTrussBridge": "Ponte em treliça com banzo curvo",
+      "blockSidewalk": "Passeios em blocos",
+      "lawnSidewalk": "Passeios com relvado",
+      "stoneSidewalk": "Passeios em pedra",
+      "stonePaving": "Calçada de pedra",
+      "glass": "Vidro",
+      "retro": "Retro",
+      "openAir": "Aberta"
+    },
     "durability": "Durabilidade",
     "noise": "Ruído",
     "airPollution": "Poluição atmosférica",

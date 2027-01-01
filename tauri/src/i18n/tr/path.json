@@ -22,6 +22,18 @@
     "appearance": "Görünüm",
     "appearanceStandard": "Standart",
     "appearanceNumber": "Görünüm {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Kafes kiriş köprü",
+      "archBridge": "Kemer köprü",
+      "curvedTrussBridge": "Kavisli başlıklı kafes köprü",
+      "blockSidewalk": "Parke taşlı kaldırımlar",
+      "lawnSidewalk": "Çimli kaldırımlar",
+      "stoneSidewalk": "Taş kaldırımlar",
+      "stonePaving": "Arnavut kaldırımı",
+      "glass": "Cam",
+      "retro": "Retro",
+      "openAir": "Açık"
+    },
     "durability": "Dayanıklılık",
     "noise": "Gürültü",
     "airPollution": "Hava kirliliği",

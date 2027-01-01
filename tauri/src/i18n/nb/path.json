@@ -22,6 +22,18 @@
     "appearance": "Utseende",
     "appearanceStandard": "Standard",
     "appearanceNumber": "Utseende {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Fagverksbru",
+      "archBridge": "Buebru",
+      "curvedTrussBridge": "Fagverksbru med krum overgurt",
+      "blockSidewalk": "Fortau med belegningsstein",
+      "lawnSidewalk": "Fortau med plen",
+      "stoneSidewalk": "Fortau av naturstein",
+      "stonePaving": "Brostein",
+      "glass": "Glass",
+      "retro": "Retro",
+      "openAir": "Åpen"
+    },
     "durability": "Holdbarhet",
     "noise": "Støy",
     "airPollution": "Luftforurensning",

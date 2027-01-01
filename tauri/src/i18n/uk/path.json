@@ -22,6 +22,18 @@
     "appearance": "Зовнішній вигляд",
     "appearanceStandard": "Стандартний",
     "appearanceNumber": "Вигляд {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Ферменний міст",
+      "archBridge": "Арковий міст",
+      "curvedTrussBridge": "Ферменний міст із криволінійним поясом",
+      "blockSidewalk": "Тротуари з плитки",
+      "lawnSidewalk": "Тротуари з газоном",
+      "stoneSidewalk": "Кам’яні тротуари",
+      "stonePaving": "Бруківка",
+      "glass": "Скляний",
+      "retro": "Ретро",
+      "openAir": "Відкритий"
+    },
     "durability": "Міцність",
     "noise": "Шум",
     "airPollution": "Забруднення повітря",

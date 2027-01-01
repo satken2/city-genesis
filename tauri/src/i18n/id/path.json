@@ -22,6 +22,18 @@
     "appearance": "Tampilan luar",
     "appearanceStandard": "Standar",
     "appearanceNumber": "Tampilan luar {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Jembatan rangka",
+      "archBridge": "Jembatan lengkung",
+      "curvedTrussBridge": "Jembatan rangka batang lengkung",
+      "blockSidewalk": "Trotoar paving blok",
+      "lawnSidewalk": "Trotoar berumput",
+      "stoneSidewalk": "Trotoar batu alam",
+      "stonePaving": "Jalan batu",
+      "glass": "Kaca",
+      "retro": "Retro",
+      "openAir": "Terbuka"
+    },
     "durability": "Daya tahan",
     "noise": "Kebisingan",
     "airPollution": "Polusi udara",

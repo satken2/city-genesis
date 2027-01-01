@@ -22,6 +22,18 @@
     "appearance": "Εμφάνιση",
     "appearanceStandard": "Τυπική",
     "appearanceNumber": "Εμφάνιση {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Δικτυωτή γέφυρα",
+      "archBridge": "Τοξωτή γέφυρα",
+      "curvedTrussBridge": "Δικτυωτή γέφυρα με καμπύλο πέλμα",
+      "blockSidewalk": "Πεζοδρόμια με κυβόλιθους",
+      "lawnSidewalk": "Πεζοδρόμια με γκαζόν",
+      "stoneSidewalk": "Πέτρινα πεζοδρόμια",
+      "stonePaving": "Λιθόστρωτο",
+      "glass": "Γυάλινη",
+      "retro": "Ρετρό",
+      "openAir": "Ανοιχτή"
+    },
     "durability": "Αντοχή",
     "noise": "Θόρυβος",
     "airPollution": "Ατμοσφαιρική ρύπανση",

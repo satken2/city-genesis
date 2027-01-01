@@ -2057,11 +2057,12 @@ public class IpcClient : MonoBehaviour
 
     /// <summary>
     /// Sends path:appearances (reply to path:query_appearances): the variant's appearance numbers, ascending, in the open city's
-    /// pack or standard assets. The standard appearance (Constants.PATH_APPEARANCE_STANDARD) is not listed.
+    /// pack or standard assets. The standard appearance (Constants.PATH_APPEARANCE_STANDARD) is not listed. bundled is false when
+    /// the models come from the pack, whose numbers do not mean what the standard ones do.
     /// </summary>
     public void EmitPathAppearances(int variant)
     {
-        SendEnvelope("path:appearances", new Dictionary<string, object> { ["variant"] = variant, ["appearances"] = PathParts.Appearances(variant) });
+        SendEnvelope("path:appearances", new Dictionary<string, object> { ["variant"] = variant, ["appearances"] = PathParts.Appearances(variant), ["bundled"] = !AssetPackStore.UsesPack(PathParts.Folder(variant, Constants.PATH_APPEARANCE_STANDARD)) });
     }
 
     /// <summary>

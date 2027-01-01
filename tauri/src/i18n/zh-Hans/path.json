@@ -22,6 +22,18 @@
     "appearance": "外观",
     "appearanceStandard": "标准",
     "appearanceNumber": "外观 {{number}}",
+    "appearanceNames": {
+      "trussBridge": "桁架桥",
+      "archBridge": "拱桥",
+      "curvedTrussBridge": "曲弦桁架桥",
+      "blockSidewalk": "砖铺人行道",
+      "lawnSidewalk": "带草坪的人行道",
+      "stoneSidewalk": "石铺人行道",
+      "stonePaving": "石板路",
+      "glass": "玻璃幕墙",
+      "retro": "复古",
+      "openAir": "开放式"
+    },
     "durability": "耐久度",
     "noise": "噪音",
     "airPollution": "大气污染",

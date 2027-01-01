@@ -1,0 +1,13 @@
+{
+  "211": { "1": "stonePaving" },
+  "212": { "1": "stonePaving" },
+  "221": { "1": "trussBridge", "2": "archBridge", "3": "curvedTrussBridge", "4": "blockSidewalk", "5": "lawnSidewalk", "6": "stoneSidewalk" },
+  "222": { "1": "trussBridge", "2": "archBridge", "3": "curvedTrussBridge", "4": "blockSidewalk", "5": "lawnSidewalk", "6": "stoneSidewalk" },
+  "231": { "1": "trussBridge", "2": "archBridge", "3": "curvedTrussBridge", "4": "blockSidewalk", "5": "lawnSidewalk", "6": "stoneSidewalk" },
+  "241": { "1": "trussBridge", "2": "archBridge", "3": "curvedTrussBridge", "4": "blockSidewalk", "5": "lawnSidewalk", "6": "stoneSidewalk" },
+  "242": { "1": "trussBridge", "2": "archBridge", "3": "curvedTrussBridge", "4": "blockSidewalk", "5": "lawnSidewalk", "6": "stoneSidewalk" },
+  "413": { "1": "trussBridge", "2": "archBridge", "3": "curvedTrussBridge" },
+  "423": { "1": "trussBridge", "2": "archBridge", "3": "curvedTrussBridge" },
+  "502": { "1": "glass", "2": "retro" },
+  "602": { "1": "openAir" }
+}

@@ -22,6 +22,18 @@
     "appearance": "Aspetto",
     "appearanceStandard": "Standard",
     "appearanceNumber": "Aspetto {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Ponte a travatura reticolare",
+      "archBridge": "Ponte ad arco",
+      "curvedTrussBridge": "Ponte reticolare a corrente curvo",
+      "blockSidewalk": "Marciapiedi in masselli",
+      "lawnSidewalk": "Marciapiedi con prato",
+      "stoneSidewalk": "Marciapiedi in pietra",
+      "stonePaving": "Acciottolato",
+      "glass": "Vetro",
+      "retro": "Retrò",
+      "openAir": "Aperta"
+    },
     "durability": "Durabilità",
     "noise": "Rumore",
     "airPollution": "Inquinamento atmosferico",

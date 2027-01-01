@@ -22,6 +22,18 @@
     "appearance": "外観",
     "appearanceStandard": "標準",
     "appearanceNumber": "外観 {{number}}",
+    "appearanceNames": {
+      "trussBridge": "トラス橋",
+      "archBridge": "アーチ橋",
+      "curvedTrussBridge": "曲弦トラス橋",
+      "blockSidewalk": "ブロック舗装の歩道",
+      "lawnSidewalk": "芝生のある歩道",
+      "stoneSidewalk": "石敷きの歩道",
+      "stonePaving": "石畳",
+      "glass": "ガラス張り",
+      "retro": "レトロ",
+      "openAir": "開放型"
+    },
     "durability": "耐久度",
     "noise": "騒音",
     "airPollution": "大気汚染",

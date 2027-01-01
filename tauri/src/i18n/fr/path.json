@@ -22,6 +22,18 @@
     "appearance": "Apparence",
     "appearanceStandard": "Standard",
     "appearanceNumber": "Apparence {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Pont en treillis",
+      "archBridge": "Pont en arc",
+      "curvedTrussBridge": "Pont en treillis à membrure courbe",
+      "blockSidewalk": "Trottoirs en pavés autobloquants",
+      "lawnSidewalk": "Trottoirs bordés de pelouse",
+      "stoneSidewalk": "Trottoirs en pierre",
+      "stonePaving": "Pavés en pierre",
+      "glass": "Verre",
+      "retro": "Rétro",
+      "openAir": "Ouverte"
+    },
     "durability": "Durabilité",
     "noise": "Bruit",
     "airPollution": "Pollution de l'air",

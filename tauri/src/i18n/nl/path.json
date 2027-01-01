@@ -22,6 +22,18 @@
     "appearance": "Uiterlijk",
     "appearanceStandard": "Standaard",
     "appearanceNumber": "Uiterlijk {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Vakwerkbrug",
+      "archBridge": "Boogbrug",
+      "curvedTrussBridge": "Vakwerkbrug met gebogen bovenrand",
+      "blockSidewalk": "Trottoirs met klinkers",
+      "lawnSidewalk": "Trottoirs met gras",
+      "stoneSidewalk": "Natuurstenen trottoirs",
+      "stonePaving": "Kasseien",
+      "glass": "Glas",
+      "retro": "Retro",
+      "openAir": "Open"
+    },
     "durability": "Duurzaamheid",
     "noise": "Geluid",
     "airPollution": "Luchtvervuiling",

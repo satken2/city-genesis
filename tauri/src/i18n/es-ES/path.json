@@ -22,6 +22,18 @@
     "appearance": "Apariencia",
     "appearanceStandard": "Estándar",
     "appearanceNumber": "Apariencia {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Puente de celosía",
+      "archBridge": "Puente de arco",
+      "curvedTrussBridge": "Puente de celosía con cordón curvo",
+      "blockSidewalk": "Aceras de adoquín",
+      "lawnSidewalk": "Aceras con césped",
+      "stoneSidewalk": "Aceras de piedra",
+      "stonePaving": "Empedrado",
+      "glass": "Cristal",
+      "retro": "Retro",
+      "openAir": "Abierta"
+    },
     "durability": "Durabilidad",
     "noise": "Ruido",
     "airPollution": "Contaminación del aire",

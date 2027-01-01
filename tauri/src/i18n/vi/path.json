@@ -22,6 +22,18 @@
     "appearance": "Ngoại hình",
     "appearanceStandard": "Tiêu chuẩn",
     "appearanceNumber": "Ngoại hình {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Cầu giàn",
+      "archBridge": "Cầu vòm",
+      "curvedTrussBridge": "Cầu giàn biên cong",
+      "blockSidewalk": "Vỉa hè lát gạch",
+      "lawnSidewalk": "Vỉa hè có bãi cỏ",
+      "stoneSidewalk": "Vỉa hè lát đá",
+      "stonePaving": "Đường lát đá",
+      "glass": "Kính",
+      "retro": "Cổ điển",
+      "openAir": "Mở"
+    },
     "durability": "Độ bền",
     "noise": "Tiếng ồn",
     "airPollution": "Ô nhiễm không khí",

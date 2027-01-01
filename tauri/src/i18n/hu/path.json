@@ -22,6 +22,18 @@
     "appearance": "Megjelenés",
     "appearanceStandard": "Normál",
     "appearanceNumber": "Megjelenés {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Rácsos híd",
+      "archBridge": "Ívhíd",
+      "curvedTrussBridge": "Íves övű rácsos híd",
+      "blockSidewalk": "Térköves járdák",
+      "lawnSidewalk": "Gyepsávos járdák",
+      "stoneSidewalk": "Kőburkolatú járdák",
+      "stonePaving": "Macskakő",
+      "glass": "Üveg",
+      "retro": "Retró",
+      "openAir": "Nyitott"
+    },
     "durability": "Tartósság",
     "noise": "Zaj",
     "airPollution": "Légszennyezés",

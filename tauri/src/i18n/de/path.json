@@ -22,6 +22,18 @@
     "appearance": "Aussehen",
     "appearanceStandard": "Standard",
     "appearanceNumber": "Aussehen {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Fachwerkbrücke",
+      "archBridge": "Bogenbrücke",
+      "curvedTrussBridge": "Fachwerkbrücke mit gekrümmtem Obergurt",
+      "blockSidewalk": "Gepflasterte Gehwege",
+      "lawnSidewalk": "Gehwege mit Rasenstreifen",
+      "stoneSidewalk": "Gehwege aus Naturstein",
+      "stonePaving": "Kopfsteinpflaster",
+      "glass": "Glas",
+      "retro": "Retro",
+      "openAir": "Offen"
+    },
     "durability": "Haltbarkeit",
     "noise": "Lärm",
     "airPollution": "Luftverschmutzung",

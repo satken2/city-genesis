@@ -22,6 +22,18 @@
     "appearance": "Външен вид",
     "appearanceStandard": "Стандартен",
     "appearanceNumber": "Външен вид {{number}}",
+    "appearanceNames": {
+      "trussBridge": "Фермов мост",
+      "archBridge": "Дъгов мост",
+      "curvedTrussBridge": "Фермов мост с криволинеен пояс",
+      "blockSidewalk": "Тротоари от плочки",
+      "lawnSidewalk": "Тротоари с тревни ивици",
+      "stoneSidewalk": "Каменни тротоари",
+      "stonePaving": "Калдъръм",
+      "glass": "Стъклен",
+      "retro": "Ретро",
+      "openAir": "Открит"
+    },
     "durability": "Дълготрайност",
     "noise": "Шум",
     "airPollution": "Замърсяване на въздуха",
