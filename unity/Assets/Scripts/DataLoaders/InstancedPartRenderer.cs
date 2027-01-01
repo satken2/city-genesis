@@ -53,6 +53,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     /// 部品は自分の位置のグループに入る。道路のように長い持ち主の部品は複数のグループに分かれる。
     /// </summary>
     private const float GroupSize = 256f;
+    /// <summary>道路の設備を接写にする距離を決める大きさ(m)の下限。低い柵や植え込みも街路樹と同じ距離で接写にし、目の前で形が替わらないようにする。</summary>
+    private const float RoadCloseRadius = 4f;
     private const int BatchSize = 511;
 
     internal static float LongestSide(Bounds bounds, Vector3 scale)
@@ -235,6 +237,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     /// <summary>
     /// Select the render LOD of the member's parts in one group (indices) with the terrain-prop rules. Return whether any part changed.
     /// Parts of an owner drawn at Close are Close whatever their own size, so they match what is combined into the owner's mesh.
+    /// Roadside equipment all turns Close at the distance of a street tree (RoadCloseRadius).
     /// </summary>
     private static bool Evaluate(InstancedPartMember member, List<int> indices, Vector3 camera, float projection, bool orthographic)
     {
@@ -251,7 +254,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
             DrawLod lod = ownerClose && DrawLodEvaluator.CanUseClose(current) ? DrawLod.Close
                 : DrawLodEvaluator.PropHiddenByDistance(distance, current) ? DrawLod.Hidden
                 : render == null ? DrawLod.Normal
-                : DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(render.Radius, distance, projection, current, true, orthographic));
+                : DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(
+                    member.road ? Mathf.Max(render.Radius, RoadCloseRadius) : render.Radius, distance, projection, current, true, orthographic));
             var appearance = ownerClose || lod == DrawLod.Close ? Appearance.Original
                 : SelectAppearance(member.instances[i], 2f * projection * (orthographic ? 1f : distance), member.appearances[i]);
             if (lod == current && member.appearances[i] == appearance) continue;
