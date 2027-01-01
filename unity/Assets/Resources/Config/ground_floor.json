@@ -697,5 +697,347 @@
         }
       ]
     }
+  },
+  "works": {
+    "1083": {
+      "*": {
+        "paints": [["epoxy_g", "wall_g", "wall_w", "beam"], ["epoxy_grey", "wall_b", "wall_w", "beam"], ["epoxy_grey", "wall_w", "wall_w", "beam"]],
+        "crane": true,
+        "signs": [["#F2F2EE", "#1F3D6B"], ["#1F3D6B", "#F4F4F0"], ["#F6C62C", "#1B1D21"], ["#F2F2EE", "#8A1F1F"]],
+        "items": [
+          {"m": ["lathe"], "on": "row", "side": "a", "y": 2.3, "pitch": 3.3, "to": 13.5},
+          {"m": ["cnc"], "on": "row", "side": "a", "y": 5.6, "pitch": 3.4, "to": 13.5, "mind": 7.2},
+          {"m": ["drill"], "on": "row", "side": "b", "y": 2.0, "pitch": 0.9, "max": 2, "from": 0.3},
+          {"m": ["bench0", "bench1"], "on": "row", "side": "b", "y": 2.2, "pitch": 2.5, "from": 2.3, "to": 12},
+          {"m": ["weld"], "on": "row", "side": "b", "y": 5.6, "pitch": 2.9, "max": 1, "from": 0.5, "mind": 7},
+          {"m": ["gas"], "on": "row", "side": "b", "y": 5.4, "pitch": 0.9, "max": 1, "from": 3.5, "mind": 7, "yaw": 20},
+          {"m": ["cage0", "cage1"], "on": "row", "side": "b", "y": 5.3, "pitch": 1.5, "from": 4.6, "max": 2, "mind": 7},
+          {"m": ["cartons0", "cartons2"], "on": "row", "side": "b", "y": 5.6, "pitch": 1.5, "from": 7.8, "to": 13, "mind": 7},
+          {"m": ["bar_rack"], "on": "row", "side": "a", "y": 0.1, "pitch": 3.5, "back": true, "max": 2, "from": 2.2},
+          {"m": ["bins0", "bins1"], "on": "row", "side": "a", "y": 0.1, "pitch": 1.35, "back": true, "from": 9.4, "max": 2},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "b", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["handlift"], "on": "aisle", "x": 0.5, "y": 4.6, "yaw": 160}
+        ]
+      }
+    },
+    "1024": {
+      "*": {
+        "paints": [["epoxy_g", "wall_g", "wall_w", "beam"], ["epoxy_grey", "wall_b", "wall_w", "beam"], ["epoxy_grey", "wall_w", "wall_w", "beam"]],
+        "signs": [["#F2F2EE", "#1F3D6B"], ["#1F3D6B", "#F4F4F0"], ["#F6C62C", "#1B1D21"], ["#F2F2EE", "#8A1F1F"]],
+        "items": [
+          {"m": ["lathe"], "on": "row", "side": "a", "y": 2.3, "pitch": 3.3, "to": 13.5},
+          {"m": ["cnc"], "on": "row", "side": "a", "y": 5.6, "pitch": 3.4, "to": 13.5, "mind": 7.2},
+          {"m": ["drill"], "on": "row", "side": "b", "y": 2.0, "pitch": 0.9, "max": 2, "from": 0.3},
+          {"m": ["bench0", "bench1"], "on": "row", "side": "b", "y": 2.2, "pitch": 2.5, "from": 2.3, "to": 12},
+          {"m": ["weld"], "on": "row", "side": "b", "y": 5.6, "pitch": 2.9, "max": 1, "from": 0.5, "mind": 7},
+          {"m": ["gas"], "on": "row", "side": "b", "y": 5.4, "pitch": 0.9, "max": 1, "from": 3.5, "mind": 7, "yaw": 20},
+          {"m": ["cage0", "cage1"], "on": "row", "side": "b", "y": 5.3, "pitch": 1.5, "from": 4.6, "max": 2, "mind": 7},
+          {"m": ["cartons0", "cartons2"], "on": "row", "side": "b", "y": 5.6, "pitch": 1.5, "from": 7.8, "to": 13, "mind": 7},
+          {"m": ["bar_rack"], "on": "row", "side": "a", "y": 0.1, "pitch": 3.5, "back": true, "max": 2, "from": 2.2},
+          {"m": ["bins0", "bins1"], "on": "row", "side": "a", "y": 0.1, "pitch": 1.35, "back": true, "from": 9.4, "max": 2},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "b", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["handlift"], "on": "aisle", "x": 0.5, "y": 4.6, "yaw": 160}
+        ]
+      }
+    },
+    "1032": {
+      "*": {
+        "paints": [["epoxy_g", "wall_g", "wall_w", "beam"], ["epoxy_grey", "wall_b", "wall_w", "beam"], ["epoxy_grey", "wall_w", "wall_w", "beam"]],
+        "crane": true,
+        "signs": [["#F2F2EE", "#1F3D6B"], ["#1F3D6B", "#F4F4F0"], ["#F6C62C", "#1B1D21"], ["#F2F2EE", "#8A1F1F"]],
+        "items": [
+          {"m": ["press"], "on": "row", "side": "a", "y": 3.4, "pitch": 3.7, "to": 14},
+          {"m": ["gearframe"], "on": "row", "side": "b", "y": 2.7, "pitch": 3.7, "to": 14},
+          {"m": ["cnc"], "on": "row", "side": "a", "y": 8.6, "pitch": 3.4, "to": 14, "mind": 10.5},
+          {"m": ["gearframe"], "on": "row", "side": "b", "y": 6.4, "pitch": 3.7, "to": 10, "yaw": 180, "mind": 8.2},
+          {"m": ["stairs"], "on": "row", "side": "b", "y": 5.9, "pitch": 1.0, "max": 1, "from": 2.9, "mind": 8.2},
+          {"m": ["cage0", "cage1"], "on": "row", "side": "a", "y": 1.4, "pitch": 1.3, "max": 1},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "a", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["racking1", "bar_rack"], "on": "row", "side": "b", "y": 0.1, "pitch": 3.4, "back": true, "from": 2.2, "to": 14},
+          {"m": ["forklift"], "on": "aisle", "x": 0.2, "y": 5.4, "yaw": 10}
+        ]
+      }
+    },
+    "1033": {
+      "*": {
+        "paints": [["epoxy_grey", "wall_w", "wall_w", "beam"], ["epoxy_g", "wall_w", "wall_w", "wall_w"], ["epoxy_grey", "wall_b", "wall_w", "beam"]],
+        "signs": [["#FFFFFF", "#1665B3"], ["#12263F", "#EAF2FA"], ["#FFFFFF", "#1F7A5C"]],
+        "items": [
+          {"m": ["line_washer0", "line_washer1"], "on": "row", "y": 2.9, "pitch": 8, "to": 18, "from": 0.2},
+          {"m": ["line_washer1", "line_washer0"], "on": "row", "side": "a", "y": 6.1, "pitch": 8, "to": 18, "mind": 7.8, "from": 0.2},
+          {"m": ["line_washer1", "line_washer0"], "on": "row", "side": "a", "y": 9.3, "pitch": 8, "to": 18, "mind": 11, "from": 0.2},
+          {"m": ["robot"], "on": "row", "side": "b", "y": 7.4, "pitch": 2.6, "max": 3, "mind": 9, "from": 0.9},
+          {"m": ["fence"], "on": "row", "side": "b", "y": 5.9, "pitch": 4.1, "max": 2, "mind": 9},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "a", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["cartons0", "cartons1", "cartons2", "cartons3"], "on": "row", "side": "b", "y": 0.8, "pitch": 1.45, "back": true, "from": 2.4, "to": 12},
+          {"m": ["forklift"], "on": "aisle", "x": 0.1, "y": 5.0, "yaw": 20}
+        ]
+      }
+    },
+    "1091": {
+      "*": {
+        "paints": [["epoxy_grey", "wall_w", "wall_w", "beam"], ["epoxy_g", "wall_g", "wall_w", "beam"], ["epoxy_grey", "wall_b", "wall_w", "beam"]],
+        "signs": [["#FFFFFF", "#1665B3"], ["#12263F", "#EAF2FA"], ["#FFFFFF", "#1F7A5C"]],
+        "items": [
+          {"m": ["line_cabinet0", "line_cabinet1"], "on": "row", "y": 2.9, "pitch": 6.5, "to": 18, "from": 0.2},
+          {"m": ["line_cabinet1", "line_cabinet0"], "on": "row", "side": "a", "y": 6.1, "pitch": 6.5, "to": 18, "mind": 7.8, "from": 0.2},
+          {"m": ["line_cabinet1", "line_cabinet0"], "on": "row", "side": "a", "y": 9.3, "pitch": 6.5, "to": 18, "mind": 11, "from": 0.2},
+          {"m": ["robot"], "on": "row", "side": "b", "y": 7.4, "pitch": 2.6, "max": 3, "mind": 9, "from": 0.9},
+          {"m": ["fence"], "on": "row", "side": "b", "y": 5.9, "pitch": 4.1, "max": 2, "mind": 9},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "a", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["cartons0", "cartons1", "cartons2", "cartons3"], "on": "row", "side": "b", "y": 0.8, "pitch": 1.45, "back": true, "from": 2.4, "to": 12},
+          {"m": ["forklift"], "on": "aisle", "x": 0.1, "y": 5.0, "yaw": 20}
+        ]
+      }
+    },
+    "1031": {
+      "*": {
+        "paints": [["epoxy_grey", "wall_w", "wall_w", "wall_w"], ["epoxy_g", "wall_w", "wall_w", "wall_w"], ["epoxy_grey", "wall_w", "wall_w", "beam"]],
+        "signs": [["#FFFFFF", "#1665B3"], ["#12263F", "#EAF2FA"], ["#FFFFFF", "#1F7A5C"]],
+        "items": [
+          {"m": ["line_device0", "line_device1"], "on": "row", "y": 2.9, "pitch": 6.5, "to": 18, "from": 0.2},
+          {"m": ["line_device1", "line_device0"], "on": "row", "side": "a", "y": 6.1, "pitch": 6.5, "to": 18, "mind": 7.8, "from": 0.2},
+          {"m": ["line_device1", "line_device0"], "on": "row", "side": "a", "y": 9.3, "pitch": 6.5, "to": 18, "mind": 11, "from": 0.2},
+          {"m": ["robot"], "on": "row", "side": "b", "y": 7.4, "pitch": 2.6, "max": 3, "mind": 9, "from": 0.9},
+          {"m": ["fence"], "on": "row", "side": "b", "y": 5.9, "pitch": 4.1, "max": 2, "mind": 9},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "a", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["cartons0", "cartons1", "cartons2", "cartons3"], "on": "row", "side": "b", "y": 0.8, "pitch": 1.45, "back": true, "from": 2.4, "to": 12},
+          {"m": ["forklift"], "on": "aisle", "x": 0.1, "y": 5.0, "yaw": 20}
+        ]
+      }
+    },
+    "1106": {
+      "*": {
+        "paints": [["epoxy_grey", "wall_w", "wall_w", "wall_w"], ["epoxy_grey", "wall_b", "wall_w", "beam"], ["epoxy_g", "wall_w", "wall_w", "wall_w"]],
+        "signs": [["#FFFFFF", "#1665B3"], ["#12263F", "#EAF2FA"], ["#FFFFFF", "#1F7A5C"]],
+        "items": [
+          {"m": ["line_robo0", "line_robo1"], "on": "row", "y": 2.9, "pitch": 6.5, "to": 18, "from": 0.2},
+          {"m": ["line_robo1", "line_robo0"], "on": "row", "side": "a", "y": 6.1, "pitch": 6.5, "to": 18, "mind": 7.8, "from": 0.2},
+          {"m": ["line_robo1", "line_robo0"], "on": "row", "side": "a", "y": 9.3, "pitch": 6.5, "to": 18, "mind": 11, "from": 0.2},
+          {"m": ["robot"], "on": "row", "side": "b", "y": 7.4, "pitch": 2.6, "max": 3, "mind": 9, "from": 0.9},
+          {"m": ["fence"], "on": "row", "side": "b", "y": 5.9, "pitch": 4.1, "max": 2, "mind": 9},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "a", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["cartons0", "cartons1", "cartons2", "cartons3"], "on": "row", "side": "b", "y": 0.8, "pitch": 1.45, "back": true, "from": 2.4, "to": 12},
+          {"m": ["forklift"], "on": "aisle", "x": 0.1, "y": 5.0, "yaw": 20}
+        ]
+      }
+    },
+    "1012": {
+      "*": {
+        "paints": [["darkwood", "wall_w", "wall_w", "wall_w"], ["epoxy_grey", "wall_w", "wall_w", "wall_w"], ["epoxy_g", "wall_w", "wall_w", "wall_w"]],
+        "signs": [["#6B3A52", "#FFF6F2"], ["#F4EFE6", "#4A3A2E"], ["#2F4A3A", "#F6F2E6"]],
+        "items": [
+          {"m": ["sewing0", "sewing1", "sewing2", "sewing3"], "on": "row", "side": "a", "y": 1.9, "pitch": 1.5, "to": 12},
+          {"m": ["sewing0", "sewing1", "sewing2", "sewing3"], "on": "row", "side": "a", "y": 3.7, "pitch": 1.5, "to": 12},
+          {"m": ["sewing0", "sewing1", "sewing2", "sewing3"], "on": "row", "side": "a", "y": 5.5, "pitch": 1.5, "to": 12},
+          {"m": ["cutting"], "on": "row", "side": "b", "y": 2.7, "pitch": 4.0, "max": 2, "from": 0.3},
+          {"m": ["garments0", "garments1", "garments2"], "on": "row", "side": "b", "y": 5.2, "pitch": 1.9, "max": 4, "from": 0.4, "mind": 6.4},
+          {"m": ["rolls0", "rolls1"], "on": "row", "side": "a", "y": 0.06, "pitch": 2.6, "back": true, "from": 2.2, "to": 14},
+          {"m": ["cartons0", "cartons3", "cartons1"], "on": "row", "side": "b", "y": 0.8, "pitch": 1.5, "back": true, "from": 2.4, "to": 9}
+        ]
+      }
+    },
+    "1011": {
+      "*": {
+        "paints": [["epoxy_grey", "wall_w", "wall_w", "beam"], ["epoxy_g", "wall_g", "wall_w", "beam"], ["concrete", "wall_w", "wall_w", "beam_y"]],
+        "signs": [["#6B3A52", "#FFF6F2"], ["#F4EFE6", "#4A3A2E"], ["#2F4A3A", "#F6F2E6"]],
+        "items": [
+          {"m": ["loom0", "loom1"], "on": "row", "y": 2.3, "pitch": 3.1, "to": 13, "mind": 0},
+          {"m": ["loom0", "loom1"], "on": "row", "y": 5.0, "pitch": 3.1, "to": 13, "mind": 6.2},
+          {"m": ["loom0", "loom1"], "on": "row", "y": 7.7, "pitch": 3.1, "to": 13, "mind": 9},
+          {"m": ["rolls0", "rolls1"], "on": "row", "y": 0.06, "pitch": 2.6, "back": true, "from": 2.2, "to": 14},
+          {"m": ["handlift"], "on": "aisle", "x": 0.4, "y": 5, "yaw": 170}
+        ]
+      }
+    },
+    "1004": {
+      "*": {
+        "paints": [["epoxy_cream", "subway", "wall_w", "wall_w"], ["epoxy_grey", "wall_w", "wall_w", "wall_w"], ["epoxy_g", "wall_w", "wall_w", "wall_w"]],
+        "signs": [["#F8F8F4", "#1C5FA8"], ["#F8F8F4", "#B5402A"], ["#1F6B46", "#FFFCEC"]],
+        "items": [
+          {"m": ["belt_bread"], "on": "row", "side": "a", "y": 2.2, "pitch": 6.3, "max": 2},
+          {"m": ["sstable0", "sstable1", "sstable2"], "on": "row", "side": "a", "y": 4.7, "pitch": 2.3, "to": 13, "mind": 6},
+          {"m": ["mixer"], "on": "row", "side": "a", "y": 7.4, "pitch": 1.5, "max": 4, "mind": 8.8},
+          {"m": ["trolley0", "trolley1"], "on": "row", "side": "b", "y": 2.9, "pitch": 0.85, "max": 3},
+          {"m": ["belt_pack"], "on": "row", "side": "b", "y": 2.4, "pitch": 5.3, "max": 1, "from": 3.4},
+          {"m": ["deck_oven"], "on": "row", "side": "b", "y": 6.9, "pitch": 2.3, "max": 4, "mind": 8.2},
+          {"m": ["sink"], "on": "row", "side": "a", "y": 0.04, "pitch": 1.8, "back": true, "from": 2.2, "max": 3},
+          {"m": ["crates_blue0", "crates_blue1"], "on": "row", "side": "b", "y": 0.35, "pitch": 1.5, "back": true, "from": 2.4, "to": 10},
+          {"m": ["sacks0", "sacks1"], "on": "row", "side": "a", "y": 0.8, "pitch": 1.4, "back": true, "from": 8, "max": 2}
+        ]
+      }
+    },
+    "1007": {
+      "ja": {
+        "paints": [["concrete", "wall_w", "wall_w", "vat"], ["epoxy_grey", "wall_w", "wall_w", "beam"], ["concrete", "wall_w", "wall_w", "vat"]],
+        "signs": [["#3A2A1E", "#F0D9A4"], ["#1E3A2C", "#F0E6C8"], ["#F4EFE6", "#3A2A1E"]],
+        "items": [
+          {"m": ["vat"], "on": "row", "side": "a", "y": 2.2, "pitch": 2.4, "to": 11},
+          {"m": ["vat"], "on": "row", "side": "a", "y": 4.9, "pitch": 2.4, "to": 11, "mind": 6.4},
+          {"m": ["tank"], "on": "row", "side": "b", "y": 6.3, "pitch": 1.95, "to": 11, "mind": 7.6},
+          {"m": ["tank"], "on": "row", "side": "a", "y": 8.4, "pitch": 1.95, "to": 11, "mind": 9.8},
+          {"m": ["belt_bottle"], "on": "row", "side": "b", "y": 3.4, "pitch": 5.3, "max": 2},
+          {"m": ["crates_yellow0", "crates_yellow1"], "on": "row", "side": "b", "y": 1.6, "pitch": 1.6, "to": 8, "from": 0.5},
+          {"m": ["casks"], "on": "row", "side": "b", "y": 0.45, "pitch": 2.8, "back": true, "from": 2.2, "max": 2},
+          {"m": ["sacks0", "sacks1"], "on": "row", "side": "a", "y": 0.8, "pitch": 1.4, "back": true, "from": 2.4, "max": 3},
+          {"m": ["handlift"], "on": "aisle", "x": 0.5, "y": 6, "yaw": 170}
+        ]
+      },
+      "*": {
+        "paints": [["concrete", "wall_w", "wall_w", "vat"], ["epoxy_cream", "subway", "wall_w", "wall_w"], ["epoxy_grey", "wall_w", "wall_w", "beam"]],
+        "signs": [["#3A2A1E", "#F0D9A4"], ["#1E3A2C", "#F0E6C8"], ["#F4EFE6", "#3A2A1E"]],
+        "items": [
+          {"m": ["kettle"], "on": "row", "side": "a", "y": 2.2, "pitch": 2.3, "max": 3},
+          {"m": ["tank"], "on": "row", "side": "a", "y": 5.2, "pitch": 1.95, "to": 12, "mind": 6.6},
+          {"m": ["tank"], "on": "row", "side": "b", "y": 6.3, "pitch": 1.95, "to": 12, "mind": 7.6},
+          {"m": ["tank_small"], "on": "row", "side": "a", "y": 8.2, "pitch": 1.4, "to": 12, "mind": 9.6},
+          {"m": ["belt_bottle"], "on": "row", "side": "b", "y": 3.2, "pitch": 5.3, "max": 2},
+          {"m": ["crates_yellow0", "crates_yellow1", "crates_blue0"], "on": "row", "side": "b", "y": 1.5, "pitch": 1.6, "to": 8, "from": 0.5},
+          {"m": ["sacks0", "sacks1"], "on": "row", "y": 0.8, "pitch": 1.4, "back": true, "from": 2.4, "max": 4},
+          {"m": ["handlift"], "on": "aisle", "x": 0.5, "y": 6, "yaw": 170}
+        ]
+      }
+    },
+    "1020": {
+      "*": {
+        "paints": [["epoxy_grey", "wall_b", "wall_w", "beam"], ["epoxy_grey", "wall_w", "wall_w", "beam"], ["epoxy_g", "wall_g", "wall_w", "beam"]],
+        "signs": [["#F2F2EE", "#1F3D6B"], ["#1F3D6B", "#F4F4F0"], ["#F6C62C", "#1B1D21"], ["#F2F2EE", "#8A1F1F"]],
+        "items": [
+          {"m": ["injection"], "on": "row", "y": 2.4, "pitch": 5.2, "to": 13},
+          {"m": ["injection"], "on": "row", "side": "a", "y": 5.6, "pitch": 5.2, "to": 13, "mind": 7.2},
+          {"m": ["belt_case"], "on": "row", "side": "b", "y": 5.0, "pitch": 4.4, "max": 2, "mind": 6.4},
+          {"m": ["crates_blue0", "crates_blue1", "crates_yellow0"], "on": "row", "side": "b", "y": 7.4, "pitch": 1.6, "to": 9, "mind": 8.8},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "a", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["sacks0", "sacks1", "cartons2"], "on": "row", "side": "b", "y": 0.8, "pitch": 1.5, "back": true, "from": 2.4, "to": 10},
+          {"m": ["handlift"], "on": "aisle", "x": 0.5, "y": 4.4, "yaw": 165}
+        ]
+      }
+    },
+    "1087": {
+      "*": {
+        "paints": [["epoxy_grey", "wall_w", "wall_w", "wall_w"], ["epoxy_g", "wall_w", "wall_w", "wall_w"], ["epoxy_grey", "wall_w", "wall_w", "beam"]],
+        "signs": [["#FFFFFF", "#1665B3"], ["#12263F", "#EAF2FA"], ["#FFFFFF", "#1F7A5C"]],
+        "items": [
+          {"m": ["belt_pump"], "on": "row", "y": 2.2, "pitch": 5.3, "to": 12},
+          {"m": ["tank_small"], "on": "row", "side": "a", "y": 5.0, "pitch": 1.5, "to": 12, "mind": 6.2},
+          {"m": ["injection"], "on": "row", "side": "b", "y": 5.4, "pitch": 5.2, "to": 12, "mind": 6.8},
+          {"m": ["cartons0", "cartons1", "cartons2", "cartons3"], "on": "row", "y": 8.0, "pitch": 1.5, "mind": 9.2, "to": 10, "from": 0.5},
+          {"m": ["racking0", "racking1"], "on": "row", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["handlift"], "on": "aisle", "x": 0.5, "y": 4.8, "yaw": 165}
+        ]
+      }
+    },
+    "1026": {
+      "*": {
+        "paints": [["epoxy_cream", "subway", "wall_w", "wall_w"], ["epoxy_grey", "wall_w", "wall_w", "wall_w"], ["epoxy_g", "wall_w", "wall_w", "wall_w"]],
+        "signs": [["#FFFFFF", "#1665B3"], ["#12263F", "#EAF2FA"], ["#FFFFFF", "#1F7A5C"]],
+        "items": [
+          {"m": ["isolator"], "on": "row", "y": 2.3, "pitch": 2.9, "to": 13},
+          {"m": ["tank_small"], "on": "row", "side": "a", "y": 5.3, "pitch": 1.4, "to": 12, "mind": 6.4},
+          {"m": ["belt_pack"], "on": "row", "side": "b", "y": 5.2, "pitch": 5.3, "max": 2, "mind": 6.4},
+          {"m": ["sstable1"], "on": "row", "side": "a", "y": 7.8, "pitch": 2.4, "to": 12, "mind": 9.2},
+          {"m": ["cartons0", "cartons1"], "on": "row", "side": "b", "y": 7.8, "pitch": 1.5, "to": 9, "mind": 9.2},
+          {"m": ["sink"], "on": "row", "side": "a", "y": 0.04, "pitch": 1.8, "back": true, "from": 2.2, "max": 2},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "b", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14}
+        ]
+      }
+    },
+    "1086": {
+      "*": {
+        "paints": [["concrete", "wall_w", "wall_w", "beam_y"], ["epoxy_grey", "wall_w", "wall_w", "beam"], ["epoxy_g", "wall_g", "wall_w", "beam"]],
+        "signs": [["#F2F2EE", "#1F3D6B"], ["#1F3D6B", "#F4F4F0"], ["#F6C62C", "#1B1D21"], ["#F2F2EE", "#8A1F1F"]],
+        "items": [
+          {"m": ["paper_machine"], "on": "row", "y": 2.7, "pitch": 5.5, "to": 14},
+          {"m": ["paper_roll0", "paper_roll1"], "on": "row", "side": "a", "y": 6.2, "pitch": 3.9, "to": 14, "mind": 7.8},
+          {"m": ["cartons0", "cartons1", "cartons2", "cartons3"], "on": "row", "side": "b", "y": 5.6, "pitch": 1.5, "to": 11, "mind": 7, "from": 0.5},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "b", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["paper_roll1", "paper_roll0"], "on": "row", "side": "a", "y": 1.1, "pitch": 3.9, "back": true, "from": 2.4, "to": 14, "mind": 9.6},
+          {"m": ["forklift"], "on": "aisle", "x": 0.2, "y": 5.2, "yaw": 15}
+        ]
+      }
+    },
+    "1090": {
+      "*": {
+        "paints": [["concrete", "wall_w", "wall_w", "beam_y"], ["epoxy_grey", "wall_w", "wall_w", "beam"], ["epoxy_grey", "wall_b", "wall_w", "beam"]],
+        "signs": [["#F2F2EE", "#1F3D6B"], ["#1F3D6B", "#F4F4F0"], ["#F6C62C", "#1B1D21"], ["#F2F2EE", "#8A1F1F"]],
+        "items": [
+          {"m": ["furnace"], "on": "row", "side": "a", "y": 3.0, "pitch": 3.5, "max": 3},
+          {"m": ["belt_glass"], "on": "row", "side": "b", "y": 2.3, "pitch": 5.3, "max": 2},
+          {"m": ["belt_glass"], "on": "row", "side": "a", "y": 5.4, "pitch": 5.3, "max": 2, "mind": 6.8},
+          {"m": ["crates_blue0", "crates_blue1"], "on": "row", "side": "b", "y": 4.4, "pitch": 1.6, "to": 9, "mind": 5.8, "from": 0.4},
+          {"m": ["sacks0", "sacks1"], "on": "row", "side": "a", "y": 0.8, "pitch": 1.4, "back": true, "from": 2.4, "max": 4},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "b", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["handlift"], "on": "aisle", "x": 0.5, "y": 5, "yaw": 165}
+        ]
+      }
+    },
+    "1075": {
+      "*": {
+        "paints": [["epoxy_grey", "wall_w", "wall_w", "wall_w"], ["epoxy_g", "wall_w", "wall_w", "wall_w"], ["epoxy_cream", "subway", "wall_w", "wall_w"]],
+        "signs": [["#F8F8F4", "#1C5FA8"], ["#F8F8F4", "#B5402A"], ["#1F6B46", "#FFFCEC"]],
+        "items": [
+          {"m": ["grow_rack0", "grow_rack1"], "on": "row", "y": 1.9, "pitch": 3.3, "to": 14, "mind": 0},
+          {"m": ["grow_rack0", "grow_rack1"], "on": "row", "y": 4.1, "pitch": 3.3, "to": 14, "mind": 5.2},
+          {"m": ["grow_rack0", "grow_rack1"], "on": "row", "y": 6.3, "pitch": 3.3, "to": 14, "mind": 7.4},
+          {"m": ["grow_rack0", "grow_rack1"], "on": "row", "y": 8.5, "pitch": 3.3, "to": 14, "mind": 9.6},
+          {"m": ["crates_blue0", "crates_blue1"], "on": "row", "side": "b", "y": 0.35, "pitch": 1.5, "back": true, "from": 2.4, "to": 9},
+          {"m": ["sink"], "on": "row", "side": "a", "y": 0.04, "pitch": 1.8, "back": true, "from": 2.2, "max": 2}
+        ]
+      }
+    },
+    "1098": {
+      "*": {
+        "paints": [["epoxy_g", "wall_g", "wall_w", "beam"], ["epoxy_grey", "wall_w", "wall_w", "beam"], ["epoxy_grey", "wall_b", "wall_w", "beam"]],
+        "signs": [["#F2F2EE", "#1F3D6B"], ["#1F3D6B", "#F4F4F0"], ["#F6C62C", "#1B1D21"], ["#F2F2EE", "#8A1F1F"]],
+        "items": [
+          {"m": ["bench0", "bench1"], "on": "row", "side": "a", "y": 2.1, "pitch": 2.5, "to": 12},
+          {"m": ["reel"], "on": "row", "side": "b", "y": 2.0, "pitch": 1.3, "max": 3},
+          {"m": ["drum_blue", "drum_red", "drum_blue"], "on": "row", "side": "b", "y": 2.0, "pitch": 0.75, "max": 3, "from": 4.2},
+          {"m": ["cartons0", "cartons2"], "on": "row", "side": "b", "y": 4.8, "pitch": 1.5, "to": 8, "mind": 6, "from": 0.5},
+          {"m": ["weld"], "on": "row", "side": "a", "y": 5.2, "pitch": 2.9, "max": 1, "mind": 7, "from": 0.6},
+          {"m": ["gas"], "on": "row", "side": "a", "y": 5.0, "pitch": 0.9, "max": 1, "mind": 7, "from": 3.6},
+          {"m": ["racking0", "racking1"], "on": "row", "side": "b", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+          {"m": ["bins0", "bins1"], "on": "row", "side": "a", "y": 0.1, "pitch": 1.35, "back": true, "from": 2.2, "max": 3},
+          {"m": ["ladder"], "on": "row", "side": "a", "y": 0.05, "pitch": 0.8, "back": true, "from": 6.4, "max": 1},
+          {"m": ["toolboard"], "on": "row", "side": "a", "y": 0.02, "pitch": 2.0, "back": true, "from": 7.2, "max": 2},
+          {"m": ["handlift"], "on": "aisle", "x": 0.5, "y": 4, "yaw": 160}
+        ]
+      }
+    }
+  },
+  "worksOther": {
+    "paints": [["epoxy_grey", "wall_w", "wall_w", "beam"]],
+    "signs": [["#F2F2EE", "#1F3D6B"], ["#1F3D6B", "#F4F4F0"], ["#F6C62C", "#1B1D21"], ["#F2F2EE", "#8A1F1F"]],
+    "items": [
+      {"m": ["bench0", "bench1"], "on": "row", "side": "a", "y": 2.1, "pitch": 2.5, "to": 12},
+      {"m": ["reel"], "on": "row", "side": "b", "y": 2.0, "pitch": 1.3, "max": 3},
+      {"m": ["drum_blue", "drum_red", "drum_blue"], "on": "row", "side": "b", "y": 2.0, "pitch": 0.75, "max": 3, "from": 4.2},
+      {"m": ["cartons0", "cartons2"], "on": "row", "side": "b", "y": 4.8, "pitch": 1.5, "to": 8, "mind": 6, "from": 0.5},
+      {"m": ["weld"], "on": "row", "side": "a", "y": 5.2, "pitch": 2.9, "max": 1, "mind": 7, "from": 0.6},
+      {"m": ["gas"], "on": "row", "side": "a", "y": 5.0, "pitch": 0.9, "max": 1, "mind": 7, "from": 3.6},
+      {"m": ["racking0", "racking1"], "on": "row", "side": "b", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "to": 14},
+      {"m": ["bins0", "bins1"], "on": "row", "side": "a", "y": 0.1, "pitch": 1.35, "back": true, "from": 2.2, "max": 3},
+      {"m": ["ladder"], "on": "row", "side": "a", "y": 0.05, "pitch": 0.8, "back": true, "from": 6.4, "max": 1},
+      {"m": ["toolboard"], "on": "row", "side": "a", "y": 0.02, "pitch": 2.0, "back": true, "from": 7.2, "max": 2},
+      {"m": ["handlift"], "on": "aisle", "x": 0.5, "y": 4, "yaw": 160}
+    ]
+  },
+  "worksVacant": {"paints": [["concrete", "wall_w", "wall_w", "beam"]], "light": [0.1, 0.1, 0.1], "signs": [], "items": []},
+  "worksCommon": [
+    {"m": ["works_door"], "on": "aisle", "x": -0.35, "y": 0, "back": true},
+    {"m": ["notice"], "on": "aisle", "x": -2.3, "y": 0, "back": true},
+    {"m": ["clock"], "on": "aisle", "x": 0.55, "y": 0, "back": true, "z": 2.75},
+    {"m": ["extinguisher"], "on": "aisle", "x": 0.95, "y": 0, "back": true},
+    {"m": ["panelbox"], "on": "aisle", "x": 1.7, "y": 0, "back": true}
+  ],
+  "finishes": {
+    "steel": {"back": "#BCBEBE", "ink": "#1C1E22"},
+    "bronze": {"back": "#3E2E20", "ink": "#DEB86E", "serif": true},
+    "black": {"back": "#1A1B1E", "ink": "#E8E8E4"},
+    "stone": {"back": "#3A3A3D", "ink": "#EFE9D6", "serif": true},
+    "site": {"back": "#F4F5F3", "ink": "#14305C"},
+    "dark": {"back": "#FFFFFF", "ink": "#2A3038"},
+    "light": {"back": "#000000", "ink": "#ECE8DC"},
+    "gold": {"back": "#000000", "ink": "#CEA454", "serif": true}
   }
 }

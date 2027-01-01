@@ -141,6 +141,9 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         }
     }
 
+    /// <summary>Set while generating a building whose entrance is drawn at street level instead (<see cref="GroundFloorSite.ReplacesEntrance"/>). The walls still make room for it.</summary>
+    internal static bool OmitEntrance { get; set; }
+
     public BuildingMeshResult Generate(BuildingSummary buildingData, bool isDynamic = false)
     {
         if (buildingData.polygonArray == null || buildingData.polygonArray.Length < 3)
@@ -449,7 +452,7 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
             UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[MBMB-DEBUG] After roofprop. combineInstances.Count={combineInstances.Count}");
 
             // 4. Entrance (omit if rejected because it cannot fit inside the original footprint).
-            if (layout?.Entrance != null)
+            if (layout?.Entrance != null && !OmitEntrance)
             {
                 BuildingMeshBuilder.GenerateEntrance(
                     prefix, resolvedSuffix, footprint,
@@ -537,7 +540,7 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         return whole;
     }
 
-    private static int GetModelType(BuildingSummary buildingData)
+    internal static int GetModelType(BuildingSummary buildingData)
     {
         if (MasterDataStore.Instance != null && MasterDataStore.Instance.IsInitialized)
         {

@@ -50,6 +50,14 @@ public static class SignFacePainter
             => Quad(new Vector2(x0, y0), new Vector2(x1, y0), new Vector2(x1, y1), new Vector2(x0, y1), color);
 
         public void Triangle(Vector2 a, Vector2 b, Vector2 c, Color color) => Quad(a, b, c, c, color);
+
+        public void Clear()
+        {
+            vertices.Clear();
+            colors.Clear();
+            uvs.Clear();
+            indices.Clear();
+        }
     }
 
     private static Material material;
@@ -147,6 +155,73 @@ public static class SignFacePainter
         return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
     }
 
+    /// <summary>A building's name on one line, on a plate with a thin border.</summary>
+    internal static RenderTexture PaintName(string name, Color back, Color ink, bool serif, int width, int height)
+    {
+        var shapes = new Builder();
+        var text = new Builder();
+        shapes.Rect(0, 0, width, height, back);
+        Frame(shapes, height * .05f, Mathf.Max(1f, height * .012f), Color.Lerp(back, ink, .35f), width, height);
+        var font = WriteName(text, name, serif, new Vector2(width, height) * .5f, width * .86f, height * .5f, ink);
+        return font != null ? Render(width, height, shapes, Texture2D.whiteTexture, text, font) : null;
+    }
+
+    /// <summary>A building's name alone, transparent around the letters.</summary>
+    internal static RenderTexture PaintLetters(string name, Color ink, bool serif, int width, int height)
+    {
+        var text = new Builder();
+        var font = WriteName(text, name, serif, new Vector2(width, height) * .5f, width * .98f, height * .86f, ink);
+        // The same color in the clear part keeps the edges of the letters from darkening.
+        return font != null ? Render(width, height, new Builder(), Texture2D.whiteTexture, text, font, new Color(ink.r, ink.g, ink.b, 0f)) : null;
+    }
+
+    /// <summary>A board with the building's name at the top and the floor and name of each company below.</summary>
+    internal static RenderTexture PaintDirectory(string name, IReadOnlyList<(int floor, string name)> rows, int lines, int width, int height)
+    {
+        Color head = new Color32(24, 44, 78, 255), paper = new Color32(244, 246, 246, 255), ink = new Color32(34, 36, 40, 255);
+        var shapes = new Builder();
+        var text = new Builder();
+        var font = UiFontProvider.GetFont(FontSize);
+        if (font == null) return null;
+        // Request every glyph before laying out the first line, as in Paint.
+        var all = new System.Text.StringBuilder("0123456789F").Append(name);
+        foreach (var row in rows) all.Append(row.name);
+        font.RequestCharactersInTexture(all.ToString(), FontSize, Style);
+        float top = height * .8f, line = top / (lines + .3f);
+        shapes.Rect(0, 0, width, height, new Color32(196, 198, 198, 255));
+        shapes.Rect(0, top, width, height, head);
+        Text(text, font, name, new Vector2(width * .5f, (top + height) * .5f), width * .86f, height * .11f, Color.white);
+        for (int i = 0; i < lines; i++)
+        {
+            float low = top - line * (i + 1.15f), middle = low + line * .5f;
+            shapes.Rect(width * .05f, low + line * .1f, width * .95f, low + line * .9f, paper);
+            if (i >= rows.Count) continue;
+            string floor = rows[i].floor + "F";
+            Text(text, font, floor, new Vector2(width * .14f, middle), width * .13f, line * .42f, head);
+            float size = Mathf.Min(line * .46f, width * .68f / Mathf.Max(.01f, TextWidth(font, rows[i].name)));
+            Text(text, font, rows[i].name, new Vector2(width * .24f + TextWidth(font, rows[i].name) * size * .5f, middle), width * .68f, size, ink);
+        }
+        return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
+    }
+
+    /// <summary>Lay out a name in a serif font of the OS when one has all its letters, otherwise in the usual font. Null when neither can write it.</summary>
+    private static Font WriteName(Builder text, string name, bool serif, Vector2 center, float maxWidth, float height, Color ink)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return null;
+        if (serif)
+            foreach (var font in UiFontProvider.Serif(FontSize))
+                if (Write(font)) return font;
+        var usual = UiFontProvider.GetFont(FontSize);
+        return usual != null && Write(usual) ? usual : null;
+
+        bool Write(Font font)
+        {
+            font.RequestCharactersInTexture(name, FontSize, Style);
+            text.Clear();
+            return Text(text, font, name, center, maxWidth, height, ink) && text.indices.Count > 0;
+        }
+    }
+
     private static Texture2D Emblems => emblems != null ? emblems : emblems = Resources.Load<Texture2D>("Textures/ground-emblems");
 
     private static void Emblem(Builder shapes, int cell, Vector2 center, Vector2 half, Color color)
@@ -197,7 +272,7 @@ public static class SignFacePainter
         return back;
     }
 
-    private static RenderTexture Render(int width, int height, Builder shapes, Texture background, Builder text, Font font)
+    private static RenderTexture Render(int width, int height, Builder shapes, Texture background, Builder text, Font font, Color clear = default)
     {
         var target = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
         {
@@ -205,11 +280,11 @@ public static class SignFacePainter
             wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear, anisoLevel = 4,
         };
         if (!target.Create()) { Object.Destroy(target); return null; }
-        DrawFace(target, shapes, background, text, font);
+        DrawFace(target, shapes, background, text, font, clear);
         return target;
     }
 
-    private static void DrawFace(RenderTexture target, Builder shapes, Texture background, Builder text, Font font)
+    private static void DrawFace(RenderTexture target, Builder shapes, Texture background, Builder text, Font font, Color clear = default)
     {
         var previous = RenderTexture.active;
         RenderTexture.active = target;
@@ -217,8 +292,8 @@ public static class SignFacePainter
         try
         {
             GL.LoadPixelMatrix(0, target.width, 0, target.height);
-            GL.Clear(false, true, Color.clear);
-            Draw(shapes, background, Vector4.zero);
+            GL.Clear(false, true, clear);
+            if (shapes.indices.Count > 0) Draw(shapes, background, Vector4.zero);
             if (text.indices.Count > 0) Draw(text, font.material.mainTexture, new Vector4(1f, 1f, 1f, 0f));
         }
         finally
@@ -254,9 +329,9 @@ public static class SignFacePainter
         return Text(text, font, content.name, new Vector2(Width * 0.5f, Height * 0.5f), Width - 120f, 150f, color);
     }
 
-    private static void Frame(Builder builder, float inset, float thickness, Color color)
+    private static void Frame(Builder builder, float inset, float thickness, Color color, float width = Width, float height = Height)
     {
-        float x0 = inset, y0 = inset, x1 = Width - inset, y1 = Height - inset;
+        float x0 = inset, y0 = inset, x1 = width - inset, y1 = height - inset;
         builder.Rect(x0, y0, x1, y0 + thickness, color);
         builder.Rect(x0, y1 - thickness, x1, y1, color);
         builder.Rect(x0, y0, x0 + thickness, y1, color);

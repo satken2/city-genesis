@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary>
 /// Shop looks read from Resources/Config/ground_floor.json. Shop coordinates in meters: x to the right seen from the street with 0 at the
@@ -14,6 +15,13 @@ public sealed class GroundFloorConfig
     /// <summary>Look of a trade without an entry.</summary>
     public ShopLook other;
     public ShopLook vacant;
+    /// <summary>Halls of factories by trade (agent variant) and region. A trade without an entry uses worksOther.</summary>
+    public Dictionary<int, Dictionary<string, WorksLook>> works = new();
+    public WorksLook worksOther, worksVacant;
+    /// <summary>Fixtures on the back wall of every hall in use.</summary>
+    public List<ShopFixture> worksCommon = new();
+    /// <summary>Finishes of plates and letters with a building's name.</summary>
+    public Dictionary<string, NameFinish> finishes = new();
     /// <summary>Names of the emblems in the order of their cells in Resources/Textures/ground-emblems.</summary>
     public List<string> emblems = new();
 
@@ -21,10 +29,17 @@ public sealed class GroundFloorConfig
 
     public ShopLook Find(int variant, string language, int tenant)
     {
-        if (!trades.TryGetValue(variant, out var byRegion)) return other;
+        var looks = Find(trades, variant, language);
+        return looks != null ? looks[(int)((uint)tenant % (uint)looks.Count)] : other;
+    }
+
+    public WorksLook FindWorks(int variant, string language) => Find(works, variant, language) ?? worksOther;
+
+    private T Find<T>(Dictionary<int, Dictionary<string, T>> table, int variant, string language) where T : class
+    {
+        if (!table.TryGetValue(variant, out var byRegion)) return null;
         string region = language != null && regions.TryGetValue(language, out string found) ? found : DefaultRegion;
-        if (!byRegion.TryGetValue(region, out var looks) && !byRegion.TryGetValue(DefaultRegion, out looks)) return other;
-        return looks[(int)((uint)tenant % (uint)looks.Count)];
+        return byRegion.TryGetValue(region, out var entry) || byRegion.TryGetValue(DefaultRegion, out entry) ? entry : null;
     }
 }
 
@@ -40,20 +55,48 @@ public sealed class ShopLook
     public List<ShopFixture> items = new();
 }
 
+/// <summary>Background and ink (#RRGGBB) of a building's name.</summary>
+public sealed class NameFinish
+{
+    public string back, ink;
+    public bool serif;
+
+    public Color Back => Parse(back);
+    public Color Ink => Parse(ink);
+
+    private static Color Parse(string value) => ColorUtility.TryParseHtmlString(value, out var color) ? color : Color.white;
+}
+
+/// <summary>A hall of a factory, seen through its gate and windows. Names are models under Models/Ground.</summary>
+public sealed class WorksLook
+{
+    /// <summary>Surfaces of the floor, the lower and upper walls, and the beams to choose from.</summary>
+    public string[][] paints;
+    /// <summary>Light of the hall as RGB; 0-1.</summary>
+    public float[] light = { 1f, .98f, .93f };
+    /// <summary>Whether an overhead crane runs the length of the hall.</summary>
+    public bool crane;
+    /// <summary>Background and text colors (#RRGGBB) of the company's board to choose from.</summary>
+    public string[][] signs;
+    public List<ShopFixture> items = new();
+}
+
 /// <summary>
 /// One line of a look. on:
 ///   at    count copies from (x, y) every dy. x is the side (-1 left, 0 center, 1 right) and dx the offset from it toward the center.
 ///   wall  along the side walls facing inward, every pitch between from and to. side: a, b, or both; which wall is a depends on the shop.
 ///   grid  rows across the room: as many columns at pitch as fit within margin, a row every dy between from and to.
-/// from/to/y below 0 inside the room (at: y with back) count from the back wall. with are placed relative to each copy.
+///   row   outward from both sides of the aisle behind the gate, every pitch from its edge plus from, no farther than to from its middle. max per side.
+///   aisle one copy at x from the middle of the aisle.
+/// from/to/y below 0 inside the room (at, row, aisle: y with back) count from the back wall. Rooms shallower than mind go without. with are placed relative to each copy.
 /// </summary>
 public sealed class ShopFixture
 {
     public string[] m;
     public string on = "at", side = "both";
     public float x, dx, y, dy, z, yaw, pitch = 1f, from, to, inset = .02f, margin;
-    public float minw, maxw = 1000f;
-    public int count = 1;
+    public float minw, maxw = 1000f, mind;
+    public int count = 1, max = 100;
     public bool back, ceil;
     public List<ShopFixture> with;
 }
@@ -79,17 +122,19 @@ public readonly struct ShopItem
 /// <summary>Fits a look to the width and depth of a unit. The same shop always gets the same arrangement.</summary>
 public static class ShopLayout
 {
-    public static List<ShopItem> Place(ShopLook look, int seed, float width, float depth, float height)
+    /// <param name="aisle">Middle of the aisle from the center of the room, and half its width. Only halls have one.</param>
+    public static List<ShopItem> Place(List<ShopFixture> fixtures, int seed, float width, float depth, float height, (float middle, float half) aisle = default)
     {
         var items = new List<ShopItem>();
         var random = new Sequence((uint)seed);
         int wall = random.Next(2) == 0 ? -1 : 1;
-        foreach (var fixture in look.items)
-            if (width >= fixture.minw && width < fixture.maxw) Place(fixture, items, ref random, wall, width, depth, height);
+        foreach (var fixture in fixtures)
+            if (width >= fixture.minw && width < fixture.maxw && depth >= fixture.mind) Place(fixture, items, ref random, wall, width, depth, height, aisle);
         return items;
     }
 
-    private static void Place(ShopFixture f, List<ShopItem> items, ref Sequence random, int wall, float width, float depth, float height)
+    private static void Place(ShopFixture f, List<ShopItem> items, ref Sequence random, int wall, float width, float depth, float height,
+        (float middle, float half) aisle)
     {
         float half = width * .5f, z = f.ceil ? height : f.z;
         int index = random.Next(f.m.Length);
@@ -111,6 +156,19 @@ public static class ShopLayout
                     for (int c = 0; c < columns; c++)
                         Add(f, items, ref random, ref index, (c - (columns - 1) * .5f) * step, y, z, f.yaw);
                 break;
+            case "row":
+                float line = f.back ? depth - f.y : f.y;
+                for (int s = -1; s <= 1; s += 2)
+                {
+                    if (f.side == "a" && s != wall || f.side == "b" && s == wall) continue;
+                    float end = Math.Min(half - s * aisle.middle, f.to > 0f ? f.to : float.MaxValue), at = aisle.half + from + f.pitch * .5f;
+                    for (int i = 0; i < f.max && at + f.pitch * .5f <= end + .01f; i++, at += f.pitch)
+                        Add(f, items, ref random, ref index, aisle.middle + s * at, line, z, f.yaw);
+                }
+                break;
+            case "aisle":
+                Add(f, items, ref random, ref index, aisle.middle + f.x, f.back ? depth - f.y : f.y, z, f.yaw);
+                break;
             default:
                 float side = f.x * half - Math.Sign(f.x) * f.dx;
                 for (int i = 0; i < f.count; i++)
@@ -131,7 +189,7 @@ public static class ShopLayout
     }
 
     /// <summary>Small generator that gives the same sequence on every platform.</summary>
-    private struct Sequence
+    internal struct Sequence
     {
         private uint state;
 

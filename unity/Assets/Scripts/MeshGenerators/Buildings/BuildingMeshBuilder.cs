@@ -407,6 +407,40 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
+    /// Remove the ground-floor wall of a front: the triangles wholly within opening (their extent along right and up) and not behind back along forward.
+    /// What only crosses it, stands on its floor, or lies wholly above keepAbove, such as the slab of a balcony on the next floor, stays.
+    /// </summary>
+    internal static void RemoveWall(Mesh mesh, Vector3 right, Rect opening, float keepAbove, Vector3 forward, float back)
+    {
+        const float margin = .01f;
+        if (mesh == null) return;
+        Vector3[] vertices = mesh.vertices;
+        var inside = new bool[vertices.Length];
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            float x = Vector3.Dot(vertices[i], right);
+            inside[i] = x >= opening.xMin - margin && x <= opening.xMax + margin && vertices[i].y <= opening.yMax + margin
+                && Vector3.Dot(vertices[i], forward) >= back - margin;
+        }
+        for (int sub = 0; sub < mesh.subMeshCount; sub++)
+        {
+            int[] indices = mesh.GetTriangles(sub);
+            int count = 0;
+            for (int i = 0; i < indices.Length; i += 3)
+            {
+                int a = indices[i], b = indices[i + 1], c = indices[i + 2];
+                if (inside[a] && inside[b] && inside[c]
+                    && Mathf.Max(vertices[a].y, Mathf.Max(vertices[b].y, vertices[c].y)) > opening.yMin
+                    && Mathf.Min(vertices[a].y, Mathf.Min(vertices[b].y, vertices[c].y)) < keepAbove) continue;
+                indices[count++] = a;
+                indices[count++] = b;
+                indices[count++] = c;
+            }
+            if (count != indices.Length) mesh.SetTriangles(indices, 0, count, sub, false);
+        }
+    }
+
+    /// <summary>
     /// Resolve the materials to the instances shared by all buildings (<see cref="SharedMaterial"/>) and merge submeshes
     /// with the same material to minimize draw calls. Every building generator ends with this.
     /// </summary>

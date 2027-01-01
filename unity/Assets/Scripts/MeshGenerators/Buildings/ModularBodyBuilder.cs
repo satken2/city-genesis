@@ -1502,6 +1502,23 @@ public static class ModularBodyBuilder
             MeasureCornerExtentAlongEdge(second, outline[0], outline[1], outline[2], NO_Y_SCALE, false));
     }
 
+    /// <summary>
+    /// The gate as BuildSiteDecorations places it: where its part stands (local to the building, +Z toward the road) and the part's bounds.
+    /// False for sites without a gate part or without an entry.
+    /// </summary>
+    internal static bool TryGetGate(Vector2[] site, Vector2[] front, Vector2[] occupied, string prefix, int suffix, out Matrix4x4 place, out Bounds bounds)
+    {
+        place = default;
+        bounds = default;
+        Mesh gate = GetWallSourceMesh(BuildingMeshUtils.GetPartNoPosition(prefix, "gate", suffix, true));
+        if (gate == null || !SiteEntryLayout.TryResolve(site, BuildingMeshUtils.OffsetPolygonOutward(site, -FENCE_INSET), front, occupied, gate.bounds.size.x, out var entry))
+            return false;
+        Vector2 edge = entry.EdgeEnd - entry.EdgeStart;
+        place = Matrix4x4.TRS(new Vector3(entry.Gate.x, 0f, entry.Gate.y), Quaternion.Euler(0f, -Mathf.Atan2(edge.y, edge.x) * Mathf.Rad2Deg + 180f, 0f), Vector3.one);
+        bounds = gate.bounds;
+        return true;
+    }
+
     private const float CornerRecess = 1f;      // Corner parts cut the corner off by up to twice this.
     private static readonly Dictionary<(string, int, int), float> wallRecesses = new();
 

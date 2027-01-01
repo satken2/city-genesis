@@ -27,7 +27,13 @@ public static class UiFontProvider
         "Arial",
     };
 
+    private static readonly string[] SerifFonts = new string[]
+    {
+        "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", "SimSun", "Songti SC", "PMingLiU", "Songti TC", "Batang", "AppleMyungjo", "Georgia", "Times New Roman",
+    };
+
     private static Font cachedFont;
+    private static Font[] serifFonts;
 
     /// <summary>
     /// Return a multilingual font. fontSize is the reference size for dynamic font creation.
@@ -42,5 +48,13 @@ public static class UiFontProvider
             cachedFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         }
         return cachedFont;
+    }
+
+    /// <summary>Serif fonts installed in the OS, for lettering on plates; empty when there are none. Each covers only some languages.</summary>
+    public static Font[] Serif(int fontSize)
+    {
+        if (serifFonts != null) return serifFonts;
+        var installed = new System.Collections.Generic.HashSet<string>(Font.GetOSInstalledFontNames());
+        return serifFonts = System.Array.ConvertAll(System.Array.FindAll(SerifFonts, installed.Contains), name => Font.CreateDynamicFontFromOSFont(name, fontSize));
     }
 }

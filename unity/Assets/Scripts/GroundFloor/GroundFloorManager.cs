@@ -4,9 +4,9 @@ using GeneratedModels;
 using UnityEngine;
 
 /// <summary>
-/// Shows the shops of buildings around a camera near the ground. A building whose look has ground-floor parts gets them while its front is within reach
-/// (<see cref="GroundFloorSite.InReach"/>), which happens only when walking or riding because other cameras stay higher.
-/// The shops appear together with a mesh of the building that leaves them room (<see cref="BuildingManager.SetGroundFloorOpen"/>), so neither shows without the other.
+/// Shows the ground floors of buildings around a camera near the ground: shops, factories and homes. A building whose look has ground-floor parts gets them
+/// while its front is within reach (<see cref="GroundFloorSite.InReach"/>), which happens only when walking or riding because other cameras stay higher.
+/// They appear together with a mesh of the building that leaves them room (<see cref="BuildingManager.SetGroundFloorOpen"/>), so neither shows without the other.
 /// </summary>
 public sealed class GroundFloorManager : MonoBehaviour
 {
@@ -53,7 +53,7 @@ public sealed class GroundFloorManager : MonoBehaviour
         foreach (var front in fronts.Values) front.leaving = true;
         if (camera != null)
         {
-            // Before the camera gets down to the street, prepare the shops around where it will stand.
+            // Before the camera gets down to the street, prepare the ground floors around where it will stand.
             Vector3 eye = CameraController.TryGetWalkCenter(out Vector3 feet) ? feet + Vector3.up * CameraController.EyeHeight : camera.transform.position;
             foreach (int id in buildings.QueryBuildingIdsInBounds(eye.x - ScanRadius, eye.z - ScanRadius, eye.x + ScanRadius, eye.z + ScanRadius))
             {
@@ -61,10 +61,10 @@ public sealed class GroundFloorManager : MonoBehaviour
                 var shown = buildings.GetBuildingObject(id);
                 if (data == null || shown == null) continue;
                 fronts.TryGetValue(id, out var front);
-                if (!GroundFloorSite.InReach(data, eye, shown.transform.position.y, front != null)) continue;
+                if (!GroundFloorSite.InReach(data, shown, eye, front != null)) continue;
                 if (front == null) fronts[id] = front = new Front();
                 front.leaving = false;
-                long content = ContentOf(data);
+                long content = ContentOf(data, shown);
                 if (front.worker != null || (front.content == content && (front.view == null || !front.view.Lost))) continue;
                 front.content = content;
                 front.worker = RenderWorkScheduler.Start(this, Build(id, front, data), "groundFloor", () => false);
@@ -78,7 +78,7 @@ public sealed class GroundFloorManager : MonoBehaviour
         }
     }
 
-    private static long ContentOf(BuildingSummary data)
+    private static long ContentOf(BuildingSummary data, GameObject shown)
     {
         unchecked
         {
@@ -86,7 +86,9 @@ public sealed class GroundFloorManager : MonoBehaviour
             void Mix(int value) => hash = hash * 1099511628211L + value;
             Mix(data.version);
             Mix(data.has_power ? 1 : 0);
+            Mix(data.name?.GetHashCode() ?? 0);
             Mix(CityInfoStore.Language?.GetHashCode() ?? 0);
+            Mix(GroundSiteParts.Names(data.agent_id, shown).Count);
             foreach (var tenant in CityDataCache.Instance.Tenants(data.agent_id))
             {
                 Mix(tenant.id);
@@ -107,7 +109,8 @@ public sealed class GroundFloorManager : MonoBehaviour
             var site = GroundFloorSite.Create(data);
             if (site == null) yield break;
             view = GroundAssembly.Create(transform, $"GroundFloor_{id}");
-            yield return new GroundFloorBuilder(site, data, CityDataCache.Instance.Tenants(id), CityInfoStore.Language, view).Build();
+            yield return GroundFrontBuilder.Create(site, data, CityDataCache.Instance.Tenants(id), CityInfoStore.Language, view,
+                BuildingManager.Instance?.GetBuildingObject(id)).Build();
             if (front.view != null) Destroy(front.view.gameObject);
             front.view = view;
             view = null;
@@ -120,7 +123,7 @@ public sealed class GroundFloorManager : MonoBehaviour
         }
     }
 
-    /// <summary>Show the shops exactly while the displayed mesh of the building has the opening. Those out of reach stay until it is closed.</summary>
+    /// <summary>Show a ground floor exactly while the displayed mesh of the building has the opening. Those out of reach stay until it is closed.</summary>
     private void Present(BuildingManager buildings)
     {
         gone.Clear();
@@ -152,6 +155,7 @@ public sealed class GroundFloorManager : MonoBehaviour
             if (front.view != null) Destroy(front.view.gameObject);
         }
         fronts.Clear();
+        GroundSiteParts.Clear();
     }
 
     private void OnDestroy() => Clear();

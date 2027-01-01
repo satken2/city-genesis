@@ -2024,10 +2024,9 @@ public class BuildingManager : BaseApiDataManager
         // Distant rendering stretches the Far model to the outline or uses a box (GenerateFarBuilding). Do not run full-detail assembly.
         // Buildings with fill parts keep their assembly instead, and their scatter and fill parts go to instanced rendering as for details.
         var farWatch = System.Diagnostics.Stopwatch.StartNew();
-        BuildingMeshResult meshResult = new BuildingMeshBuilder().Generate(buildingData, false, DrawLod.Far, separateExterior: true);
+        BuildingMeshResult meshResult = GenerateOpen(buildingData, false, DrawLod.Far, false, out bool groundOpen);
         if (buildingData.agent_id == interiorBuildingId)
             BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening, interiorForward, interiorBack);
-        bool groundOpen = OpenGroundFloor(buildingData, meshResult);
         BuildingWindowLights.Prepare(meshResult, buildingData, true);
         // Far GameObjects have no colliders, so release the generated collider mesh here.
         if (meshResult?.ColliderMesh != null && meshResult.ColliderMesh != meshResult.Mesh)
@@ -2161,7 +2160,7 @@ public class BuildingManager : BaseApiDataManager
 
     private readonly HashSet<int> openGroundFloors = new HashSet<int>();
 
-    /// <summary>1階の正面を抜いた形で描くかを切り替える。抜いた所には GroundFloorManager が店を置く。作り直しは通常の生成キューで行い、それまで今の描画物を残す。</summary>
+    /// <summary>1階の正面を抜いた形で描くかを切り替える。抜いた所には GroundFloorManager が店・工場・住まいの1階を置く。作り直しは通常の生成キューで行い、それまで今の描画物を残す。</summary>
     internal void SetGroundFloorOpen(int id, bool open)
     {
         if (open ? !openGroundFloors.Add(id) : !openGroundFloors.Remove(id)) return;
@@ -2170,12 +2169,19 @@ public class BuildingManager : BaseApiDataManager
         QueueDeferredDetail(id, data, IsBuildingInDynamicCell(data), DrawLodInfo.GetDrawLod(shown, DrawLod.Normal));
     }
 
-    private bool OpenGroundFloor(BuildingSummary data, BuildingMeshResult result)
+    /// <summary>建物のメッシュを作る。1階の正面を抜く建物は、目線の高さの形に任せる玄関と壁を省く。</summary>
+    private BuildingMeshResult GenerateOpen(BuildingSummary data, bool isDynamic, DrawLod drawLod, bool animate, out bool open)
     {
-        if (result?.Mesh == null || !openGroundFloors.Contains(data.agent_id)) return false;
-        var site = GroundFloorSite.Create(data);
-        site?.Open(result.Mesh);
-        return site != null;
+        var site = openGroundFloors.Contains(data.agent_id) ? GroundFloorSite.Create(data) : null;
+        ModularBuildingMeshBuilder.OmitEntrance = site != null && site.ReplacesEntrance;
+        try
+        {
+            var result = new BuildingMeshBuilder().Generate(data, isDynamic, drawLod, separateExterior: true, animate: animate);
+            open = site != null && result?.Mesh != null;
+            if (open) site.Open(result.Mesh);
+            return result;
+        }
+        finally { ModularBuildingMeshBuilder.OmitEntrance = false; }
     }
 
     public List<BuildingSummary> GetAllBuildings()
@@ -2898,10 +2904,9 @@ public class BuildingManager : BaseApiDataManager
         bool groundOpen;
         try
         {
-            meshResult = new BuildingMeshBuilder().Generate(buildingData, true, farShape ? DrawLod.Far : drawLod, separateExterior: true, animate: true);
+            meshResult = GenerateOpen(buildingData, true, farShape ? DrawLod.Far : drawLod, true, out groundOpen);
             if (buildingData.agent_id == interiorBuildingId)
                 BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening, interiorForward, interiorBack);
-            groundOpen = OpenGroundFloor(buildingData, meshResult);
         }
         catch
         {

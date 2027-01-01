@@ -73,7 +73,7 @@ public static class GroundModels
 {
     public const string Root = "Models/Ground/";
     private const string Prefix = "GL_";                          // Of the materials made for these models. The others are shared with buildings.
-    private const string Palette = "GL_PALETTE", PaletteOutdoor = "GL_PALETTE_OUTDOOR", Sign = "GL_SIGN";
+    private const string Palette = "GL_PALETTE", PaletteOutdoor = "GL_PALETTE_OUTDOOR", Sign = "GL_SIGN", Letters = "GL_LETTERS";
     private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
 
     private static readonly Dictionary<string, GroundPart> parts = new();
@@ -133,6 +133,9 @@ public static class GroundModels
 
     /// <summary>Base of the materials with a picture painted for one shop.</summary>
     public static Material SignBase => Named(Sign);
+
+    /// <summary>The same for letters standing alone, whose picture is transparent around them.</summary>
+    public static Material LetterBase => Named(Letters);
 
     private static Material Named(string name)
     {
