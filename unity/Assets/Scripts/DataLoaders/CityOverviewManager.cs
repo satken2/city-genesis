@@ -496,7 +496,8 @@ public class CityOverviewManager : MonoBehaviour
                 bool known = CityDataCache.Instance != null && CityDataCache.Instance.TryGetPath(id, out path);
                 chunk.readsCityData |= !known;
                 List<TrackCorridorInfo.PercentRange> elevated = null;
-                int appearance = Constants.PATH_APPEARANCE_STANDARD; // The overview list carries no appearance or width; only the city copy does.
+                // The overview list carries no appearance or width; only the city copy does.
+                int appearance = known ? path.appearance : Constants.PATH_APPEARANCE_STANDARD;
                 float width = known ? path.width : master?.width ?? 0f;
                 bool powerLine = known && PowerLinePath.Handles(path);
                 if (powerLine) chunk.readsCityData = true;
@@ -508,7 +509,6 @@ public class CityOverviewManager : MonoBehaviour
                     {
                         for (int k = 0; k < farPoints.Count; k++) farPoints[k] -= Vector3.up * PLATE_SINK;
                         points = farPoints;
-                        appearance = path.appearance;
                         elevated = pathManager.GetFarElevatedRanges(path);
                         structures ??= new GameObject("Structures");
                         SuspensionBridgeGenerator.GenerateFar(structures, points, path);
