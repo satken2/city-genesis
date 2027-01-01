@@ -65,6 +65,7 @@ public partial class CameraController : MonoBehaviour
     private float currentHeight; // Stored height.
 
     // Closest approach of the overhead and fly cameras to the ground (m). Closer views belong to walking and riding, which draw the ground floors in detail.
+    // Zooming in further with the overhead camera starts walking (TryStartSwing).
     private const float LowestHeight = 30f;
     private const float RiseSpeed = 60f;
     private bool isFocusing = false; // Whether a focus transition is active.
@@ -435,7 +436,7 @@ public partial class CameraController : MonoBehaviour
     private void LateUpdate()
     {
         UpdateMenuBlur();
-        if (VehicleRide.IsRiding || walkMode == WalkMode.Walking || InteriorMode.IsActive || AerialPhotoCapture.IsCapturing) return;
+        if (VehicleRide.IsRiding || IsWalkMode || InteriorMode.IsActive || AerialPhotoCapture.IsCapturing) return;
         // Do not save views from the observation-only window; the saved view belongs to the working window.
         if (!syncEnabled || ViewerSession.Enabled) return;
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()) return;
@@ -530,7 +531,6 @@ public partial class CameraController : MonoBehaviour
     {
         if (cinematicModeButton != null)
             cinematicModeButton.interactable = IsCinematicMode || CanStartCameraMode();
-        if (walkModeButton != null) walkModeButton.interactable = IsWalkMode || CanStartCameraMode();
         if (IsWalkMode && !CanStartCameraMode()) StopWalkMode();
         if (IsCinematicMode)
         {
@@ -554,7 +554,11 @@ public partial class CameraController : MonoBehaviour
 
         }
 
-        if (IsWalkMode && HandleWalkMode()) return;
+        if (IsWalkMode)
+        {
+            HandleWalkMode();
+            return;
+        }
 
         // Enter fly mode with Shift+F and exit with Esc.
         // Return immediately on the toggle frame without processing other camera inputs, such as F lowering altitude,
@@ -676,6 +680,9 @@ public partial class CameraController : MonoBehaviour
         if (InputUtil.KeyPressed(Key.F)) currentHeight -= GetHeightAdjustedHeightSpeed() * Time.deltaTime;
 
         float scroll = InputUtil.ScrollY;
+        bool wheelRested = Time.unscaledTime - lastWheelTime >= WheelRest;
+        if (scroll != 0f) lastWheelTime = Time.unscaledTime;
+        if (!isPointerOverUI && TryStartSwing(scroll, wheelRested)) return;
         if (!isPointerOverUI && Mathf.Abs(scroll) > Mathf.Epsilon)
         {
             if (isTopDownMode)
@@ -909,7 +916,7 @@ public partial class CameraController : MonoBehaviour
     /// </summary>
     public void RefreshCameraModePresentation()
     {
-        bool exclusive = isFlyMode || IsCinematicMode || IsWalkMode;
+        bool exclusive = isFlyMode || IsCinematicMode || walkMode > WalkMode.Swinging;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         if (exclusive || VehicleRide.IsRiding) cameraToolbarMenuRef?.CloseMenu();
@@ -945,9 +952,9 @@ public partial class CameraController : MonoBehaviour
         {
             modeTextDisplayRef.ShowFlyMode();
         }
-        else if (IsWalkMode)
+        else if (walkMode > WalkMode.Swinging)
         {
-            modeTextDisplayRef.ShowWalkMode(walkMode == WalkMode.Choosing);
+            modeTextDisplayRef.ShowWalkMode();
         }
         else if (VehicleRide.IsRiding && !string.IsNullOrEmpty(VehicleRide.RideCaption))
         {
@@ -968,9 +975,7 @@ public partial class CameraController : MonoBehaviour
         cameraToolbarMenuRef = cameraPanelRef.GetComponent<CameraToolbarMenu>();
         if (cameraToolbarMenuRef == null) cameraToolbarMenuRef = cameraPanelRef.AddComponent<CameraToolbarMenu>();
         Sprite menuIcon = camera45Icon != null ? camera45Icon : (cameraModeButton != null && cameraModeButton.image != null ? cameraModeButton.image.sprite : null);
-        walkModeButton = cameraToolbarMenuRef.CreateButton("WalkModeButton", walkModeIcon);
-        walkModeButton.onClick.AddListener(ToggleWalkMode);
-        cameraToolbarMenuRef.Initialize(trafficPauseButton, flyModeButton, walkModeButton, cinematicModeButton, dioramaModeButton, cameraModeButton, menuIcon);
+        cameraToolbarMenuRef.Initialize(trafficPauseButton, flyModeButton, cinematicModeButton, dioramaModeButton, cameraModeButton, menuIcon);
     }
 
     private void SyncTopLeftHudVisibility(bool hide)
@@ -1182,7 +1187,7 @@ public partial class CameraController : MonoBehaviour
             trafficPauseButton.image.sprite = TrafficClock.Paused ? trafficResumeIcon : trafficPauseIcon;
         }
 
-        cameraToolbarMenuRef?.UpdateVisuals(isFlyMode, IsWalkMode, IsCinematicMode, isDioramaMode, isTopDownMode);
+        cameraToolbarMenuRef?.UpdateVisuals(isFlyMode, IsCinematicMode, isDioramaMode, isTopDownMode);
     }
 
     private float GetAxisRawHorizontal()

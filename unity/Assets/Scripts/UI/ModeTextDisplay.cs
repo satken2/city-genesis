@@ -11,8 +11,7 @@ public class ModeTextDisplay : MonoBehaviour
 
     public void ShowFlyMode() => Show("Fly | WASD/RF: move | Right-drag: look | Esc: exit");
 
-    public void ShowWalkMode(bool choosing) => Show(choosing
-        ? "Walk | Click: start here | Esc: cancel" : "Walk | WASD: move | Shift: run | Right-drag: look | Esc: exit");
+    public void ShowWalkMode() => Show("Walk | WASD: move | Shift: run | Right-drag: look | Wheel back or Esc: exit");
 
     public void ShowCinematicMode(bool orbit, bool paused, bool hasPivot)
     {

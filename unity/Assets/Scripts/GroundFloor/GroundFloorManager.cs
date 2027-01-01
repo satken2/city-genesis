@@ -53,7 +53,8 @@ public sealed class GroundFloorManager : MonoBehaviour
         foreach (var front in fronts.Values) front.leaving = true;
         if (camera != null)
         {
-            Vector3 eye = camera.transform.position;
+            // Before the camera gets down to the street, prepare the shops around where it will stand.
+            Vector3 eye = CameraController.TryGetWalkCenter(out Vector3 feet) ? feet + Vector3.up * CameraController.EyeHeight : camera.transform.position;
             foreach (int id in buildings.QueryBuildingIdsInBounds(eye.x - ScanRadius, eye.z - ScanRadius, eye.x + ScanRadius, eye.z + ScanRadius))
             {
                 var data = buildings.GetBuildingSummary(id);
