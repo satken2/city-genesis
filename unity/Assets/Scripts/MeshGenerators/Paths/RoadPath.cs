@@ -1377,9 +1377,10 @@ public class RoadPath : IPathMeshGenerator
             {
                 PathDrawContext.PartCreated += (part, source, _, a, b) =>
                 {
-                    if (PathDrawContext.CurrentDrawLod == DrawLod.Close)
-                        RoadEdgeSurface.Attach(part, source, pathData, width, hasSidewalk, bodyMaterial,
-                            leftWalk ?? access.Remaining(-1), rightWalk ?? access.Remaining(1), a, b);
+                    if (PathDrawContext.CurrentDrawLod != DrawLod.Close) return;
+                    RoadEdgeSurface.Attach(part, source, pathData, width, hasSidewalk, bodyMaterial,
+                        leftWalk ?? access.Remaining(-1), rightWalk ?? access.Remaining(1), a, b);
+                    if (hasSidewalk) StreetDetail.Attach(part, source, pathData, width, sidewalkWidth, leftWalk, rightWalk, a, b);
                 };
             }
             try

@@ -15,7 +15,8 @@ public partial class CameraController
     private const float EyeHeight = 1.6f, WalkSpeed = 2.5f, RunSpeed = 8f;
     private const float WalkFieldOfView = 65f, WalkNearClip = .1f;      // As inside vehicles.
     private const float BodyRadius = .3f, BodyBottom = .5f, BodyTop = 1.75f;
-    private const float StepHeight = .6f, DropProbe = 3f, FallSpeed = 6f;
+    private const float StepHeight = 1f, DropProbe = 3f, FallSpeed = 6f;
+    private const float RoadColliderLift = RoadPartHeights.COLLIDER_ABOVE_SPLINE - RoadPartHeights.BODY_ABOVE_SPLINE;
     private const float WallGap = .02f, StartFromWall = .8f;
     private const float RoofSlope = .5f;
 
@@ -165,7 +166,7 @@ public partial class CameraController
         int count = Physics.RaycastNonAlloc(feet + Vector3.up * StepHeight, Vector3.down, walkHits, StepHeight + DropProbe,
             Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
         for (int i = 0; i < count; i++)
-            if (walkHits[i].collider.CompareTag("PathObject")) surface = Mathf.Max(surface, walkHits[i].point.y);
+            if (walkHits[i].collider.CompareTag("PathObject")) surface = Mathf.Max(surface, walkHits[i].point.y - RoadColliderLift);
         return surface;
     }
 

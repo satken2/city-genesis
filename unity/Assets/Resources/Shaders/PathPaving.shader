@@ -1,4 +1,5 @@
 // 石畳と線路の色・凹凸はワールドXZへ投影し、パーツが伸縮しても粒の寸法を保つ。
+// _ALONG_PATH はメッシュの UV と接線を使い、道路の向きに沿って敷く舗装に使う。
 Shader "Custom/PathPaving"
 {
     Properties
@@ -42,6 +43,7 @@ Shader "Custom/PathPaving"
             #pragma vertex PavingVertex
             #pragma fragment PavingFragment
             #pragma shader_feature_local _ _TRACK_NONE _TRACK_BALLAST _TRACK_SLEEPER
+            #pragma shader_feature_local_vertex _ALONG_PATH
             #pragma multi_compile_instancing
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
@@ -59,10 +61,12 @@ Shader "Custom/PathPaving"
             #if defined(_TRACK_BALLAST) || defined(_TRACK_SLEEPER)
                 // RoadPath が変形前に記録した横位置(m)とタイル内の位置。頂点色の8ビット量子化を許容する。
                 output.uv = abs(tile.b - .5) < .01 ? float2((tile.r - .5) * 8, tile.g) : float2(0, -1);
-            #else
+            #elif !defined(_ALONG_PATH)
                 output.uv = TransformObjectToWorld(input.positionOS.xyz).xz * _BaseMap_ST.xy + _BaseMap_ST.zw;
             #endif
+            #if !defined(_ALONG_PATH)
                 output.tangentWS = PavingTangent(output.normalWS);
+            #endif
                 return output;
             }
 
@@ -142,6 +146,7 @@ Shader "Custom/PathPaving"
             #pragma target 3.0
             #pragma vertex PavingDepthVertex
             #pragma fragment DepthNormalsFragment
+            #pragma shader_feature_local_vertex _ALONG_PATH
             #pragma multi_compile_instancing
             #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
             #define _NORMALMAP 1
@@ -150,8 +155,10 @@ Shader "Custom/PathPaving"
             Varyings PavingDepthVertex(Attributes input)
             {
                 Varyings output = DepthNormalsVertex(input);
+            #if !defined(_ALONG_PATH)
                 output.uv = TransformObjectToWorld(input.positionOS.xyz).xz * _BaseMap_ST.xy + _BaseMap_ST.zw;
                 output.tangentWS = PavingTangent(output.normalWS);
+            #endif
                 return output;
             }
             ENDHLSL

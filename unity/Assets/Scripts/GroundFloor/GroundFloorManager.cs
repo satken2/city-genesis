@@ -14,7 +14,7 @@ public sealed class GroundFloorManager : MonoBehaviour
 
     private sealed class Front
     {
-        public GroundFloorView view;
+        public GroundAssembly view;
         public Coroutine worker;
         public long content;        // What the view, or the one being built, shows.
         public bool leaving;
@@ -100,12 +100,12 @@ public sealed class GroundFloorManager : MonoBehaviour
 
     private IEnumerator Build(int id, Front front, BuildingSummary data)
     {
-        GroundFloorView view = null;
+        GroundAssembly view = null;
         try
         {
             var site = GroundFloorSite.Create(data);
             if (site == null) yield break;
-            view = GroundFloorView.Create(transform, id);
+            view = GroundAssembly.Create(transform, $"GroundFloor_{id}");
             yield return new GroundFloorBuilder(site, data, CityDataCache.Instance.Tenants(id), CityInfoStore.Language, view).Build();
             if (front.view != null) Destroy(front.view.gameObject);
             front.view = view;

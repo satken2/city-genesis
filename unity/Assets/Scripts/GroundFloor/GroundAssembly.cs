@@ -1,15 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>The built ground floor of one building, placed over the opening in the building's mesh. Destroys what it owns along with itself.</summary>
-public sealed class GroundFloorView : MonoBehaviour
+/// <summary>Root of the meshes built for one building or road, hidden until shown. Destroys what it owns along with itself.</summary>
+public sealed class GroundAssembly : MonoBehaviour
 {
     private readonly List<Object> owned = new();
     private readonly List<RenderTexture> painted = new();
 
-    public static GroundFloorView Create(Transform parent, int buildingId)
+    public static GroundAssembly Create(Transform parent, string name)
     {
-        var view = new GameObject($"GroundFloor_{buildingId}").AddComponent<GroundFloorView>();
+        var view = new GameObject(name).AddComponent<GroundAssembly>();
         view.transform.SetParent(parent, false);
         // Only an object that has been active receives OnDestroy, so hide it after creation.
         view.gameObject.SetActive(false);

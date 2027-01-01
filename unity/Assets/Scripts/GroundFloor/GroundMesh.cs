@@ -63,15 +63,19 @@ public sealed class GroundMesh
     public void Picture(Vector3 corner, Vector3 u, Vector3 v, Material material) => Face(corner, u, v, material, Vector2.zero, Vector2.right, Vector2.up);
 
     private void Face(Vector3 corner, Vector3 u, Vector3 v, Material material, Vector2 at, Vector2 alongU, Vector2 alongV)
+        => Quad(corner, corner + u, corner + u + v, corner + v, at, at + alongU, at + alongU + alongV, at + alongV, material);
+
+    /// <summary>Four corners counterclockwise from the lower left as seen, with their texture coordinates.</summary>
+    public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector2 uvA, Vector2 uvB, Vector2 uvC, Vector2 uvD, Material material)
     {
         int first = vertices.Count;
-        Vector3 normal = Vector3.Cross(v, u).normalized;
-        Vector4 tangent = u.normalized;
+        Vector3 normal = Vector3.Cross(d - a, b - a).normalized;
+        Vector4 tangent = (b - a).normalized;
         tangent.w = -1f;
-        vertices.Add(corner); uv.Add(at);
-        vertices.Add(corner + v); uv.Add(at + alongV);
-        vertices.Add(corner + v + u); uv.Add(at + alongV + alongU);
-        vertices.Add(corner + u); uv.Add(at + alongU);
+        vertices.Add(a); uv.Add(uvA);
+        vertices.Add(d); uv.Add(uvD);
+        vertices.Add(c); uv.Add(uvC);
+        vertices.Add(b); uv.Add(uvB);
         for (int i = 0; i < 4; i++) { normals.Add(normal); tangents.Add(tangent); }
         triangles[Slot(material)].AddRange(new[] { first, first + 1, first + 2, first, first + 2, first + 3 });
     }
@@ -115,7 +119,7 @@ public sealed class GroundMesh
     }
 
     /// <summary>The joined mesh in a child of parent, owned by view.</summary>
-    public void Create(string name, GroundFloorView view, bool castShadows)
+    public void Create(string name, GroundAssembly view, bool castShadows)
     {
         if (vertices.Count == 0) return;
         var mesh = new Mesh { name = name, indexFormat = vertices.Count > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16 };

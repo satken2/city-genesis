@@ -29,11 +29,11 @@ public sealed class GroundFloorBuilder
     private readonly BuildingSummary building;
     private readonly IReadOnlyList<Tenant> tenants;
     private readonly string language;
-    private readonly GroundFloorView view;
+    private readonly GroundAssembly view;
     private readonly Quaternion facing;
     private readonly GroundMesh street;
 
-    public GroundFloorBuilder(GroundFloorSite site, BuildingSummary building, IReadOnlyList<Tenant> tenants, string language, GroundFloorView view)
+    public GroundFloorBuilder(GroundFloorSite site, BuildingSummary building, IReadOnlyList<Tenant> tenants, string language, GroundAssembly view)
     {
         this.site = site;
         this.building = building;
