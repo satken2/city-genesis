@@ -63,6 +63,10 @@ public partial class CameraController : MonoBehaviour
     private float scaledReferenceHeight;
 
     private float currentHeight; // Stored height.
+
+    // Closest approach of the overhead and fly cameras to the ground (m). Closer views belong to walking and riding, which draw the ground floors in detail.
+    private const float LowestHeight = 30f;
+    private const float RiseSpeed = 60f;
     private bool isFocusing = false; // Whether a focus transition is active.
     private Vector3 focusStartPosition;
     private Quaternion focusStartRotation;
@@ -87,11 +91,11 @@ public partial class CameraController : MonoBehaviour
     // In fly mode, skip all normal-mode logic that holds the camera at a fixed altitude,
     // and run only view-relative WASD movement and mouse look (requires perspective projection).
     private bool isFlyMode = false;
-    private float lookYaw;   // Horizontal viewing angle in fly/capture mode (degrees about the world Y axis).
-    private float lookPitch; // Pitch angle in fly/capture mode, in degrees.
-    private bool isMouseLooking; // Right-drag look-around state shared by fly and capture modes.
+    private float lookYaw;   // Horizontal viewing angle in fly/capture/walk mode (degrees about the world Y axis).
+    private float lookPitch; // Pitch angle in fly/capture/walk mode, in degrees.
+    private bool isMouseLooking; // Right-drag look-around state shared by fly, capture, and walk modes.
     private Vector2 lastLookMouse;
-    private bool tauriUiHidden; // Whether a request to hide Tauri's UI has been sent for fly/capture/drive/interior mode.
+    private bool tauriUiHidden; // Whether a request to hide Tauri's UI has been sent for fly/capture/walk/drive/interior mode.
     private string tauriUiKeepKey = ""; // Serialized keep_window_types last sent with view:ui_visibility.
 
     // TerrainManager reference used to clamp the camera to the map (heightmap) bounds.
@@ -293,6 +297,7 @@ public partial class CameraController : MonoBehaviour
     {
         DisableMotionBlur();
         StopCinematicMode();
+        StopWalkMode();
         // Unsubscribe from events when the MonoBehaviour is disabled to prevent memory leaks.
         if (GameStateManager.Instance != null)
         {
@@ -353,13 +358,14 @@ public partial class CameraController : MonoBehaviour
     /// </summary>
     public void SuspendCameraSync()
     {
-        // Fly/capture/in-game interior modes hide Tauri's UI, so always exit before switching cities or returning to the menu.
+        // Fly/capture/walk/in-game interior modes hide Tauri's UI, so always exit before switching cities or returning to the menu.
         // Leave the main-menu / loading-backdrop interior alive so the mayor's office stays visible across city loading.
         if (!InteriorMode.IsMenuMode && !InteriorMode.IsLoadingBackdrop)
         {
             InteriorMode.Instance?.ForceCloseImmediate();
         }
         StopCinematicMode();
+        StopWalkMode();
         SetFlyMode(false);
         syncEnabled = false;
         syncDirty = false;
@@ -429,7 +435,7 @@ public partial class CameraController : MonoBehaviour
     private void LateUpdate()
     {
         UpdateMenuBlur();
-        if (VehicleRide.IsRiding || InteriorMode.IsActive || AerialPhotoCapture.IsCapturing) return;
+        if (VehicleRide.IsRiding || walkMode == WalkMode.Walking || InteriorMode.IsActive || AerialPhotoCapture.IsCapturing) return;
         // Do not save views from the observation-only window; the saved view belongs to the working window.
         if (!syncEnabled || ViewerSession.Enabled) return;
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()) return;
@@ -499,6 +505,7 @@ public partial class CameraController : MonoBehaviour
     public void SetView(Vector3 position, Quaternion rotation)
     {
         StopCinematicMode();
+        StopWalkMode();
         if (cam == null)
         {
             cam = GetComponent<Camera>();
@@ -522,10 +529,12 @@ public partial class CameraController : MonoBehaviour
     void Update()
     {
         if (cinematicModeButton != null)
-            cinematicModeButton.interactable = IsCinematicMode || CanStartCinematicMode();
+            cinematicModeButton.interactable = IsCinematicMode || CanStartCameraMode();
+        if (walkModeButton != null) walkModeButton.interactable = IsWalkMode || CanStartCameraMode();
+        if (IsWalkMode && !CanStartCameraMode()) StopWalkMode();
         if (IsCinematicMode)
         {
-            if (!CanStartCinematicMode()) StopCinematicMode();
+            if (!CanStartCameraMode()) StopCinematicMode();
             else if (Application.isFocused) HandleCinematicMovement(Time.unscaledDeltaTime);
             return;
         }
@@ -545,6 +554,8 @@ public partial class CameraController : MonoBehaviour
 
         }
 
+        if (IsWalkMode && HandleWalkMode()) return;
+
         // Enter fly mode with Shift+F and exit with Esc.
         // Return immediately on the toggle frame without processing other camera inputs, such as F lowering altitude,
         // to prevent normal-mode controls from leaking into the transition.
@@ -563,6 +574,8 @@ public partial class CameraController : MonoBehaviour
             ClampPositionToCityBoundary();
             return;
         }
+
+        Vector3 startPosition = transform.position;
 
         // While the radial menu is open, reject camera rotation, panning, movement, and zoom.
         // This prevents menu interactions, such as moving the mouse to highlight an item, from moving the camera.
@@ -730,21 +743,18 @@ public partial class CameraController : MonoBehaviour
                     // Adjust the distance according to mouse-wheel input.
                     // scroll > 0 reduces distance (zoom in); scroll < 0 increases it (zoom out).
                     float zoomFactor = 1f - scroll * mouseWheelSensitivity;
-                    float newDistance = distance * zoomFactor;
-                    newDistance = Mathf.Max(newDistance, 0.1f); // Prevent approaching too closely.
+                    float newDistance = Mathf.Max(distance * zoomFactor, 0.1f);
 
                     // Move the camera around the target point according to the distance ratio.
                     Vector3 direction = (transform.position - zoomTarget).normalized;
-                    Vector3 newPosition = zoomTarget + direction * newDistance;
-
-                    // Prevent passing through the ground.
-                    float newGroundHeight = Utils.GetGroundHeight(newPosition);
-                    if (newPosition.y < newGroundHeight)
+                    // Stop zooming in at the lowest height instead of gliding on toward the target.
+                    if (scroll > 0f && direction.y > 0f)
                     {
-                        newPosition.y = newGroundHeight;
+                        float lowest = Utils.GetPathSurfaceHeight(transform.position) + LowestHeight;
+                        newDistance = Mathf.Max(newDistance, Mathf.Min(distance, (lowest - zoomTarget.y) / direction.y));
                     }
 
-                    transform.position = newPosition;
+                    transform.position = zoomTarget + direction * newDistance;
                     currentHeight = transform.position.y;
                 }
                 else
@@ -757,25 +767,15 @@ public partial class CameraController : MonoBehaviour
 
                     float wheelMoveSpeed = scaledHeightSpeed * mouseWheelSensitivity * speedRatio;
                     Vector3 moveDelta = transform.forward * scroll * wheelMoveSpeed;
-
-                    // Prevent passing through the ground after movement.
-                    Vector3 newPosition = transform.position + moveDelta;
-                    float newGroundHeight = Utils.GetGroundHeight(newPosition);
-                    if (newPosition.y < newGroundHeight)
-                    {
-                        newPosition.y = newGroundHeight;
-                    }
-                    transform.position = newPosition;
+                    transform.position += moveDelta;
                     currentHeight = transform.position.y;
                 }
             }
         }
 
-        // As a safeguard, clamp height so it cannot fall below the ground.
-        currentHeight = Mathf.Max(0f, currentHeight);
-
         // Maintain the camera's world-space height.
-        transform.position = new Vector3(transform.position.x, currentHeight, transform.position.z);
+        transform.position = KeepAboveLowest(startPosition, new Vector3(transform.position.x, currentHeight, transform.position.z), Time.deltaTime);
+        currentHeight = transform.position.y;
         if (isTopDownMode && cam != null)
         {
             cam.orthographicSize = currentHeight;
@@ -814,6 +814,7 @@ public partial class CameraController : MonoBehaviour
         if (cam == null) return;
         if (isTopDownMode == enable) return;
         StopCinematicMode();
+        StopWalkMode();
 
         if (enable)
         {
@@ -846,6 +847,15 @@ public partial class CameraController : MonoBehaviour
         SetTopDownMode(!isTopDownMode);
     }
 
+    /// <summary>Leave every camera mode, before something else takes the camera.</summary>
+    public void ReleaseCamera()
+    {
+        StopCinematicMode();
+        StopWalkMode();
+        SetFlyMode(false);
+        SetTopDownMode(false);
+    }
+
     /// <summary>
     /// Toggle fly mode.
     /// Fly mode requires perspective projection, so first exit top-down (orthographic) mode if active.
@@ -862,6 +872,7 @@ public partial class CameraController : MonoBehaviour
         if (enable)
         {
             StopCinematicMode();
+            StopWalkMode();
             // Fly mode requires perspective projection; exit top-down (orthographic) mode if active.
             if (isTopDownMode)
             {
@@ -891,14 +902,14 @@ public partial class CameraController : MonoBehaviour
     }
 
     /// <summary>
-    /// Update camera-only presentation for fly mode, capture mode, or vehicle riding.
+    /// Update camera-only presentation for fly mode, capture mode, walk mode, or vehicle riding.
     /// Hide Tauri's UI to show only the 3D view, notifying the UI only on changes, and display controls in the caption.
-    /// Keep the cursor free because fly/capture modes look around with right-drag, matching vehicle and interior views.
+    /// Keep the cursor free because fly/capture/walk modes look around with right-drag, matching vehicle and interior views.
     /// Do not switch captions in scenes without ModeTextDisplay, such as mesh tests.
     /// </summary>
     public void RefreshCameraModePresentation()
     {
-        bool exclusive = isFlyMode || IsCinematicMode;
+        bool exclusive = isFlyMode || IsCinematicMode || IsWalkMode;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         if (exclusive || VehicleRide.IsRiding) cameraToolbarMenuRef?.CloseMenu();
@@ -934,6 +945,10 @@ public partial class CameraController : MonoBehaviour
         {
             modeTextDisplayRef.ShowFlyMode();
         }
+        else if (IsWalkMode)
+        {
+            modeTextDisplayRef.ShowWalkMode(walkMode == WalkMode.Choosing);
+        }
         else if (VehicleRide.IsRiding && !string.IsNullOrEmpty(VehicleRide.RideCaption))
         {
             modeTextDisplayRef.ShowRideMode(VehicleRide.RideCaption);
@@ -953,7 +968,9 @@ public partial class CameraController : MonoBehaviour
         cameraToolbarMenuRef = cameraPanelRef.GetComponent<CameraToolbarMenu>();
         if (cameraToolbarMenuRef == null) cameraToolbarMenuRef = cameraPanelRef.AddComponent<CameraToolbarMenu>();
         Sprite menuIcon = camera45Icon != null ? camera45Icon : (cameraModeButton != null && cameraModeButton.image != null ? cameraModeButton.image.sprite : null);
-        cameraToolbarMenuRef.Initialize(trafficPauseButton, flyModeButton, cinematicModeButton, dioramaModeButton, cameraModeButton, menuIcon);
+        walkModeButton = cameraToolbarMenuRef.CreateButton("WalkModeButton", walkModeIcon);
+        walkModeButton.onClick.AddListener(ToggleWalkMode);
+        cameraToolbarMenuRef.Initialize(trafficPauseButton, flyModeButton, walkModeButton, cinematicModeButton, dioramaModeButton, cameraModeButton, menuIcon);
     }
 
     private void SyncTopLeftHudVisibility(bool hide)
@@ -999,12 +1016,26 @@ public partial class CameraController : MonoBehaviour
     private void HandleFlyModeMovement()
     {
         ApplyMouseLook();
-        transform.position = ComputeFlyMovement(transform.position, transform, Time.deltaTime);
+        Vector3 start = transform.position;
+        transform.position = KeepAboveLowest(start, ComputeFlyMovement(start, transform, Time.deltaTime), Time.deltaTime);
         currentHeight = transform.position.y;
     }
 
     /// <summary>
-    /// Update viewing angles while right-dragging the mouse, shared by fly and capture modes.
+    /// Hold a camera the player moves at LowestHeight or more above the ground or water. Left lower by something else, such as a ride or the tutorial,
+    /// it stays there until the player moves it and then climbs to that height.
+    /// </summary>
+    private static Vector3 KeepAboveLowest(Vector3 start, Vector3 position, float deltaTime)
+    {
+        if (position == start) return position;
+        float clearance = Mathf.Max(0f, start.y - Utils.GetPathSurfaceHeight(start));
+        float lowest = clearance < LowestHeight ? Mathf.MoveTowards(clearance, LowestHeight, RiseSpeed * deltaTime) : LowestHeight;
+        position.y = Mathf.Max(position.y, Utils.GetPathSurfaceHeight(position) + lowest);
+        return position;
+    }
+
+    /// <summary>
+    /// Update viewing angles while right-dragging the mouse, shared by fly, capture, and walk modes.
     /// Does not lock the cursor so top-left toolbar buttons and UI overlays remain reachable.
     /// Mouse input cannot tilt pitch beyond +/-89 degrees, preventing flips past straight up/down
     /// (capture starting straight down retains that angle).
@@ -1151,7 +1182,7 @@ public partial class CameraController : MonoBehaviour
             trafficPauseButton.image.sprite = TrafficClock.Paused ? trafficResumeIcon : trafficPauseIcon;
         }
 
-        cameraToolbarMenuRef?.UpdateVisuals(isFlyMode, IsCinematicMode, isDioramaMode, isTopDownMode);
+        cameraToolbarMenuRef?.UpdateVisuals(isFlyMode, IsWalkMode, IsCinematicMode, isDioramaMode, isTopDownMode);
     }
 
     private float GetAxisRawHorizontal()
@@ -1231,6 +1262,7 @@ public partial class CameraController : MonoBehaviour
     public void FocusOn(Vector3 pivot, float distance, float yawDegrees, float pitchDegrees, float duration)
     {
         StopCinematicMode();
+        StopWalkMode();
         if (isFlyMode) SetFlyMode(false);
         if (cam == null) cam = GetComponent<Camera>();
         CancelCameraGestures();

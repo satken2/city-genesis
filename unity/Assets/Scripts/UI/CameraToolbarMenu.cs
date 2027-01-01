@@ -4,8 +4,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Compact top-left toolbar holding the 3D pause toggle and one camera menu button.
-/// Clicking the camera menu button expands a horizontal submenu to the right with the four camera controls
-/// (fly, cinematic, miniature blur, top-down/perspective) so it never overlaps the compass below.
+/// Clicking the camera menu button expands a horizontal submenu to the right with the camera controls
+/// (fly, walk, cinematic, miniature blur, top-down/perspective) so it never overlaps the compass below.
 /// </summary>
 public sealed class CameraToolbarMenu : MonoBehaviour
 {
@@ -25,18 +25,20 @@ public sealed class CameraToolbarMenu : MonoBehaviour
     private RectTransform subMenuRect;
     private Image dioramaImage;
     private Image flyImage;
+    private Image walkImage;
     private Image cinematicImage;
     private Image cameraModeImage;
     private bool open;
     private bool anyModeActive;
 
     /// <summary>
-    /// Repack the scene-placed buttons into a 2-button toolbar (pause + camera menu) and move the four camera buttons
+    /// Repack the scene-placed buttons into a 2-button toolbar (pause + camera menu) and move the camera buttons
     /// into a collapsible submenu panel.
     /// </summary>
     public void Initialize(
         Button pauseButton,
         Button flyButton,
+        Button walkButton,
         Button cinematicButton,
         Button dioramaButton,
         Button cameraModeButton,
@@ -61,20 +63,14 @@ public sealed class CameraToolbarMenu : MonoBehaviour
         }
 
         // Camera menu toggle button beside pause.
-        var menuGo = new GameObject("CameraMenuButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-        menuGo.layer = gameObject.layer;
-        menuButtonRect = menuGo.GetComponent<RectTransform>();
+        Button menuButton = CreateButton("CameraMenuButton", menuIcon);
+        menuButtonRect = menuButton.GetComponent<RectTransform>();
+        menuButtonImage = menuButton.image;
         PlaceButton(menuButtonRect, transform, ButtonStep + ButtonSize * 0.5f);
-        menuButtonImage = menuGo.GetComponent<Image>();
-        menuButtonImage.sprite = menuIcon;
-        menuButtonImage.color = Color.white;
-        var menuButton = menuGo.GetComponent<Button>();
-        menuButton.targetGraphic = menuButtonImage;
-        menuButton.navigation = new Navigation { mode = Navigation.Mode.None };
         menuButton.onClick.AddListener(ToggleMenu);
 
         // Horizontal submenu expanding to the right of the camera menu button.
-        Button[] items = { flyButton, cinematicButton, dioramaButton, cameraModeButton };
+        Button[] items = { flyButton, walkButton, cinematicButton, dioramaButton, cameraModeButton };
         int count = 0;
         foreach (Button item in items)
             if (item != null) count++;
@@ -104,12 +100,25 @@ public sealed class CameraToolbarMenu : MonoBehaviour
         }
 
         flyImage = flyButton != null ? flyButton.image : null;
+        walkImage = walkButton != null ? walkButton.image : null;
         cinematicImage = cinematicButton != null ? cinematicButton.image : null;
         dioramaImage = dioramaButton != null ? dioramaButton.image : null;
         cameraModeImage = cameraModeButton != null ? cameraModeButton.image : null;
 
         open = false;
         subMenuRect.gameObject.SetActive(false);
+    }
+
+    /// <summary>A white icon button like the scene-placed ones, to be placed by Initialize.</summary>
+    public Button CreateButton(string name, Sprite icon)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        go.layer = gameObject.layer;
+        var button = go.GetComponent<Button>();
+        button.targetGraphic = go.GetComponent<Image>();
+        button.image.sprite = icon;
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        return button;
     }
 
     public void ToggleMenu()
@@ -129,11 +138,12 @@ public sealed class CameraToolbarMenu : MonoBehaviour
     }
 
     /// <summary>Reflect active camera modes on both the menu button and submenu items.</summary>
-    public void UpdateVisuals(bool flyActive, bool cinematicActive, bool dioramaActive, bool topDownActive)
+    public void UpdateVisuals(bool flyActive, bool walkActive, bool cinematicActive, bool dioramaActive, bool topDownActive)
     {
-        anyModeActive = flyActive || cinematicActive || dioramaActive || topDownActive;
+        anyModeActive = flyActive || walkActive || cinematicActive || dioramaActive || topDownActive;
         RefreshMenuButtonTint();
         if (flyImage != null) flyImage.color = flyActive ? ActiveTint : Color.white;
+        if (walkImage != null) walkImage.color = walkActive ? ActiveTint : Color.white;
         if (cinematicImage != null) cinematicImage.color = cinematicActive ? ActiveTint : Color.white;
         if (dioramaImage != null) dioramaImage.color = dioramaActive ? ActiveTint : Color.white;
         if (cameraModeImage != null) cameraModeImage.color = topDownActive ? ActiveTint : Color.white;

@@ -82,6 +82,7 @@ public struct LodViewState
 public static class LodCamera
 {
     private const float FastScreensPerSecond = .65f;
+    private const float StreetHeight = 20f;
     private const double FastHoldSeconds = .15;
     private const double SettleSeconds = .4;
     private static readonly Plane[] planes = new Plane[6];
@@ -126,14 +127,17 @@ public static class LodCamera
         else if (changed)
         {
             // 画面の縦幅を単位にする。地面すれすれでは歩行程度の速度で高速扱いにしない。
-            float span = camera.orthographic ? projection : projection * Mathf.Max(20f, next.y - Utils.GetGroundHeight(next));
+            float height = next.y - Utils.GetGroundHeight(next);
+            bool street = !camera.orthographic && height < StreetHeight;
+            float span = camera.orthographic ? projection : projection * Mathf.Max(StreetHeight, height);
             float pan = Vector3.Distance(next, position) / (2f * span);
             // 微小な回転が続くときも停止と取り違えないよう、視線の差から角度を求める。
             float chord = (rotation * Vector3.forward - orientation * Vector3.forward).magnitude;
             float turn = 2f * Mathf.Asin(Mathf.Min(1f, chord * .5f)) * Mathf.Rad2Deg / Mathf.Max(1f, camera.fieldOfView);
             float zoom = Orthographic != camera.orthographic ? 1f : Mathf.Abs(projection - Projection) / projection;
-            float speed = Mathf.Max(pan, Mathf.Max(turn, zoom)) / Mathf.Max(.001f, deltaTime);
-            if (speed > .001f) lastMotion = now;
+            // 歩く目線では首を振っても周りの同じ物を見るだけで、歩き続けても必要な物は近くに限られる。向きの変化と歩く速さでは生成を待たせない。
+            float speed = Mathf.Max(pan, Mathf.Max(street ? 0f : turn, zoom)) / Mathf.Max(.001f, deltaTime);
+            if (speed > (street ? FastScreensPerSecond : .001f)) lastMotion = now;
             if (speed >= FastScreensPerSecond)
             {
                 if (!Fast) FastStartPosition = position;

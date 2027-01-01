@@ -22,10 +22,11 @@ public partial class CameraController
 
     public bool IsCinematicMode => cinematicMode != CinematicMode.Off;
 
-    // Also block the frame when Esc exits fly, capture, or interior mode, preventing the same press from clearing the selection underneath.
-    public bool BlocksWorldInput => isFlyMode || IsCinematicMode || InteriorMode.BlocksWorldInput || cameraModeExitFrame == Time.frameCount;
+    // Also block the frame when Esc exits fly, capture, walk, or interior mode, preventing the same press from clearing the selection underneath.
+    public bool BlocksWorldInput => isFlyMode || IsCinematicMode || IsWalkMode || InteriorMode.BlocksWorldInput || cameraModeExitFrame == Time.frameCount;
 
-    private bool CanStartCinematicMode()
+    /// <summary>Whether the capture and walk modes may take the camera. They end when this stops holding.</summary>
+    private bool CanStartCameraMode()
     {
         return !VehicleRide.IsRiding
             && !InteriorMode.IsActive
@@ -41,10 +42,11 @@ public partial class CameraController
             StopCinematicMode();
             return;
         }
-        if (!CanStartCinematicMode()) return;
+        if (!CanStartCameraMode()) return;
         if (cam == null) cam = GetComponent<Camera>();
         if (cam == null) return;
 
+        StopWalkMode();
         SetFlyMode(false);
         CancelCameraGestures();
         RadialMenuController.Instance?.CloseAndCancel();

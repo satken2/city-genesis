@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Caption at the top of the screen showing the controls of camera modes that hide Tauri's UI (fly, capture, drive). Blank while the UI is visible.
+/// Caption at the top of the screen showing the controls of camera modes that hide Tauri's UI (fly, walk, capture, drive). Blank while the UI is visible.
 /// Keep each caption to one English line: the panel is sized for one line and the font supports only Latin text.
 /// </summary>
 public class ModeTextDisplay : MonoBehaviour
@@ -10,6 +10,9 @@ public class ModeTextDisplay : MonoBehaviour
     [SerializeField] private TextMeshProUGUI modeText;
 
     public void ShowFlyMode() => Show("Fly | WASD/RF: move | Right-drag: look | Esc: exit");
+
+    public void ShowWalkMode(bool choosing) => Show(choosing
+        ? "Walk | Click: start here | Esc: cancel" : "Walk | WASD: move | Shift: run | Right-drag: look | Esc: exit");
 
     public void ShowCinematicMode(bool orbit, bool paused, bool hasPivot)
     {

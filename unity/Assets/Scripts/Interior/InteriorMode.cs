@@ -673,12 +673,7 @@ public sealed partial class InteriorMode : MonoBehaviour
         VehicleRide.Instance?.Leave();
         CitizenFollow.Instance?.Stop(true);
         RadialMenuController.Instance?.CloseAndCancel();
-        if (CameraController.Instance != null)
-        {
-            CameraController.Instance.StopCinematicMode();
-            CameraController.Instance.SetFlyMode(false);
-            CameraController.Instance.SetTopDownMode(false);
-        }
+        if (CameraController.Instance != null) CameraController.Instance.ReleaseCamera();
     }
 
     private void CaptureSavedCamera()

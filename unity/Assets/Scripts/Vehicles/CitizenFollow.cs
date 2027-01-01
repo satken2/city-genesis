@@ -163,7 +163,7 @@ public sealed class CitizenFollow : MonoBehaviour
         if (InteriorMode.IsActive && !InteriorMode.IsMenuMode && !InteriorMode.IsLoadingBackdrop)
             InteriorMode.Instance.ForceCloseImmediate(restoreCamera: true);
         var controller = CameraController.Instance;
-        if (controller != null) { controller.StopCinematicMode(); controller.SetFlyMode(false); controller.SetTopDownMode(false); }
+        if (controller != null) controller.ReleaseCamera();
         RadialMenuController.Instance?.CloseAndCancel();
         cam = Camera.main;
         cars = FindAnyObjectByType<VehicleManager>();
@@ -254,7 +254,7 @@ public sealed class CitizenFollow : MonoBehaviour
         if (!IsFollowing) return;
         if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted()) { Stop(true); return; }
         var controller = CameraController.Instance;
-        if (controller != null && (controller.IsFlyMode || controller.IsCinematicMode || controller.IsTopDownMode)) { Stop(true); return; }
+        if (controller != null && (controller.IsFlyMode || controller.IsWalkMode || controller.IsCinematicMode || controller.IsTopDownMode)) { Stop(true); return; }
         if (Application.isFocused && (InputUtil.KeyWasPressedThisFrame(Key.Escape) || MoveKeyPressed())) { Stop(true); return; }
         if (itinerary == null) return;
         if (segment == null && segments.Count > 0) BeginSegment(segments.Dequeue());

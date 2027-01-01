@@ -293,7 +293,7 @@ public sealed class VehicleRide : MonoBehaviour
         if (InteriorMode.IsActive || (input != null && !input.IsNormalMode)) return false;
         CitizenFollow.Instance?.Stop(true);
         var controller = CameraController.Instance;
-        if (controller != null) { controller.StopCinematicMode(); controller.SetFlyMode(false); controller.SetTopDownMode(false); }
+        if (controller != null) controller.ReleaseCamera();
         RadialMenuController.Instance?.CloseAndCancel();
         cam = Camera.main;
         if (cam == null || !target.Board()) return false;
