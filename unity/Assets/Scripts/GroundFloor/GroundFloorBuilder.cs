@@ -22,6 +22,7 @@ public sealed class GroundFloorBuilder
     private const float PanelWidth = .95f, PanelHeight = .79f, PanelThickness = .24f, PanelGap = .25f;
     private const int MaxPanels = 10, PanelPixels = 224;
     private const string DefaultPoster = "en";
+    private static readonly Color LobbyLight = new(1f, .96f, .88f);
 
     private static GroundFloorConfig config;
 
@@ -68,12 +69,14 @@ public sealed class GroundFloorBuilder
         float Left(float x) => x + (x < .01f ? post : post * .5f);
         float Right(float x) => x - (x > site.length - .01f ? post : post * .5f);
 
+        var rooms = new List<GroundMesh>();
         if (plan.doorWidth > 0f)
         {
             float left = Left(plan.doorX), right = Right(plan.doorX + plan.doorWidth);
-            street.Add(door, Matrix4x4.TRS(site.Point((left + right) * .5f, 0f, 0f), facing, new Vector3((right - left) / door.bounds.size.x, 1f, 1f)));
+            var lobby = new GroundMesh(material => GroundModels.Indoor(material, building.has_power ? LobbyLight : Color.black));
+            lobby.Add(door, Matrix4x4.TRS(site.Point((left + right) * .5f, 0f, 0f), facing, new Vector3((right - left) / door.bounds.size.x, 1f, 1f)));
+            rooms.Add(lobby);
         }
-        var rooms = new List<GroundMesh>();
         foreach (var unit in plan.units)
         {
             rooms.Add(Shop(unit, Left(unit.x), Right(unit.x + unit.width), top, band));
