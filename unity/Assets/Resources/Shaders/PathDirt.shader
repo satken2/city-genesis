@@ -31,6 +31,10 @@ Shader "Custom/PathDirt"
 
         [Toggle(_DIRT_WHEEL_TRACKS)] _DirtWheelTracks("Compacted Wheel Tracks", Float) = 0
         [NoScaleOffset] _DirtDetailMap("Dirt Detail (RG Slopes, B Tone)", 2D) = "gray" {}
+        [NoScaleOffset] _PackedTone("Packed Soil Near the Camera (Relative Color)", 2D) = "gray" {}
+        [NoScaleOffset] _PackedRelief("Packed Soil Relief (RG Normal, B Height)", 2D) = "gray" {}
+        [NoScaleOffset] _LooseTone("Crushed Stone Near the Camera (Relative Color)", 2D) = "gray" {}
+        [NoScaleOffset] _LooseRelief("Crushed Stone Relief (RG Normal, B Height)", 2D) = "gray" {}
 
         [Header(Edge Erosion)]
         _EdgeNoiseScale("Edge Noise Scale (1/m)", Float) = 2.5
@@ -90,6 +94,8 @@ Shader "Custom/PathDirt"
             #pragma multi_compile _ DIRLIGHTMAP_COMBINED
             #pragma multi_compile_fog
 
+            // Only the visible color needs the close relief; the other passes keep the surface it starts from.
+            #define PATH_DIRT_RELIEF 1
             #include "Assets/Shaders/PathDirt.hlsl"
             ENDHLSL
         }

@@ -76,7 +76,7 @@ public static class GroundModels
     private const string Palette = "GL_PALETTE", PaletteOutdoor = "GL_PALETTE_OUTDOOR", Sign = "GL_SIGN";
     private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
 
-    private static readonly Dictionary<(string name, string language), GroundPart> parts = new();
+    private static readonly Dictionary<string, GroundPart> parts = new();
     private static readonly Dictionary<string, GroundSurface> surfaces = new();
     private static readonly Dictionary<(Material source, Color light), Material> lit = new();
     private static readonly Dictionary<string, Material> named = new();
@@ -95,12 +95,14 @@ public static class GroundModels
 
     /// <summary>The model, or null. A model named with the city language ("menu_hotpot_zh-Hant") comes before the one without it.</summary>
     public static GroundPart Part(string name, string language = null)
+        => (language != null ? Model($"{Root}{name}_{language}") : null) ?? Model(Root + name);
+
+    /// <summary>A model anywhere under Resources, or null.</summary>
+    public static GroundPart Model(string path)
     {
-        if (parts.TryGetValue((name, language), out var part)) return part;
-        var models = ModelManager.Instance;
-        var prefab = language != null ? models.GetModel($"{Root}{name}_{language}", true) : null;
-        if (prefab == null) prefab = models.GetModel(Root + name, true);
-        return parts[(name, language)] = prefab != null ? GroundPart.Read(prefab) : null;
+        if (parts.TryGetValue(path, out var part)) return part;
+        var prefab = ModelManager.Instance.GetModel(path, true);
+        return parts[path] = prefab != null ? GroundPart.Read(prefab) : null;
     }
 
     public static GroundSurface Surface(string name)

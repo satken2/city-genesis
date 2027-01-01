@@ -2696,6 +2696,8 @@ public class BuildingManager : BaseApiDataManager
         // 砕石と枕木の質感は専用のシェーダーが作る。車両基地の軌道は地面より高いので、深度の補正は要らない。
         // 道床の裾は下の地面が透けるため、地面より後に描く線路と共通の材質を使う。
         if (RoadPath.IsTrackSurface(source)) return RoadPath.GetOrCreateRoadMaterial(source);
+        // Stone paving of roads is projected by its own shader, which corrects depth itself.
+        if (source.HasProperty("_RoadStone") && source.GetFloat("_RoadStone") > 0f) return RoadPath.GetOrCreateRoadMaterial(source);
         switch (source.name)
         {
             case "PATH_ASPHALT":

@@ -26,6 +26,7 @@ public sealed class RoadMarkingSurface : MonoBehaviour
     private MaterialPropertyBlock properties;
     private static readonly Dictionary<Material, Material> materials = new();
     private static Shader shader;
+    private static readonly string[] DirtMaps = { "_PackedTone", "_PackedRelief", "_LooseTone", "_LooseRelief" };
 
     public void Configure(RoadMarkingPlan plan, RoadMarkingContext context = null)
     {
@@ -126,6 +127,11 @@ public sealed class RoadMarkingSurface : MonoBehaviour
             properties.SetColor("_JunctionSoil", Plan.DirtMaterial.GetColor("_BaseColor"));
             properties.SetColor("_JunctionBank", Plan.DirtMaterial.GetColor("_SecondColor"));
             properties.SetFloat("_JunctionNoiseScale", Plan.DirtMaterial.GetFloat("_MacroNoiseScale"));
+            foreach (string map in DirtMaps)
+            {
+                var texture = Plan.DirtMaterial.GetTexture(map);
+                if (texture != null) properties.SetTexture(map, texture);
+            }
         }
         if (Context != null)
         {

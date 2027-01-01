@@ -5,6 +5,7 @@
 #include "Assets/Shaders/RendererFade.hlsl"
 #include "Assets/Shaders/RoadRain.hlsl"
 #include "Assets/Shaders/RoadSoil.hlsl"
+#include "Assets/Shaders/RoadRelief.hlsl"
 #include "Assets/Shaders/SurfaceSnow.hlsl"
 
 TEXTURE2D(_RoadPageTable); SAMPLER(sampler_RoadPageTable);
@@ -20,6 +21,8 @@ float _RoadBandCount, _RoadPaintEnabled;
 TEXTURE2D(_RoadGrain); SAMPLER(sampler_RoadGrain);
 float4 _RoadWheelCenters, _RoadWearLimits, _DirtVergeColor;
 float _RoadAsphalt;
+TEXTURE2D(_StoneRelief); // Sampled as _BaseMap is, since the lighting already takes most of the samplers.
+float _RoadStone;
 float4 _JunctionSoil, _JunctionBank;
 float _JunctionNoiseScale;
 
@@ -274,6 +277,58 @@ half RoadWear(float3 position, float4 st, float3 state, float distanceToCamera, 
     return lerp(.67h, 1, dust * detail) * (1 - .95h * wear);
 }
 
+// Stone setts. The courses of the map run along its U: across the road, except for one course lengthwise along each edge.
+// Junctions and distant plates have no position along the road and take the world axes instead. Returns the normal; joint is 1 between the stones.
+half3 StonePaving(RoadVaryings input, half3 geomNormalWS, float distanceToCamera, out half3 albedo, out half joint)
+{
+    static const float CourseFrom = .779, CourseWidth = .19;      // A course of the map (m).
+    static const float Depth = .026;
+    bool along = _RoadDistances.z > 0 && input.paint.z > .99;
+    float2 st = along ? input.paint.xy : input.positionWS.xz;
+    float2 stX = ddx(st), stY = ddy(st);
+    float3 worldX = ddx(input.positionWS), worldY = ddy(input.positionWS);
+    float3 s = float3(1, 0, 0), t = float3(0, 0, 1);
+    if (along)
+    {
+        float turn = stX.x * stY.y - stX.y * stY.x < 0 ? -1 : 1;
+        s = SafeNormalize((worldX * stY.y - worldY * stX.y) * turn);
+        t = SafeNormalize((worldY * stX.x - worldX * stY.x) * turn);
+    }
+
+    float2 q = st.yx, dx = stX.yx, dy = stY.yx;
+    float3 u = t, v = s;
+    float edge = along ? _RoadDistances.z - abs(st.y) : 1;
+    if (edge < CourseWidth)
+    {
+        float side = st.y < 0 ? 1 : -1;
+        q = float2(st.x, CourseFrom + edge);
+        dx = float2(stX.x, stX.y * side);
+        dy = float2(stY.x, stY.y * side);
+        u = s;
+        v = t * side;
+    }
+    float2 scale = _BaseMap_ST.xy;
+    dx *= scale.x;
+    dy *= scale.x;
+    UNITY_BRANCH if (distanceToCamera < ReliefNear)
+    {
+        float3 eye = GetWorldSpaceNormalizeViewDir(input.positionWS);
+        float3 view = float3(dot(eye, u), dot(eye, v), dot(eye, geomNormalWS));
+        float depth = Depth * (1 - smoothstep(ReliefNear * .6, ReliefNear, distanceToCamera));
+        RELIEF_PARALLAX(q, view, depth, SAMPLE_TEXTURE2D_GRAD(_StoneRelief, sampler_BaseMap, q * scale, dx, dy).b)
+    }
+    float3 relief = SAMPLE_TEXTURE2D_GRAD(_StoneRelief, sampler_BaseMap, q * scale, dx, dy).rgb;
+    float patch = SAMPLE_TEXTURE2D(_RoadGrain, sampler_RoadGrain, input.positionWS.xz * .0093).b - .5;
+    albedo = SAMPLE_TEXTURE2D_GRAD(_BaseMap, sampler_BaseMap, q * scale, dx, dy).rgb * _BaseColor.rgb * (1 + patch * .55);
+    joint = 1 - smoothstep(.16, .5, relief.b);
+    // The joint between the edge course and the courses across.
+    float seam = 1 - smoothstep(.004, .016, abs(edge - CourseWidth));
+    joint = max(joint, seam * saturate(1 - distanceToCamera / ReliefFar));
+    albedo *= 1 - .34 * joint;
+    float3 n = ReliefNormal(relief.rg);
+    return normalize(u * n.x + v * n.y + geomNormalWS * n.z);
+}
+
 half4 RoadFragment(RoadVaryings input) : SV_Target
 {
     UNITY_SETUP_INSTANCE_ID(input);
@@ -295,10 +350,16 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
 
     float distanceToCamera = distance(input.positionWS, GetCameraPositionWS());
     half retention = 1, paintLeft = 1, depression = 0;
+    UNITY_BRANCH if (_RoadStone > .5)
+    {
+        normalWS = StonePaving(input, geomNormalWS, distanceToCamera, surface.albedo, depression);
+        surface.smoothness *= 1 - .6h * depression;
+    }
     if (_RoadAsphalt > .5 || input.paint.w > 0)
         retention = RoadWear(input.positionWS, input.paint, input.state, distanceToCamera, surface, normalWS, paintLeft, depression);
     // 交差点の UV3.w の負値は入口から続く土の量。中間だけを小石の粒度で崩し、両端は接続先と一致させる。
     float soil = saturate(-1 - input.paint.w);
+    float2 planX = ddx(input.positionWS.xz), planY = ddy(input.positionWS.xz);
     UNITY_BRANCH if (input.paint.w < 0 && (soil > 0 || input.paint.z < .999))
     {
         float2 p = input.positionWS.xz;
@@ -308,7 +369,17 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
         float macro = PathDirtFbm(p * _JunctionNoiseScale);
         float shoulder = 1 - smoothstep(.20, .98, input.paint.z + grain * .74 + dust * .83);
         float bank = saturate(.13 + .24 * macro + .37 * shoulder - dust * .66);
-        float3 earth = RoadSoilColor(_JunctionSoil.rgb, _JunctionBank.rgb, bank, max(.19, .98 + dust * .56 + grain * 1.42), grain, shoulder);
+        float relief = ReliefFade(distanceToCamera), coarse = grain * (1 - .8 * relief);
+        float3 earth = RoadSoilColor(_JunctionSoil.rgb, _JunctionBank.rgb, bank, max(.19, .98 + dust * .56 + coarse * 1.42), coarse, shoulder);
+        // The unpaved road ends without wheel tracks, in loose stone.
+        UNITY_BRANCH if (relief > 0)
+        {
+            float3 tone;
+            float2 slope;
+            DirtRelief(sampler_RoadGrain, input.positionWS, geomNormalWS, 0, planX, planY, tone, slope);
+            earth *= lerp(1, tone, relief);
+            bumps = lerp(bumps, slope, relief);
+        }
         float scatter = PathDirtGradNoise(p * 2.6) + grain * .7;
         soil = smoothstep(.06, .94, soil + soil * (1 - soil) * scatter * 1.6);
         // 広がった路肩は草を塗らず、舗装の端から土がのぞくようにする。
@@ -325,7 +396,7 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
         paintLeft *= 1 - soil;
     }
     float paint = 0;
-    if (input.paint.z > .99)
+    if (input.paint.z > .99 && _RoadStone < .5)
     {
         if (_RoadPaintEnabled > .5)
             paint = max(RoadLines(input.paint.xy), RoadMask(input.paint.xy) * (1 - smoothstep(400, 540, distanceToCamera)));
@@ -339,7 +410,7 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
     // 舗装の外側の土は隣接する草地と一緒に白くなる。
     half threshold = input.paint.w > 0 && _RoadDistances.z > 0 ? 0 : RoadSnowThreshold;
     half snow = SnowCoverage(input.positionWS, geomNormalWS.y, retention, threshold);
-    if (_RoadAsphalt > .5 && _RoadDistances.w > .5 && input.paint.z > .99)
+    if ((_RoadAsphalt > .5 || _RoadStone > .5) && _RoadDistances.w > .5 && input.paint.z > .99)
         ApplyRoadRain(TEXTURE2D_ARGS(_RoadGrain, sampler_RoadGrain), input.positionWS.xz, distanceToCamera,
             geomNormalWS, (1 - paint * .65h) * (1 - snow), depression, surface, normalWS);
     ApplyWorldSnow(snow, geomNormalWS, surface, normalWS);

@@ -43,6 +43,8 @@ CBUFFER_END
 TEXTURE2D(_DirtDetailMap);
 SAMPLER(sampler_DirtDetailMap);
 #include "Assets/Shaders/RoadSoil.hlsl"
+#include "Assets/Shaders/RoadRelief.hlsl"
+SAMPLER(sampler_LooseTone);
 
 // URP がシャドウキャスター描画時に設定する光源パラメータ(ShadowCaster パス専用)。
 float3 _LightDirection;
@@ -114,12 +116,27 @@ half PathDirtSurface(float3 positionWS, float3 road, float3 state, float edge, i
     shoulder = max(shoulder, age * smoothstep(.29, .49, rim + dust * .37 + grain * .18));
     retention = lerp(.75h, 1, shoulder) * (1 - .9h * track);
     float wet = smoothstep(.24, .88, (macro + dust) * track);
+    float3 tone = 1;
+    float2 reliefSlope = 0;
+    float relief = 0;
+#if defined(PATH_DIRT_RELIEF)
+    relief = ReliefFade(distance(positionWS, GetCameraPositionWS()));
+    float2 dx = ddx(p), dy = ddy(p);
+    UNITY_BRANCH if (relief > 0)
+    {
+        DirtRelief(sampler_LooseTone, positionWS, normalWS, saturate(track * 1.35 + dust * .3), dx, dy, tone, reliefSlope);
+        tone = lerp(1, tone, relief);
+        // The photographs bring their own grains.
+        grain *= 1 - .8 * relief;
+        brush *= 1 - .5 * relief;
+    }
+#endif
     float bank = saturate(.13 + .24 * macro + .37 * shoulder + .48 * track + .26 * wet - dust * .66);
     float light = max(.19, .98 + dust * .56 + grain * loose * 1.42 + brush * track * .36 - wet * .2);
     light *= 1 - age * (.09 + .61 * track);
-    albedo = RoadSoilColor(_BaseColor.rgb, _SecondColor.rgb, bank, light, grain, shoulder);
+    albedo = RoadSoilColor(_BaseColor.rgb, _SecondColor.rgb, bank, light, grain, shoulder) * tone;
     polish += track * .1 + wet * .24;
-    float2 bumps = slopeDetail * (1 + loose * 1.21 + age);
+    float2 bumps = lerp(slopeDetail * (1 + loose * 1.21 + age), reliefSlope / max(_NormalStrength, .01), relief);
 #else
     float3 detail = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, p * .5).rgb - .5;
     albedo = lerp(_BaseColor.rgb, _SecondColor.rgb, macro) * (1 + detail.b * .85);

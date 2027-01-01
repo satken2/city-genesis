@@ -30,15 +30,20 @@ public sealed class GroundGrassRenderer : MonoBehaviour
 
     void Awake() => terrain = GetComponent<TerrainManager>();
 
-    void OnEnable() => RoadEdgeSurface.CoverageChanged += OnCoverageChanged;
+    void OnEnable()
+    {
+        RoadEdgeSurface.CoverageChanged += OnCoverageChanged;
+        StreetGrass.Changed += OnCoverageChanged;
+    }
 
     void OnDisable()
     {
         RoadEdgeSurface.CoverageChanged -= OnCoverageChanged;
+        StreetGrass.Changed -= OnCoverageChanged;
         Release();
     }
 
-    // 接写への切り替えは都市や地形の版を進めない。補完面が掛かる小区画だけ草を焼き直す。
+    // 接写への切り替えは都市や地形の版を進めない。補完面と道路の芝・雑草が掛かる小区画だけ草を焼き直す。
     void OnCoverageChanged(Rect area)
     {
         foreach (var field in fields.Values)

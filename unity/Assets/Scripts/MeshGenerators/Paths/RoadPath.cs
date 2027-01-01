@@ -106,6 +106,9 @@ public class RoadPath : IPathMeshGenerator
         MaterialCache[key] = material;
     }
 
+    /// <summary>Whether the material is paving laid along the road: U of its texture coordinates is the distance along the road (m), V is from the model.</summary>
+    public static bool LaysAlong(Material material) => material != null && material.IsKeywordEnabled("_ALONG_PATH");
+
     /// <summary>道床の砕石か枕木の材質か。専用のシェーダーで、模様をワールド座標に、鉄粉と陰りをタイルの頂点色に合わせて描く。</summary>
     public static bool IsTrackSurface(Material material)
         => material != null && (material.IsKeywordEnabled("_TRACK_BALLAST") || material.IsKeywordEnabled("_TRACK_SLEEPER"));
@@ -510,6 +513,12 @@ public class RoadPath : IPathMeshGenerator
                     cachedMaterials[i] = lining ? PathTunnelParts.LiningMaterial(material) : material;
                 }
                 targetMr.sharedMaterials = cachedMaterials;
+                if (Array.Exists(cachedMaterials, LaysAlong))
+                {
+                    // Measured from the start of the whole spline, so joints run on across tiles of any length and across LOD sections.
+                    channel.overrideUVs = SplineMesh.Channel.UVOverride.ClampU;
+                    channel.uvScale = new Vector2(splineLen, 1f);
+                }
                 if (prefabName.EndsWith("/track", StringComparison.Ordinal)
                     && Array.Exists(cachedMaterials, IsTrackSurface))
                 {
@@ -723,7 +732,11 @@ public class RoadPath : IPathMeshGenerator
             Debug.LogError($"[RoadPath] SplineMesh Rebuild失敗 '{prefabName}': {ex}");
         }
         SealSplineMesh(splineMesh);
-        if (dirtShoulder) GroundDirtShoulder(go.GetComponent<MeshFilter>());
+        if (dirtShoulder)
+        {
+            if (resolvedPrefabName.EndsWith(PathDrawContext.CLOSE_SUFFIX, StringComparison.Ordinal)) DirtRoadRelief.Apply(go.GetComponent<MeshFilter>(), spline, width);
+            GroundDirtShoulder(go.GetComponent<MeshFilter>());
+        }
 
         if (!singleSpan && !isDashed && (prefabName.EndsWith("/body", StringComparison.Ordinal)
             || prefabName.EndsWith("/body_elevated", StringComparison.Ordinal)
@@ -1380,7 +1393,7 @@ public class RoadPath : IPathMeshGenerator
                     if (PathDrawContext.CurrentDrawLod != DrawLod.Close) return;
                     RoadEdgeSurface.Attach(part, source, pathData, width, hasSidewalk, bodyMaterial,
                         leftWalk ?? access.Remaining(-1), rightWalk ?? access.Remaining(1), a, b);
-                    if (hasSidewalk) StreetDetail.Attach(part, source, pathData, width, sidewalkWidth, leftWalk, rightWalk, a, b);
+                    StreetDetail.Attach(part, source, pathData, width, sidewalkWidth, bodyMaterial, leftWalk, rightWalk, a, b);
                 };
             }
             try
@@ -1704,9 +1717,18 @@ public class RoadPath : IPathMeshGenerator
         => corridor != null ? corridor.GetWallPercentIntervals(left, MERGE_WALL_MIN_RUN_LENGTH)
             : new List<TrackCorridorInfo.PercentRange> { new TrackCorridorInfo.PercentRange { From = 0.0, To = 1.0 } };
 
-    /// <summary>Like intersections (RoadIntersectionMeshGenerator), master body_material defines road-surface material.</summary>
+    /// <summary>
+    /// Road-surface material of the road and of the intersections it paves. An appearance holding its own body is paved with the material of that body;
+    /// otherwise master body_material decides.
+    /// </summary>
     public static Material ResolveBodyMaterial(int variant, int appearance, int type)
     {
+        if (appearance != Constants.PATH_APPEARANCE_STANDARD && ModelManager.Instance != null)
+        {
+            GameObject own = ModelManager.Instance.GetModel($"{PathParts.Folder(variant, appearance)}/body", true);
+            if (own != null && own != ModelManager.Instance.GetModel($"{PathParts.Folder(variant, Constants.PATH_APPEARANCE_STANDARD)}/body", true))
+                return GetOrCreateRoadMaterial(own.GetComponent<MeshRenderer>()?.sharedMaterial);
+        }
         var master = MasterDataStore.Instance?.GetPathMaster(variant);
         Material named = master != null ? GetOrCreateRoadMaterialByName(master.body_material) : null;
         if (named != null) return named;
@@ -2170,6 +2192,10 @@ public class RoadPath : IPathMeshGenerator
         int[][] sourceTriangles = sourceArrays.triangles;
         sbyte[][] sourceCaps = sourceArrays.triangleCaps;
         bool stripInternalCaps = !connector.Dashed && tiles > 1;
+        var sourceRenderer = prefab.GetComponent<MeshRenderer>();
+        var materials = sourceRenderer != null ? sourceRenderer.sharedMaterials : null;
+        for (int i = 0; materials != null && i < materials.Length; i++) materials[i] = GetOrCreateRoadMaterial(materials[i]);
+        bool laysAlong = materials != null && Array.Exists(materials, LaysAlong);
         var vertices = new List<Vector3>();
         var uv = new List<Vector2>();
         var indices = new List<int>[sourceTriangles.Length];
@@ -2196,7 +2222,16 @@ public class RoadPath : IPathMeshGenerator
                 float heightScale = bounds.size.y > 1e-5f ? Mathf.Lerp(bounds.size.y, endHeight, t*t*(3f-2f*t)) / bounds.size.y : 1f;
                 vertices.Add(position + right * (across * width) + Vector3.Slerp(connector.StartNormal, connector.EndNormal, t*t*(3f-2f*t)).normalized * (vertex.y * heightScale));
             }
-            for (int v = 0; v < original.Length; v++) uv.Add(v < originalUv.Length ? originalUv[v] : Vector2.zero);
+            for (int v = 0; v < original.Length; v++)
+            {
+                Vector2 coordinate = v < originalUv.Length ? originalUv[v] : Vector2.zero;
+                if (laysAlong)
+                {
+                    float along = (original[v].z - bounds.min.z) / bounds.size.z;
+                    coordinate.x = connector.CrossSections != null ? Mathf.Lerp(arcLengths[tile], arcLengths[tile + 1], along) : (tile + along) / tiles * length;
+                }
+                uv.Add(coordinate);
+            }
             for (int sub = 0; sub < indices.Length; sub++)
             {
                 int[] tris = sourceTriangles[sub];
@@ -2220,13 +2255,7 @@ public class RoadPath : IPathMeshGenerator
         go.AddComponent<MeshFilter>().sharedMesh = mesh;
         go.AddComponent<IntersectionMeshOwner>().OwnedMesh = mesh;
         var renderer = go.AddComponent<MeshRenderer>();
-        var sourceRenderer = prefab.GetComponent<MeshRenderer>();
-        if (sourceRenderer != null)
-        {
-            var materials = sourceRenderer.sharedMaterials;
-            for (int i = 0; i < materials.Length; i++) materials[i] = GetOrCreateRoadMaterial(materials[i]);
-            renderer.sharedMaterials = materials;
-        }
+        if (materials != null) renderer.sharedMaterials = materials;
         if (bounds.size.y <= GROUND_SLAB_MAX_HEIGHT && endHeight <= GROUND_SLAB_MAX_HEIGHT)
         {
             var worldPoints = new List<Vector3>(connector.Points.Count);

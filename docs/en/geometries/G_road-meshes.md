@@ -21,7 +21,7 @@ In close-up views of streets at ground level, Unity fills narrow gaps between th
 
 At normal and close-up LOD, Unity measures the terrain slope outward from each shoulder of active streets and motorways. Retaining walls on steep cuts and fills use the same material as those around buildings. Walls continue across short stretches of gentler terrain between two cuts or two fills. Each wall has a sloping face and a flat top. The outer edge of the road, including any sidewalk, meets the foot of the wall on cuts and the inner edge of the wall’s top on fills. On fills, the top follows the road’s longitudinal grade. The top and foot run in straight segments that shorten where the road curves or changes grade. Unpaved roads and narrow alleys leave the terrain exposed. Walls leave intersections, merges, and entrances clear and stop at elevated sections, bridges, and tunnel portals.
 
-Unpaved roads keep the driving surface at its designed width and height. Only the outer shoulder edge follows the ground. Wheel ruts use the position across the road and distance along the spline. Soil grains and variations in shoulder color use the same world coordinates as the terrain.
+Unpaved roads keep the driving surface at its designed width and height. Only the outer shoulder edge follows the ground. Wheel ruts use the position across the road and distance along the spline. Soil grains and variations in shoulder color use the same world coordinates as the terrain. At Close the ruts are actually sunk into the surface, growing shallower toward the ends of the road to meet the flat intersection surface.
 
 For runways, the site centerline determines the positions of the runway axis and taxiways. The terrain remains visible outside the pavement. Pavement markings and touchdown tire marks follow the runway and taxiway geometry even at far LOD. Near views add signs. At night, rows of lights on active runways and their taxiways also follow the pavement at far LOD. Both pavement markings and signs use runway numbers derived from the approach heading on the map.
 
@@ -47,7 +47,7 @@ Marked streets and motorways (`PATH_STREET`, `PATH_MOTORWAY`) render lane and st
 
 ## Part names
 
-Models use `Models/Paths/p{path_variant}/{part}`, falling back to `Models/Paths/p{path_type}/{part}`. When the player chose an appearance for the path (`appearance`), the appearance folder `Models/Paths/p{path_variant}/{appearance number}/` is searched first. An appearance folder holds only the parts that differ from the standard set, and parts it lacks come from the variant folder. Close-up `_close` parts are searched in the same folder as their part.
+Models use `Models/Paths/p{path_variant}/{part}`, falling back to `Models/Paths/p{path_type}/{part}`. When the player chose an appearance for the path (`appearance`), the appearance folder `Models/Paths/p{path_variant}/{appearance number}/` is searched first. An appearance folder holds only the parts that differ from the standard set, and parts it lacks come from the variant folder. Close-up `_close` parts are searched in the same folder as their part. When an appearance has its own `body`, intersections, far strips, and entrance paving use that body's material too.
 
 | Part | Role |
 | --- | --- |
@@ -88,6 +88,8 @@ The same generator renders underground-path cuttings and tunnels according to th
 ## Roadside equipment
 
 Saved per-path values select equipment; `PATH_EQUIPMENT_FIELDS` lists fields. Values are `PATH_EQUIPMENT_NONE` or `PATH_EQUIPMENT_STANDARD`, except `utility_mode`, which uses `PATH_UTILITY_NONE`, `PATH_UTILITY_OVERHEAD`, or `PATH_UTILITY_UNDERGROUND`. Master `*_allowed` fields permit equipment and `default_*` fields set the standard new-path defaults, which each city can change per variant. Equipment is visual only and does not affect the economy. Roadside equipment is placed only on ground-level sections and omitted on elevated, cutting, and tunnel sections. Streetlights are the exception and also stand on elevated sections and bridges.
+
+The top of a sidewalk model consists of strips, such as curb, paving, and lawn, in order from the roadway. Street trees, lights, and utility poles stand in the middle of the strip next to the curb, leaving the walking strip clear. Sidewalk paving uses the same material from Far to street level, so its color and pattern do not change on approach. For materials laid along the road (keyword `_ALONG_PATH`), the generator writes the distance from the start of the road as the lengthwise texture coordinate; only the crosswise UV comes from the model.
 
 Planters (`planter_type`) become point equipment at regular intervals on roads that have the point model `planter`, and continuous strips along the sidewalk edge and the median on roads that have the strip models `hedge` and `center_hedge`.
 

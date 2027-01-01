@@ -280,6 +280,15 @@ Unityが停留所の下地パスへ相対式ホーム（各軌道の外側）を
 - 非公開の制作ツールにある`genesis-gallery/pipeline/jobs/build_lrt_paths.py`が著作元（ホーム部品・431道床を含む。303の舗装と設備は`build_mall_paths.py`）。exportの`--only`は部分一致なので、変更したものだけを指定する（例 `p222/lrt_platform,p222/lrt_shelter,p303/body,p303/lrt_pole,p431/body,p431/lrt_`）。`p431/body`は`body_elevated`にも一致する。
 - 検証はバリデータ（lrt_track/lrt_wire/lrt_pole/lrt_platform/lrt_platform_end/lrt_shelterの原点・寸法。デッキ上面は材質別bboxで測る。p431のbodyは最上面が原点高さで全幅7.0mに届くこと）と`unity/Tests/Lrt/run.ps1`。レール位置、直立柱、カーブ、相互接続、FBXとラッパープレハブのGUIDに加え、実FBXとUnity定数の突き合わせ（303/431の舗装・道床の全幅12m/7mと最上面の幅、直線に敷いた通常・接写の描画幅と上面高さ、303の柱の足元±5.4m=`LrtRoadParts.MALL_POLE_OFFSET`と吊り金具±1.75m、ホーム部品の内縁・幅・上面・著作長、スロープの長さと先端の高さ=埋め込み軌道はレール踏面+0.01で車線境界線の破線の上端より高い・431はスプライン基準面）を確認する。
 
+## 歩道の舗装と路面の外観
+
+- 歩道の上面は、車道側から縁石・舗装・芝などの帯を並べる。Unity(`RoadEquipmentGenerator.SidewalkStrips`)は上向きの面を帯として読み、**縁石の隣の帯の中央に街路樹・街灯・電柱を立てる**。人が歩く帯はその外側に置き、縁石の隣の帯は植え升(1.0〜1.2m)が収まる幅にする。
+- 帯の材質が `BD_GRASS` なら、接写のときに短い草が生える(`StreetDetail`)。
+- 道路に沿って敷く材質(`Custom/PathPaving` の `_ALONG_PATH`)は、UV の U を Unity が距離(m)で上書きする。モデルには V だけを横断方向の実寸(m)で入れ、模様の周期は材質のタイリングで決める。
+- 舗装の色と模様は、通常・接写・遠景で同じ材質にする。標準と歩道の違う外観は、遠景 `far`・`far_elevated` も外観のフォルダに置く(無いと遠くで標準の色に戻る)。
+- 街路の外観の番号は、1〜3が橋の構造、4〜6が歩道の舗装。路面ごと変える外観は `body` を外観のフォルダに置くと、交差点もその材質になる。
+- 著作・寸法・再生成は非公開制作ツールgenesis-galleryの `pipeline/jobs/road_looks.md` と `build_road_looks.py`。
+
 ## 歩行者モールの点設備
 
 303/304/305の舗装・bench/bin/planter/advert/treeは非公開の制作ツール`genesis-gallery/pipeline/jobs/build_mall_paths.py`が著作する。304は幅12mの中央島、305は幅20mで中心から左右4mの2列、303は複線LRTの外側（±5.1m）に並べる小型設備。新設備は`bench_type`/`bin_type`/`planter_type`/`advert_type`の各`*_allowed`・`default_*`と個別Pathの0/1選択に従う。規約・位相・向きは `RoadEquipmentGenerator.cs` のコメント、検証はTests/Lrt/run.ps1。

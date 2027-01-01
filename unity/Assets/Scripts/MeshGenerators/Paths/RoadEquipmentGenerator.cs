@@ -19,7 +19,7 @@ public static class RoadEquipmentGenerator
     private static readonly Dictionary<string, Material> Materials = new();
 
     // Street-equipment materials resolve by name and may come from asset packs. Reload on city switches.
-    static RoadEquipmentGenerator() => AssetPackStore.CityChanging += Materials.Clear;
+    static RoadEquipmentGenerator() => AssetPackStore.CityChanging += () => { Materials.Clear(); StripCache.Clear(); };
 
     /// <summary>Nearby path passage spaces that may pass overhead, set by PathManager.</summary>
     public static System.Func<PathSummary, List<PillarClearance.Corridor>> OverheadProvider;
@@ -84,14 +84,20 @@ public static class RoadEquipmentGenerator
         }
         var occupied = new Dictionary<Vector2Int, List<Vector3>>();
         float edge = width * 0.5f;
-        float offset = sidewalkWidth > 0f ? edge - sidewalkWidth * 0.5f : Mathf.Max(0f, edge - 0.3f);
+        float offset = Mathf.Max(0f, edge - 0.3f);
         bool centralMall = path.path_variant == 304;
         bool twinMall = path.path_variant == 305;
         bool lrtMall = path.path_variant == 303;
         if (centralMall) offset = 0f;
         else if (twinMall) offset = width * .2f;
         else if (lrtMall) offset = edge - .9f;
-        float surface = SurfaceHeight(path, sidewalkWidth > 0f ? "sidewalk" : "body");
+        float surface = SurfaceHeight(path, "body");
+        if (sidewalkWidth > 0f)
+        {
+            var strip = EquipmentStrip(path);
+            offset = edge - sidewalkWidth * (1f - strip.Middle);
+            surface = strip.Height;
+        }
         if (lrtMall && master.wire_spacing.GetValueOrDefault() > 0f)
         {
             // Double-track poles stand on both sides. Equipment rows (0.9m inside road edge) lie outside vehicle envelopes; avoid only pole bases.
@@ -357,6 +363,64 @@ public static class RoadEquipmentGenerator
         var mesh = prefab != null ? prefab.GetComponent<MeshFilter>()?.sharedMesh : null;
         if (mesh == null) return RoadPartHeights.BODY_ABOVE_SPLINE;
         return SurfaceHeightAt(mesh, widthFraction, out _);
+    }
+
+    /// <summary>One strip of a sidewalk's top (curb, walk, lawn, ...): its extent from the curb as fractions of the sidewalk's width, and its height above the spline.</summary>
+    internal readonly struct SidewalkStrip
+    {
+        public readonly float From, To, Height;
+        public readonly Material Material;
+        public float Middle => (From + To) * .5f;
+
+        public SidewalkStrip(float from, float to, float height, Material material)
+        {
+            From = from;
+            To = to;
+            Height = height;
+            Material = material;
+        }
+    }
+
+    private static readonly Dictionary<Mesh, SidewalkStrip[]> StripCache = new();
+
+    /// <summary>
+    /// Strips of the path's sidewalk from the curb outward, read from the upward faces of the model (left-side part: curb at +X). Empty without a sidewalk model.
+    /// </summary>
+    internal static SidewalkStrip[] SidewalkStrips(PathSummary path)
+    {
+        var models = ModelManager.Instance;
+        if (models == null) return System.Array.Empty<SidewalkStrip>();
+        var prefab = models.GetModel($"{PathParts.Folder(path)}/sidewalk", true) ?? models.GetModel($"Models/Paths/p{path.path_type}/sidewalk", true);
+        var mesh = prefab != null ? prefab.GetComponent<MeshFilter>()?.sharedMesh : null;
+        if (mesh == null) return System.Array.Empty<SidewalkStrip>();
+        if (StripCache.TryGetValue(mesh, out var cached)) return cached;
+        var materials = prefab.GetComponent<MeshRenderer>()?.sharedMaterials;
+        var vertices = mesh.vertices;
+        var bounds = mesh.bounds;
+        var strips = new List<SidewalkStrip>();
+        for (int sub = 0; sub < mesh.subMeshCount; sub++)
+        {
+            var triangles = mesh.GetTriangles(sub);
+            for (int i = 0; i < triangles.Length; i += 3)
+            {
+                Vector3 a = vertices[triangles[i]], b = vertices[triangles[i + 1]], c = vertices[triangles[i + 2]];
+                if (Vector3.Cross(b - a, c - a).normalized.y < .9f) continue;
+                float from = (bounds.max.x - Mathf.Max(a.x, b.x, c.x)) / bounds.size.x, to = (bounds.max.x - Mathf.Min(a.x, b.x, c.x)) / bounds.size.x;
+                // The two triangles of a strip both span its width.
+                if (strips.Exists(s => Mathf.Abs(s.From - from) < .001f && Mathf.Abs(s.To - to) < .001f)) continue;
+                strips.Add(new SidewalkStrip(from, to, RoadPartHeights.SIDEWALK_ABOVE_SPLINE + Mathf.Max(a.y, b.y, c.y),
+                    materials != null && materials.Length > 0 ? RoadPath.GetOrCreateRoadMaterial(materials[Mathf.Min(sub, materials.Length - 1)]) : null));
+            }
+        }
+        strips.Sort((a, b) => a.From.CompareTo(b.From));
+        return StripCache[mesh] = strips.ToArray();
+    }
+
+    /// <summary>Where trees, lights and poles stand: the strip next to the curb, which leaves the walk clear on sidewalks divided into strips.</summary>
+    private static SidewalkStrip EquipmentStrip(PathSummary path)
+    {
+        var strips = SidewalkStrips(path);
+        return strips.Length > 1 ? strips[1] : new SidewalkStrip(0f, 1f, SurfaceHeight(path, "sidewalk"), null);
     }
 
     // 歩道には縁石と舗装が別の材質で入る。敷地へつなぐ位置の上面と材質を同じ三角形から取る。

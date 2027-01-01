@@ -24,6 +24,12 @@ Shader "Custom/RoadSurface"
         _RoadPaintEnabled("Paint Enabled", Float) = 0
         [HideInInspector] _RoadAsphalt("Asphalt", Float) = 0
         [HideInInspector] _RoadGrain("Grain", 2D) = "gray" {}
+        [HideInInspector] _PackedTone("Packed Soil", 2D) = "gray" {}
+        [HideInInspector] _PackedRelief("Packed Soil Relief", 2D) = "gray" {}
+        [HideInInspector] _LooseTone("Crushed Stone", 2D) = "gray" {}
+        [HideInInspector] _LooseRelief("Crushed Stone Relief", 2D) = "gray" {}
+        _RoadStone("Stone Setts", Float) = 0
+        [NoScaleOffset] _StoneRelief("Setts Relief (RG Normal, B Height)", 2D) = "gray" {}
     }
     SubShader
     {

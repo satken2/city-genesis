@@ -83,6 +83,19 @@ internal sealed class GroundGrassField
             RoadEdgeSurface.ExcludeGrass(raster, i => land[i] = false);
         }
 
+        // Strips of grass on top of close-up roads (StreetGrass) have their own height and length, in meters and as a multiple of wild grass.
+        var raised = crop == null ? new Vector2[land.Length] : null;
+        bool anyRaised = false;
+        if (crop == null)
+            StreetGrass.Paint(area, (point, amount) =>
+            {
+                int x = (int)((point.x - area.xMin) * Samples), z = (int)((point.z - area.yMin) * Samples);
+                if (x < 0 || z < 0 || x >= resolution || z >= resolution) return;
+                ref Vector2 cell = ref raised[z * resolution + x];
+                if (amount > cell.y) cell = new Vector2(point.y, amount);
+                anyRaised = true;
+            });
+
         float baseHeight = Utils.GetGroundHeight(reference);
         float min = float.PositiveInfinity, max = float.NegativeInfinity;
         var pixels = new Color[land.Length];
@@ -119,6 +132,9 @@ internal sealed class GroundGrassField
             pixels[i].b = PerlinNoise(wx * .176f + 7, wz * .176f + 13);
             pixels[i].a = tuft;
         }
+        if (anyRaised)
+            foreach (var cell in raised)
+                if (cell.y > 0f) { min = Min(min, cell.x); max = Max(max, cell.x); }
         if (min > max)
         {
             Dispose();
@@ -128,6 +144,7 @@ internal sealed class GroundGrassField
         var weights = ForestOverview.EdgeWeights(raster, land, crop != null ? .67f : .85f, default);
         for (int i = 0; i < pixels.Length; i++)
             pixels[i].g *= crop != null ? InverseLerp(.18f, 1, weights[i]) : weights[i];
+        if (anyRaised) Raise(pixels, raised, baseHeight);
         if (texture == null)
             texture = new Texture2D(resolution, resolution, TextureFormat.RGBAHalf, false, true)
                 { name = "Grass field", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
@@ -140,6 +157,34 @@ internal sealed class GroundGrassField
         float span = area.width - 2 * Margin + 2;
         bounds = new Bounds(center + Vector3.up * ((min + max) * .5f), new Vector3(span, max - min + 3, span));
         return true;
+    }
+
+    // The field is read with interpolation, so cells around a strip take its height too and let only the length run out there.
+    void Raise(Color[] pixels, Vector2[] raised, float baseHeight)
+    {
+        for (int z = 0; z < resolution; z++)
+        for (int x = 0; x < resolution; x++)
+        {
+            int i = z * resolution + x;
+            if (raised[i].y > 0f)
+            {
+                float wx = area.xMin + (x + .5f) / Samples, wz = area.yMin + (z + .5f) / Samples;
+                pixels[i] = new Color(raised[i].x - baseHeight, raised[i].y, PerlinNoise(wx * .176f + 7, wz * .176f + 13), PerlinNoise(wx * 1.82f + 121.71f, wz * 1.82f + 225.47f));
+                continue;
+            }
+            if (pixels[i].g > 0f) continue;
+            float sum = 0f;
+            int count = 0;
+            for (int dz = Max(0, z - 1); dz <= Min(resolution - 1, z + 1); dz++)
+            for (int dx = Max(0, x - 1); dx <= Min(resolution - 1, x + 1); dx++)
+            {
+                Vector2 near = raised[dz * resolution + dx];
+                if (near.y <= 0f) continue;
+                sum += near.x;
+                count++;
+            }
+            if (count > 0) pixels[i].r = sum / count - baseHeight;
+        }
     }
 
     internal void Dispose()

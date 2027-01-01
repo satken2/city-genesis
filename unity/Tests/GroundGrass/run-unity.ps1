@@ -21,7 +21,7 @@ foreach ($name in @('PATH_SAND.mat','PATH_ASPHALT.mat','PATH_CONCRETE.mat','PATH
 }
 Copy-Item "$root/Assets/Models/Paths/p201/body.fbx*" "$qa/Assets/Models/Paths/p201" -Force
 Copy-Item "$root/Assets/Models/Paths/p1/body.fbx*", "$root/Assets/Models/Paths/p1/sidewalk.fbx*" "$qa/Assets/Models/Paths/p1" -Force
-Copy-Item "$root/Assets/Models/Paths/Textures/PATH_PAVING_STONE_*.png*" "$qa/Assets/Models/Paths/Textures" -Force
+Copy-Item "$root/Assets/Models/Paths/Textures/PATH_PAVING_STONE_*.png*", "$root/Assets/Models/Paths/Textures/PATH_SAND_*" "$qa/Assets/Models/Paths/Textures" -Force
 Copy-Item "$root/ProjectSettings/ProjectVersion.txt" "$qa/ProjectSettings" -Force
 $manifest = Get-Content "$root/Packages/manifest.json" -Raw | ConvertFrom-Json -AsHashtable
 foreach ($key in @('com.rlabrecque.steamworks.net','com.siccity.gltfutility')) {

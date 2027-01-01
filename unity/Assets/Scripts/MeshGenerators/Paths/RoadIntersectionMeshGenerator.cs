@@ -1090,30 +1090,8 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
                 var store = MasterDataStore.Instance;
                 if (store != null && store.GetPathMaster(selectedPath.path_variant)?.body_material == "PATH_SAND")
                     selectedPath = paths.Find(p => RoadMarkingRules.IsRoad(p) && store.GetPathMaster(p.path_variant)?.body_material == "PATH_ASPHALT") ?? selectedPath;
-                // Master body_material (.mat name directly under Resources) defines the road-surface material.
-                // Allows sheet-only intersection material replacement, independent of prefab material names.
-                var master = MasterDataStore.Instance != null ? MasterDataStore.Instance.GetPathMaster(selectedPath.path_variant) : null;
-                Material masterMaterial = master != null ? RoadPath.GetOrCreateRoadMaterialByName(master.body_material) : null;
-                if (masterMaterial != null)
-                {
-                    return masterMaterial;
-                }
-
-                // Variants without body_material resolve from body-prefab materials.
-                if (ModelManager.Instance != null)
-                {
-                    GameObject prefab = ModelManager.Instance.GetModel($"{PathParts.Folder(selectedPath)}/body")
-                        ?? ModelManager.Instance.GetModel($"Models/Paths/p{selectedPath.path_type}/body");
-                    MeshRenderer renderer = prefab != null ? prefab.GetComponent<MeshRenderer>() : null;
-                    if (renderer != null && renderer.sharedMaterial != null)
-                    {
-                        Material bodyMaterial = RoadPath.GetOrCreateRoadMaterial(renderer.sharedMaterial);
-                        if (bodyMaterial != null)
-                        {
-                            return bodyMaterial;
-                        }
-                    }
-                }
+                Material surface = RoadPath.ResolveBodyMaterial(selectedPath.path_variant, selectedPath.appearance, selectedPath.path_type);
+                if (surface != null) return surface;
             }
         }
 

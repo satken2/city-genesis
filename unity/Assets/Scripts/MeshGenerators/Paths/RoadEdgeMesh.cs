@@ -165,6 +165,7 @@ internal static class RoadEdgeMesh
         Array.Fill(colors, new Color32(255, 255, 255, 255));
         mesh.colors32 = colors;
         mesh.RecalculateNormals();
+        mesh.RecalculateTangents();
         return mesh;
     }
 }

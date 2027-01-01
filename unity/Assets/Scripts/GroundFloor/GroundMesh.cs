@@ -118,6 +118,9 @@ public sealed class GroundMesh
         placements.Clear();
     }
 
+    /// <summary>Nothing to draw once joined.</summary>
+    public bool Empty => vertices.Count == 0 && placements.Count == 0;
+
     /// <summary>The joined mesh in a child of parent, owned by view.</summary>
     public void Create(string name, GroundAssembly view, bool castShadows)
     {
