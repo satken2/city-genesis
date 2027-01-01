@@ -12,9 +12,9 @@ Households choose how to meet needs such as meals and housework. For example, ea
 
 | Need | Options |
 | --- | --- |
-| Meals | Forage for plants and insects, cook from ingredients, use processed food, dine out, or choose fine dining |
+| Meals | Grow their own food, cook from ingredients, use processed food, dine out, or choose fine dining |
 | Clothing | Mend existing clothes or buy ordinary or luxury clothing |
-| Housework | Do it at home, use appliances or a household robot, or hire a housekeeping service |
+| Housework | Do it at home, use appliances, or hire a housekeeping service |
 | Recovery | Allow time to recover, take medication, or see a doctor |
 | Exercise | Walk on daily trips, use sports facilities, or visit a gym |
 | Entertainment | Enjoy meals or exercise, use entertainment services, take part in marine leisure or tourism experiences, or use software |
@@ -38,7 +38,7 @@ Households pay for status spending out of average income left after rent and eve
 
 The **Household plan** tab shows requirements or purchase targets for the next epoch and the contribution of each option. Entertainment and status spending show how much of a shared need each product covers, even when units differ. Fine dining contributes to meals, entertainment, and status spending. Its order counts once under meals. Independent needs such as water, electricity, and household goods appear separately. Cars and gasoline also appear in their own units.
 
-Planned self-provision covers the part of a minimum requirement that the household can meet on its own if all orders arrive. Shortages can also force a household to provide for itself, so the tab shows actual quantities from the previous epoch separately. Foraging, mending clothes, collecting water, and handling sewage or waste at home take time. Free supplies provided by the starting settings take no such time. Households cannot supply their own electricity.
+Planned self-provision covers the part of a minimum requirement that the household can meet on its own if all orders arrive. Shortages can also force a household to provide for itself, so the tab shows actual quantities from the previous epoch separately. Growing food, mending clothes, drawing water from a well, and handling sewage or waste at home take time. Free supplies provided by the starting settings take no such time. Households cannot supply their own electricity.
 
 **View details** opens a separate window. Select a household condition to trace its links to the needs it affects. Select a need to see order quantities by option, then select an option to compare its extra cost with benefits such as time savings. You can also select options with zero orders.
 
