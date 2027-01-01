@@ -8,9 +8,12 @@ Shader "CityGenesis/Pedestrian"
     //   TEXCOORD2 = (付け根の関節に従う重み, 中間の関節に従う重み)
     //   TEXCOORD3 = (先の関節に従う重み, 手足の種類)     ±1=脚、±2=腕、0=胴・頭。負は位相が半周期ずれる側
     // この情報を持たないモデルは全部0と読まれ、姿勢を変えずに滑って進む。
+    // 近くの人のモデルは、ほかに色と法線の画像のUVを TEXCOORD4 に持つ。持たないモデルは既定の白と平らな面になる。
     Properties
     {
         [MainColor] _BaseColor("Color", Color) = (1,1,1,1)
+        [MainTexture] _BaseMap("Color Map", 2D) = "white" {}
+        [Normal] _BumpMap("Normal Map", 2D) = "bump" {}
         _Smoothness("Smoothness", Range(0,1)) = 0.15
         _Metallic("Metallic", Range(0,1)) = 0
     }
@@ -27,6 +30,8 @@ Shader "CityGenesis/Pedestrian"
         StructuredBuffer<PedestrianInstance> _Pedestrians;
         half4 _BaseColor;
         half _Smoothness, _Metallic;
+        TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
+        TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
         float4x4 _PartLocal, _PartNormal;
         float _StepLength;   // 1歩の長さ(m)。位相を決めた値と同じにして、接地した足が地面を滑らないようにする
         float3 _LightDirection;
@@ -40,8 +45,8 @@ Shader "CityGenesis/Pedestrian"
         static const float GaitArmBendSwing = .22;   // 腕が前へ出たときに足す肘の曲げ(rad)
 
         struct Attributes { float3 positionOS : POSITION; float3 normalOS : NORMAL;
-            float2 joint : TEXCOORD0; float2 lowerJoints : TEXCOORD1; float2 weights : TEXCOORD2; float2 tipLimb : TEXCOORD3; };
-        struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; float3 normalWS : TEXCOORD1; };
+            float2 joint : TEXCOORD0; float2 lowerJoints : TEXCOORD1; float2 weights : TEXCOORD2; float2 tipLimb : TEXCOORD3; float2 uv : TEXCOORD4; };
+        struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; float3 normalWS : TEXCOORD1; float2 uv : TEXCOORD2; };
 
         // X軸まわりに、関節より下の点が前(+Z)へ出る向きを正として回す。pivot は(高さ, 前後位置)。
         float3 Swing(float3 p, float2 pivot, float angle)
@@ -104,20 +109,35 @@ Shader "CityGenesis/Pedestrian"
             o.positionWS = figure.positionScale.xyz + float3(heading.y * p.x + heading.x * p.z, p.y, heading.y * p.z - heading.x * p.x);
             o.normalWS = normalize(float3(heading.y * n.x + heading.x * n.z, n.y, heading.y * n.z - heading.x * n.x));
             o.positionCS = TransformWorldToHClip(o.positionWS);
+            o.uv = input.uv;
             return o;
         }
+
+        // 取り込み時の接線は関節の情報が入った TEXCOORD0 から作られていて使えないので、画面上の位置とUVの変化から面の向きを求める。
+        half3 MappedNormal(Varyings input)
+        {
+            float3 n = normalize(input.normalWS);
+            float3 dx = ddx(input.positionWS), dy = ddy(input.positionWS);
+            float2 ux = ddx(input.uv), uy = ddy(input.uv);
+            float3 a = cross(dy, n), b = cross(n, dx);
+            float3 t = a * ux.x + b * uy.x, s = a * ux.y + b * uy.y;
+            float scale = (dot(dx, a) < 0 ? -1 : 1) * rsqrt(max(max(dot(t, t), dot(s, s)), 1e-20));
+            half3 m = UnpackNormal(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv));
+            return normalize((t * m.x + s * m.y) * scale + n * m.z);
+        }
+
         half4 PedestrianFragment(Varyings input) : SV_Target
         {
             InputData lighting = (InputData)0;
             lighting.positionWS = input.positionWS;
-            lighting.normalWS = normalize(input.normalWS);
+            lighting.normalWS = MappedNormal(input);
             lighting.viewDirectionWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
             lighting.shadowCoord = TransformWorldToShadowCoord(input.positionWS);
             lighting.bakedGI = SampleSH(lighting.normalWS);
             lighting.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
             lighting.shadowMask = half4(1,1,1,1);
             SurfaceData surface = (SurfaceData)0;
-            surface.albedo = _BaseColor.rgb;
+            surface.albedo = _BaseColor.rgb * SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb;
             surface.metallic = _Metallic;
             surface.smoothness = _Smoothness;
             surface.normalTS = half3(0,0,1);

@@ -7,6 +7,7 @@ using UnityEngine.Rendering;
 /// People are grouped into figure sets by what they look like. The ordinary set is Models/Props/pedestrian_{n}; a set named S
 /// (people carrying something) is pedestrian_S_{n}. A set without models is drawn with the ordinary set, so a model may name a set
 /// before its figures exist. Sets load on first use and are owned by one instance; set numbers are valid only within it.
+/// People next to the camera, as when walking, are drawn with Models/Ground/person/{model name} where it exists: the same build and clothes in detail.
 ///
 /// Effects outside PedestrianManager register as sources and add their figures when the frame is drawn.
 /// This class also keeps how the visitors of each shown building look, which decides the sets of road pedestrians at its entrances.
@@ -17,6 +18,8 @@ public sealed class PedestrianFigures
     public const int ORDINARY_SET = 0;
     private const int MAX_MODELS_PER_SET = 16;
     private const string MODEL_PREFIX = "pedestrian_";
+    private const string NEAR_FOLDER = GroundModels.Root + "person/";
+    private const float NEAR_DISTANCE = 15f;
 
     /// <summary>An effect that adds people to the frame being drawn.</summary>
     public interface ISource { void AddFigures(PedestrianFigures figures); }
@@ -64,6 +67,9 @@ public sealed class PedestrianFigures
     private sealed class Model
     {
         public PropRenderModel source;   // Null for the box used without FBX assets.
+        public string name;
+        public Model near;               // Detailed version, looked up when someone first comes close.
+        public bool nearResolved;
         public readonly List<PropRenderModel.Part> parts = new List<PropRenderModel.Part>();   // Materials use the Pedestrian shader and are owned here.
         public readonly List<Figure> figures = new List<Figure>();
         public GraphicsBuffer buffer;
@@ -87,7 +93,8 @@ public sealed class PedestrianFigures
     private readonly Dictionary<string, int> setIndex = new Dictionary<string, int>();
     private Shader shader;
     private MaterialPropertyBlock properties;
-    private Vector3 low, high;
+    private Vector3 low, high, eye;
+    private bool nearModels;
     private bool any;
 
     /// <summary>Step length (m) the gait phase is measured in. One gait cycle of the shader is two steps.</summary>
@@ -123,6 +130,9 @@ public sealed class PedestrianFigures
     {
         foreach (var model in models) model.figures.Clear();
         any = false;
+        var camera = Camera.main;
+        nearModels = camera != null && GraphicsConfig.DetailModels && GraphicsConfig.CloseModels;
+        if (nearModels) eye = camera.transform.position;
     }
 
     /// <summary>Queue one person for this frame. The gait phase follows distance walked, so faster walkers step faster; a stopped figure stands upright.</summary>
@@ -133,7 +143,9 @@ public sealed class PedestrianFigures
         heading.y = 0;
         heading = heading.sqrMagnitude < .0001f ? Vector3.forward : heading.normalized;
         float phase = StepLength > 0 ? Mathf.Repeat(walked / (StepLength * 2), 1) : 0;
-        models[Mathf.Abs(variant) % models.Count].figures.Add(new Figure { positionScale = new Vector4(position.x, position.y, position.z, scale),
+        var model = models[Mathf.Abs(variant) % models.Count];
+        if (nearModels && (position - eye).sqrMagnitude < NEAR_DISTANCE * NEAR_DISTANCE) model = Near(model) ?? model;
+        model.figures.Add(new Figure { positionScale = new Vector4(position.x, position.y, position.z, scale),
             headingGait = new Vector4(heading.x, heading.z, phase, moving ? 1 : 0) });
         if (!any) { low = high = position; any = true; }
         else { low = Vector3.Min(low, position); high = Vector3.Max(high, position); }
@@ -198,7 +210,7 @@ public sealed class PedestrianFigures
             if (ModelManager.Instance.GetModel($"Models/Props/{name}", true) == null) break;
             var source = new PropRenderModel(name);
             if (source.normal.Count == 0) { source.Dispose(); break; }
-            var model = new Model { source = source };
+            var model = new Model { source = source, name = name };
             foreach (var part in source.normal)
             {
                 var color = part.material.HasProperty("_BaseColor") ? part.material.GetColor("_BaseColor") : part.material.color;
@@ -211,6 +223,24 @@ public sealed class PedestrianFigures
             models.Add(model);
         }
         return loaded;
+    }
+
+    private Model Near(Model model)
+    {
+        if (model.nearResolved) return model.near;
+        model.nearResolved = true;
+        var prefab = model.name != null ? ModelManager.Instance.GetModel(NEAR_FOLDER + model.name, true) : null;
+        var filter = prefab != null ? prefab.GetComponentInChildren<MeshFilter>(true) : null;
+        if (filter == null) return null;
+        var source = filter.GetComponent<MeshRenderer>().sharedMaterial;
+        var material = FigureMaterial(source.name, source.GetColor("_BaseColor"), source.GetFloat("_Smoothness"), source.GetFloat("_Metallic"));
+        material.SetTexture("_BaseMap", source.GetTexture("_BaseMap"));
+        material.SetTexture("_BumpMap", source.GetTexture("_BumpMap"));
+        model.near = new Model();
+        model.near.parts.Add(new PropRenderModel.Part { mesh = filter.sharedMesh, submesh = 0, material = material,
+            local = prefab.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix });
+        models.Add(model.near);
+        return model.near;
     }
 
     /// <summary>Humanoid box drawn when no models exist, so the effects work without FBX assets.</summary>
