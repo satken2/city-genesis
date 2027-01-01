@@ -234,6 +234,15 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
     /// </summary>
     public static Site ResolveSite(BuildingSummary buildingData)
     {
+        // A port's mesh and its lights (WorksLights) are made one after the other and ask for the same site.
+        if (recentSite.data != buildingData || recentSite.frame != Time.frameCount) recentSite = (buildingData, Time.frameCount, CreateSite(buildingData));
+        return recentSite.site;
+    }
+
+    private static (BuildingSummary data, int frame, Site site) recentSite;
+
+    private static Site CreateSite(BuildingSummary buildingData)
+    {
         // Footprint (CCW, edge 0 road-facing, local relative to center_point).
         Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
         string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
@@ -395,7 +404,7 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
     /// Port part-folder order (a{variant} → b{bd_type}). Parts shared across port types, such as quay materials,
     /// belong in b{bd_type}; a same-name a{variant} part takes precedence.
     /// </summary>
-    private static string[] PartPrefixes(BuildingSummary buildingData, string prefix)
+    internal static string[] PartPrefixes(BuildingSummary buildingData, string prefix)
     {
         int bdType = buildingData.bd_type ?? 0;
         if (MasterDataStore.Instance != null && MasterDataStore.Instance.IsInitialized)

@@ -11,7 +11,7 @@ internal sealed class RoadLightBatch : System.IDisposable
     internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop, SiteLamp,
         RunwayEdge, RunwayThreshold, RunwayEnd, RunwayApproach, ApronCenter, ApronEdge, ApronStop,
         ObstructionFlash, WingtipFlash, RunwayFlash, DeckLight, RunwayCenter, RunwayTouchdown, TaxiwayCenter, TaxiwayEdge,
-        BeaconRed, BeaconBlue }
+        BeaconRed, BeaconBlue, WorksWhite, WorksAmber, WorksMast }
     private readonly Kind kind;
     private Mesh mesh;
     private Material material;
@@ -52,6 +52,12 @@ internal sealed class RoadLightBatch : System.IDisposable
         _ => NightLights.Level > 0f,
     };
 
+    // Lamps of plants and ports (WorksLights). Their light falls on every surface around the lamp, not on the ground alone.
+    private static bool Works(Kind kind) => kind is Kind.WorksWhite or Kind.WorksAmber or Kind.WorksMast;
+
+    /// <summary>Lamps drawn as far away as their owner is, so a plant or a port can be told by its lights from across the city.</summary>
+    internal static bool SeenFromAfar(Kind kind) => kind == Kind.ObstructionFlash || Works(kind);
+
     // 光点の色と半径(m)。光だまりの色は路面や芝の色が残るように抑える。
     private void SetLight(Material target)
     {
@@ -81,6 +87,9 @@ internal sealed class RoadLightBatch : System.IDisposable
             Kind.ApronCenter => new Vector4(.045f, 1.62f, .53f, .86f),
             Kind.ApronEdge => new Vector4(.06f, .34f, 2.15f, 1.08f),
             Kind.ApronStop => new Vector4(1.82f, .64f, .035f, .84f),
+            Kind.WorksWhite => new Vector4(1.05f, 1.12f, 1.18f, .9f),
+            Kind.WorksAmber => new Vector4(1.35f, .66f, .21f, .9f),
+            Kind.WorksMast => new Vector4(1.5f, 1.56f, 1.6f, 3.2f),
             _ => new Vector4(1f, .74f, .43f, 1.1f),
         };
         Vector3 pool = kind switch
@@ -96,6 +105,17 @@ internal sealed class RoadLightBatch : System.IDisposable
         if (kind == Kind.WorkLight)
             target.SetTexture("_DirtDetailMap", Resources.Load<Texture2D>("Textures/path-dirt-detail"));
         target.SetVector("_Glow", glow);
+        if (Works(kind))
+        {
+            // rgb is added to the surface, and w brightens the color already on the screen, which keeps the surface's own color and texture.
+            target.SetVector("_Works", kind switch
+            {
+                Kind.WorksAmber => new Vector4(.15f, .075f, .018f, .9f),
+                Kind.WorksMast => new Vector4(.08f, .085f, .088f, 3.4f),
+                _ => new Vector4(.05f, .056f, .064f, 1.5f),
+            });
+            target.SetFloat("_DstBlend", (float)BlendMode.SrcAlpha);
+        }
         // 道路の街灯だけ、路面の光の一部を近くの壁に返す。
         target.SetVector("_Pool", new Vector4(pool.x, pool.y, pool.z, kind == Kind.Street ? .2f : 0f));
         target.SetVector("_Aim", kind == Kind.Street ? new Vector3(-.17f, 0, 0)
@@ -107,7 +127,7 @@ internal sealed class RoadLightBatch : System.IDisposable
     internal static Matrix4x4 LampPose(Kind kind, Bounds model)
     {
         bool flood = kind is Kind.Floodlight or Kind.WorkLight;
-        float height = Mathf.Max(.1f, model.max.y * (flood ? .953f : .912f));
+        float height = Mathf.Max(.1f, model.max.y * (Works(kind) ? 1f : flood ? .953f : .912f));
         var origin = new Vector3(model.center.x, 0, flood ? model.center.z + model.extents.z * .56f : model.center.z);
         return LampPose(kind, origin, height);
     }
@@ -115,10 +135,15 @@ internal sealed class RoadLightBatch : System.IDisposable
     // foot は光源の真下の地面、height はそこから光源までの高さ。
     internal static Matrix4x4 LampPose(Kind kind, Vector3 foot, float height)
     {
+        if (Works(kind)) return WorksPose(foot + Vector3.up * height, height * WorksLampLayout.HeightRange);
         var scale = height * (kind == Kind.WorkLight ? new Vector3(2.65f, 1f, 3.4f)
             : kind == Kind.Floodlight ? new Vector3(2.5f, 1f, 4.2f) : new Vector3(2f, 1f, 2f));
         return Matrix4x4.TRS(foot, Quaternion.identity, scale);
     }
+
+    /// <summary>Pose of a works lamp: its light fills a sphere of radius range around it. 0 shows the lamp alone.</summary>
+    internal static Matrix4x4 WorksPose(Vector3 position, float range) =>
+        Matrix4x4.TRS(position, Quaternion.identity, Vector3.one * Mathf.Max(range, .001f));
 
     internal static Bounds BoundsFor(Kind kind) =>
         new Bounds(Vector3.zero, Vector3.one * (kind == Kind.Stadium ? 10f : 4f));
@@ -172,7 +197,25 @@ internal sealed class RoadLightBatch : System.IDisposable
             }
             triangles.AddRange(new[] { i, i+1, i+2, i, i+2, i+3 });
         }
-        if (kind is Kind.Street or Kind.Park or Kind.Floodlight or Kind.WorkLight or Kind.SiteLamp or Kind.DeckLight)
+        if (Works(kind))
+        {
+            // The sphere the light fills, as an icosahedron around it. Reversed to face inward, so the light stays when the camera is inside.
+            const float a = .6618f, b = 1.0708f;
+            foreach (var corner in new[] {
+                new Vector3(-a, b, 0), new Vector3(a, b, 0), new Vector3(-a, -b, 0), new Vector3(a, -b, 0),
+                new Vector3(0, -a, b), new Vector3(0, a, b), new Vector3(0, -a, -b), new Vector3(0, a, -b),
+                new Vector3(b, 0, -a), new Vector3(b, 0, a), new Vector3(-b, 0, -a), new Vector3(-b, 0, a) })
+            {
+                vertices.Add(corner);
+                uv.Add(Vector3.zero);
+            }
+            triangles.AddRange(new[] {
+                0,11,5, 0,5,1, 0,1,7, 0,7,10, 0,10,11, 1,5,9, 5,11,4, 11,10,2, 10,7,6, 7,1,8,
+                3,9,4, 3,4,2, 3,2,6, 3,6,8, 3,8,9, 4,9,5, 2,4,11, 6,2,10, 8,6,7, 9,8,1 });
+            triangles.Reverse();
+            Glow(Vector3.zero);
+        }
+        else if (kind is Kind.Street or Kind.Park or Kind.Floodlight or Kind.WorkLight or Kind.SiteLamp or Kind.DeckLight)
         {
             // 深度から路面を復元する範囲。内側の面を描き、運転席が範囲内に入っても光を残す。
             for (int i = 0; i < 8; i++)

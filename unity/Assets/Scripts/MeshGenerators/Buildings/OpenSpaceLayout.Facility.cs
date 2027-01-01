@@ -59,6 +59,11 @@ public static partial class OpenSpaceLayout
         || modelType == Constants.MODEL_HUTS || modelType == Constants.MODEL_FARM || modelType == Constants.MODEL_EMERGENCY_SERVICES || IsWorksModel(modelType)
         || IsWaterSourceModel(modelType);
 
+    /// <summary>A plant or mine whose machines run through the night. The other facilities are shops, homes, farms and dumps.</summary>
+    internal static bool IsPlantModel(int modelType) => modelType == Constants.MODEL_SUBSTATION || modelType == Constants.MODEL_WATER_STATION
+        || modelType == Constants.MODEL_SEWAGE_PLANT || modelType == Constants.MODEL_WASTE_PLANT || modelType == Constants.MODEL_OPEN_PIT
+        || modelType == Constants.MODEL_QUARRY || IsWorksModel(modelType) || IsWaterSourceModel(modelType);
+
     /// <summary>Where the front of a building in a <see cref="FacilityYard.ListRow"/> points.</summary>
     enum Face { Street, Spine, Yard }
 

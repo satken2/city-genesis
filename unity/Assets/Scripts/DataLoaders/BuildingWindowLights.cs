@@ -167,6 +167,7 @@ internal static class BuildingWindowLights
             && master?.model_type != Constants.MODEL_GAS_STATION));
         float? roofHeight = BeaconRoofHeight(building);
         mesh.GetVertices(vertices);
+        if (active) WorksLights.Add(result, building);
         if (roofHeight >= CityInfoStore.ObstructionLightHeight) AddRooftopBeacons(result, building, roofHeight.Value);
 
         float floorHeight = BuildingMeshUtils.GetFloorHeight(building);

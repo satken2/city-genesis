@@ -36,6 +36,7 @@ FBX files live at `Assets/Models/Buildings/{prefix}/{number}/{part}.fbx`, with m
 | Names starting with `rotor` | Child meshes in a model that spin with the utilization of an operating building (wind turbine blades) |
 | Names starting with `smoke` | Empty model objects marking outlets that emit smoke with the utilization of an operating building |
 | Names starting with `lamp_` | Empty model objects marking the light sources of site lamps that light up at night |
+| Names starting with `mast_` | Empty objects in the ordinary models of factories, ports, freight stations and the like, marking light masts and floodlights that light a wide area at night |
 | `crowd_walk` / `crowd_queue` / `crowd_stand` (optionally followed by `_{set}`) | Empty model objects marking lines where people walk back and forth, queue with the head at `a`, or stand, in numbers that follow the operation rate (children `a` and `b` are the ends). `{set}` is the look of the people ([pedestrian rendering](W_pedestrian-rendering.md)); without it they are ordinary |
 | `crowd_visitor_{set}` | Empty model objects marking the share of pedestrians coming and going at the building who have the `{set}` look (the uniform scale is the share) |
 

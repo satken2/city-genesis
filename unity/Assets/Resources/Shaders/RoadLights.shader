@@ -3,13 +3,14 @@ Shader "Custom/RoadLights"
     Properties
     {
         [NoScaleOffset] _DirtDetailMap("Dirt Detail (RG Slopes, B Tone)", 2D) = "gray" {}
+        [HideInInspector] _DstBlend("", Float) = 1
     }
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent-20" "RenderType"="Transparent" }
         Pass
         {
-            Blend One One
+            Blend One [_DstBlend]
             ColorMask RGB
             ZWrite Off
             Cull Back
@@ -28,6 +29,7 @@ Shader "Custom/RoadLights"
             float4 _Glow;
             float4 _Pool;
             float3 _Aim;
+            float4 _Works;
             struct Attributes
             {
                 float3 position : POSITION;
@@ -95,7 +97,7 @@ Shader "Custom/RoadLights"
                     if (input.glow.z >= 7) view.y += size * .2;
                     view.xy += input.glow.xy * size;
                     // 灯具の表面に光点を出し、手前の車や建物による遮蔽は深度テストに任せる。
-                    if (!airfield) view.z += car ? .065 : .34;
+                    if (!airfield) view.z += car ? .065 : _Works.w > 0 ? radius * .5 : .34;
                     clip = mul(UNITY_MATRIX_P, float4(view, 1));
                 }
                 else
@@ -131,24 +133,53 @@ Shader "Custom/RoadLights"
                 return n * ((n.y < 0 ? -1 : 1) * rsqrt(max(1e-16, dot(n,n))));
             }
 
+            // A works lamp lights whatever surface lies within the unit sphere around it. Brightening the color already on the screen
+            // keeps the surface's own color, which an added light alone would wash out. Alpha carries that gain (Blend One SrcAlpha).
+            half4 WorksLight(Varyings input)
+            {
+                float3 surface = SurfaceAt(input.position.xy / _ScaledScreenParams.xy);
+                float3 normal = SurfaceNormal(ddx(surface), ddy(surface));
+                float3 local = TransformWorldToObject(surface);
+                float r2 = dot(local, local);
+                if (r2 >= 1) return half4(0, 0, 0, 1);
+                if (dot(normal, GetWorldSpaceViewDir(surface)) < 0) normal = -normal;
+                float facing = saturate(dot(normal, SafeNormalize(TransformObjectToWorld(float3(0,0,0)) - surface)));
+                float light = exp2(-4 * r2) * (1 - smoothstep(.45, 1, r2)) * (.35 + .65 * facing) * input.strength;
+                half fog = ComputeFogFactorZ0ToFar(max(0, -TransformWorldToView(surface).z - _ProjectionParams.y));
+                half4 lit = half4(MixFogColor(_Works.rgb * light, half3(0,0,0), fog), 1);
+                lit.a += MixFogColor((_Works.w * light).xxx, half3(0,0,0), fog).r;
+                return lit;
+            }
+
+            float3 GlowColor(Varyings input, out float distanceToEye)
+            {
+                bool car = abs(input.glow.z - 2) < .5;
+                float2 p = input.glow.xy;
+                float halo = exp2(-6.5 * dot(p,p)) * saturate(1 - dot(p,p));
+                p.y *= car ? 1.8 : 1.25;
+                float core = exp2(-64 * dot(p,p));
+                distanceToEye = -TransformWorldToView(TransformObjectToWorld(float3(0,0,0))).z;
+                // 市街の霞より遠くまで光を通し、視程の外では消す。手前の物による遮蔽は通常の深度テストに従う。
+                if (input.glow.z > 3.5) distanceToEye *= .33;
+                return _Glow.rgb * (core * 2.9 + halo * .25);
+            }
+
             half4 Frag(Varyings input) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
                 float3 color;
                 float distanceToEye;
-                if (input.glow.z > 0)
+                // The branch depends on the material alone, because the surface's normal is a screen-space derivative.
+                UNITY_BRANCH
+                if (_Works.w > 0)
                 {
-                    bool car = abs(input.glow.z - 2) < .5;
-                    float2 p = input.glow.xy;
-                    float halo = exp2(-6.5 * dot(p,p)) * saturate(1 - dot(p,p));
-                    p.y *= car ? 1.8 : 1.25;
-                    float core = exp2(-64 * dot(p,p));
-                    color = _Glow.rgb * (core * 2.9 + halo * .25);
-                    distanceToEye = -TransformWorldToView(TransformObjectToWorld(float3(0,0,0))).z;
-                    // 市街の霞より遠くまで光を通し、視程の外では消す。手前の物による遮蔽は通常の深度テストに従う。
-                    if (input.glow.z > 3.5) distanceToEye *= .33;
+                    half4 light = WorksLight(input);
+                    color = GlowColor(input, distanceToEye) * input.strength;
+                    half haze = ComputeFogFactorZ0ToFar(max(0, distanceToEye - _ProjectionParams.y));
+                    return input.glow.z > 0 ? half4(MixFogColor(color, half3(0,0,0), haze), 1) : light;
                 }
+                if (input.glow.z > 0) color = GlowColor(input, distanceToEye);
                 else
                 {
                     float2 uv = input.position.xy / _ScaledScreenParams.xy;
@@ -199,7 +230,7 @@ Shader "Custom/RoadLights"
                     distanceToEye = -TransformWorldToView(surface).z;
                 }
                 half fog = ComputeFogFactorZ0ToFar(max(0, distanceToEye - _ProjectionParams.y));
-                return half4(MixFogColor(color * input.strength, half3(0,0,0), fog), 0);
+                return half4(MixFogColor(color * input.strength, half3(0,0,0), fog), 1);
             }
             ENDHLSL
         }

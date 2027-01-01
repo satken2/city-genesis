@@ -33,7 +33,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         internal RoadLightBatch.Kind lamp;
         internal bool NeedsPower => lamp is RoadLightBatch.Kind.Park or RoadLightBatch.Kind.Floodlight
             or RoadLightBatch.Kind.Stadium or RoadLightBatch.Kind.Rooftop or RoadLightBatch.Kind.SiteLamp
-            or RoadLightBatch.Kind.ApronCenter or RoadLightBatch.Kind.ApronEdge or RoadLightBatch.Kind.ApronStop;
+            or RoadLightBatch.Kind.ApronCenter or RoadLightBatch.Kind.ApronEdge or RoadLightBatch.Kind.ApronStop
+            or RoadLightBatch.Kind.WorksWhite or RoadLightBatch.Kind.WorksAmber or RoadLightBatch.Kind.WorksMast;
     }
 
     /// <summary>Shared part model. layout is the placement bounding box, measured as when combining into a building mesh. render is null without meshes.</summary>
@@ -245,14 +246,15 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         bool ownerClose = member.ownerLod != null && member.ownerLod.drawLod == DrawLod.Close;
         foreach (int i in indices)
         {
-            // 航空障害灯は持ち主が見えている限り、沿道の小物を省く距離を越えても描く。
-            if (member.instances[i].lamp == RoadLightBatch.Kind.ObstructionFlash) continue;
+            // 航空障害灯と工場・港の灯りは持ち主が見えている限り、沿道の小物を省く距離を越えても描く。
+            bool afar = RoadLightBatch.SeenFromAfar(member.instances[i].lamp);
             var render = member.models[i]?.render;
+            if (afar && render == null) continue;
             if (render == null && member.instances[i].lamp == RoadLightBatch.Kind.None) continue;
             float distance = Vector3.Distance(member.centers[i], camera);
             DrawLod current = member.lods[i];
             DrawLod lod = ownerClose && DrawLodEvaluator.CanUseClose(current) ? DrawLod.Close
-                : DrawLodEvaluator.PropHiddenByDistance(distance, current) ? DrawLod.Hidden
+                : !afar && DrawLodEvaluator.PropHiddenByDistance(distance, current) ? DrawLod.Hidden
                 : render == null ? DrawLod.Normal
                 : DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(
                     member.road ? Mathf.Max(render.Radius, RoadCloseRadius) : render.Radius, distance, projection, current, true, orthographic));

@@ -178,6 +178,13 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var (parts, paths) = modules;
         if (parts == null) return null;
         var entry=PreparePlan(data,Constants.MODEL_MODULAR_FLAT,paths,true,layout,kind);
+        // The plan may still be on its way from a worker, so the yard lights of a factory are switched on when it is read.
+        OpenSpaceLayout.Plan Resolve()
+        {
+            var plan=entry.Resolve();
+            if(WorksLights.IsWorks(data))plan.Lights??=new();
+            return plan;
+        }
         // 敷地の下地は、玄関へ通路を引く敷地では芝生、全体が駐車場の敷地ではアスファルト。部品の無い外観は floor の材質のまま。
         if(parts.TryGetValue(entranceLot?"site_grass":"site_asphalt",out var ground) && BuildingMeshUtils.GetModuleMaterials(ground) is {Length:>0} mats)
             floorMaterial=mats[0]??floorMaterial;
@@ -187,7 +194,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             {
                 Entry = entry,
                 Lod = BuildingMeshUtils.CurrentDrawLod,
-                Render = work => BuildingColorSlots.Paint(BuildGeometry(work.Entry.Resolve(), parts, center, true, floorMaterial,
+                Render = work => BuildingColorSlots.Paint(BuildGeometry(Resolve(), parts, center, true, floorMaterial,
                     paths, prefix, null, null, work), data)
             };
             // 地面は配置に依存しない。外構が見える前から敷地を選択できるよう、本体の当たり判定に含める。
@@ -200,7 +207,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             }
             return new BuildingMeshResult(null, null, click);
         }
-        return Build(entry.Resolve(),parts,center,true,floorMaterial,paths,prefix);
+        return Build(Resolve(),parts,center,true,floorMaterial,paths,prefix);
     }
     /// <summary>
     /// Resolve the parts a plan uses from the selected model folder: those of plants and parking lots (facility), or of open spaces.
