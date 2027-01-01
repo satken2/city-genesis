@@ -7,7 +7,7 @@ public static partial class OpenSpaceLayout
 {
     public enum EntranceSite { None, Apartment, Office, Shopfront, Mall, Hotel, Airport }
 
-    // 同じ商業用途でもロードサイド店は看板・照明を持つ専用の駐車場を使う。
+    // Shopfront の店は、看板の部品と前庭の奥行きがあれば敷地の全体を駐車場にする(FitsFrontParking)。
     public static EntranceSite EntranceKind(int? type, int variant) => type switch
     {
         _ when variant == AirportTerminal => EntranceSite.Airport,

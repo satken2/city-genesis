@@ -19,7 +19,7 @@ Copy-Item "$PSScriptRoot/ResortQA.cs", "$PSScriptRoot/ApartmentQA.cs", "$PSScrip
 Copy-Item "$unityRoot/Assets/Editor/ModelPrefabGenerator.cs", "$unityRoot/Assets/Editor/ModelImportSettings.cs" "$qaRoot/Assets/Editor" -Force
 Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Config/model_weights.json" -Destination "$qaRoot/Assets/Resources/Config" -Force
 if ($Resorts) { Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Config/agent_model_config.yaml" -Destination "$qaRoot/Assets/Resources/Config" -Force }
-$prefixes = if ($Resorts) { 'a1102','a2022','a3004' } elseif ($Retail) { 'a2003','a2008','a2009','a2017' } elseif ($Offices) { 'a2002','a2010','a2011','a2012' } elseif ($Apartments) { 'a2001','a2006','a2007','a2019' } else { 'a2020' }
+$prefixes = if ($Resorts) { 'a1102','a2022','a3004' } elseif ($Retail) { 'a2003','a2008','a2009','a2017' } elseif ($Offices) { 'a2002','a2010','a2011','a2012' } elseif ($Apartments) { 'a2001','a2006','a2007','a2019' } else { 'a2003' }
 foreach ($prefix in $prefixes) {
     $target = Join-Path $qaRoot "$buildings/$prefix"
     if (Test-Path -LiteralPath $target) {
@@ -29,9 +29,7 @@ foreach ($prefix in $prefixes) {
     }
     Copy-Item -LiteralPath "$unityRoot/$buildings/$prefix" -Destination "$qaRoot/$buildings" -Recurse -Force
 }
-if ($Apartments -or $Offices -or $Retail -or $Resorts) {
-    Copy-Item -LiteralPath "$unityRoot/$buildings/Materials", "$unityRoot/$buildings/Textures" -Destination "$qaRoot/$buildings" -Recurse -Force
-}
+Copy-Item -LiteralPath "$unityRoot/$buildings/Materials", "$unityRoot/$buildings/Textures" -Destination "$qaRoot/$buildings" -Recurse -Force
 if ($Apartments -or $Offices) {
     New-Item -ItemType Directory -Path "$qaRoot/$buildings/common" -Force | Out-Null
     Copy-Item "$unityRoot/$buildings/common/roofprop.fbx*" "$qaRoot/$buildings/common" -Force
@@ -80,14 +78,3 @@ if (!$process.WaitForExit(1200000)) { Stop-Process -Id $process.Id; throw 'Roads
 $result = Get-Content "$qaRoot/result.txt" -Raw
 Write-Output $result
 if ($process.ExitCode -ne 0 -or !$result.StartsWith('PASS')) { throw 'Roadside store QA failed' }
-if ($Apartments -or $Offices -or $Retail -or $Resorts) { return }
-# Even while the main editor is running, hand over the import settings and the mirror prefabs the standard generator made here,
-# when the main project has neither yet (its own may have been fixed by hand).
-$mirror = "$unityRoot/Assets/Resources/Models/Buildings/a2020"
-if (!(Test-Path -LiteralPath $mirror) -and !(Get-ChildItem "$unityRoot/$buildings/a2020" -Recurse -Filter '*.meta')) {
-    Copy-Item "$qaRoot/Assets/Resources/Models/Buildings/a2020" (Split-Path $mirror) -Recurse
-    Copy-Item "$qaRoot/Assets/Resources/Models/Buildings/a2020.meta" (Split-Path $mirror)
-    Copy-Item "$qaRoot/$buildings/a2020.meta" "$unityRoot/$buildings"
-    Copy-Item "$qaRoot/$buildings/a2020/0.meta" "$unityRoot/$buildings/a2020"
-    Copy-Item "$qaRoot/$buildings/a2020/0/*.meta" "$unityRoot/$buildings/a2020/0"
-}

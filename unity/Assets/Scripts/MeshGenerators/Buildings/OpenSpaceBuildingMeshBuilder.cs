@@ -147,6 +147,9 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var master=MasterDataStore.Instance!=null && MasterDataStore.Instance.IsInitialized?MasterDataStore.Instance.GetAgentMaster(data.variant):null;
         int? type=master?.bd_type??data.bd_type;
         var kind=OpenSpaceLayout.EntranceKind(type,data.variant);
+        if(kind==OpenSpaceLayout.EntranceSite.Shopfront && BuildingMeshUtils.FindPartSuffix(prefix,"site_sign",model)>=0
+            && OpenSpaceLayout.FitsFrontParking(Site(data,Constants.MODEL_MODULAR_FLAT,true),BuildingMeshUtils.GetFootprint(data)))
+            kind=OpenSpaceLayout.EntranceSite.None;
         bool entranceLot=kind!=OpenSpaceLayout.EntranceSite.None;
         var key = (prefix, model, entranceLot, BuildingMeshUtils.CurrentDrawLod);
         if (!lotParts.TryGetValue(key, out var modules))
@@ -175,7 +178,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var (parts, paths) = modules;
         if (parts == null) return null;
         var entry=PreparePlan(data,Constants.MODEL_MODULAR_FLAT,paths,true,layout,kind);
-        if(entranceLot && parts.TryGetValue("site_grass",out var grass) && BuildingMeshUtils.GetModuleMaterials(grass) is {Length:>0} mats)
+        // 敷地の下地は、玄関へ通路を引く敷地では芝生、全体が駐車場の敷地ではアスファルト。部品の無い外観は floor の材質のまま。
+        if(parts.TryGetValue(entranceLot?"site_grass":"site_asphalt",out var ground) && BuildingMeshUtils.GetModuleMaterials(ground) is {Length:>0} mats)
             floorMaterial=mats[0]??floorMaterial;
         if (BuildingExteriorRenderer.Capture is BuildingExteriorRenderer.Jobs jobs && BuildingExteriorRenderer.DeferSiteDecorations)
         {

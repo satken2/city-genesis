@@ -73,6 +73,22 @@ public static partial class OpenSpaceLayout
     }
 
     /// <summary>
+    /// 建物の正面から接道辺の植え込みまでに、店先の歩道・駐車列・車路が並ぶ奥行きがあるか。
+    /// 立て看板 site_sign を持つ店(<see cref="EntranceSite.Shopfront"/>)は、収まる敷地では敷地の全体を駐車場にし
+    /// (<see cref="CreateLot"/>)、浅い敷地では店先へ通路を引く(<see cref="CreateEntranceLot"/>)。引数は CreateLot と同じ。
+    /// </summary>
+    public static bool FitsFrontParking(Vector2[] lot, Vector2[] footprint)
+    {
+        if (lot == null || lot.Length < 3 || footprint == null || footprint.Length < 3) return false;
+        var plan = new Plan { Polygon = lot };
+        Frame f = FacilityFrame(plan, 0);
+        Geometry site = LocalSite(plan, f);
+        if (site == null) return false;
+        double front = Math.Min(f.Local(footprint[0]).Y, f.Local(footprint[1]).Y);
+        return front - f.FrontMax - FacilityEdge(site) >= LotWalk + LotStallDepth + LotAisle;
+    }
+
+    /// <summary>
     /// Plan of the parking lot around a building. lot is the parcel starting with its road-facing edge (<see cref="LotFacingRoad"/>),
     /// footprint the building's base, whose edge 0→1 is its front. Parked cars come and go with the building's operation rate
     /// (<see cref="Prop.Use"/>). partSizes are the actual sizes (X width, Z depth) of the parts in the model folder.

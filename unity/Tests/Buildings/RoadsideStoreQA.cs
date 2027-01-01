@@ -9,15 +9,16 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Use the main DLL, the actual FBXs of the roadside store, and the URP in an isolated project to verify and render the store with
-// its parking lot on parcels from the smallest to a large one, with the footprints the core's setback shape gives them: the lot's
-// site starts with the road-facing parcel edge, everything stays on the parcel and off the building, stalls are laid on every
+// Use the main DLL, the actual FBXs of the small shop, and the URP in an isolated project to verify and render the shop with its
+// parking lot on parcels from a shallow to a large one, with the footprints the core's setback shape gives them: only the shallow
+// one is too shallow for a front parking row, the lot's site starts with the road-facing parcel edge, everything stays on the parcel and off the building, stalls are laid on every
 // parcel, and the parked cars follow the building's operation rate (none at 0, all at 1). Also reports the generation time.
 [InitializeOnLoad]
 public static partial class RoadsideStoreQA
 {
-    const string Prefix = "a2020";
-    const float FloorHeight = 4f;
+    const string Prefix = "a2003";
+    const float FloorHeight = 3.5f;
+    const float Appearance = .525f;  // The glass storefront.
     static Assembly assembly;
     static int checks;
     static string output;
@@ -213,16 +214,14 @@ public static partial class RoadsideStoreQA
 
         // The parts as the game resolves them: the model folder picked by the weights table, through the mirror prefabs.
         var parts = new Dictionary<string, GameObject>();
-        lotBuilder.GetMethod("CollectParts", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { Prefix, .5f, true, parts, false });
-        foreach (string part in new[] { "site_paving", "site_curb", "site_grass", "site_marking", "site_stop", "site_bollard", "site_sign", "site_light",
+        lotBuilder.GetMethod("CollectParts", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { Prefix, Appearance, true, parts, false });
+        foreach (string part in new[] { "site_asphalt", "site_paving", "site_curb", "site_grass", "site_marking", "site_stop", "site_bollard", "site_sign", "site_light",
             "site_clutter1", "site_car1", "site_shrub1", "site_tree1" })
             Require(parts.ContainsKey(part), "Missing part " + part);
         var sizes = new Dictionary<string, Vector2>();
         foreach (var pair in parts) if (pair.Value.GetComponentsInChildren<MeshFilter>().Length > 0) sizes[pair.Key] = Size(pair.Value);
         Require(sizes["site_car1"].y > sizes["site_car1"].x, "A car is not authored nose-forward");
-        var floor = (GameObject)utils.GetMethod("GetPartNoPosition").Invoke(null, new object[] { Prefix, "floor", 0, true });
-        Require(floor != null, "Missing part floor");
-        Material floorSource = floor.GetComponentInChildren<Renderer>().sharedMaterial;
+        Material floorSource = parts["site_asphalt"].GetComponentInChildren<Renderer>().sharedMaterial;
         Require(Offset(floorSource) == parking, "Asphalt floor " + floorSource.name);
         Require(Offset(parts["site_grass"].GetComponentInChildren<Renderer>().sharedMaterial) == grass, "Planted strip");
         CheckDeferredFloor(floorSource, parking);
@@ -231,7 +230,7 @@ public static partial class RoadsideStoreQA
         // (name, parcel with the road-facing edge first, footprint from the core's setback shape with a floor of 300 m2, least stalls expected)
         var cases = new (string name, Vector2[] parcel, Vector2[] footprint, int stalls)[]
         {
-            ("smallest", new[] { new Vector2(-10.000f, -15.000f), new Vector2(10.000f, -15.000f), new Vector2(10.000f, 15.000f), new Vector2(-10.000f, 15.000f) },
+            ("shallow", new[] { new Vector2(-10.000f, -15.000f), new Vector2(10.000f, -15.000f), new Vector2(10.000f, 15.000f), new Vector2(-10.000f, 15.000f) },
                 new[] { new Vector2(-9.000f, -2.667f), new Vector2(9.000f, -2.667f), new Vector2(9.000f, 14.000f), new Vector2(-9.000f, 14.000f) }, 4),
             ("small", new[] { new Vector2(-12.500f, -18.000f), new Vector2(12.500f, -18.000f), new Vector2(12.500f, 18.000f), new Vector2(-12.500f, 18.000f) },
                 new[] { new Vector2(-11.500f, 3.957f), new Vector2(11.500f, 3.957f), new Vector2(11.500f, 17.000f), new Vector2(-11.500f, 17.000f) }, 6),
@@ -261,6 +260,8 @@ public static partial class RoadsideStoreQA
             var parcel = item.parcel.Skip(2).Concat(item.parcel.Take(2)).ToArray();
             var lot = (Vector2[])layout.GetMethod("LotFacingRoad").Invoke(null, new object[] { parcel, item.footprint });
             Require(lot.Length == item.parcel.Length && lot[0] == item.parcel[0] && lot[1] == item.parcel[1], name + ": the lot does not start with the road-facing edge: " + string.Join(" ", lot));
+
+            Require((bool)layout.GetMethod("FitsFrontParking").Invoke(null, new object[] { lot, item.footprint }) == (item.name != "shallow"), name + ": front parking");
 
             var watch = Stopwatch.StartNew();
             object plan = layout.GetMethod("CreateLot").Invoke(null, new object[] { lot, item.footprint, .2f, sizes });
@@ -328,14 +329,14 @@ public static partial class RoadsideStoreQA
                 object ground = lotBuilder.GetMethod("Build").Invoke(null, new object[] { plan, parts, center, true, floorSource, null, null, null });
                 all.Clear();
                 foreach (object prop in props) all.Add(prop);
-                return generate.Invoke(null, new object[] { item.footprint, 1, Prefix, FloorHeight, .5f, .2f, flat, setback, null, center, false, true, null, null, ground, int.MaxValue, true, null });
+                return generate.Invoke(null, new object[] { item.footprint, 1, Prefix, FloorHeight, Appearance, .2f, flat, setback, null, center, false, true, null, null, ground, int.MaxValue, true, null });
             }
             int Parked(float rate) => props.Count(p => Use(p) > 0f && rate > Use(p));
             Require(Parked(0f) == 0 && Parked(1f) == cars, $"{name}: {Parked(0f)} cars at rate 0, {Parked(1f)} of {cars} at rate 1");
             if (cars >= 4) Require(Parked(.5f) > 0 && Parked(.5f) < cars, $"{name}: {Parked(.5f)} of {cars} cars at rate 0.5");
 
             // The body alone: one floor of walls ending in the parapet.
-            object body = generate.Invoke(null, new object[] { item.footprint, 1, Prefix, FloorHeight, .5f, .2f, flat, setback, null, center, false, true, null, null, null, int.MaxValue, true, null });
+            object body = generate.Invoke(null, new object[] { item.footprint, 1, Prefix, FloorHeight, Appearance, .2f, flat, setback, null, center, false, true, null, null, null, int.MaxValue, true, null });
             float top = ((Mesh)Field(body, "Mesh")).bounds.max.y;
             Require(top > FloorHeight + .3f && top < FloorHeight + .8f, name + ": the store's walls do not end in the parapet: " + top);
             UnityEngine.Object.DestroyImmediate((Mesh)Field(body, "Mesh"));
