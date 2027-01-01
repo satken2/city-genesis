@@ -295,6 +295,7 @@ public class DrawLodStatsOverlay : MonoBehaviour
         {
             sb.AppendLine($"Props: cand {PropManager.Instance.ResidentCandidateCount:N0} / hide {PropManager.Instance.DistanceHiddenCount:N0} / draw {PropManager.Instance.SubmittedInstanceCount:N0} / shadow {PropManager.Instance.SubmittedShadowInstances:N0} | ForestGPU {PropManager.Instance.ForestCandidateCount:N0} cand / {PropManager.Instance.SubmittedForestBatches:N0} batches");
         }
+        sb.AppendLine($"Occlusion: solids {StreetOcclusion.SolidCount:N0} | hidden buildings+batches {StreetOcclusion.HiddenBuildings:N0} / inst {StreetOcclusion.HiddenInstances:N0} | shadow {PropRenderPolicy.ShadowDistance:F0} m");
         AppendCategory("Buildings", DrawLodStats.Category.Building);
         AppendCategory("Paths", DrawLodStats.Category.Path);
         sb.AppendLine($"SceneMeshes: renderers {sampledRenderers:N0} | submeshes {sampledSubMeshes:N0} | verts {sampledVertices:N0} | tris {sampledTriangles:N0} (2s)");

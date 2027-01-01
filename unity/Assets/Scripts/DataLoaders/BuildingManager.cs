@@ -2108,6 +2108,9 @@ public class BuildingManager : BaseApiDataManager
             if (pair.Value != null && pair.Value.activeInHierarchy) result.Add(pair.Key);
     }
 
+    /// <summary>Add IDs of buildings with a detailed object (Normal or Close) to result.</summary>
+    internal void CollectDetailedBuildingIds(List<int> result) => result.AddRange(detailedBuildingIds);
+
     public GameObject GetBuildingObject(int buildingId)
     {
         if (buildingObjectsCache.TryGetValue(buildingId, out GameObject obj))

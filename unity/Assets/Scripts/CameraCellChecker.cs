@@ -43,9 +43,12 @@ public class CameraCellChecker : MonoBehaviour
 
     void Update()
     {
-        if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()) return;
-        LodCamera.Sample(gameCamera, Time.unscaledTimeAsDouble, Time.unscaledDeltaTime,
-            (GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading) || AerialPhotoCapture.IsCapturing);
+        bool started = GameStateManager.Instance == null || GameStateManager.Instance.IsGameStarted();
+        if (started)
+            LodCamera.Sample(gameCamera, Time.unscaledTimeAsDouble, Time.unscaledDeltaTime,
+                (GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading) || AerialPhotoCapture.IsCapturing);
+        GraphicsConfig.ApplyShadowDistance();
+        if (!started) return;
         if (Time.unscaledTime < nextCheck) return;
         nextCheck = Time.unscaledTime + 0.1f;
         if (!viewState.Update(gameCamera)) return;

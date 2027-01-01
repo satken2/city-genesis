@@ -65,10 +65,12 @@ public static class GraphicsConfig
 
     private const string FILE_NAME = "graphics_settings.json";
     private const int MsaaSamples = 4;
+    private const float StreetShadowDistance = 250f;
 
     private static readonly Dictionary<ScriptableRendererFeature, bool> originalAmbientOcclusion = new Dictionary<ScriptableRendererFeature, bool>();
     private static readonly Dictionary<UniversalRenderPipelineAsset, int> originalMsaa = new Dictionary<UniversalRenderPipelineAsset, int>();
     private static readonly Dictionary<UniversalRenderPipelineAsset, int> originalShadowResolution = new Dictionary<UniversalRenderPipelineAsset, int>();
+    private static readonly Dictionary<UniversalRenderPipelineAsset, float> originalShadowDistance = new Dictionary<UniversalRenderPipelineAsset, float>();
     private static float? originalLodBias;
 
     /// <summary>
@@ -289,6 +291,32 @@ public static class GraphicsConfig
     {
         if (Camera.main != null) return Camera.main;
         return CameraController.Instance != null ? CameraController.Instance.GetComponent<Camera>() : null;
+    }
+
+    /// <summary>
+    /// Draw the sun's shadows less far from street level, where buildings close the view: every caster within the distance is drawn for them whichever way
+    /// the camera looks, and the same shadow map gets finer close by. The distance changes gradually up to the lowest height of the overhead camera,
+    /// so that going down to the street does not make shadows jump. Restored on quit like the values above. The aerial photo sets its own.
+    /// </summary>
+    public static void ApplyShadowDistance()
+    {
+        var asset = UniversalRenderPipeline.asset;
+        if (asset == null || AerialPhotoCapture.IsCapturing) return;
+        if (!originalShadowDistance.TryGetValue(asset, out float full)) full = asset.shadowDistance;
+        float height = LodCamera.Orthographic ? float.PositiveInfinity : LodCamera.Height;
+        float distance = Mathf.Lerp(Mathf.Min(StreetShadowDistance, full), full, Mathf.InverseLerp(LodCamera.StreetHeight, CameraController.LowestHeight, height));
+        if (asset.shadowDistance == distance) return;
+        if (originalShadowDistance.Count == 0) Application.quitting += RestoreShadowDistance;
+        originalShadowDistance.TryAdd(asset, full);
+        asset.shadowDistance = distance;
+    }
+
+    private static void RestoreShadowDistance()
+    {
+        Application.quitting -= RestoreShadowDistance;
+        foreach (var pair in originalShadowDistance)
+            if (pair.Key != null) pair.Key.shadowDistance = pair.Value;
+        originalShadowDistance.Clear();
     }
 
     /// <summary>

@@ -10,6 +10,7 @@ using UnityEngine.Rendering;
 /// 部品は自分の材質のまま描くので、持ち主の色モードとハイライトは掛からない。
 /// 建物の部品はほかの敷地装飾と同じく影を落とさない。道路の設備と、影を落とすと指定された建物の部品は、木とプロップの影の設定に従って落とす。
 /// </summary>
+[DefaultExecutionOrder(110)] // After StreetOcclusion.
 public sealed class InstancedPartRenderer : MonoBehaviour
 {
     /// <summary>
@@ -93,8 +94,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     private sealed class Batch
     {
         public PropRenderModel.Part part;
-        public Matrix4x4[] matrices;
-        public Bounds bounds;
+        public InstanceSet instances;
         public bool shadows;
     }
 
@@ -351,20 +351,12 @@ public sealed class InstancedPartRenderer : MonoBehaviour
                     var batch = new Batch { part = part, shadows = shadows };
                     // 同じメッシュの材質ごとの描画では、配置行列とカリング範囲を共有できる。
                     if (previous != null && previous.part.mesh == part.mesh && previous.part.local.Equals(part.local))
-                    {
-                        batch.matrices = previous.matrices;
-                        batch.bounds = previous.bounds;
-                    }
+                        batch.instances = previous.instances;
                     else
                     {
-                        var localBounds = part.mesh.bounds;
-                        batch.matrices = new Matrix4x4[Mathf.Min(BatchSize, transforms.Count - start)];
-                        for (int i = 0; i < batch.matrices.Length; i++)
-                        {
-                            batch.matrices[i] = transforms[start + i] * part.local;
-                            var bounds = Utils.TransformBounds(localBounds, batch.matrices[i]);
-                            if (i == 0) batch.bounds = bounds; else batch.bounds.Encapsulate(bounds);
-                        }
+                        var matrices = new Matrix4x4[Mathf.Min(BatchSize, transforms.Count - start)];
+                        for (int i = 0; i < matrices.Length; i++) matrices[i] = transforms[start + i] * part.local;
+                        batch.instances = new InstanceSet(matrices, part.mesh.bounds);
                     }
                     group.batches.Add(batch);
                     previous = batch;
@@ -420,16 +412,18 @@ public sealed class InstancedPartRenderer : MonoBehaviour
             foreach (var batch in group.batches)
             {
                 // 影を落とすバッチは視界の外でも出す(影は視界の中へ届く。視界の外の本体は Unity が worldBounds で省く)。
-                bool shadows = batch.shadows && PropRenderPolicy.WithinShadowDistance(batch.bounds, position, shadowDistance);
-                if (!shadows && !GeometryUtility.TestPlanesAABB(planes, batch.bounds)) continue;
+                Bounds bounds = batch.instances.bounds;
+                bool shadows = batch.shadows && PropRenderPolicy.WithinShadowDistance(bounds, position, shadowDistance);
+                bool inView = GeometryUtility.TestPlanesAABB(planes, bounds);
+                if (!shadows && !inView) continue;
                 var parameters = new RenderParams(UndergroundMaterials.ForSurface(batch.part.material))
                 {
-                    camera = drawCamera, worldBounds = batch.bounds, receiveShadows = true,
+                    camera = drawCamera, worldBounds = bounds, receiveShadows = true,
                     shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off
                 };
-                Graphics.RenderMeshInstanced(parameters, batch.part.mesh, batch.part.submesh, batch.matrices);
-                SubmittedBatchCount++;
-                SubmittedInstanceCount += batch.matrices.Length;
+                var (calls, instances) = batch.instances.Draw(parameters, batch.part.mesh, batch.part.submesh, inView);
+                SubmittedBatchCount += calls;
+                SubmittedInstanceCount += instances;
             }
         }
     }

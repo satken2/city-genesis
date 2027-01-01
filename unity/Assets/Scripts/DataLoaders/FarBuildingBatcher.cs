@@ -73,6 +73,14 @@ public sealed class FarBuildingBatcher : MonoBehaviour
         else if (dissolved) instance.MarkDirty(group);
     }
 
+    /// <summary>Add the combined objects to result.</summary>
+    internal static void CollectBatches(List<GameObject> result)
+    {
+        if (instance == null) return;
+        foreach (var group in instance.groups.Values)
+            foreach (var batch in group.batches) result.Add(batch.go);
+    }
+
     internal static void ResumeBatching(FarBuildingMember member)
     {
         if (instance != null && member.batch == null && instance.groups.TryGetValue(member.groupKey, out var group))

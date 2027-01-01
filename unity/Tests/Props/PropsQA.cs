@@ -485,7 +485,7 @@ public static partial class PropsQA
         foreach (string lod in new[]{"normal","far","distant"})
             first.Add(((IList)Field(tree,lod))[0]);
         return Chunks.Values.Cast<object>().SelectMany(c=>((IList)Field(c,"batches")).Cast<object>())
-            .Where(b=>first.Contains(Field(b,"part"))).Sum(b=>((Array)Field(b,"matrices")).Length);
+            .Where(b=>first.Contains(Field(b,"part"))).Sum(b=>{ var set=Field(b,"instances"); return (int)set.GetType().GetProperty("Count").GetValue(set); });
     }
     static void CheckForestLod()
     {

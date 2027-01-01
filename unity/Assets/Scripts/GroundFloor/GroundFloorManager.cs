@@ -130,7 +130,7 @@ public sealed class GroundFloorManager : MonoBehaviour
             bool open = shown != null && shown.activeInHierarchy && shown.TryGetComponent(out RenderCacheIdentity identity) && identity.groundOpen;
             if (front.leaving && !open) { gone.Add(id); continue; }
             if (front.view == null) continue;
-            bool visible = open && !ObjectVisibilityFilter.IsHidden(InputObjectType.BUILDING, id);
+            bool visible = open && !ObjectVisibilityFilter.IsHidden(InputObjectType.BUILDING, id) && !StreetOcclusion.IsHidden(shown);
             if (front.view.gameObject.activeSelf != visible) front.view.gameObject.SetActive(visible);
             if (visible) front.view.transform.position = shown.transform.position;
         }

@@ -66,7 +66,7 @@ public partial class CameraController : MonoBehaviour
 
     // Closest approach of the overhead and fly cameras to the ground (m). Closer views belong to walking and riding, which draw the ground floors in detail.
     // Zooming in further with the overhead camera starts walking (TryStartSwing).
-    private const float LowestHeight = 30f;
+    public const float LowestHeight = 30f;
     private const float RiseSpeed = 60f;
     private bool isFocusing = false; // Whether a focus transition is active.
     private Vector3 focusStartPosition;

@@ -10,6 +10,7 @@ public sealed class ForestRenderer : IDisposable
     public const float TransitionWidth = 30f;
     private const float ShadowDistance = 150f;
     public const int CandidateBudget = 2000000;
+    private const int MaxSkips = 8;     // Most stretches of hidden points left out of a group's far models: each costs one more draw call per part.
     readonly ComputeShader compute;
     readonly Shader shader, foliageShader;
     readonly Dictionary<Material, Material> materials = new Dictionary<Material, Material>();
@@ -52,6 +53,18 @@ public sealed class ForestRenderer : IDisposable
         public Vector2Int key;
         public Group group;
         public int offset;
+        private int occlusionVersion = -1;
+        private bool occluded;
+        /// <summary>Whether buildings hide the whole patch. Its trees exist only on the GPU, so they are not judged one by one.</summary>
+        public bool Occluded
+        {
+            get
+            {
+                if (occlusionVersion == StreetOcclusion.Version) return occluded;
+                occlusionVersion = StreetOcclusion.Version;
+                return occluded = StreetOcclusion.Hides(bounds);
+            }
+        }
         public void Hide() { hidden = true; group?.Clear(this); }
         public void Dispose() { vertices?.Dispose(); rings?.Dispose(); vertices = rings = null; group?.Detach(this); group = null; }
     }
@@ -81,7 +94,21 @@ public sealed class ForestRenderer : IDisposable
         readonly Dictionary<Vector2Int, (int offset, int count)> ranges = new Dictionary<Vector2Int, (int, int)>();
         readonly List<(int offset, int count)> pendingClears = new List<(int, int)>();
         readonly Action<Group> released;
+        readonly List<Patch> order = new List<Patch>();
         bool layoutDirty;
+        /// <summary>Members by their place in the points buffer.</summary>
+        public List<Patch> Order
+        {
+            get
+            {
+                if (order.Count == 0)
+                {
+                    order.AddRange(members.Values);
+                    order.Sort((a, b) => a.offset.CompareTo(b.offset));
+                }
+                return order;
+            }
+        }
 
         public Group(Vector2Int cell, int type, PropRenderModel model, Action<Group> released)
         {
@@ -93,6 +120,7 @@ public sealed class ForestRenderer : IDisposable
         public void Attach(Patch p)
         {
             members[p.key] = p; p.group = this;
+            order.Clear();
             if (layoutDirty) return;
             if (ranges.TryGetValue(p.key, out var range) && p.count <= range.count) p.offset = range.offset;
             else if (points != null && instanceCount + p.count <= points.count)
@@ -107,6 +135,7 @@ public sealed class ForestRenderer : IDisposable
         {
             if (!members.TryGetValue(p.key, out var current) || current != p) return;
             members.Remove(p.key);
+            order.Clear();
             if (members.Count == 0) released(this);
             else Clear(p);
         }
@@ -131,7 +160,7 @@ public sealed class ForestRenderer : IDisposable
         {
             if (!layoutDirty) return;
             layoutDirty = false;
-            ranges.Clear(); pendingClears.Clear();
+            ranges.Clear(); pendingClears.Clear(); order.Clear();
             int total = 0;
             foreach (var pair in members)
             {
@@ -386,13 +415,44 @@ public sealed class ForestRenderer : IDisposable
                     draws += DrawParts(g, g.model.far, camera, 1, ShadowCastingMode.ShadowsOnly, p.offset, p.count, p.bounds, ref shadowInstances);
                 if (!normal || patchDistanceSquared >= detailSquared) continue;
                 if (LodCamera.Fast && p.bounds.SqrDistance(start) >= detailSquared) continue;
-                if (!patchShadows && !GeometryUtility.TestPlanesAABB(planes, p.bounds)) continue;
-                var mode = patchShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
+                if (!patchShadows && (p.Occluded || !GeometryUtility.TestPlanesAABB(planes, p.bounds))) continue;
+                var mode = !patchShadows ? ShadowCastingMode.Off : p.Occluded ? ShadowCastingMode.ShadowsOnly : ShadowCastingMode.On;
                 draws += DrawParts(g, g.model.normal, camera, 0, mode, p.offset, p.count, p.bounds, ref shadowInstances);
             }
         var farMode = shadows && !patchFarShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
-        if (inView || farMode == ShadowCastingMode.On)
-            draws += DrawParts(g, g.model.far, camera, 1, farMode, 0, g.instanceCount, g.bounds, ref shadowInstances);
+        if (inView || farMode == ShadowCastingMode.On) draws += DrawFar(g, camera, farMode, inView, ref shadowInstances);
+        return draws;
+    }
+
+    /// <summary>Draw the whole group at once, leaving out long enough stretches of patches hidden behind buildings. Their shadows stay.</summary>
+    int DrawFar(Group g, Camera camera, ShadowCastingMode mode, bool inView, ref int shadowInstances)
+    {
+        int draws = 0, from = 0;
+        if (inView && StreetOcclusion.Active)
+        {
+            int hiddenFrom = -1;
+            for (int i = 0; i <= g.Order.Count; i++)
+            {
+                var p = i < g.Order.Count ? g.Order[i] : null;
+                // The range of a patch still to be generated may hold the trees of the one it replaces.
+                if (p != null && (p.hidden || p.ready && p.Occluded))
+                {
+                    if (hiddenFrom < 0) hiddenFrom = p.offset;
+                    continue;
+                }
+                int to = p != null ? p.offset : g.instanceCount;
+                if (hiddenFrom >= 0 && to - hiddenFrom > g.instanceCount / (MaxSkips + 1))
+                {
+                    if (hiddenFrom > from) draws += DrawParts(g, g.model.far, camera, 1, mode, from, hiddenFrom - from, g.bounds, ref shadowInstances);
+                    if (mode != ShadowCastingMode.Off)
+                        draws += DrawParts(g, g.model.far, camera, 1, ShadowCastingMode.ShadowsOnly, hiddenFrom, to - hiddenFrom, g.bounds, ref shadowInstances);
+                    StreetOcclusion.HiddenInstances += to - hiddenFrom;
+                    from = to;
+                }
+                hiddenFrom = -1;
+            }
+        }
+        if (g.instanceCount > from) draws += DrawParts(g, g.model.far, camera, 1, mode, from, g.instanceCount - from, g.bounds, ref shadowInstances);
         return draws;
     }
 

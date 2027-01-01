@@ -231,6 +231,30 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         return ResolveWalls(buildingData, footprint, prefix, modelType);
     }
 
+    /// <summary>
+    /// Outline (local XZ) no view passes through from the ground to height: the walls drawn in past their recesses, such as balconies and arcades,
+    /// and by margin. Null for buildings that are not their outline carried straight up, have open sides (parking garages), or are too thin,
+    /// and for those of asset packs, whose walls may be open anywhere.
+    /// </summary>
+    internal static Vector2[] ResolveSolid(BuildingSummary buildingData, float margin, out float height)
+    {
+        int floors = Mathf.Max(1, buildingData.floors ?? 1);
+        height = floors * BuildingMeshUtils.GetFloorHeight(buildingData);
+        if (!BuildingMeshBuilder.IsApplicableModelType(GetModelType(buildingData)) || buildingData.polygonArray == null || buildingData.polygonArray.Length < 3
+            || (GetBuildingShape(buildingData) == Constants.SHAPE_FULL && floors > 1)) return null;
+        string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
+        if (AssetPackStore.HasUnit(ModelWeights.BUILDING_ROOT + prefix)) return null;
+        int suffix = ModularBodyBuilder.ResolveBuildingVariant(prefix, BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant));
+        if (BuildingMeshUtils.GetPartNoPosition(prefix, "interior-floor", suffix, true) != null) return null;
+        Vector2[] walls = ResolveBodyOutline(buildingData, BuildingMeshUtils.GetFootprint(buildingData));
+        if (walls == null || walls.Length < 3) return null;
+        Vector2[] solid = BuildingMeshUtils.OffsetPolygonOutward(walls, -(ModularBodyBuilder.WallRecess(prefix, suffix, walls.Length) + margin));
+        if (PolygonUtils.SignedArea(solid) <= 0f) return null;
+        foreach (Vector2 p in solid)
+            if (!PolygonUtils.Contains(walls, p)) return null;
+        return solid;
+    }
+
     // 搭乗橋の採否も含め、建物が未描画のときも描画時と同じ外付け部品で壁の位置を求める。
     internal static Vector2[] ResolveWalls(BuildingSummary buildingData, Vector2[] footprint, string prefix, int modelType)
     {

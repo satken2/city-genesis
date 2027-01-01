@@ -58,6 +58,7 @@ public class PropObstacleItem
 /// Manage nondestructive exclusions and shared-mesh rendering per patch within existing LOD cells.
 /// Retain candidate points in saved coordinates; apply scene origin movement only to GPU matrices.
 /// </summary>
+[DefaultExecutionOrder(110)] // After StreetOcclusion.
 public class PropManager : BaseApiDataManager
 {
     public static PropManager Instance { get; private set; }
@@ -127,8 +128,7 @@ public class PropManager : BaseApiDataManager
     private sealed class DrawBatch
     {
         public PropRenderModel.Part part;
-        public Matrix4x4[] matrices;
-        public Bounds bounds;
+        public InstanceSet instances;
         public bool shadows;
         public bool shadowEligible; // Whether this type casts shadows. Retained so camera movement updates only shadow distance checks
         public SignBoards.Sign sign; // Set on the face part of a placed sign at close range, which is batched alone to take its own face image
@@ -707,7 +707,7 @@ public class PropManager : BaseApiDataManager
             if (chunk.offset != offset || chunk.batches.Count == 0) continue;
             bool near = false;
             foreach (var batch in chunk.batches)
-                if (batch.bounds.IntersectRay(ray, out float d) && d <= best) { near = true; break; }
+                if (batch.instances.bounds.IntersectRay(ray, out float d) && d <= best) { near = true; break; }
             if (!near) continue;
             for (int i = 0; i < chunk.points.Length; i++)
             {
@@ -1048,7 +1048,7 @@ public class PropManager : BaseApiDataManager
         if (!structural && !changed)
         {
             if (!committable) yield break;
-            foreach (var batch in chunk.batches) batch.shadows = batch.shadowEligible && PropRenderPolicy.WithinShadowDistance(batch.bounds, cameraPosition);
+            foreach (var batch in chunk.batches) batch.shadows = batch.shadowEligible && PropRenderPolicy.WithinShadowDistance(batch.instances.bounds, cameraPosition);
             chunk.far = far; chunk.hidden = beyond; chunk.hiddenCount = hiddenCount;
             chunk.lastCamera = cameraPosition; chunk.lastProjection = projection; chunk.lastDistanceVersion = distanceVersion;
             yield break;
@@ -1084,15 +1084,10 @@ public class PropManager : BaseApiDataManager
                 {
                     int count = Mathf.Min(BatchSize, transforms.Count - start);
                     var matrices = new Matrix4x4[count];
-                    var bounds = new Bounds();
-                    for (int i = 0; i < count; i++)
-                    {
-                        matrices[i] = transforms[start+i] * part.local;
-                        var b = Utils.TransformBounds(part.mesh.bounds, matrices[i]);
-                        if (i == 0) bounds = b; else bounds.Encapsulate(b);
-                    }
-                    batchScratch.Add(new DrawBatch { part = part, matrices = matrices, bounds = bounds, shadowEligible = shadowEligible,
-                        shadows = shadowEligible && PropRenderPolicy.WithinShadowDistance(bounds, cameraPosition),
+                    for (int i = 0; i < count; i++) matrices[i] = transforms[start+i] * part.local;
+                    var instances = new InstanceSet(matrices, part.mesh.bounds);
+                    batchScratch.Add(new DrawBatch { part = part, instances = instances, shadowEligible = shadowEligible,
+                        shadows = shadowEligible && PropRenderPolicy.WithinShadowDistance(instances.bounds, cameraPosition),
                         sign = part.sign != SignBoards.Kind.None ? sign : null });
                     if (timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
                     { yield return RenderWorkScheduler.Continue; timer.Restart(); if (serial != generation || distanceVersion != LodCamera.Version) yield break; }
@@ -1216,13 +1211,15 @@ public class PropManager : BaseApiDataManager
         {
             // Submit off-view batches that cast shadows too: Unity culls them from the view by worldBounds, and their shadows still reach into it.
             bool shadows = GraphicsConfig.PropShadows && batch.shadows;
-            if (chunk.offset != Offset || !shadows && !GeometryUtility.TestPlanesAABB(planes, batch.bounds)) continue;
-            if (shadows) shadowInstances += batch.matrices.Length;
-            var parameters = new RenderParams(UndergroundMaterials.ForSurface(batch.part.material)) { worldBounds = batch.bounds, camera = cam,
+            if (chunk.offset != Offset) continue;
+            bool inView = GeometryUtility.TestPlanesAABB(planes, batch.instances.bounds);
+            if (!shadows && !inView) continue;
+            if (shadows) shadowInstances += batch.instances.Count;
+            var parameters = new RenderParams(UndergroundMaterials.ForSurface(batch.part.material)) { worldBounds = batch.instances.bounds, camera = cam,
                 shadowCastingMode = shadows ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off,
                 receiveShadows = true, matProps = batch.sign != null ? SignBoards.Properties(batch.sign, batch.part.sign) : null };
-            Graphics.RenderMeshInstanced(parameters, batch.part.mesh, batch.part.submesh, batch.matrices, batch.matrices.Length);
-            SubmittedBatchCount++; SubmittedInstanceCount += batch.matrices.Length;
+            var (calls, instances) = batch.instances.Draw(parameters, batch.part.mesh, batch.part.submesh, inView);
+            SubmittedBatchCount += calls; SubmittedInstanceCount += instances;
         }
         if (forestRenderer != null)
         {

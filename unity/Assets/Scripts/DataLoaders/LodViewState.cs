@@ -82,7 +82,7 @@ public struct LodViewState
 public static class LodCamera
 {
     private const float FastScreensPerSecond = .65f;
-    private const float StreetHeight = 20f;
+    public const float StreetHeight = 20f;
     private const double FastHoldSeconds = .15;
     private const double SettleSeconds = .4;
     private static readonly Plane[] planes = new Plane[6];
@@ -99,12 +99,17 @@ public static class LodCamera
     public static bool Settled { get; private set; } = true;
     public static bool Orthographic { get; private set; }
     public static float Projection { get; private set; } = Mathf.Tan(30f * Mathf.Deg2Rad);
+    /// <summary>Camera height above the ground or the water (m).</summary>
+    public static float Height { get; private set; } = float.PositiveInfinity;
+    /// <summary>Whether the camera looks from about street level, as when walking or riding. Other cameras stay higher.</summary>
+    public static bool Street => !Orthographic && Height < StreetHeight;
 
     public static void Reset()
     {
         source = null;
         Projection = Mathf.Tan(30f * Mathf.Deg2Rad);
         Orthographic = false;
+        Height = float.PositiveInfinity;
         Fast = false;
         Settled = true;
         lastMotion = lastFast = double.NegativeInfinity;
@@ -120,6 +125,7 @@ public static class LodCamera
         bool first = source == null || source != camera;
         bool changed = first || next != position || !orientation.Equals(rotation) || camera.aspect != aspect
             || projection != Projection || camera.orthographic != Orthographic;
+        if (changed) Height = next.y - Utils.GetPathSurfaceHeight(next);
         if (first || loading)
         {
             lastMotion = lastFast = double.NegativeInfinity;
@@ -127,9 +133,8 @@ public static class LodCamera
         else if (changed)
         {
             // 画面の縦幅を単位にする。地面すれすれでは歩行程度の速度で高速扱いにしない。
-            float height = next.y - Utils.GetGroundHeight(next);
-            bool street = !camera.orthographic && height < StreetHeight;
-            float span = camera.orthographic ? projection : projection * Mathf.Max(StreetHeight, height);
+            bool street = !camera.orthographic && Height < StreetHeight;
+            float span = camera.orthographic ? projection : projection * Mathf.Max(StreetHeight, Height);
             float pan = Vector3.Distance(next, position) / (2f * span);
             // 微小な回転が続くときも停止と取り違えないよう、視線の差から角度を求める。
             float chord = (rotation * Vector3.forward - orientation * Vector3.forward).magnitude;

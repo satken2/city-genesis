@@ -49,6 +49,7 @@ public static class ModularBodyBuilder
         walls.Clear();
         seenWalls.Clear();
         recentWalls.Clear();
+        wallRecesses.Clear();
         wallBytes = 0;
     }
 
@@ -1499,6 +1500,27 @@ public static class ModularBodyBuilder
         GameObject second = LoadPartWithFallback(prefix, "base", "c", 2, suffix, out _);
         return (MeasureCornerExtentAlongEdge(first, outline[last], outline[0], outline[1], NO_Y_SCALE, true),
             MeasureCornerExtentAlongEdge(second, outline[0], outline[1], outline[2], NO_Y_SCALE, false));
+    }
+
+    private const float CornerRecess = 1f;      // Corner parts cut the corner off by up to twice this.
+    private static readonly Dictionary<(string, int, int), float> wallRecesses = new();
+
+    /// <summary>
+    /// How far behind the outline the walls of a look may stand back (m), over every floor and side. Parts close their whole width within their own depth,
+    /// so the innermost point of a part bounds its recesses. sides is the number of sides of the outline.
+    /// </summary>
+    internal static float WallRecess(string prefix, int suffix, int sides)
+    {
+        if (suffix < 0) return CornerRecess;
+        if (wallRecesses.TryGetValue((prefix, suffix, sides), out float recess)) return recess;
+        recess = CornerRecess;
+        foreach (string level in new[] { "base", "mid", "top" })
+            for (int position = 1; position <= sides; position++)
+            {
+                Mesh mesh = GetWallSourceMesh(LoadPartWithFallback(prefix, level, "w", position, suffix, out _));
+                if (mesh != null) recess = Mathf.Max(recess, -mesh.bounds.min.z);
+            }
+        return wallRecesses[(prefix, suffix, sides)] = recess;
     }
 
     /// <summary>
