@@ -44,8 +44,9 @@ type ApiResponse = {
   can_edit: boolean;
 };
 
-// Edited values, covering both numeric and boolean parameters (such as SLUM_ENABLED).
-type EditedGroup = Record<string, number | boolean>;
+// Edited values, covering numeric, boolean (such as SLUM_ENABLED), and number-list (HIDDEN_BUILD_VARIANTS) parameters.
+type ParamValue = number | boolean | number[];
+type EditedGroup = Record<string, ParamValue>;
 type EditedParams = {
   GENERAL_PARAMS?: EditedGroup;
 };
@@ -128,6 +129,28 @@ function buildCategories(map: Record<string, string>): CategoryDef[] {
   return cats;
 }
 
+// Comma-separated input for a number list. Keeps the typed text, since rebuilding it from the parsed list
+// would delete a separator as soon as it is typed.
+function NumberListInput({ value, onChange, disabled }: {
+  value: number[];
+  onChange: (value: number[]) => void;
+  disabled: boolean;
+}) {
+  const [text, setText] = useState(() => value.join(", "));
+  return (
+    <input
+      className="param-setup-input"
+      type="text"
+      value={text}
+      onChange={(e) => {
+        setText(e.target.value);
+        onChange((e.target.value.match(/\d+/g) ?? []).map(Number));
+      }}
+      disabled={disabled}
+    />
+  );
+}
+
 export function ParameterSetupWindow({ apiBaseUrl }: ParameterSetupWindowProps) {
   const { t } = useTranslation();
   const [rawParams, setRawParams] = useState<RawParams | null>(null);
@@ -204,7 +227,7 @@ export function ParameterSetupWindow({ apiBaseUrl }: ParameterSetupWindowProps) 
     return vars;
   }, [rawParams, edited]);
 
-  const setValue = useCallback((key: string, val: number | boolean) => {
+  const setValue = useCallback((key: string, val: ParamValue) => {
     setEdited((prev) => ({
       ...prev,
       GENERAL_PARAMS: { ...prev.GENERAL_PARAMS, [key]: val },
@@ -345,6 +368,8 @@ export function ParameterSetupWindow({ apiBaseUrl }: ParameterSetupWindowProps) 
                       }}
                       disabled={busy}
                     />
+                  ) : Array.isArray(val) ? (
+                    <NumberListInput value={val as number[]} onChange={(list) => setValue(key, list)} disabled={busy} />
                   ) : (
                     /*
  * Dictionary parameters (such as HOUSEHOLD_DEMAND_SCALE) cannot be edited in this window.

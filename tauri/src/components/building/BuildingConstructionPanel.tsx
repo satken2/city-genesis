@@ -229,6 +229,8 @@ export function BuildingConstructionPanel({
   );
   // bd_type used to filter existing-building edit options (the edited building's value). Null for new construction.
   const [editBdType, setEditBdType] = useState<number | null>(null);
+  // Variant of the building being edited, before any change. Null for new construction.
+  const [editVariant, setEditVariant] = useState<number | null>(null);
   const [selectedVariant, setSelectedVariant] = useState<number | null>(null);
   const [fundsRefreshKey, setFundsRefreshKey] = useState(0);
   const [floors, setFloors] = useState(1);
@@ -450,6 +452,31 @@ export function BuildingConstructionPanel({
     return () => controller.abort();
   }, [apiBaseUrl]);
 
+  /* ---- Variants hidden from this panel ---- */
+
+  // Building variants the city cannot construct (GENERAL_PARAMS.HIDDEN_BUILD_VARIANTS, set per scenario).
+  // On fetch failure, leave empty without hiding anything; the backend performs the final rejection.
+  const [hiddenVariants, setHiddenVariants] = useState<number[]>([]);
+  useEffect(() => {
+    if (!apiBaseUrl) return;
+    const controller = new AbortController();
+
+    fetchApi<{ parameters: { GENERAL_PARAMS: { HIDDEN_BUILD_VARIANTS?: number[] } } }>(
+      `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/parameters`,
+      { signal: controller.signal },
+    )
+      .then((data) => {
+        if (!controller.signal.aborted) setHiddenVariants(data.parameters.GENERAL_PARAMS.HIDDEN_BUILD_VARIANTS ?? []);
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          console.error("[BuildingConstruction] Failed to fetch hidden variants:", err);
+        }
+      });
+
+    return () => controller.abort();
+  }, [apiBaseUrl]);
+
   /* ---- Existing building edit mode: data fetching ---- */
   useEffect(() => {
     if (editAgentId == null || !apiBaseUrl) return;
@@ -468,6 +495,7 @@ export function BuildingConstructionPanel({
       .then(([agent, footprint]) => {
         if (controller.signal.aborted) return;
         setEditBdType(agent.bd_type);
+        setEditVariant(agent.variant);
         setSelectedVariant(agent.variant);
         setFloors(agent.floors);
         setLandmark(agent.landmark > 0 ? agent.landmark : null);
@@ -557,7 +585,7 @@ export function BuildingConstructionPanel({
  * Includes all buildable agents: TYPE_BUILDING (shared buildings), building=true TYPE_STANDARD
  * (ordinary facilities, including schools), TYPE_TRADE (import/export hubs), etc.
  * Display grouped into tiles by bd_category. Outside scenario mode, exclude template_only variants
- * (border checkpoints/landmarks), reserved for scenario authoring.
+ * (border checkpoints/landmarks), reserved for scenario authoring, and the variants this city hides.
  * Always exclude slums, which only the simulation places, and earthworks, ordered by drawing an area in the dedicated earthworks window.
  * Exclude City Hall when already placed since there can be only one (relocation opens from its details).
  */
@@ -577,9 +605,10 @@ export function BuildingConstructionPanel({
       ([id, entry]) => entry.building && (scenarioMode || !entry.template_only) && !entry.slum
         && !isGradingVariant(Number(id))
         && !hiddenSwitchable.has(Number(id))
+        && (scenarioMode || Number(id) === editVariant || !hiddenVariants.includes(Number(id)))
         && !(Number(id) === VARIANT_CITY && cityHallPlaced && !relocateCityHall)
     ) as [string, AgentMasterEntry][];
-  }, [masterData, scenarioMode, cityHallPlaced, relocateCityHall, editAgentId, initialVariant]);
+  }, [masterData, scenarioMode, cityHallPlaced, relocateCityHall, editAgentId, editVariant, initialVariant, hiddenVariants]);
 
   /** 建設可能な建物が存在するカテゴリだけをセクション別に並べる。空のセクションは省く。 */
   const categoryGroups = useMemo(
@@ -1421,7 +1450,7 @@ export function BuildingConstructionPanel({
         // Each landmark is unique within a city, so it cannot be copied even in scenario mode.
         const isLandmarkVariant = Object.values(masterData.landmarks ?? {})
           .some((lm) => lm.agent_variant === p.variant);
-        if (isLandmarkVariant || entry?.slum || (entry?.template_only && !scenarioMode)) {
+        if (isLandmarkVariant || entry?.slum || (!scenarioMode && (entry?.template_only || hiddenVariants.includes(p.variant)))) {
           playSound(errorBeepSound);
           void showNotification({
             message: t("building_construction.copySourceNotAllowed"),
@@ -1455,7 +1484,7 @@ export function BuildingConstructionPanel({
       .catch(console.error);
 
     return () => { unlisten?.(); };
-  }, [appWindow, masterData, scenarioMode, t]);
+  }, [appWindow, masterData, scenarioMode, hiddenVariants, t]);
 
   /* ---- Fetch parcel data ---- */
 
