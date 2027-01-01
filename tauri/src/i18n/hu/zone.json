@@ -3,6 +3,7 @@
     "titleWithId": "Kerület #{{id}}",
     "color": "Kerület színe",
     "colorUpdateFailed": "Nem sikerült módosítani a kerület színét",
+    "shapeLocked": "A kerület alakjának rögzítése",
     "basicInfo": "Alapadatok",
     "area": "Terület",
     "zonePopulation": "Lakónépesség",

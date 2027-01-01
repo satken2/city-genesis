@@ -3,6 +3,7 @@
     "titleWithId": "District #{{id}}",
     "color": "District color",
     "colorUpdateFailed": "Failed to update the district color",
+    "shapeLocked": "Lock the district's shape",
     "basicInfo": "Basic Info",
     "area": "Area",
     "zonePopulation": "Resident Population",

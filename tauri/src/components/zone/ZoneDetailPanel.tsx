@@ -4,7 +4,7 @@ import { describeError } from "../../utils/errors";
  * District (Zone) detail panel
  *
  * Dedicated panel for the window_type="zone_detail" popup.
- * Show basic information and edit name, identifying color, and building regulations.
+ * Show basic information and edit name, identifying color, shape lock, and building regulations.
  *
  * Road assignments are edited on the district editor's city map, opened from the icon panel, so this panel does
  * not handle them.
@@ -73,6 +73,9 @@ export function ZoneDetailPanel({
   const [colorSaving, setColorSaving] = useState(false);
   const [colorSaveError, setColorSaveError] = useState(false);
 
+  const [shapeLockSaving, setShapeLockSaving] = useState(false);
+  const [shapeLockError, setShapeLockError] = useState<string | null>(null);
+
   // Compare against saved values so reverting an input also clears its changed state.
   const restrictionsChanged = zoneData !== null && (
     restrictionValues.allowed_bd_mask !== (zoneData.allowed_bd_mask ?? 0) ||
@@ -107,6 +110,19 @@ export function ZoneDetailPanel({
       setColorSaveError(true);
     } finally {
       setColorSaving(false);
+    }
+  };
+
+  const saveShapeLock = async (locked: boolean) => {
+    if (!zoneData || shapeLockSaving || !canEdit) return;
+    setShapeLockSaving(true);
+    setShapeLockError(null);
+    try {
+      await patchZone(zoneData.zone_id, { shape_locked: locked });
+    } catch (err) {
+      setShapeLockError(describeError(err, t));
+    } finally {
+      setShapeLockSaving(false);
     }
   };
 
@@ -243,6 +259,17 @@ export function ZoneDetailPanel({
             />
             {colorSaveError && <p className="zone-mgmt-error" role="alert">{t("zone.colorUpdateFailed")}</p>}
           </span>
+
+          <label className="zone-shape-lock">
+            <input
+              type="checkbox"
+              checked={Boolean(zoneData.shape_locked)}
+              disabled={shapeLockSaving || !canEdit}
+              onChange={(e) => void saveShapeLock(e.target.checked)}
+            />
+            <span className="agent-detail-label">{t("zone.shapeLocked")}</span>
+            {shapeLockError && <span className="zone-mgmt-error" role="alert">{shapeLockError}</span>}
+          </label>
 
           <span className="agent-detail-label">{t("zone.area", "面積")}</span>
           <span className="agent-detail-value">

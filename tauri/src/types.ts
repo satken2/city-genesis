@@ -246,8 +246,8 @@ export type ZoneData = {
   polygon: number[][];
   area: number;
   center_point: number[];
-  /** true = automatically managed district (may be merged by the system); false = finalized district confirmed by the user. */
-  auto_managed: boolean;
+  /** Keep the shape as is. Unlocked districts are split, merged, and extended by the core as the road network changes. */
+  shape_locked: boolean;
   allowed_bd_mask: number;
   limit_coverage_ratio: number | null;
   limit_volume_ratio: number | null;

@@ -3,6 +3,7 @@
     "titleWithId": "Cartierul #{{id}}",
     "color": "Culoarea cartierului",
     "colorUpdateFailed": "Culoarea cartierului nu a putut fi actualizată",
+    "shapeLocked": "Blochează forma cartierului",
     "basicInfo": "Informații de bază",
     "area": "Suprafață",
     "zonePopulation": "Populație rezidentă",

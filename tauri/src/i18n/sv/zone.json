@@ -3,6 +3,7 @@
     "titleWithId": "Stadsdel #{{id}}",
     "color": "Stadsdelens färg",
     "colorUpdateFailed": "Det gick inte att ändra stadsdelens färg",
+    "shapeLocked": "Lås stadsdelens form",
     "basicInfo": "Grundinfo",
     "area": "Yta",
     "zonePopulation": "Invånare",

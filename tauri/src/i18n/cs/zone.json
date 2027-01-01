@@ -3,6 +3,7 @@
     "titleWithId": "Čtvrť č. {{id}}",
     "color": "Barva čtvrti",
     "colorUpdateFailed": "Barvu čtvrti se nepodařilo změnit",
+    "shapeLocked": "Uzamknout tvar čtvrti",
     "basicInfo": "Základní informace",
     "area": "Rozloha",
     "zonePopulation": "Počet obyvatel",

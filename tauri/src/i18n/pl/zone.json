@@ -3,6 +3,7 @@
     "titleWithId": "Dzielnica #{{id}}",
     "color": "Kolor dzielnicy",
     "colorUpdateFailed": "Nie udało się zmienić koloru dzielnicy",
+    "shapeLocked": "Zablokuj kształt dzielnicy",
     "basicInfo": "Informacje podstawowe",
     "area": "Powierzchnia",
     "zonePopulation": "Liczba mieszkańców",

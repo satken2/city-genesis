@@ -3,6 +3,7 @@
     "titleWithId": "Kaupunginosa #{{id}}",
     "color": "Kaupunginosan väri",
     "colorUpdateFailed": "Kaupunginosan värin päivitys epäonnistui",
+    "shapeLocked": "Lukitse kaupunginosan muoto",
     "basicInfo": "Perustiedot",
     "area": "Pinta-ala",
     "zonePopulation": "Asukasluku",

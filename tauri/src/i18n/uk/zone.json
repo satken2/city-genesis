@@ -3,6 +3,7 @@
     "titleWithId": "Район №{{id}}",
     "color": "Колір району",
     "colorUpdateFailed": "Не вдалося змінити колір району",
+    "shapeLocked": "Зафіксувати форму району",
     "basicInfo": "Основні відомості",
     "area": "Площа",
     "zonePopulation": "Постійне населення",

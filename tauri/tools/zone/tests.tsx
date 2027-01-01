@@ -132,7 +132,7 @@ console.log("PASS: district merging retains the first district and requires conf
 await act(async () => { editRoot.unmount(); });
 console.log("PASS: district editing renders outlines and colored road sides, and still selects empty districts by road side");
 
-let zone = { zone_id: 7, name: "District", color: "#abcdef", auto_managed: true, area: 100, polygon: [] as Ring,
+let zone = { zone_id: 7, name: "District", color: "#abcdef", shape_locked: false, area: 100, polygon: [] as Ring,
   allowed_bd_mask: 0, limit_coverage_ratio: 0.6, limit_volume_ratio: 2, limit_height: 30 };
 const updates: Record<string, unknown>[] = [];
 let failSave = false;
@@ -189,7 +189,13 @@ checkNotification(3);
 
 assert.equal(container.querySelector(".zone-mgmt-toggle-btn"), null);
 assert.equal(container.querySelector(".zone-mgmt-badge"), null);
-assert.ok(updates.every(changes => !("auto_managed" in changes)));
+
+const shapeLock = () => container.querySelector<HTMLInputElement>(".zone-shape-lock input")!;
+assert.equal(shapeLock().checked, false);
+await act(async () => { shapeLock().click(); });
+assert.deepEqual(updates.at(-1), { shape_locked: true });
+assert.equal(shapeLock().checked, true);
+checkNotification(4);
 
 // 失敗した保存では表示済みの色とUnityのデータを変更しない。
 failSave = true;
@@ -197,9 +203,12 @@ const savedColor = zone.color;
 await act(async () => { container.querySelectorAll<HTMLButtonElement>(".color-swatch-picker__swatch")[1].click(); });
 assert.equal(zone.color, savedColor);
 assert.ok(container.textContent?.includes("zone.colorUpdateFailed"));
-checkNotification(3);
+await act(async () => { shapeLock().click(); });
+assert.equal(shapeLock().checked, true);
+assert.ok(container.querySelector(".zone-shape-lock [role=alert]"));
+checkNotification(4);
 await act(async () => { root.unmount(); });
-console.log("PASS: district color, name and restrictions notify Unity; legacy management state is absent; failed/unchanged saves do not");
+console.log("PASS: district color, name, restrictions and shape lock notify Unity; failed/unchanged saves do not");
 
 await import("./road-brush-tests");
 window.HTMLCanvasElement.prototype.getContext = originalGetContext;

@@ -3,6 +3,7 @@
     "titleWithId": "Distrik #{{id}}",
     "color": "Warna distrik",
     "colorUpdateFailed": "Gagal memperbarui warna distrik",
+    "shapeLocked": "Kunci bentuk distrik",
     "basicInfo": "Informasi dasar",
     "area": "Luas",
     "zonePopulation": "Populasi penghuni",

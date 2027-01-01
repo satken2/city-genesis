@@ -3,6 +3,7 @@
     "titleWithId": "Khu vực #{{id}}",
     "color": "Màu khu vực",
     "colorUpdateFailed": "Không thể cập nhật màu khu vực",
+    "shapeLocked": "Khóa hình dạng khu vực",
     "basicInfo": "Thông tin cơ bản",
     "area": "Diện tích",
     "zonePopulation": "Dân số cư trú",

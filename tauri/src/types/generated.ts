@@ -679,8 +679,8 @@ export type ZoneData = {
   name: string;
   /** District identifier color (#RRGGBB). */
   color: string;
-  /** Unused. Always false. */
-  auto_managed: boolean;
+  /** Whether the player has locked the district's shape. Unlocked districts may be split, merged, or extended automatically when nearby roads, parcels, or regulations change. */
+  shape_locked: boolean;
   /** District area (m²). */
   area: number;
   /** Center point coordinates [x, z]. */

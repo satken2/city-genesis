@@ -3,6 +3,7 @@
     "titleWithId": "Wijk #{{id}}",
     "color": "Wijkkleur",
     "colorUpdateFailed": "Kan de wijkkleur niet bijwerken",
+    "shapeLocked": "Vorm van de wijk vergrendelen",
     "basicInfo": "Basisgegevens",
     "area": "Oppervlakte",
     "zonePopulation": "Inwoners",

@@ -3,6 +3,7 @@
     "titleWithId": "เขต #{{id}}",
     "color": "สีของเขต",
     "colorUpdateFailed": "อัปเดตสีของเขตไม่สำเร็จ",
+    "shapeLocked": "ล็อกรูปร่างของเขต",
     "basicInfo": "ข้อมูลพื้นฐาน",
     "area": "พื้นที่",
     "zonePopulation": "ประชากรที่อยู่อาศัย",

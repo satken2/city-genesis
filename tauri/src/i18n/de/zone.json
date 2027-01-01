@@ -3,6 +3,7 @@
     "titleWithId": "Stadtbezirk #{{id}}",
     "color": "Farbe des Stadtbezirks",
     "colorUpdateFailed": "Die Farbe des Stadtbezirks konnte nicht aktualisiert werden",
+    "shapeLocked": "Form des Stadtbezirks sperren",
     "basicInfo": "Grunddaten",
     "area": "Fläche",
     "zonePopulation": "Wohnbevölkerung",

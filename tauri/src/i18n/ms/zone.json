@@ -3,6 +3,7 @@
     "titleWithId": "Daerah #{{id}}",
     "color": "Warna daerah",
     "colorUpdateFailed": "Gagal mengemas kini warna daerah",
+    "shapeLocked": "Kunci bentuk daerah",
     "basicInfo": "Maklumat asas",
     "area": "Keluasan",
     "zonePopulation": "Penduduk bermastautin",

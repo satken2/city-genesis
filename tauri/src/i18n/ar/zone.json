@@ -3,6 +3,7 @@
     "titleWithId": "الحي #{{id}}",
     "color": "لون الحي",
     "colorUpdateFailed": "تعذّر تحديث لون الحي",
+    "shapeLocked": "تثبيت شكل الحي",
     "basicInfo": "المعلومات الأساسية",
     "area": "المساحة",
     "zonePopulation": "عدد السكان المقيمين",

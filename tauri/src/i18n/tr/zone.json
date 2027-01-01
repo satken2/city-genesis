@@ -3,6 +3,7 @@
     "titleWithId": "Mahalle #{{id}}",
     "color": "Mahalle rengi",
     "colorUpdateFailed": "Mahalle rengi güncellenemedi",
+    "shapeLocked": "Mahallenin şeklini kilitle",
     "basicInfo": "Genel bilgiler",
     "area": "Alan",
     "zonePopulation": "Yerleşik nüfus",

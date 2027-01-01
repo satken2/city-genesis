@@ -3,6 +3,7 @@
     "titleWithId": "Bairro #{{id}}",
     "color": "Cor do bairro",
     "colorUpdateFailed": "Falha ao atualizar a cor do bairro",
+    "shapeLocked": "Travar o formato do bairro",
     "basicInfo": "Informações básicas",
     "area": "Área",
     "zonePopulation": "População residente",

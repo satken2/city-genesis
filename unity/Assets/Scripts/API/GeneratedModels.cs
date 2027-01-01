@@ -702,8 +702,8 @@ namespace GeneratedModels
         public string name;
         /// <summary>District identifier color (#RRGGBB).</summary>
         public string color;
-        /// <summary>Unused. Always false.</summary>
-        public bool auto_managed;
+        /// <summary>Whether the player has locked the district's shape. Unlocked districts may be split, merged, or extended automatically when nearby roads, parcels, or regulations change.</summary>
+        public bool shape_locked;
         /// <summary>District area (m²).</summary>
         public float area;
         /// <summary>Center point coordinates [x, z].</summary>

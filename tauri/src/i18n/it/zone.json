@@ -3,6 +3,7 @@
     "titleWithId": "Quartiere #{{id}}",
     "color": "Colore del quartiere",
     "colorUpdateFailed": "Aggiornamento del colore del quartiere non riuscito",
+    "shapeLocked": "Blocca la forma del quartiere",
     "basicInfo": "Informazioni di base",
     "area": "Superficie",
     "zonePopulation": "Popolazione residente",

@@ -3,6 +3,7 @@
     "titleWithId": "Bydel nr. {{id}}",
     "color": "Bydelsfarge",
     "colorUpdateFailed": "Kunne ikke oppdatere bydelsfargen",
+    "shapeLocked": "Lås formen på bydelen",
     "basicInfo": "Grunninformasjon",
     "area": "Areal",
     "zonePopulation": "Bosatte",
