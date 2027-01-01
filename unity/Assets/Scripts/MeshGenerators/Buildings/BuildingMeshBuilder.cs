@@ -374,7 +374,8 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     // 庁舎と外構が一体のため、窓に正対した平面に投影し、部屋の上下左右と奥の
     // いずれか同じ側に3頂点が揃う面を残す。窓より外側は奥行きを問わず、外壁や窓枠もまとめて除く。
     // 生成直後の描画用メッシュの面だけを絞り、材質の並びと建物全体の境界は保つ。
-    internal static void OpenInteriorView(Mesh mesh, Vector3 right, Rect opening, Vector3 forward, float back)
+    // keepDeep なら、奥まで続く面(床・屋根)も残す。
+    internal static void OpenInteriorView(Mesh mesh, Vector3 right, Rect opening, Vector3 forward, float back, bool keepDeep = false)
     {
         if (mesh == null) return;
         Vector3[] vertices = mesh.vertices;
@@ -396,7 +397,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
             for (int i = 0; i < indices.Length; i += 3)
             {
                 int a = indices[i], b = indices[i + 1], c = indices[i + 2];
-                if ((sides[a] & sides[b] & sides[c]) == 0) continue;
+                if ((sides[a] & sides[b] & sides[c]) == 0 && !(keepDeep && ((sides[a] | sides[b] | sides[c]) & 16) != 0)) continue;
                 indices[count++] = a;
                 indices[count++] = b;
                 indices[count++] = c;
@@ -484,7 +485,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     /// The shader is part of the key because an import may assign a shared asset with its own shader to some parts only
     /// (leaves with baked shading use the foliage shader; same-named leaves without it keep the embedded copy).
     /// </summary>
-    private static Material SharedMaterial(Material material)
+    internal static Material SharedMaterial(Material material)
     {
         if (material == null) return null;
         var key = (material.name, material.shader);

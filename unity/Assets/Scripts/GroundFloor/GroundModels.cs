@@ -72,6 +72,7 @@ public readonly struct GroundSurface
 public static class GroundModels
 {
     public const string Root = "Models/Ground/";
+    private const string Prefix = "GL_";                          // Of the materials made for these models. The others are shared with buildings.
     private const string Palette = "GL_PALETTE", PaletteOutdoor = "GL_PALETTE_OUTDOOR", Sign = "GL_SIGN";
     private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
 
@@ -114,7 +115,7 @@ public static class GroundModels
     /// </summary>
     public static Material Indoor(Material source, Color light)
     {
-        if (source == null || !source.HasProperty(EmissionColor)) return source;
+        if (source == null || !source.IsKeywordEnabled("_EMISSION")) return source;
         if (lit.TryGetValue((source, light), out var material) && material != null) return material;
         material = new Material(source) { name = source.name };
         material.SetColor(EmissionColor, source.GetColor(EmissionColor) * light);
@@ -122,7 +123,11 @@ public static class GroundModels
     }
 
     /// <summary>On the street, where only the lamps themselves glow.</summary>
-    public static Material Street(Material source) => source != null && source.name == Palette ? Named(PaletteOutdoor) : Indoor(source, Color.black);
+    public static Material Street(Material source)
+    {
+        if (source == null || !source.name.StartsWith(Prefix, StringComparison.Ordinal)) return source;
+        return source.name == Palette ? Named(PaletteOutdoor) : Indoor(source, Color.black);
+    }
 
     /// <summary>Base of the materials with a picture painted for one shop.</summary>
     public static Material SignBase => Named(Sign);

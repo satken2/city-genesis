@@ -23,23 +23,26 @@ public static class BuildingColorSlots
     {
         Material[] materials = result?.Materials;
         if (materials == null) return result;
-        int? color1 = Parse(building.color1);
-        int? color2 = Parse(building.color2);
-        if (color1 == null && color2 == null) return result;
         Material[] colored = null;
         for (int i = 0; i < materials.Length; i++)
         {
-            Material source = materials[i];
-            if (source == null) continue;
-            int? rgb = source.name.StartsWith(COLOR1_PREFIX, StringComparison.Ordinal) ? color1
-                : source.name.StartsWith(COLOR2_PREFIX, StringComparison.Ordinal) ? color2
-                : null;
-            if (rgb is not int value) continue;
+            Material material = Paint(materials[i], building);
+            if (material == materials[i]) continue;
             colored ??= (Material[])materials.Clone();
-            colored[i] = PaintedCopy(source, value);
+            colored[i] = material;
         }
         if (colored != null) result.Materials = colored;
         return result;
+    }
+
+    /// <summary>The copy of a slot material in the building's color, or the material itself.</summary>
+    public static Material Paint(Material source, BuildingSummary building)
+    {
+        if (source == null) return source;
+        string color = source.name.StartsWith(COLOR1_PREFIX, StringComparison.Ordinal) ? building.color1
+            : source.name.StartsWith(COLOR2_PREFIX, StringComparison.Ordinal) ? building.color2
+            : null;
+        return Parse(color) is int rgb ? PaintedCopy(source, rgb) : source;
     }
 
     private static Material PaintedCopy(Material source, int rgb)

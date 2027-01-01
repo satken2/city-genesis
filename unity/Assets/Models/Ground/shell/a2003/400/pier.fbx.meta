@@ -3,17 +3,7 @@ guid: 189a6fc41267e12525668f65454ebd25
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: GL_CONCRETE
-    second: {fileID: 2100000, guid: fb2a59565e01f118521344f7c9acf808, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: GL_PALETTE
-    second: {fileID: 2100000, guid: 7d28562fa763660f81db4dd57d9269d0, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0

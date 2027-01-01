@@ -2608,6 +2608,9 @@ public class BuildingManager : BaseApiDataManager
     private static readonly Color PATH_CONCRETE_MEAN = new Color(0.4526f, 0.4385f, 0.3920f);
     private static readonly Dictionary<Material, Material> closeConcreteMaterials = new Dictionary<Material, Material>();
 
+    /// <summary>What a close-up building draws for a material of its parts, for the parts of it that are drawn elsewhere.</summary>
+    internal static Material CloseMaterial(Material source) => source.name == CONCRETE_MATERIAL ? GetCloseConcreteMaterial(source) ?? source : source;
+
     /// <summary>
     /// Path concrete (PATH_CONCRETE: world-projected albedo and normal, so it needs no UVs or tangents and never stretches)
     /// tinted so that its mean color equals the source material's color: switching between Normal and Close keeps the color.

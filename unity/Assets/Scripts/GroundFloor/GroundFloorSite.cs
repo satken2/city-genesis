@@ -11,13 +11,14 @@ public sealed class GroundFloorSite
     private const float CoarseReach = 100f;                       // From the center of a building, before its outline is looked at.
     private const float MinLength = 2f, MaxDepth = 6f, MinDepth = 1.5f;
     private const float EdgeGap = .005f;                          // Keeps faces that only touch the opening.
-    private const float FloorGap = .04f, CeilingGap = .05f;       // Keeps the ground panel, and the roof of a one-story building.
-    private const float WallDepth = .35f;
+    private const float FloorGap = .04f;                          // Keeps the ground panel.
 
     public string shell, prefix;
     public Vector3 origin, right, outward;                        // origin is the left end at the wall line, on the ground.
     public float length, depth, apron, floorHeight, area;         // apron is the strip in front where the walls stand back from the footprint.
+    public float shop, top;                                       // Line of the shop fronts behind the wall line (before it if negative), and the height of their opening.
     public int floors;
+    private float cutDepth, cutTop;                               // Extent of the building's wall that the parts of the look stand in for.
 
     /// <summary>Folder of the ground-floor parts for the building's look, or null when that look has none or the building is not in use.</summary>
     private static string FindShell(BuildingSummary data, out string prefix)
@@ -66,6 +67,9 @@ public sealed class GroundFloorSite
             floors = Mathf.Max(1, data.floors ?? 1), floorHeight = BuildingMeshUtils.GetFloorHeight(data),
         };
         if (site.length < MinLength) return null;
+        var marks = GroundModels.Part(shell + "/band").markers;
+        (site.shop, site.top) = (-marks["shop"].at.z, marks["shop"].at.y);
+        (site.cutDepth, site.cutTop) = (-marks["cut"].at.z, marks["cut"].at.y);
         site.origin = ToWorld(body[0]) + site.right * start;
         site.apron = Mathf.Max(0f, Vector3.Dot(ToWorld(footprint[0]) - site.origin, site.outward));
         for (int i = 0; i < body.Length; i++)
@@ -75,7 +79,7 @@ public sealed class GroundFloorSite
             site.depth = Mathf.Max(site.depth, Vector3.Dot(site.origin - ToWorld(p), site.outward));
         }
         site.area = Mathf.Abs(site.area);
-        site.depth = Mathf.Min(MaxDepth, site.depth * .5f);
+        site.depth = Mathf.Clamp(site.depth * .5f - site.shop, MinDepth, MaxDepth);
         // On a lot that narrows toward the back, keep the back of the shops inside the building.
         while (site.depth > MinDepth && !(site.Inside(body, 0f) && site.Inside(body, site.length))) site.depth = Mathf.Max(MinDepth, site.depth - .5f);
         return site;
@@ -85,18 +89,18 @@ public sealed class GroundFloorSite
 
     private bool Inside(Vector2[] body, float x)
     {
-        Vector3 p = Point(Mathf.Clamp(x, .05f, length - .05f), depth, 0f);
+        Vector3 p = Point(Mathf.Clamp(x, .05f, length - .05f), shop + depth, 0f);
         return PolygonUtils.Contains(body, new Vector2(p.x, p.z));
     }
 
     /// <summary>x from the left end, y into the building, z up.</summary>
     public Vector3 Point(float x, float y, float z) => origin + right * x - outward * y + Vector3.up * z;
 
-    /// <summary>Remove the ground-floor front from the building's mesh, leaving the place for the shops.</summary>
+    /// <summary>Remove the ground-floor front from the building's mesh, leaving the place for the shops. Floors and roofs, which reach farther back, stay.</summary>
     public void Open(Mesh mesh)
     {
         float left = Vector3.Dot(origin, right);
         BuildingMeshBuilder.OpenInteriorView(mesh, right,
-            Rect.MinMaxRect(left + EdgeGap, FloorGap, left + length - EdgeGap, floorHeight - CeilingGap), outward, Vector3.Dot(origin, outward) - WallDepth);
+            Rect.MinMaxRect(left + EdgeGap, FloorGap, left + length - EdgeGap, cutTop), outward, Vector3.Dot(origin, outward) - cutDepth, true);
     }
 }
