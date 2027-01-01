@@ -61,6 +61,17 @@ Promotion from Far waits until the terrain tile beneath a building or crossed by
 
 Rendering centerlines, after intersection trimming, are reused while road data and the terrain along the road remain unchanged. Centerline changes advance the road geometry version, which dependent renderers such as vehicles and transit highlights use to detect changes.
 
+## Street-level views
+
+The overhead and fly cameras stop short of the ground. Closer views belong to the walking camera and to rides, and there the ground floors of nearby buildings, the street, and people are drawn in more detail than Close. This adds no draw LOD level. Detail is added or swapped by distance from the camera, and the graphics setting that disables Close disables it too. At this height, turning and moving at walking speed count as standing still, so Close generation does not wait for the camera to stop.
+
+- **Ground floors**: a building whose front is near is rebuilt without the front wall of its ground floor, and shops are assembled in the opening (`GroundFloorManager`). Shops come from the building's tenants. Tenancy is recorded per building, with no floor or position, so Unity decides which shops face the street and how they share the front by a rule that depends only on the tenant list and the length of the front. The same tenants always give the same row of shops. Vacant units are drawn too.
+- **Inside the shops**: `Resources/Config/ground_floor.json` lists the shop fronts, floors and walls, fixtures, and signs for each trade. Shops of the same trade pick different looks. Trades that vary by region, such as restaurants, have looks per region, which groups city languages. The city language is the language of names inside the city and is separate from the display language.
+- **Supported appearances**: piers and sign bands are made to match the building's appearance. Only appearances with parts in `Models/Ground/shell/{building prefix}/{appearance number}` are drawn this way.
+- **Streets and people**: Close streets get paving and manhole covers on top, and pedestrians right next to the camera switch to [dedicated models](W_pedestrian-rendering.md).
+
+The tenant list is read from the city copy like other drawing data. Camera movement never queries the core.
+
 ## Citywide overview
 
 `CityOverviewManager` renders buildings and surface roads across the entire city from the beginning, independently of residency. The core's overview list is combined into meshes per terrain cell. Buildings use boxes at Far heights and roads use Far models or strips, grounded on citywide current elevation. Most of a wind turbine Buildings that are mostly ground from afar (open spaces, farms, and ground assets) get no box and are left to the terrain. Paths that do not follow terrain (bridges, viaducts) take their Far shape from the whole-city copy (`CityDataCache`), so they do not sink to the ground or seabed. Objects with real Far, Normal, or Close rendering, and objects hidden by filters, are excluded to avoid duplication. Reload the list after epochs and confirmed edits and rebuild only changed cells.

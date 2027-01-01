@@ -35,3 +35,5 @@ A building's model can also mark lines on its site where people walk, queue, or 
 Pedestrians have no GameObjects and use GPU instancing. A model holds one upright pose, without bones or animation. The vertex shader makes the walk by rotating the limbs around their joints according to distance walked. The model's vertices carry the joint positions and which joints each vertex follows; the header of the shader `Resources/Shaders/Pedestrian.shader` defines the layout. A model without this data moves along without changing pose.
 
 Fixed-name models `pedestrian_{n}` live in `Assets/Models/Props/`. Unity reads consecutively from `pedestrian_0` until a number is missing, falling back to humanoid boxes if none exist. People of figure set `{set}` use `pedestrian_{set}_{n}`, read by the same rule; a set without models is drawn with the ordinary models. Originals are in `blender/props.blend`.
+
+People right next to the camera are drawn with the model of the same name in `Assets/Models/Ground/person/` where it exists. It matches the build and clothing colors of the regular model and walks with the same shader and joint data.
