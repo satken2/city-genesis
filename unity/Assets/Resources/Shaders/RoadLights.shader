@@ -58,8 +58,9 @@ Shader "Custom/RoadLights"
                     // 光点の芯は遠くでも画素の間に消えないようにする。前照灯は後方から見せない。
                     bool car = input.glow.z == 2;
                     // クレーンと屋上の赤色灯は同じ周期で緩やかに明滅させる。暗い間も位置が分かる程度に残す。
+                    // The matrix scale is not a size here but the phase of the owner's blink (RoadLightBatch.BlinkPose).
                     if (input.glow.z == 3)
-                        output.strength *= lerp(.12, 1, smoothstep(-.3, .65, sin(_Time.y * 3.6)));
+                        output.strength *= lerp(.12, 1, smoothstep(-.3, .65, sin(_Time.y * 3.6 + TWO_PI * length(UNITY_MATRIX_M._m00_m10_m20))));
                     float3 eye = GetWorldSpaceNormalizeViewDir(center);
                     if (car)
                         output.strength *= smoothstep(0, .62, dot(TransformObjectToWorldDir(float3(0,0,1)), eye));

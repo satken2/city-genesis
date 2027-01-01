@@ -389,7 +389,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
                 if (!crane.source.isVisible) continue;
                 var pose = crane.transform.localToWorldMatrix;
                 foreach (var at in crane.craneLights)
-                    beaconPoses.Add(Matrix4x4.Translate(pose.MultiplyPoint3x4(at)));
+                    beaconPoses.Add(RoadLightBatch.BlinkPose(pose.MultiplyPoint3x4(at), crane.craneBuilding));
             }
             beacons.Draw(cam, beaconPoses);
         }
@@ -464,6 +464,7 @@ public sealed class InstancedPartMember : MonoBehaviour
     internal DrawLodInfo ownerLod;
     internal MeshRenderer source;
     internal Vector3[] craneLights;
+    internal int craneBuilding;
     private bool registered, wasVisible;
     private Matrix4x4 matrix;
     /// <summary>Operation rate (0-1) of the owning building. Read only by members holding parts with a use threshold.</summary>
@@ -499,11 +500,12 @@ public sealed class InstancedPartMember : MonoBehaviour
         member.Reregister();
     }
 
-    internal static void AddCraneLights(MeshRenderer top, Vector3[] positions)
+    internal static void AddCraneLights(MeshRenderer top, Vector3[] positions, int buildingId)
     {
         var member = top.gameObject.AddComponent<InstancedPartMember>();
         member.source = top;
         member.craneLights = positions;
+        member.craneBuilding = buildingId;
         member.Reregister();
     }
 

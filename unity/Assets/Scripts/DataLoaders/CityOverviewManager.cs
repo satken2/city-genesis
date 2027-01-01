@@ -425,7 +425,7 @@ public class CityOverviewManager : MonoBehaviour
                 if (FarBuildingMeshBuilder.AddTurbine(prefix, BuildingMeshUtils.ResolveModelId(prefix, 0f), rotation, center, turbines))
                 {
                     flashes ??= new();
-                    flashes.Add(BuildingWindowLights.TurbineFlash(data.variant, rotation, center));
+                    flashes.Add(BuildingWindowLights.TurbineFlash(id, data.variant, rotation, center));
                 }
             }
             else

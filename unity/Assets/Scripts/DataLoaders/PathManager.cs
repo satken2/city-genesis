@@ -5887,16 +5887,19 @@ public partial class PathManager : BaseApiDataManager
         return joints;
     }
 
-    /// <summary>Rebuild suspension bridges joined at this bridge's end nodes, since the joint tower's owner and height depend on both.</summary>
+    /// <summary>
+    /// Rebuild the suspension bridges joined with this one: the joint tower's owner and height depend on both sides,
+    /// and the flash timing is shared along the whole chain.
+    /// </summary>
     private void EnqueueSuspensionNeighbors(PathSummary path)
     {
         if (!SuspensionBridgeGenerator.Handles(path)) return;
-        foreach (bool start in new[] { true, false })
-            foreach (var neighbor in GetSuspensionJoints(path, start))
-            {
-                pendingFarRebuildIds.Add(neighbor.path_id);
-                EnqueueNeighborRebuild(neighbor);
-            }
+        foreach (var joined in SuspensionBridgeGenerator.Chain(path))
+        {
+            if (joined.path_id == path.path_id) continue;
+            pendingFarRebuildIds.Add(joined.path_id);
+            EnqueueNeighborRebuild(joined);
+        }
     }
 
     /// <summary>Rebuild ropeway stations meeting this path, since only an end without a cable has an entrance building (RopewayStation).</summary>

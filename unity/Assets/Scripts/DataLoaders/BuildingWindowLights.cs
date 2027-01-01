@@ -133,10 +133,10 @@ internal static class BuildingWindowLights
             : null;
 
     // ナセル後部の固定灯。洋上機の塔は保守デッキと陸上機の台座の分だけ高く、羽根が止まっていても点滅する。
-    internal static InstancedPartRenderer.Instance TurbineFlash(int variant, Quaternion rotation, Vector3 center)
+    internal static InstancedPartRenderer.Instance TurbineFlash(int buildingId, int variant, Quaternion rotation, Vector3 center)
     {
         float lift = variant == PreBuiltBuildingMeshBuilder.OffshoreWind ? 5.471f : 0f;
-        return RoadLightBatch.ObstructionFlash(center + rotation * new Vector3(1.9f, 49.82f + lift, 0f));
+        return RoadLightBatch.ObstructionFlash(center + rotation * new Vector3(1.9f, 49.82f + lift, 0f), buildingId);
     }
 
     public static Mesh Prepare(BuildingMeshResult result, BuildingSummary building, bool far)
@@ -147,7 +147,7 @@ internal static class BuildingWindowLights
         {
             Quaternion rotation = BuildingRoadAccess.PrebuiltRotation(BuildingMeshUtils.GetFootprint(building));
             result.Scatter ??= new();
-            result.Scatter.Add(TurbineFlash(building.variant, rotation, Vector3.zero));
+            result.Scatter.Add(TurbineFlash(building.agent_id, building.variant, rotation, Vector3.zero));
         }
         int slot = (result.ExteriorJobs as BuildingExteriorRenderer.Jobs)?.SurfaceSlot ?? SurfaceSlot(building);
         if (slot == 0) return null;
@@ -318,7 +318,7 @@ internal static class BuildingWindowLights
             result.Scatter.Add(new InstancedPartRenderer.Instance
             {
                 lamp = RoadLightBatch.Kind.Rooftop,
-                local = Matrix4x4.Translate(corners[i] + Vector3.up * .2f),
+                local = RoadLightBatch.BlinkPose(corners[i] + Vector3.up * .2f, building.agent_id),
             });
         }
     }

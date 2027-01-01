@@ -73,6 +73,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         public List<ConstructionCraneAnimator.Placement> CraneTops;
         public BuildingMeshParts FarParts;
         public List<InstancedPartRenderer.Instance> Lights;
+        public int BuildingId;
         /// <summary>Highest thing standing (local Y), for the collider.</summary>
         public float Top;
 
@@ -140,6 +141,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         {
             CraneTops = animateCrane ? new List<ConstructionCraneAnimator.Placement>() : null,
             Lights = InstancedPartRenderer.Sink,
+            BuildingId = buildingData.agent_id,
         };
         Material dirtMaterial = BuildingMeshBuilder.GetConstructionDirtMaterial();
 
@@ -278,7 +280,12 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         int modelType = BuildingMeshBuilder.GetModelType(buildingData);
         ConstructionSiteStage stage = ResolveStage(modelType, floors, Progress01(buildingData));
         var parts = new BuildingMeshParts();
-        var site = new Site { FarParts = parts, Lights = separateExterior ? new List<InstancedPartRenderer.Instance>() : null };
+        var site = new Site
+        {
+            FarParts = parts,
+            Lights = separateExterior ? new List<InstancedPartRenderer.Instance>() : null,
+            BuildingId = buildingData.agent_id,
+        };
         AddWorkLights(site.Lights, ground, center);
         float Ground(Vector2 at) => Utils.GetGroundHeight(new Vector3(center.x + at.x, 1000f, center.z + at.y)) - center.y;
         FarBuildingMeshBuilder.AddGround(ground, BuildingMeshBuilder.GetConstructionDirtMaterial(), Ground, parts, ModularBodyBuilder.GROUND_UV_SCALE);
@@ -897,7 +904,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             site.Lights.Add(new InstancedPartRenderer.Instance
             {
                 lamp = RoadLightBatch.Kind.Crane,
-                local = Matrix4x4.Translate(pivot + rotation * (at * scale)),
+                local = RoadLightBatch.BlinkPose(pivot + rotation * (at * scale), site.BuildingId),
             });
     }
 

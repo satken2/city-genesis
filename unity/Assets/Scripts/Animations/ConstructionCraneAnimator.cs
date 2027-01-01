@@ -29,10 +29,10 @@ public sealed class ConstructionCraneAnimator : BuildingAnimation
     {
         if (placements == null) return;
         // Each crane of a site turns on its own schedule.
-        for (int i = 0; i < placements.Count; i++) Attach(building, placements[i], buildingId + i * 7919);
+        for (int i = 0; i < placements.Count; i++) Attach(building, placements[i], buildingId, buildingId + i * 7919);
     }
 
-    private static void Attach(GameObject building, Placement placement, int seed)
+    private static void Attach(GameObject building, Placement placement, int buildingId, int seed)
     {
         if (!SharedPartMesh.TryGet(placement.Prefab, out Mesh mesh, out Material[] materials)) return;
 
@@ -48,7 +48,7 @@ public sealed class ConstructionCraneAnimator : BuildingAnimation
         animator.baseRotation = placement.Rotation;
         animator.craneRenderer = renderer;
         animator.Begin(seed);
-        InstancedPartMember.AddCraneLights(renderer, placement.Beacons);
+        InstancedPartMember.AddCraneLights(renderer, placement.Beacons, buildingId);
     }
 
     // The heading comes from the clock alone, so a top shown again takes the current heading, and one at rest keeps its last.

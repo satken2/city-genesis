@@ -100,6 +100,9 @@ public static class SuspensionBridgeGenerator
         var batch = new PathStructureMesh(parent, "SuspensionCables", new[] { RoadPath.GetOrCreatePartMaterial(steel ?? renderer.sharedMaterial, paint) });
         var footings = new PathStructureMesh(parent, "SuspensionFootings", new[] { RoadPath.GetOrCreateRoadMaterialByName("PATH_CONCRETE") });
         Vector3 DeckPoint(float d, Vector3 right, float x) => deck.Point(d) + right*x + Vector3.up*RoadPartHeights.BODY_ABOVE_SPLINE;
+        // Joined paths are one bridge, whose towers all flash together.
+        int bridgeId = path.path_id;
+        foreach (var joined in Chain(path)) bridgeId = Mathf.Min(bridgeId, joined.path_id);
         for (int k = 0; k <= last; k++)
         {
             if (k == 0 && startJoints.Count > 0 && !OwnsJoint(path, startJoints)) continue;
@@ -127,9 +130,9 @@ public static class SuspensionBridgeGenerator
             {
                 Vector3 top=DeckPoint(distances[k], right, side*lateral);
                 Vector3 lamp = new Vector3(top.x, summit + .2f, top.z);
-                flashes.Add(RoadLightBatch.ObstructionFlash(tower.transform.InverseTransformPoint(lamp)));
+                flashes.Add(RoadLightBatch.ObstructionFlash(tower.transform.InverseTransformPoint(lamp), bridgeId));
                 Vector3 middleLamp = DeckPoint(distances[k], right, side*(towerEdge + .2f)) + Vector3.up*(heights[k]*.5f);
-                flashes.Add(RoadLightBatch.ObstructionFlash(tower.transform.InverseTransformPoint(middleLamp)));
+                flashes.Add(RoadLightBatch.ObstructionFlash(tower.transform.InverseTransformPoint(middleLamp), bridgeId));
                 // The footing spans the terrain under its whole footprint: buried below the lowest corner
                 // (15cm, as the anchorage is) and rising from the highest ground or water surface.
                 float low=float.MaxValue, high=float.MinValue;
@@ -301,6 +304,17 @@ public static class SuspensionBridgeGenerator
 
     private static List<PathSummary> Joints(PathSummary path, bool start)
         => JointProvider?.Invoke(path, start) ?? new List<PathSummary>();
+
+    /// <summary>The suspension bridges joined end to end with this path, directly or through others, including itself.</summary>
+    internal static List<PathSummary> Chain(PathSummary path)
+    {
+        var chain = new List<PathSummary> { path };
+        for (int i = 0; i < chain.Count; i++)
+            foreach (bool start in new[] { true, false })
+                foreach (var other in Joints(chain[i], start))
+                    if (!chain.Exists(known => known.path_id == other.path_id)) chain.Add(other);
+        return chain;
+    }
 
     private static bool OwnsJoint(PathSummary path, List<PathSummary> joints)
     {

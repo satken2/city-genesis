@@ -17,13 +17,35 @@ internal sealed class RoadLightBatch : System.IDisposable
     private Material material;
     public RoadLightBatch(Kind kind) => this.kind = kind;
 
-    internal static InstancedPartRenderer.Instance ObstructionFlash(Vector3 position) =>
-        new() { lamp = Kind.ObstructionFlash, local = Matrix4x4.Translate(position) };
+    // White flashes of wind turbines and bridge towers, by day too.
+    private const float FlashPeriod = 1.65f, FlashDuration = .4f;
+    private const uint BlinkSalt = 20;
+    private readonly List<Matrix4x4> flashing = new();
 
-    // 主塔と風車群は昼夜とも白色閃光を同期させ、1回ごとに少しの間光らせ続ける。消灯中は描画を送らず、交通の一時停止では点滅も止める。
+    /// <summary>
+    /// Pose of a blinking obstruction lamp (ObstructionFlash, Crane, Rooftop). Lamps of one owner blink together: owner is the building ID,
+    /// or one path ID for a whole suspension bridge. These lamps take no size from the matrix, so its scale carries the phase,
+    /// which RoadLights.shader reads for the red lamps.
+    /// </summary>
+    internal static Matrix4x4 BlinkPose(Vector3 position, int owner) =>
+        Matrix4x4.TRS(position, Quaternion.identity, Vector3.one * (1f + BuildingAnimation.Sample(owner, 0, BlinkSalt)));
+
+    internal static InstancedPartRenderer.Instance ObstructionFlash(Vector3 position, int owner) =>
+        new() { lamp = Kind.ObstructionFlash, local = BlinkPose(position, owner) };
+
+    // Lamps in the dark part of their cycle are not submitted. Flashing stops while traffic is paused.
+    private List<Matrix4x4> Flashing(List<Matrix4x4> poses)
+    {
+        flashing.Clear();
+        float cycle = TrafficClock.Time / FlashPeriod;
+        foreach (var pose in poses)
+            if ((cycle + pose.GetColumn(0).magnitude) % 1f < FlashDuration / FlashPeriod) flashing.Add(pose);
+        return flashing;
+    }
+
     private bool Lit => kind switch
     {
-        Kind.ObstructionFlash => GraphicsConfig.BuildingAnimations && TrafficClock.Time % 1.65f < .4f,
+        Kind.ObstructionFlash => GraphicsConfig.BuildingAnimations,
         Kind.WingtipFlash => GraphicsConfig.Vehicles && TrafficClock.Time % 1.15f < .1f,
         // Emergency vehicles flash by day too. IncidentSceneManager passes only the lamps that are on.
         Kind.BeaconRed or Kind.BeaconBlue => true,
@@ -104,6 +126,7 @@ internal sealed class RoadLightBatch : System.IDisposable
     public void Draw(Camera camera, List<Matrix4x4> poses)
     {
         if (poses.Count == 0 || camera == null || !Lit || UndergroundView.IsActive || InteriorMode.IsIsolatedStage) return;
+        if (kind == Kind.ObstructionFlash) poses = Flashing(poses);
         if (mesh == null)
         {
             var shader = Resources.Load<Shader>("Shaders/RoadLights");
