@@ -133,6 +133,7 @@ const BROADCAST_EVENTS = new Set([
   "world:map_pins",
   "citizen:follow_state",
   "vehicle:state",
+  "station:state",
   "camera:thumbnail_captured",
   "path:appearances",
   "asset_manager:models",
@@ -186,6 +187,9 @@ async function handleIncomingMessage(envelope: Envelope): Promise<void> {
       setUiCloaked(!visible, keepTypes);
       break;
     }
+    case "station:left":
+      closeWindowsByType("station_signs");
+      break;
     case "interior:state": {
       if (payload?.active === true && payload?.is_menu !== true && payload?.allow_gameplay_ui === true && payload?.reason === "entered") {
         closeNonHeadlessPopupWindows();

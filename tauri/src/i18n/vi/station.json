@@ -19,6 +19,9 @@
     "passageMode": "Vị trí lối đi",
     "passageMode_elevated": "Phía trên đường ray",
     "passageMode_ground": "Mặt đất",
-    "passageMode_under": "Phía dưới đường ray"
+    "passageMode_under": "Phía dưới đường ray",
+    "signPlatform": "Sân ga {{n}}",
+    "signExit": "Lối ra {{n}}",
+    "signBound": "Hướng {{stop}}"
   }
 }

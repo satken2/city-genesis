@@ -244,7 +244,7 @@ public class InputHandler : MonoBehaviour
     private void Update()
     {
         if (!ApiClient.BackendConnected && isDragging) EndDrag();
-        // Block all mouse input (click/hover/drag) in fly/photography/drive/ride/interior/tutorial modes.
+        // Block all mouse input (click/hover/drag) in fly/photography/walk/drive/ride/interior/tutorial modes.
         // Disable 3D object selection and hover (including tooltips) completely during free flight,
         // returning before any other checks.
         if (!ApiClient.BackendConnected || TutorialRuntime.BlocksWorldInput || VehicleRide.IsRiding || InteriorMode.BlocksWorldInput || (CameraController.Instance != null && CameraController.Instance.BlocksWorldInput))
@@ -252,7 +252,11 @@ public class InputHandler : MonoBehaviour
             ClearHover();
             TooltipManager.Instance?.Hide();
             TransitSelection.Cancel();
-            MovingObjectSelection.Cancel();
+            // On foot, only vehicles can be clicked, to board them.
+            if (ApiClient.BackendConnected && !TutorialRuntime.BlocksWorldInput && CameraController.TryGetWalker(out _, out _) && Camera.main != null
+                && !(EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()))
+                MovingObjectSelection.ProcessPointer(Camera.main, !IsEditingLocked, pedestrians: false);
+            else MovingObjectSelection.Cancel();
             hasPendingClick = false;
             hasPendingTerrainClick = false;
             hasPendingRightClick = false;

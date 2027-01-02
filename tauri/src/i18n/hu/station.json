@@ -19,6 +19,9 @@
     "passageMode": "Az átjáró elhelyezése",
     "passageMode_elevated": "A vágányok felett",
     "passageMode_ground": "Felszíni",
-    "passageMode_under": "A vágányok alatt"
+    "passageMode_under": "A vágányok alatt",
+    "signPlatform": "{{n}}. peron",
+    "signExit": "{{n}}. kijárat",
+    "signBound": "{{stop}} felé"
   }
 }

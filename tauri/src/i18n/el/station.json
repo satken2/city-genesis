@@ -19,6 +19,9 @@
     "passageMode": "Θέση διαδρόμου",
     "passageMode_elevated": "Πάνω από τις σιδηροτροχιές",
     "passageMode_ground": "Στο ισόπεδο",
-    "passageMode_under": "Κάτω από τις σιδηροτροχιές"
+    "passageMode_under": "Κάτω από τις σιδηροτροχιές",
+    "signPlatform": "Αποβάθρα {{n}}",
+    "signExit": "Έξοδος {{n}}",
+    "signBound": "Κατεύθυνση: {{stop}}"
   }
 }

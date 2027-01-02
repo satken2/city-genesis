@@ -19,6 +19,9 @@
     "passageMode": "Penempatan lorong",
     "passageMode_elevated": "Di atas rel",
     "passageMode_ground": "Permukaan tanah",
-    "passageMode_under": "Di bawah rel"
+    "passageMode_under": "Di bawah rel",
+    "signPlatform": "Peron {{n}}",
+    "signExit": "Pintu keluar {{n}}",
+    "signBound": "Arah {{stop}}"
   }
 }

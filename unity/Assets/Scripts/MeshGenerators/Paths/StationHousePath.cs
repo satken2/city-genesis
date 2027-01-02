@@ -72,6 +72,9 @@ public class StationHousePath : IPathMeshGenerator
     // Length of the hall under one platform, half to each side of the passage (m).
     private const float CONCOURSE_HALF_LENGTH = 12f;
 
+    // Someone entering the station stands this far outside its stairs or building (m).
+    private const float ENTRANCE_CLEARANCE = 1f;
+
     // A passage at platform height starts this far inside the platform edge, closing the gap at oblique crossings (m).
     private const float PLATFORM_PASSAGE_OVERLAP = 0.3f;
 
@@ -167,18 +170,20 @@ public class StationHousePath : IPathMeshGenerator
 
         // ---- Stairs at ends whose exit is stairs ----
         // A ground passage needs none. Over the tracks, the floor height is the elevated passage models' authored one.
-        if (mode != Constants.PASSAGE_GROUND)
+        List<Vector2> line = PathAnchorPoints2D(pathData);
+        for (int endIndex = 0; endIndex < 2; endIndex++)
         {
-            List<Vector2> line = PathAnchorPoints2D(pathData);
-            for (int endIndex = 0; endIndex < 2; endIndex++)
+            bool atEnd = endIndex == 1;
+            if (Exit(pathData, atEnd) != Constants.STATION_EXIT_STAIRS || !TryGetEndpointOutwardDir(line, atEnd, out Vector2 dir)) continue;
+            Vector2 tip = atEnd ? line[line.Count - 1] : line[0];
+            if (mode == Constants.PASSAGE_GROUND)
             {
-                bool atEnd = endIndex == 1;
-                if (Exit(pathData, atEnd) != Constants.STATION_EXIT_STAIRS || !TryGetEndpointOutwardDir(line, atEnd, out Vector2 dir)) continue;
-                Vector2 tip = atEnd ? line[line.Count - 1] : line[0];
-                float? floor = under ? underFloor
-                    : Utils.GetGroundHeight(new Vector3(tip.x, 1000f, tip.y)) + RoadPartHeights.STATION_BRIDGE_FLOOR_ABOVE_SPLINE;
-                CreateStairs(container.transform, pathData, tip, dir, floor, passageWidth);
+                CreateEntrance(container.transform, pathData, atEnd, tip, dir);
+                continue;
             }
+            float? floor = under ? underFloor
+                : Utils.GetGroundHeight(new Vector3(tip.x, 1000f, tip.y)) + RoadPartHeights.STATION_BRIDGE_FLOOR_ABOVE_SPLINE;
+            CreateStairs(container.transform, pathData, atEnd, tip, dir, floor, passageWidth);
         }
 
         return new PathMeshResult(bridgeColliderMesh, true, container);
@@ -336,6 +341,7 @@ public class StationHousePath : IPathMeshGenerator
         go.transform.localRotation = Quaternion.Euler(0f, footprint.rotationDeg, 0f);
         go.SetActive(true);
 
+        var parts = new BuildingMotionParts();
         if (prefab != null && PathDrawContext.BatchedDrawing)
         {
             // 通路の中心線から離れた階段口は、正面まで寄っても通路が接写にならない。
@@ -345,7 +351,6 @@ public class StationHousePath : IPathMeshGenerator
 
             // 軒下の光源は建物と同じ lamp_ マーカー。パスは独立した受電状態を持たない。
             var lamps = new List<InstancedPartRenderer.Instance>();
-            var parts = new BuildingMotionParts();
             var toHouse = go.transform.worldToLocalMatrix;
             foreach (var node in go.GetComponentsInChildren<Transform>())
             {
@@ -363,6 +368,7 @@ public class StationHousePath : IPathMeshGenerator
             InstancedPartMember.Add(go, lamps, road: true);
             BuildingAnimations.AttachStation(go, parts, pathData.path_id, footprint.atEnd);
         }
+        CreateHouseEntrance(parent, pathData, footprint, go.transform, parts);
 
         EnsureHouseCollider(go);
 
@@ -645,7 +651,7 @@ public class StationHousePath : IPathMeshGenerator
                 Mesh strip = RoadPath.BuildColliderMeshFromSpline(spline, width);
                 if (strip != null) strips.Add(new CombineInstance { mesh = strip, transform = Matrix4x4.identity });
             }
-            CreateStairs(container.transform, pathData, tip, dir, floor, passageWidth);
+            CreateStairs(container.transform, pathData, atEnd, tip, dir, floor, passageWidth);
         }
         if (strips.Count > 0)
         {
@@ -774,7 +780,7 @@ public class StationHousePath : IPathMeshGenerator
     /// floor is the passage floor elevation; null (an underground passage) places an entrance well instead.
     /// Flight units stack along the slope and stretch in height to meet the floor exactly.
     /// </summary>
-    private static void CreateStairs(Transform parent, PathSummary pathData, Vector2 tip, Vector2 dir, float? floor, float passageWidth)
+    private static void CreateStairs(Transform parent, PathSummary pathData, bool atEnd, Vector2 tip, Vector2 dir, float? floor, float passageWidth)
     {
         Vector2 side = RightAxis(dir);
         Quaternion facing = Quaternion.LookRotation(new Vector3(-side.x, 0f, -side.y), Vector3.up);
@@ -786,6 +792,7 @@ public class StationHousePath : IPathMeshGenerator
             Vector2 mouth = tip + side * wellMesh.bounds.max.z;
             PlaceStairPart(parent, pathData, well, "ExitDown",
                 new Vector3(mouth.x, Utils.GetGroundHeight(new Vector3(mouth.x, 1000f, mouth.y)), mouth.y), facing, Vector3.one);
+            CreateEntrance(parent, pathData, atEnd, mouth, side);
             return;
         }
 
@@ -797,6 +804,7 @@ public class StationHousePath : IPathMeshGenerator
         float ground = Utils.GetGroundHeight(new Vector3(foot.x, 1000f, foot.y));
         float rise = (floor.Value - ground) / units;
         if (rise <= 0f) return;
+        CreateEntrance(parent, pathData, atEnd, foot, side);
 
         GameObject landing = ResolveStationPart(pathData.path_variant, "stairs_top");
         if (landing != null && passageWidth > 0f)
@@ -808,6 +816,32 @@ public class StationHousePath : IPathMeshGenerator
             PlaceStairPart(parent, pathData, flight, "Stairs", new Vector3(at.x, ground + rise * i, at.y), facing,
                 new Vector3(1f, rise / STAIR_RISE, 1f));
         }
+    }
+
+    /// <summary>
+    /// The entrance of a building lies where its passengers step onto the forecourt: the middle of the outer ends of the model's walking lines.
+    /// A model without them is entered from the outer edge of its site.
+    /// </summary>
+    private static void CreateHouseEntrance(Transform parent, PathSummary pathData, StationHouseFootprint footprint, Transform house, BuildingMotionParts parts)
+    {
+        Vector3 doors = Vector3.zero, forecourt = Vector3.zero;
+        int count = 0;
+        foreach (var crowd in parts.Crowds)
+        {
+            if (crowd.Kind != BuildingMotionParts.CrowdKind.Walk) continue;
+            doors += house.TransformPoint(crowd.A);
+            forecourt += house.TransformPoint(crowd.B);
+            count++;
+        }
+        if (count > 0) StationEntrance.Create(parent, pathData, footprint.atEnd, forecourt / count, forecourt - doors);
+        else CreateEntrance(parent, pathData, footprint.atEnd, footprint.center + footprint.direction * (footprint.depth * .5f), footprint.direction);
+    }
+
+    private static void CreateEntrance(Transform parent, PathSummary pathData, bool atEnd, Vector2 edge, Vector2 outward)
+    {
+        Vector2 at = edge + outward * ENTRANCE_CLEARANCE;
+        StationEntrance.Create(parent, pathData, atEnd, new Vector3(at.x, Utils.GetGroundHeight(new Vector3(at.x, 1000f, at.y)), at.y),
+            new Vector3(outward.x, 0f, outward.y));
     }
 
     private static void PlaceStairPart(Transform parent, PathSummary pathData, GameObject prefab, string name, Vector3 position, Quaternion rotation, Vector3 scale)

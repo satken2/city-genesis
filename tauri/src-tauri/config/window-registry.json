@@ -78,6 +78,15 @@
     "entity_type": "agent",
     "actions": []
   },
+  "station_signs": {
+    "title": "駅の案内",
+    "width": 360,
+    "height": 420,
+    "resizable": true,
+    "policy": "single",
+    "layout": "right_top",
+    "actions": []
+  },
   "citizen_detail": {
     "title": "Citizen Details",
     "width": 460,

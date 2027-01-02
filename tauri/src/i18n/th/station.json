@@ -19,6 +19,9 @@
     "passageMode": "ตำแหน่งทางเดิน",
     "passageMode_elevated": "เหนือรางรถไฟ",
     "passageMode_ground": "ระดับพื้นดิน",
-    "passageMode_under": "ใต้รางรถไฟ"
+    "passageMode_under": "ใต้รางรถไฟ",
+    "signPlatform": "ชานชาลา {{n}}",
+    "signExit": "ทางออก {{n}}",
+    "signBound": "มุ่งหน้า {{stop}}"
   }
 }

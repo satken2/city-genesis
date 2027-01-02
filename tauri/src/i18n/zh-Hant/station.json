@@ -19,6 +19,9 @@
     "passageMode": "通道位置",
     "passageMode_elevated": "軌道上方",
     "passageMode_ground": "地面",
-    "passageMode_under": "軌道下方"
+    "passageMode_under": "軌道下方",
+    "signPlatform": "{{n}}號月台",
+    "signExit": "{{n}}號出口",
+    "signBound": "往{{stop}}"
   }
 }

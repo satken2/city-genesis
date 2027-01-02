@@ -19,6 +19,9 @@
     "passageMode": "Lage des Verbindungswegs",
     "passageMode_elevated": "Über den Gleisen",
     "passageMode_ground": "Ebenerdig",
-    "passageMode_under": "Unter den Gleisen"
+    "passageMode_under": "Unter den Gleisen",
+    "signPlatform": "Bahnsteig {{n}}",
+    "signExit": "Ausgang {{n}}",
+    "signBound": "Richtung {{stop}}"
   }
 }

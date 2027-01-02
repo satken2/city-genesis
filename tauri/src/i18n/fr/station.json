@@ -19,6 +19,9 @@
     "passageMode": "Emplacement du passage",
     "passageMode_elevated": "Au-dessus des voies ferrées",
     "passageMode_ground": "Au sol",
-    "passageMode_under": "Sous les voies ferrées"
+    "passageMode_under": "Sous les voies ferrées",
+    "signPlatform": "Quai {{n}}",
+    "signExit": "Sortie {{n}}",
+    "signBound": "Direction {{stop}}"
   }
 }

@@ -19,6 +19,9 @@
     "passageMode": "Kedudukan koridor",
     "passageMode_elevated": "Di atas landasan",
     "passageMode_ground": "Aras tanah",
-    "passageMode_under": "Di bawah landasan"
+    "passageMode_under": "Di bawah landasan",
+    "signPlatform": "Platform {{n}}",
+    "signExit": "Pintu keluar {{n}}",
+    "signBound": "Arah {{stop}}"
   }
 }

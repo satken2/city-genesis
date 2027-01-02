@@ -19,6 +19,9 @@
     "passageMode": "Placering af gangforbindelse",
     "passageMode_elevated": "Over sporene",
     "passageMode_ground": "I terrænniveau",
-    "passageMode_under": "Under sporene"
+    "passageMode_under": "Under sporene",
+    "signPlatform": "Perron {{n}}",
+    "signExit": "Udgang {{n}}",
+    "signBound": "Mod {{stop}}"
   }
 }

@@ -716,6 +716,8 @@ export function closeWindowByLabel(label: string): void {
     sendQuietly(windowType, "aerial:cancel", {});
   } else if (windowType === "vehicle_detail") {
     sendQuietly(windowType, "vehicle:close", {});
+  } else if (windowType === "station_signs") {
+    sendQuietly(windowType, "station:close", {});
   } else if (windowType === "mayor_office_letter") {
     sendQuietly(windowType, "interior:exit", { kind: "mayor_office" });
     emit("mayor-office:closing", {});

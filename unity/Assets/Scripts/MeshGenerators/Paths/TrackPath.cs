@@ -1048,6 +1048,7 @@ public class TrackPath : IPathMeshGenerator
             face.TwoTracks |= joined != null && joined[s + k];
         }
         if (face.TwoTracks) face.Partner = partner;
+        PlatformDecks.Add(container, path, face, RoadPartHeights.PLATFORM_SURFACE_ABOVE_SPLINE - PLATFORM_DECK_SINK);
         PlatformFurnishing.Generate(container, spline, path, face, variantBase, typeBase, RoadPartHeights.PLATFORM_SURFACE_ABOVE_SPLINE - PLATFORM_DECK_SINK);
     }
 

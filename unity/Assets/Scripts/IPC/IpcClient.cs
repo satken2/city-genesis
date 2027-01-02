@@ -1056,7 +1056,7 @@ public class IpcClient : MonoBehaviour
                     break;
 
                 case "vehicle:leave":
-                    VehicleRide.Ensure().Leave();
+                    VehicleRide.Ensure().GetOff();
                     break;
 
                 case "vehicle:manual":
@@ -1065,6 +1065,18 @@ public class IpcClient : MonoBehaviour
 
                 case "vehicle:close":
                     VehicleRide.Ensure().Clear();
+                    break;
+
+                case "station:query":
+                    StationGates.Instance?.SendState();
+                    break;
+
+                case "station:go":
+                    StationGates.Instance?.Go(GetParamString(payload, "gate"));
+                    break;
+
+                case "station:close":
+                    StationGates.Instance?.Closed();
                     break;
 
                 case "weather:set":
@@ -1854,6 +1866,18 @@ public class IpcClient : MonoBehaviour
     /// leaves the scene; view is the current ride view, null while not riding.
     /// </summary>
     public void EmitVehicleState(Dictionary<string, object> state) => SendEnvelope("vehicle:state", state);
+
+    /// <summary>Opens the signs of the station entered on foot; their content comes from station:state.</summary>
+    public void EmitOpenStationSigns()
+    {
+        SendEnvelope("world:select_object", new Dictionary<string, object> { ["window_type"] = StationGates.WindowType, ["entity"] = null });
+    }
+
+    /// <summary>Sends station:state, the places reachable from where the walker stands, when they arrive there, on changes, and in reply to station:query.</summary>
+    public void EmitStationState(Dictionary<string, object> state) => SendEnvelope("station:state", state);
+
+    /// <summary>Sends station:left, closing the signs, when the walker leaves the entrance.</summary>
+    public void EmitStationLeft() => SendEnvelope("station:left", new Dictionary<string, object>());
 
     /// <summary>
     /// Sends view:ui_visibility. Hides Tauri windows during fly/capture/drive/ride/interior mode.

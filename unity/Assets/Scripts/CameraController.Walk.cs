@@ -6,7 +6,8 @@ using UnityEngine.InputSystem;
 /// Walking through the city at eye height, entered by zooming in beyond the lowest height of the overhead camera. The camera then swings down around
 /// the place under the cursor (<see cref="StreetDescent"/>) as far as the wheel is turned. Turned on, it drops to the ground there and walking starts;
 /// left alone, it swings back. Zooming out while walking, or Esc, rises above the walker.
-/// Buildings are solid; everything else can be walked through.
+/// Buildings are solid; everything else can be walked through. Platforms are left only where they are about level with their surroundings;
+/// stations have entrances for the rest (<see cref="StationGates"/>).
 /// </summary>
 public partial class CameraController
 {
@@ -17,6 +18,7 @@ public partial class CameraController
     private const float StepHeight = 1f, DropProbe = 3f, FallSpeed = 6f;
     private const float RoadColliderLift = RoadPartHeights.COLLIDER_ABOVE_SPLINE - RoadPartHeights.BODY_ABOVE_SPLINE;
     private const float WallGap = .02f;
+    private const float PlatformSnap = 2f;         // From the picking strip under a platform to its surface, and a little beyond its edge.
 
     private const float SwingNotches = 4f;         // Wheel notches from the lowest height to the drop.
     private const float WheelRest = .2f;           // A wheel spun from afar stops at the lowest height; only a new turn goes on.
@@ -25,6 +27,9 @@ public partial class CameraController
     private const float LowestSlack = .5f;
     private const float RisePitchMin = 35f, RisePitchMax = 70f;
     private const float FrontStreetReach = 15f, FrontStandOff = 1.6f, FrontWithoutStreet = 3f;
+
+    // Windows used on foot: the clicked vehicle and the signs of a station.
+    private static readonly string[] WalkWindowTypes = { "vehicle_detail", StationGates.WindowType };
 
     private enum WalkMode { Off, Swinging, Dropping, Walking, Rising }
     private WalkMode walkMode;
@@ -35,10 +40,52 @@ public partial class CameraController
     private float swing, swingTarget;              // 0 at the overhead view, 1 at the drop.
     private float lastWheelTime = float.NegativeInfinity;
     private Vector3 walkFeet;                      // While swinging and dropping, where the walker will stand.
+    private PlatformDecks.Deck walkPlatform;       // Platform stood on. Its path may since have been drawn again with other decks.
+    private Vector3 walkPlatformAlong;
     private float overheadPitch, overheadFieldOfView, overheadNearClip;
     private static readonly RaycastHit[] walkHits = new RaycastHit[32];
 
     public bool IsWalkMode => walkMode != WalkMode.Off;
+
+    /// <summary>Someone on foot, past the way down. platform is the one they stand on, or null.</summary>
+    public static bool TryGetWalker(out Vector3 feet, out PlatformDecks.Deck platform)
+    {
+        bool walking = Instance != null && Instance.walkMode == WalkMode.Walking;
+        feet = walking ? Instance.walkFeet : default;
+        platform = walking ? Instance.walkPlatform : null;
+        return walking;
+    }
+
+    /// <summary>Start walking at a place straight away, after getting out of a vehicle. False when walking is not possible now.</summary>
+    public bool StartWalk(Vector3 feet, float yaw)
+    {
+        if (IsWalkMode || !CanStartCameraMode()) return false;
+        if (cam == null) cam = GetComponent<Camera>();
+        ReleaseCamera();
+        CancelCameraGestures();
+        overheadPitch = (RisePitchMin + RisePitchMax) * .5f;
+        overheadFieldOfView = cam.fieldOfView;
+        overheadNearClip = cam.nearClipPlane;
+        cam.fieldOfView = WalkFieldOfView;
+        cam.nearClipPlane = WalkNearClip;
+        walkMode = WalkMode.Walking;
+        WalkTo(feet, yaw);
+        RefreshCameraModePresentation();
+        return true;
+    }
+
+    /// <summary>Carry the walker to another place.</summary>
+    public void WalkTo(Vector3 feet, float yaw)
+    {
+        if (walkMode != WalkMode.Walking) return;
+        walkFeet = feet;
+        walkPlatform = null;
+        ApplyPose(new CameraPose(feet + Vector3.up * EyeHeight, yaw, 0f));
+        ResetLookAngles();
+        currentHeight = transform.position.y;
+        ViewCut.Play();
+        CameraCellChecker.Instance?.ResetViewState();
+    }
 
     /// <summary>
     /// The walker, from the moment the place is chosen. Loading the surroundings from here rather than from the point looked at, which is often
@@ -82,6 +129,7 @@ public partial class CameraController
         var start = new CameraPose(transform.position, euler.y, NormalizePitchAngle(euler.x));
         descent = new StreetDescent(start, feet + Vector3.up * EyeHeight, heading);
         walkFeet = feet;
+        walkPlatform = null;
         overheadPitch = Mathf.Clamp(start.pitch, RisePitchMin, RisePitchMax);
         overheadFieldOfView = cam.fieldOfView;
         overheadNearClip = cam.nearClipPlane;
@@ -180,7 +228,7 @@ public partial class CameraController
         feet = ground ?? default;
         float nearest = ground.HasValue ? Vector3.Distance(ray.origin, feet) : float.PositiveInfinity;
         bool found = ground.HasValue;
-        Collider building = null;
+        Collider building = null, path = null;
         foreach (RaycastHit hit in Physics.RaycastAll(ray, GetGroundRaycastDistance(), Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             bool isBuilding = hit.collider.CompareTag("BuildingObject");
@@ -188,12 +236,15 @@ public partial class CameraController
             nearest = hit.distance;
             found = true;
             building = isBuilding ? hit.collider : null;
+            path = isBuilding ? null : hit.collider;
             feet = hit.point;
             if (!isBuilding) feet.y -= RoadColliderLift;
         }
         if (!found) return false;
         if (building != null) FindFrontStreet(building, ref feet, ref heading);
-        feet.y = WalkSurface(feet);
+        else if (path != null && path.TryGetComponent(out ObjectIdInfo info) && PlatformDecks.TryNearest(feet, PlatformSnap, out var deck, out Vector3 place)
+            && deck.path == info.id) feet = place;
+        feet.y = WalkSurface(feet, out _, out _);
         return !IsOverWater(feet);
     }
 
@@ -232,21 +283,53 @@ public partial class CameraController
             bool run = InputUtil.KeyPressed(Key.LeftShift) || InputUtil.KeyPressed(Key.RightShift);
             Vector3 step = Quaternion.Euler(0f, lookYaw, 0f) * input.normalized * ((run ? RunSpeed : WalkSpeed) * deltaTime);
             Vector3 next = ClampToCityBoundary(SlideAlongBuildings(walkFeet, step));
-            if (!IsOverWater(next)) walkFeet = next;
+            if (!CanStep(next) && walkPlatform != null) next = walkFeet + Vector3.Project(step, walkPlatformAlong);
+            if (CanStep(next)) walkFeet = next;
         }
-        walkFeet.y = Mathf.MoveTowards(walkFeet.y, WalkSurface(walkFeet), FallSpeed * deltaTime);
+        float surface = WalkSurface(walkFeet, out PlatformDecks.Deck platform, out Vector3 along);
+        // A platform disappears for a moment while its path is drawn again.
+        if (platform == null && walkPlatform != null && !PlatformDecks.IsShown(walkPlatform.path) && IsPathActive(walkPlatform.path)) surface = walkFeet.y;
+        else
+        {
+            walkPlatform = platform;
+            walkPlatformAlong = along;
+        }
+        walkFeet.y = Mathf.MoveTowards(walkFeet.y, surface, FallSpeed * deltaTime);
         transform.position = walkFeet + Vector3.up * EyeHeight;
     }
 
-    /// <summary>Whether someone here would stand on water. Only a bridge leads over it.</summary>
-    private static bool IsOverWater(Vector3 feet)
-        => Utils.IsOnWater(feet.x, feet.z, Utils.GetGroundHeight(feet), out float level) && WalkSurface(feet) <= level;
+    /// <summary>Nobody steps onto water, or off a platform that is more than a step above or below its surroundings.</summary>
+    private bool CanStep(Vector3 next)
+    {
+        if (IsOverWater(next)) return false;
+        if (walkPlatform == null) return true;
+        float surface = WalkSurface(next, out PlatformDecks.Deck platform, out _);
+        return platform != null || Mathf.Abs(surface - walkFeet.y) <= StepHeight;
+    }
 
-    /// <summary>Height to stand at: the road within a step above or a drop below the feet, or else the ground.</summary>
-    private static float WalkSurface(Vector3 feet)
+    private static bool IsPathActive(int path)
+    {
+        var paths = FindAnyObjectByType<PathManager>();
+        return paths != null && paths.GetPathData(path)?.status == Constants.STATUS_ACTIVE;
+    }
+
+    /// <summary>Whether someone here would stand on water. Only a bridge or a platform leads over it.</summary>
+    private static bool IsOverWater(Vector3 feet)
+        => Utils.IsOnWater(feet.x, feet.z, Utils.GetGroundHeight(feet), out float level)
+            && WalkSurface(feet, out PlatformDecks.Deck platform, out _) <= level && platform == null;
+
+    /// <summary>
+    /// Height to stand at: the road or platform within a step above or a drop below the feet, or else the ground. Under the ground, only platforms can
+    /// be stood on.
+    /// </summary>
+    private static float WalkSurface(Vector3 feet, out PlatformDecks.Deck platform, out Vector3 along)
     {
         float surface = Utils.GetPathSurfaceHeight(feet);
-        return TryGetRoadSurface(feet, out float road) ? Mathf.Max(surface, road) : surface;
+        if (TryGetRoadSurface(feet, out float road)) surface = Mathf.Max(surface, road);
+        if (PlatformDecks.TryStand(feet, StepHeight, DropProbe, out platform, out float deck, out along)
+            && (deck >= surface || surface > feet.y + StepHeight)) return deck;
+        platform = null;
+        return surface;
     }
 
     private static bool TryGetRoadSurface(Vector3 feet, out float height)

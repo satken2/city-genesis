@@ -922,7 +922,8 @@ public partial class CameraController : MonoBehaviour
         if (exclusive || VehicleRide.IsRiding) cameraToolbarMenuRef?.CloseMenu();
         bool interiorHidesUi = InteriorMode.HidesGameplayUi;
         bool hideUi = exclusive || VehicleRide.IsRiding || interiorHidesUi;
-        string[] keepTypes = exclusive ? null
+        string[] keepTypes = walkMode > WalkMode.Swinging ? WalkWindowTypes
+            : exclusive ? null
             : interiorHidesUi ? InteriorMode.ActiveKeepWindowTypes
             : VehicleRide.KeepWindowTypes;
         string keepKey = keepTypes != null && keepTypes.Length > 0 ? string.Join(",", keepTypes) : "";

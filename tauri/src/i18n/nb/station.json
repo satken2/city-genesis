@@ -19,6 +19,9 @@
     "passageMode": "Plassering av gangforbindelse",
     "passageMode_elevated": "Over sporene",
     "passageMode_ground": "På bakkenivå",
-    "passageMode_under": "Under sporene"
+    "passageMode_under": "Under sporene",
+    "signPlatform": "Plattform {{n}}",
+    "signExit": "Utgang {{n}}",
+    "signBound": "Mot {{stop}}"
   }
 }

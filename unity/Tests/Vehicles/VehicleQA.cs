@@ -443,7 +443,7 @@ public static partial class VehicleQA
         camera.transform.SetPositionAndRotation(ray.origin, Quaternion.LookRotation(ray.direction,Vector3.forward));
         manager.GetType().GetProperty("Instance").SetValue(null,manager);
         var pick = game.GetType("MovingObjectSelection").GetMethod("Pick",Flags);
-        object PickRide() => pick.Invoke(null,new object[]{camera,ray,false});
+        object PickRide() => pick.Invoke(null,new object[]{camera,ray,false,false});
         var ride = PickRide();
         Check(ride != null && (int)Get(ride,"lineId")==123,"Vehicle selection loses line identity when overlay is absent");
         Check((string)ride.GetType().GetProperty("Cabin").GetValue(ride)=="20","Ride cabin must use the vehicle type, independent of appearance");

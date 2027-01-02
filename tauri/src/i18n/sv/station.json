@@ -19,6 +19,9 @@
     "passageMode": "Gångarnas placering",
     "passageMode_elevated": "Över spåren",
     "passageMode_ground": "Marknivå",
-    "passageMode_under": "Under spåren"
+    "passageMode_under": "Under spåren",
+    "signPlatform": "Plattform {{n}}",
+    "signExit": "Utgång {{n}}",
+    "signBound": "Mot {{stop}}"
   }
 }

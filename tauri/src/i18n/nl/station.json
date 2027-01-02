@@ -19,6 +19,9 @@
     "passageMode": "Plaats van de verbindingsgang",
     "passageMode_elevated": "Boven het spoor",
     "passageMode_ground": "Op maaiveld",
-    "passageMode_under": "Onder het spoor"
+    "passageMode_under": "Onder het spoor",
+    "signPlatform": "Perron {{n}}",
+    "signExit": "Uitgang {{n}}",
+    "signBound": "Richting {{stop}}"
   }
 }

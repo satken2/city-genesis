@@ -19,6 +19,9 @@
     "passageMode": "Posição da passagem",
     "passageMode_elevated": "Sobre as vias férreas",
     "passageMode_ground": "No nível do solo",
-    "passageMode_under": "Sob as vias férreas"
+    "passageMode_under": "Sob as vias férreas",
+    "signPlatform": "Plataforma {{n}}",
+    "signExit": "Saída {{n}}",
+    "signBound": "Sentido {{stop}}"
   }
 }

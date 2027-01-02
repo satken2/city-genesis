@@ -180,6 +180,29 @@ export async function leaveVehicle(): Promise<void> {
 export async function setVehicleManual(manual: boolean): Promise<void> {
   await invoke("send_window_action", { windowType: "vehicle_detail", entity: null, action: "vehicle:manual", params: { manual } });
 }
+/**
+ * Platforms and exits reachable from the station gate where the walker stands. Unity sends it on arrival, on changes, and in reply to
+ * `queryStation`, and closes the window when the walker leaves the gate. stop_id is where a train at that platform heads: its terminal, or
+ * the next stop on lines that never reverse.
+ */
+export type StationState = {
+  name: string | null;
+  gates: {
+    id: string;
+    kind: "platform" | "exit";
+    number: number;
+    services: { line_id: number; stop_id: number }[];
+  }[];
+};
+export const IPC_EVENT_STATION_STATE = "station:state";
+/** Ask Unity to repeat `station:state` for signs that have just started listening. */
+export async function queryStation(): Promise<void> {
+  await invoke("send_window_action", { windowType: "station_signs", entity: null, action: "station:query", params: {} });
+}
+/** Walk to a platform or exit of the station. */
+export async function goToStationGate(gate: string): Promise<void> {
+  await invoke("send_window_action", { windowType: "station_signs", entity: null, action: "station:go", params: { gate } });
+}
 /** Interior mode lifecycle notification from Unity (`interior:state`). */
 export type InteriorStateEvent = {
   active: boolean;

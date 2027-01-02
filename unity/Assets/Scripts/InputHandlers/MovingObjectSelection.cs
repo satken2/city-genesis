@@ -22,13 +22,16 @@ public static class MovingObjectSelection
 
     public static void Cancel() { pending = null; cancelled = false; }
 
-    /// <summary>With citizens false, ignores private cars and pedestrians, whose citizens the core cannot sample while an epoch runs.</summary>
-    public static bool ProcessPointer(Camera cam, bool citizens)
+    /// <summary>
+    /// With citizens false, ignores private cars and pedestrians, whose citizens the core cannot sample while an epoch runs. pedestrians false ignores
+    /// only the latter.
+    /// </summary>
+    public static bool ProcessPointer(Camera cam, bool citizens, bool pedestrians = true)
     {
         var mouse = Mouse.current;
         if (mouse == null) { pending = null; return false; }
         Vector2 point = mouse.position.ReadValue();
-        if (mouse.leftButton.wasPressedThisFrame) { cancelled = false; pressed = point; pending = Pick(cam, cam.ScreenPointToRay(point), citizens); }
+        if (mouse.leftButton.wasPressedThisFrame) { cancelled = false; pressed = point; pending = Pick(cam, cam.ScreenPointToRay(point), citizens, citizens && pedestrians); }
         if (pending == null) return false;
         if ((point - pressed).sqrMagnitude >= 25) cancelled = true;
         if (mouse.leftButton.wasReleasedThisFrame)
@@ -42,7 +45,7 @@ public static class MovingObjectSelection
         return true;
     }
 
-    private static object Pick(Camera cam, Ray ray, bool citizens)
+    private static object Pick(Camera cam, Ray ray, bool citizens, bool pedestrians)
     {
         if (cars == null) cars = Object.FindAnyObjectByType<VehicleManager>();
         if (people == null) people = Object.FindAnyObjectByType<PedestrianManager>();
@@ -58,7 +61,7 @@ public static class MovingObjectSelection
                 if ((citizens || v.vehicleType != Constants.VEHICLE_STANDARD) && cars.RayHit(v, ray, out float d) && d < nearest) { nearest = d; nearestCar = v; }
             if (nearestCar != null) best = cars.CreateRideTarget(nearestCar);
         }
-        if (people != null && citizens)
+        if (people != null && pedestrians)
         {
             people.CollectPickTargets(peopleTargets, frustum);
             foreach (var p in peopleTargets)

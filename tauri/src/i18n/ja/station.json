@@ -19,6 +19,9 @@
     "passageMode": "通路の配置",
     "passageMode_elevated": "線路の上",
     "passageMode_ground": "地上",
-    "passageMode_under": "線路の下"
+    "passageMode_under": "線路の下",
+    "signPlatform": "{{n}}番ホーム",
+    "signExit": "出口{{n}}",
+    "signBound": "{{stop}}方面"
   }
 }

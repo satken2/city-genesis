@@ -19,6 +19,9 @@
     "passageMode": "Rozmieszczenie przejścia",
     "passageMode_elevated": "Nad torami",
     "passageMode_ground": "Naziemne",
-    "passageMode_under": "Pod torami"
+    "passageMode_under": "Pod torami",
+    "signPlatform": "Peron {{n}}",
+    "signExit": "Wyjście {{n}}",
+    "signBound": "Kierunek: {{stop}}"
   }
 }

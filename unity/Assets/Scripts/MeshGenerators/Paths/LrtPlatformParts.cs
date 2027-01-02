@@ -38,6 +38,7 @@ public static class LrtPlatformParts
 
     private const float SLAB_STEP = 1f;             // Cross-section interval for fallback slabs.
     private const float SLAB_BOTTOM_BELOW_SPLINE = .3f; // Fallback slab bottom, deep enough to absorb terrain variation.
+    private const float DECK_STEP = 5f;             // Point interval of the walkable surface.
     private const float END_TOLERANCE = .01f;           // Distance treating rendering-section endpoints as deck endpoints.
 
     /// <summary>
@@ -234,6 +235,7 @@ public static class LrtPlatformParts
                             typeBase + "/lrt_platform", stretchToWidth: false, clipFrom: from, clipTo: to, compensatePivot: false,
                             maxTileLength: 0f, roadSurface: false, sectionLod: false);
                     else BuildSlab(parent, spline, from, to, side, inner, outer, surface);
+                    PublishDeck(parent, spline, path, piece, side * (inner + outer) * .5f, width * .5f, surface);
                     float rampLateral = side * (inner + width * .5f);
                     if (piece.RampAtFrom) PlaceRamp(parent, end, spline, from, false, rampLateral, railTop);
                     if (piece.RampAtTo) PlaceRamp(parent, end, spline, to, true, rampLateral, railTop);
@@ -246,6 +248,22 @@ public static class LrtPlatformParts
                         PlaceShelter(parent, shelter, spline, center, side, outer - shelterBack, surface);
                 }
             }
+    }
+
+    private static void PublishDeck(GameObject parent, SplineComputer spline, PathSummary path, Span piece, float lateral, float half, float surface)
+    {
+        int steps = Mathf.Max(1, Mathf.CeilToInt(piece.Length / DECK_STEP));
+        var middle = new Vector3[steps + 1];
+        var across = new Vector3[steps + 1];
+        var halves = new float[steps + 1];
+        for (int i = 0; i <= steps; i++)
+        {
+            SplineSample sample = spline.Evaluate(Percent(spline, Mathf.Lerp(piece.From, piece.To, (float)i / steps)));
+            across[i] = Vector3.Cross(Vector3.up, Vector3.ProjectOnPlane(sample.forward, Vector3.up)).normalized;
+            middle[i] = sample.position + across[i] * lateral + Vector3.up * surface;
+            halves[i] = half;
+        }
+        PlatformDecks.Add(parent, path, middle, across, halves);
     }
 
     private static double Percent(SplineComputer spline, float distance) =>

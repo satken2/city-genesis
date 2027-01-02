@@ -19,6 +19,9 @@
     "passageMode": "Kulkuyhteyden sijoitus",
     "passageMode_elevated": "Raiteiden yläpuolella",
     "passageMode_ground": "Maantaso",
-    "passageMode_under": "Raiteiden alapuolella"
+    "passageMode_under": "Raiteiden alapuolella",
+    "signPlatform": "Laituri {{n}}",
+    "signExit": "Uloskäynti {{n}}",
+    "signBound": "Suunta: {{stop}}"
   }
 }

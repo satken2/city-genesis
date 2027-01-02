@@ -1,0 +1,53 @@
+.station-signs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.station-signs__name {
+  margin: 0 0 2px;
+  font-size: 1.15rem;
+  color: var(--ui-heading-fg);
+}
+
+.station-signs__gate {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: var(--ui-card-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.station-signs__gate:hover {
+  background: var(--ui-key-hover);
+}
+
+.station-signs__number {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.station-signs__service {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.station-signs__line {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.station-signs__bound {
+  margin-inline-start: auto;
+}

@@ -106,12 +106,14 @@ public abstract class RideTarget
 
 /// <summary>
 /// Vehicle clicked in the 3D view: reports it to the vehicle panel (vehicle:state) and rides it with the camera on the panel's request.
-/// While riding, only the vehicle panel stays visible because it switches views; leaving hands over the camera at the current location.
+/// While riding, only the vehicle panel stays visible because it switches views. Getting off goes on by foot from the nearest platform or sidewalk;
+/// without one nearby, or when something else takes over, the camera stays at the current location.
 /// </summary>
 [DefaultExecutionOrder(100)]
 public sealed class VehicleRide : MonoBehaviour
 {
     private static readonly string[] PanelWindow = { "vehicle_detail" };
+    private const float AlightRadius = 300f;    // How far away someone getting off may be put down (m).
     private const float StateInterval = .25f;   // Interval for checking whether vehicle:state has changed.
     // Match InteriorMode's look-around feel (MayorOfficeBuilder).
     private const float LookSensitivity = .14f;
@@ -189,12 +191,16 @@ public sealed class VehicleRide : MonoBehaviour
     /// <summary>Reply to a newly opened panel, or repeat the last state after the vehicle is gone.</summary>
     public void SendState() => EmitState(true);
 
-    /// <summary>The panel closed, or another vehicle was selected. Stop riding at the current location and return the vehicle to normal traffic.</summary>
-    public void Clear() => Clear(true);
+    /// <summary>The panel closed, or another vehicle was selected. Get off and return the vehicle to normal traffic.</summary>
+    public void Clear()
+    {
+        GetOff();
+        Clear(true);
+    }
 
     private void Clear(bool handOverView)
     {
-        Leave(handOverView);
+        Leave(handOverView, false);
         target?.Deselected();
         target = null;
         state["alive"] = false;
@@ -259,7 +265,6 @@ public sealed class VehicleRide : MonoBehaviour
         target.SetManual(enabled);
         if (!target.Alive)
         {
-            Leave();
             Clear();
             return;
         }
@@ -310,9 +315,13 @@ public sealed class VehicleRide : MonoBehaviour
         return true;
     }
 
-    public void Leave() => Leave(true);
+    /// <summary>The player gets off, or the ride is over.</summary>
+    public void GetOff() => Leave(true, true);
 
-    private void Leave(bool handOverView)
+    /// <summary>Something else takes over from the ride.</summary>
+    public void Leave() => Leave(true, false);
+
+    private void Leave(bool handOverView, bool onFoot)
     {
         if (!riding) return;
         bool wasInCabin = cabin != null && cabin.Visible;
@@ -335,7 +344,9 @@ public sealed class VehicleRide : MonoBehaviour
         if (cam != null)
         {
             cam.fieldOfView = savedFov; cam.nearClipPlane = savedNear;
-            if (handOverView && CameraController.Instance != null)
+            bool walking = onFoot && CameraController.Instance != null && Alighting.TryFind(position, AlightRadius, out Vector3 feet)
+                && CameraController.Instance.StartWalk(feet, exitRotation.eulerAngles.y);
+            if (handOverView && !walking && CameraController.Instance != null)
             {
                 exitPosition = CameraController.Instance.ClampToCityBoundary(exitPosition);
                 exitPosition.y = Mathf.Max(exitPosition.y, Utils.GetPathSurfaceHeight(exitPosition) + 2f);
@@ -352,8 +363,8 @@ public sealed class VehicleRide : MonoBehaviour
         BindEvents();
         if (target == null) return;
         if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted()) { ResetSession(); return; }
-        if (riding && (!target.Alive || CitizenFollow.IsFollowing
-            || (Application.isFocused && InputUtil.KeyWasPressedThisFrame(Key.Escape)))) Leave();
+        if (riding && CitizenFollow.IsFollowing) Leave();
+        else if (riding && (!target.Alive || (Application.isFocused && InputUtil.KeyWasPressedThisFrame(Key.Escape)))) GetOff();
         if (!target.Alive)
         {
             EmitState(false);

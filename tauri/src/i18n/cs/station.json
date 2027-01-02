@@ -19,6 +19,9 @@
     "passageMode": "Umístění spojovací chodby",
     "passageMode_elevated": "Nad kolejemi",
     "passageMode_ground": "Na úrovni terénu",
-    "passageMode_under": "Pod kolejemi"
+    "passageMode_under": "Pod kolejemi",
+    "signPlatform": "Nástupiště {{n}}",
+    "signExit": "Východ {{n}}",
+    "signBound": "Směr: {{stop}}"
   }
 }

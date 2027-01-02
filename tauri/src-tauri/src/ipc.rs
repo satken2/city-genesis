@@ -864,6 +864,13 @@ pub fn handle_incoming_message(
             // Forward the state of the vehicle clicked in 3D (what it carries, where it is heading, the ride view) to the vehicle panel.
             let _ = app.emit("vehicle:state", envelope.payload);
         }
+        "station:state" => {
+            // Forward the platforms and exits reachable from where the walker stands to the station signs.
+            let _ = app.emit("station:state", envelope.payload);
+        }
+        "station:left" => {
+            window::close_windows_by_type(app, state, "station_signs");
+        }
         "citizen:pick_failed" => {
             // Reason the citizen associated with a clicked vehicle or pedestrian could not be inferred. The persistent cockpit displays a notification.
             let _ = app.emit_to(window::LABEL_COCKPIT, "citizen:pick_failed", envelope.payload);

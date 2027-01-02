@@ -19,6 +19,9 @@
     "passageMode": "Разположение на прохода",
     "passageMode_elevated": "Над коловозите",
     "passageMode_ground": "На нивото на терена",
-    "passageMode_under": "Под коловозите"
+    "passageMode_under": "Под коловозите",
+    "signPlatform": "Перон {{n}}",
+    "signExit": "Изход {{n}}",
+    "signBound": "Посока: {{stop}}"
   }
 }

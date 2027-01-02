@@ -19,6 +19,9 @@
     "passageMode": "Amplasarea pasajului",
     "passageMode_elevated": "Deasupra căii ferate",
     "passageMode_ground": "La sol",
-    "passageMode_under": "Sub calea ferată"
+    "passageMode_under": "Sub calea ferată",
+    "signPlatform": "Peronul {{n}}",
+    "signExit": "Ieșirea {{n}}",
+    "signBound": "Direcția {{stop}}"
   }
 }

@@ -19,6 +19,9 @@
     "passageMode": "Ubicación del pasaje",
     "passageMode_elevated": "Sobre las vías férreas",
     "passageMode_ground": "A nivel del suelo",
-    "passageMode_under": "Bajo las vías férreas"
+    "passageMode_under": "Bajo las vías férreas",
+    "signPlatform": "Andén {{n}}",
+    "signExit": "Salida {{n}}",
+    "signBound": "Dirección {{stop}}"
   }
 }

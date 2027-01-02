@@ -19,6 +19,9 @@
     "passageMode": "통로 배치",
     "passageMode_elevated": "선로 위",
     "passageMode_ground": "지상",
-    "passageMode_under": "선로 아래"
+    "passageMode_under": "선로 아래",
+    "signPlatform": "{{n}}번 승강장",
+    "signExit": "{{n}}번 출구",
+    "signBound": "{{stop}} 방면"
   }
 }

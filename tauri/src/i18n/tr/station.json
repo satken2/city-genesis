@@ -19,6 +19,9 @@
     "passageMode": "Geçit yerleşimi",
     "passageMode_elevated": "Hattın üstünde",
     "passageMode_ground": "Zemin seviyesi",
-    "passageMode_under": "Hattın altında"
+    "passageMode_under": "Hattın altında",
+    "signPlatform": "{{n}}. peron",
+    "signExit": "{{n}}. çıkış",
+    "signBound": "{{stop}} yönü"
   }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using GeneratedModels;
 using UnityEngine;
 
 /// <summary>
@@ -8,6 +9,20 @@ using UnityEngine;
 /// </summary>
 public sealed partial class TransitVehicleManager
 {
+    /// <summary>
+    /// The next stop where a train on this journey reverses, or null on loop lines. While it stands at the end of the journey, look past that
+    /// stop's own reversal.
+    /// </summary>
+    public static int? Terminal(List<TransitJourney> journeys, int journey, bool stopped)
+    {
+        for (int i = stopped ? 2 : 1; i <= journeys.Count + 1; i++)
+        {
+            var next = journeys[(journey + i) % journeys.Count];
+            if (next.turnback) return next.from_stop_id;
+        }
+        return null;
+    }
+
     public RideTarget CreateRideTarget(int lineId, int train) => new TransitTarget(this, lineId, train);
 
     private sealed class TransitTarget : RideTarget
@@ -113,15 +128,7 @@ public sealed partial class TransitVehicleManager
             state["capacity"] = known ? capacity : null;
             state["stopped"] = stopped;
             state["next_stop_id"] = journeys[journey].to_stop_id;
-            state["terminal_stop_id"] = null;
-            // The terminal is the next stop where the train reverses. While standing at a stop, look past that stop's own reversal.
-            for (int i = stopped ? 2 : 1; i <= journeys.Count + 1; i++)
-            {
-                var next = journeys[(journey + i) % journeys.Count];
-                if (!next.turnback) continue;
-                state["terminal_stop_id"] = next.from_stop_id;
-                break;
-            }
+            state["terminal_stop_id"] = Terminal(journeys, journey, stopped);
         }
     }
 }

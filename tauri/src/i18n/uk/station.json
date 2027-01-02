@@ -19,6 +19,9 @@
     "passageMode": "Розташування переходу",
     "passageMode_elevated": "Над коліями",
     "passageMode_ground": "Наземний",
-    "passageMode_under": "Під коліями"
+    "passageMode_under": "Під коліями",
+    "signPlatform": "Платформа {{n}}",
+    "signExit": "Вихід {{n}}",
+    "signBound": "Напрямок: {{stop}}"
   }
 }

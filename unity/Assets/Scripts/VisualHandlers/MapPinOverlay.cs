@@ -39,7 +39,7 @@ public sealed class MapPinOverlay : MonoBehaviour
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
-        mesh = BuildMesh();
+        mesh = InvertedPyramid.Create("MapPin", PinHeight, PinHalfWidth);
         shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
         TerrainManager.OnTerrainTileReady += OnTerrainTileReady;
         var ipc = IpcClient.Instance;
@@ -94,41 +94,5 @@ public sealed class MapPinOverlay : MonoBehaviour
     private static Vector3 SurfacePoint(Pin pin)
     {
         return new Vector3(pin.x, Utils.GetPathSurfaceHeight(new Vector3(pin.x, 1000f, pin.z)), pin.z);
-    }
-
-    /// <summary>Inverted square pyramid with its tip at the origin. Faces have separate vertices for flat shading.</summary>
-    private static Mesh BuildMesh()
-    {
-        var tip = Vector3.zero;
-        var corners = new[]
-        {
-            new Vector3(-PinHalfWidth, PinHeight, -PinHalfWidth),
-            new Vector3(PinHalfWidth, PinHeight, -PinHalfWidth),
-            new Vector3(PinHalfWidth, PinHeight, PinHalfWidth),
-            new Vector3(-PinHalfWidth, PinHeight, PinHalfWidth),
-        };
-        var vertices = new List<Vector3>();
-        var normals = new List<Vector3>();
-        var triangles = new List<int>();
-        void AddTriangle(Vector3 a, Vector3 b, Vector3 c)
-        {
-            var normal = Vector3.Cross(b - a, c - a).normalized;
-            foreach (var v in new[] { a, b, c })
-            {
-                triangles.Add(vertices.Count);
-                vertices.Add(v);
-                normals.Add(normal);
-            }
-        }
-        for (int i = 0; i < 4; i++) AddTriangle(corners[i], corners[(i + 1) % 4], tip);
-        AddTriangle(corners[0], corners[3], corners[2]);
-        AddTriangle(corners[0], corners[2], corners[1]);
-
-        var result = new Mesh { name = "MapPin" };
-        result.SetVertices(vertices);
-        result.SetNormals(normals);
-        result.SetTriangles(triangles, 0);
-        result.RecalculateBounds();
-        return result;
     }
 }

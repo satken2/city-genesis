@@ -19,6 +19,9 @@
     "passageMode": "Posizione del passaggio",
     "passageMode_elevated": "Sopra i binari",
     "passageMode_ground": "A livello del suolo",
-    "passageMode_under": "Sotto i binari"
+    "passageMode_under": "Sotto i binari",
+    "signPlatform": "Banchina {{n}}",
+    "signExit": "Uscita {{n}}",
+    "signBound": "Direzione {{stop}}"
   }
 }

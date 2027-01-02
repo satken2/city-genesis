@@ -19,6 +19,9 @@
     "passageMode": "موضع الممر",
     "passageMode_elevated": "فوق السكة",
     "passageMode_ground": "على مستوى الأرض",
-    "passageMode_under": "تحت السكة"
+    "passageMode_under": "تحت السكة",
+    "signPlatform": "الرصيف {{n}}",
+    "signExit": "المخرج {{n}}",
+    "signBound": "باتجاه {{stop}}"
   }
 }
