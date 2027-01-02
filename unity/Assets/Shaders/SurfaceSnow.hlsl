@@ -1,6 +1,8 @@
 #ifndef CITY_SURFACE_SNOW_INCLUDED
 #define CITY_SURFACE_SNOW_INCLUDED
 
+#include "Assets/Shaders/TerrainHeightmapConform.hlsl"
+
 float _CitySnowCover;
 static const half3 SnowAlbedo = half3(.72, .79, .87);
 // 車道は薄雪が残りにくい。積もり始めと雪解けで同じ境目を使う。
@@ -17,11 +19,19 @@ float SnowNoise(float2 p)
     return lerp(lerp(corners.x, corners.y, f.x), lerp(corners.z, corners.w, f.x), f.y) - .5;
 }
 
+// Underground platforms and tunnels stay clear. Cuttings lie a little below the sampled ground, so leave them a margin.
+bool IsUnderground(float3 positionWS)
+{
+    float2 uv = (positionWS.xz - _MapOriginXZ.xy) / _TerrainHeightmapSize.xy;
+    return _GpuTerrainConform > .5 && all(uv > 0) && all(uv < 1) && positionWS.y < SampleTerrainHeight(positionWS) - 2;
+}
+
 // 模様は地物の継ぎ目をまたいで固定し、溶ける時も同じ場所に雪が残るようにする。
 half SnowCoverage(float3 positionWS, half up, half retention, half threshold = 0)
 {
     UNITY_BRANCH
     if (_CitySnowCover <= threshold || up <= .2 || retention <= 0) return 0;
+    if (IsUnderground(positionWS)) return 0;
     half amount = saturate((_CitySnowCover - threshold) * retention * smoothstep(.2h, .93h, up));
     // 正投影ではカメラの距離と表示倍率が独立する。画素が占めるおよその幅を投影行列から求める。
     float depth = lerp(distance(positionWS, GetCameraPositionWS()), 1, unity_OrthoParams.w);

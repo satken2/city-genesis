@@ -109,6 +109,10 @@ public static class VehicleRide
     public static bool TryGetWindowOutward(out Vector3 origin, out Vector3 outward)
     { origin = outward = default; return false; }
 }
+public static class LodCamera
+{
+    public static bool Street;
+}
 public static class NightLights
 {
     public static float Level = -1f;

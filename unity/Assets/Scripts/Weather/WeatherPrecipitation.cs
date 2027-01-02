@@ -4,6 +4,7 @@ using UnityEngine.Rendering;
 /// <summary>
 /// Spawn rain/snow only near the camera, keeping rendering cost independent of city size.
 /// Accept continuous intensity from 0 to 3 and interpolate precipitation between weather states during transitions.
+/// Nothing falls indoors: behind a window the particles stay outside it, and elsewhere they are not drawn below a roof (<see cref="PrecipitationCover"/>).
 /// </summary>
 public sealed class WeatherPrecipitation : MonoBehaviour
 {
@@ -20,6 +21,11 @@ public sealed class WeatherPrecipitation : MonoBehaviour
     /// <summary>Prevailing wind (unit, horizontal). Snow and chimney smoke both drift along it.</summary>
     public static readonly Vector3 WindDirection = new Vector3(0.92f, 0f, 0.38f);
 
+    // Sides of the squares the particles start in, and how far rain is blown while it falls.
+    private const float RainArea = 60f, SnowArea = 80f, RainLife = 3f, ViewAhead = 20f, WindowGap = 3f;
+    private static readonly Vector3 RainWind = new Vector3(1.4f, 0f, 0.6f);
+
+    private readonly PrecipitationCover cover = new();
     private ParticleSystem rain, snow;
     private Material rainMaterial, snowMaterial;
     private Camera view;
@@ -37,13 +43,13 @@ public sealed class WeatherPrecipitation : MonoBehaviour
         {
             var shape = rain.shape;
             shape.shapeType = ParticleSystemShapeType.Box;
-            shape.scale = new Vector3(60f, 60f, 1f);
+            shape.scale = new Vector3(RainArea, RainArea, 1f);
             var main = rain.main;
-            main.startLifetime = 3f;
+            main.startLifetime = RainLife;
             var velocity = rain.velocityOverLifetime;
             velocity.enabled = true;
             velocity.space = ParticleSystemSimulationSpace.World;
-            velocity.x = 1.4f; velocity.y = 0f; velocity.z = 0.6f;
+            velocity.x = RainWind.x; velocity.y = 0f; velocity.z = RainWind.z;
             var renderer = rain.GetComponent<ParticleSystemRenderer>();
             renderer.renderMode = ParticleSystemRenderMode.Stretch;
             renderer.velocityScale = 0.035f;
@@ -54,7 +60,7 @@ public sealed class WeatherPrecipitation : MonoBehaviour
             // Spawn snow within a 26m-high box and use short lifetimes. Slow descent from above would require long lifetimes and excessive particle counts.
             var shape = snow.shape;
             shape.shapeType = ParticleSystemShapeType.Box;
-            shape.scale = new Vector3(80f, 80f, 26f);
+            shape.scale = new Vector3(SnowArea, SnowArea, 26f);
             shape.randomDirectionAmount = 0.1f;
             var main = snow.main;
             main.startColor = new Color(0.94f, 0.96f, 1f, 0.9f);
@@ -170,32 +176,35 @@ public sealed class WeatherPrecipitation : MonoBehaviour
         if (view == null || !view.isActiveAndEnabled) view = Camera.main;
         bool started = view != null && GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted();
         if (!started || InteriorMode.IsIsolatedStage) { StopAll(); return; }
-        // Keep rain/snow particles outside the window when viewing a room inside a building or riding inside a vehicle.
-        Vector3 focus = InteriorMode.TryGetWindowOutward(out Vector3 winOrigin, out Vector3 winOutward)
-            || VehicleRide.TryGetWindowOutward(out winOrigin, out winOutward)
-            ? winOrigin + winOutward * 36f
-            : view.transform.position + view.transform.forward * 20f;
-        Place(rain, ref rainEmitting, rainLevel > 0.01f && visibility > 0.01f, focus + Vector3.up * 22f);
-        // Shift upwind by the expected wind drift so drifting snow collects around the camera.
-        Vector3 snowAnchor = focus + Vector3.up * 4f - SnowWindVector() * Curve(SnowLife, snowLevel) * 0.5f;
-        Place(snow, ref snowEmitting, snowLevel > 0.01f && visibility > 0.01f, snowAnchor);
-    }
+        bool raining = rainLevel > 0.01f && visibility > 0.01f, snowing = snowLevel > 0.01f && visibility > 0.01f;
+        bool indoors = InteriorMode.TryGetWindowOutward(out Vector3 window, out Vector3 outward) || VehicleRide.TryGetWindowOutward(out window, out outward);
+        Vector3 snowDrift = SnowWindVector() * Curve(SnowLife, snowLevel);
+        // The snow starts upwind by half of its drift, so that it gathers around the camera.
+        Place(rain, ref rainEmitting, raining, RainArea * .5f + RainWind.magnitude * RainLife, Vector3.up * 22f);
+        Place(snow, ref snowEmitting, snowing, (SnowArea + snowDrift.magnitude) * .5f, Vector3.up * 4f - snowDrift * .5f);
+        cover.Refresh(view, (raining || snowing) && !indoors && LodCamera.Street);
 
-    private void Place(ParticleSystem system, ref bool emitting, bool active, Vector3 position)
-    {
-        if (system == null) return;
-        system.transform.SetPositionAndRotation(position, Quaternion.Euler(90f, 0f, 0f));
-        if (active == emitting) return;
-        emitting = active;
-        // When precipitation stops, stop only emission and let airborne particles finish their lifetimes.
-        if (active) { PauseableParticles.Play(system); cleared = false; }
-        else system.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        // reach: how far from the middle of its square a particle can get, toward the window.
+        void Place(ParticleSystem system, ref bool emitting, bool active, float reach, Vector3 offset)
+        {
+            if (system == null) return;
+            // Behind a window the square stands parallel to it, just far enough out for nothing to drift in.
+            Vector3 focus = indoors ? window + outward * (reach + WindowGap) : view.transform.position + view.transform.forward * ViewAhead;
+            float yaw = indoors ? Mathf.Atan2(outward.x, outward.z) * Mathf.Rad2Deg : 0f;
+            system.transform.SetPositionAndRotation(focus + offset, Quaternion.Euler(90f, yaw, 0f));
+            if (active == emitting) return;
+            emitting = active;
+            // When precipitation stops, stop only emission and let airborne particles finish their lifetimes.
+            if (active) { PauseableParticles.Play(system); cleared = false; }
+            else system.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
     }
 
     /// <summary>Outside gameplay or when disabled, immediately clear all remaining airborne particles.</summary>
     private void StopAll()
     {
         rainEmitting = snowEmitting = false;
+        cover.Refresh(view, false);
         if (cleared) return;
         cleared = true;
         if (rain != null) rain.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -210,5 +219,6 @@ public sealed class WeatherPrecipitation : MonoBehaviour
         if (snow != null) Destroy(snow.gameObject);
         if (rainMaterial != null) Destroy(rainMaterial);
         if (snowMaterial != null) Destroy(snowMaterial);
+        cover.Dispose();
     }
 }

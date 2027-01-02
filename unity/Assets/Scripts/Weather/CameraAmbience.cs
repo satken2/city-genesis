@@ -42,8 +42,9 @@ public sealed class CameraAmbience : MonoBehaviour
             && GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted() && GameStateManager.Instance.IsWorldVisible;
         if (!active) { StopAudio(); return; }
         var position = camera.transform.position;
-        float proximity = Proximity(RelativeHeight(position.y, Utils.GetGroundHeight(position)));
-        float rain = WeatherController.Instance == null ? 0f : WeatherController.Instance.RainAmount;
+        float ground = Utils.GetGroundHeight(position), proximity = Proximity(RelativeHeight(position.y, ground));
+        // Rain is not heard on underground platforms or in tunnels.
+        float rain = WeatherController.Instance == null || position.y < ground ? 0f : WeatherController.Instance.RainAmount;
         for (int i = 0; i < sources.Length; i++)
         {
             gains[i] = Mathf.MoveTowards(gains[i], TargetGain(i, proximity, rain), Time.unscaledDeltaTime / 1.5f);
