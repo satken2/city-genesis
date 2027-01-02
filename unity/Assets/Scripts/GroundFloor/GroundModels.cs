@@ -8,6 +8,7 @@ public sealed class GroundPart
     public Vector3[] vertices, normals;
     public Vector4[] tangents;
     public Vector2[] uv;
+    public Color32[] colors;                                      // Empty unless the part has leaves, whose shade and cut-out are kept here.
     public int[][] triangles;
     public Material[] materials;
     public Bounds bounds;
@@ -20,7 +21,7 @@ public sealed class GroundPart
         var mesh = filter.sharedMesh;
         var part = new GroundPart
         {
-            vertices = mesh.vertices, normals = mesh.normals, tangents = mesh.tangents, uv = mesh.uv, bounds = mesh.bounds,
+            vertices = mesh.vertices, normals = mesh.normals, tangents = mesh.tangents, uv = mesh.uv, colors = mesh.colors32, bounds = mesh.bounds,
             triangles = new int[mesh.subMeshCount][], materials = filter.GetComponent<MeshRenderer>().sharedMaterials,
         };
         for (int i = 0; i < part.triangles.Length; i++) part.triangles[i] = mesh.GetTriangles(i);

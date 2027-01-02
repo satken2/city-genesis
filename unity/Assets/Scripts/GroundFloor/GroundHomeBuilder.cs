@@ -118,12 +118,13 @@ public sealed class GroundHomeBuilder : GroundFrontBuilder
             if (mark.StartsWith("hall", System.StringComparison.Ordinal))
             {
                 var hall = GroundModels.Part("front/" + mark);
-                lobby.Add(hall, At(site.door, 0f, 0f), Fit(hall, opening.x, opening.y));
+                lobby.Add(hall, At(site.door - at.x, -at.z, at.y), Fit(hall, opening.x, opening.y));
             }
             else if (mark.StartsWith("plate_", System.StringComparison.Ordinal)) NamePlate(place, site.outward, size.x, size.y, finish);
             else if (mark.StartsWith("letters_", System.StringComparison.Ordinal)) Letters(place, size.x, size.y, finish);
             else if (mark == "stone") NameStone(half);
         }
+        if (portal.markers.ContainsKey("attended")) return;      // A caretaker keeps the front clear.
         // Bicycles along the wall, on the side with more room first.
         int parked = 2 + random.Next(4);
         foreach (int s in new[] { -1, 1 })

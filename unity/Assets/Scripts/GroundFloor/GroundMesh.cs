@@ -53,6 +53,7 @@ public sealed class GroundMesh
     private readonly List<Vector3> vertices = new(), normals = new();
     private readonly List<Vector4> tangents = new();
     private readonly List<Vector2> uv = new();
+    private readonly List<Color32> colors = new();                // Reaches as far as the last part that has colors; white from there on.
 
     /// <param name="resolve">Material drawn for a material of the parts and surfaces.</param>
     public GroundMesh(Func<Material, Material> resolve) => this.resolve = resolve;
@@ -142,6 +143,11 @@ public sealed class GroundMesh
                 tangents.Add(turned);
             }
             uv.AddRange(part.uv);
+            if (part.colors.Length > 0)
+            {
+                Whiten(first);
+                colors.AddRange(part.colors);
+            }
             for (int i = 0; i < p.slots.Length; i++)
             {
                 var target = triangles[p.slots[i]];
@@ -152,6 +158,11 @@ public sealed class GroundMesh
             }
         }
         placements.Clear();
+    }
+
+    private void Whiten(int count)
+    {
+        while (colors.Count < count) colors.Add(new Color32(255, 255, 255, 255));
     }
 
     private readonly List<int> piece = new(), rest = new();
@@ -205,6 +216,11 @@ public sealed class GroundMesh
 
     private int Between(int a, int b, float t)
     {
+        if (colors.Count > Mathf.Max(a, b))
+        {
+            Whiten(vertices.Count);
+            colors.Add(Color32.Lerp(colors[a], colors[b], t));
+        }
         vertices.Add(Vector3.Lerp(vertices[a], vertices[b], t));
         normals.Add(Vector3.Lerp(normals[a], normals[b], t).normalized);
         tangents.Add(Vector4.Lerp(tangents[a], tangents[b], t));
@@ -225,6 +241,11 @@ public sealed class GroundMesh
         mesh.SetNormals(normals);
         mesh.SetTangents(tangents);
         mesh.SetUVs(0, uv);
+        if (colors.Count > 0)
+        {
+            Whiten(vertices.Count);
+            mesh.SetColors(colors);
+        }
         mesh.subMeshCount = triangles.Count;
         for (int i = 0; i < triangles.Count; i++) mesh.SetTriangles(triangles[i], i, false);
         mesh.RecalculateBounds();
