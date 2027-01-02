@@ -593,7 +593,9 @@ export function Cockpit() {
             onPointerLeave={cancelExecuteHold}
             onPointerCancel={cancelExecuteHold}
           >
-            <img src={iconUrl("menu_execute.png")} alt="" className="cockpit-epoch-img" draggable={false} />
+            <svg className="cockpit-epoch-img rtl-mirror" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 5v14l9-7ZM12 5v14l9-7Z" />
+            </svg>
             {executeHolding && (
               <svg className="cockpit-epoch-hold" viewBox="0 0 52 36" aria-hidden="true">
                 <path

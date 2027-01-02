@@ -382,7 +382,6 @@
   width: 28px;
   height: auto;
   pointer-events: none;
-  filter: var(--ui-key-on-icon-filter);
 }
 
 /* 長押しの間、枠線が上の中央から左回りに伸びる。長さは Cockpit.tsx の EXECUTE_HOLD_MS で、1周すると開始する。 */
