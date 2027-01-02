@@ -13,22 +13,27 @@ public sealed class PlatformDecks : MonoBehaviour
     private const float EndSlack = .5f;       // Platforms continuing from one path to the next may leave a small gap.
 
     /// <summary>
-    /// A board on a platform whose two faces are painted with city data. The pose is its center with +Z or +X across the faces, whichever of them the
-    /// size is smaller along.
+    /// A board whose two faces are painted with city data. The pose is its center, and the size is along its axes. The faces look along X when sideways,
+    /// otherwise along Z.
     /// </summary>
     public readonly struct Sign
     {
         public readonly string face;
         public readonly Vector3 center, size;
         public readonly Quaternion rotation;
+        public readonly bool sideways;
 
-        public Sign(string face, Vector3 center, Quaternion rotation, Vector3 size)
+        public Sign(string face, Vector3 center, Quaternion rotation, Vector3 size, bool sideways)
         {
             this.face = face;
             this.center = center;
             this.rotation = rotation;
             this.size = size;
+            this.sideways = sideways;
         }
+
+        /// <summary>A board given as a marker of a model. Its faces are across its thinner side.</summary>
+        public Sign(string face, Vector3 center, Quaternion rotation, Vector3 size) : this(face, center, rotation, size, size.x < size.z) { }
     }
 
     /// <summary>One continuous platform surface around its center line. Every array has one entry per point of that line.</summary>

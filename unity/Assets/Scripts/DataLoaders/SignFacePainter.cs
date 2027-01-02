@@ -277,17 +277,16 @@ public static class SignFacePainter
         return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
     }
 
-    /// <summary>The next departures, lit on black.</summary>
-    internal static RenderTexture PaintDepartures(IReadOnlyList<(Color color, string line, string bound, string time)> rows, int width, int height)
+    /// <summary>The next departures, lit on black, with room for the given number of lines. number is the platform, or 0 to leave it out.</summary>
+    internal static RenderTexture PaintDepartures(IReadOnlyList<(Color color, string line, string bound, string time, int number)> rows, int lines, int width, int height)
     {
-        var all = new System.Text.StringBuilder();
+        var all = new System.Text.StringBuilder("0123456789");
         foreach (var row in rows) all.Append(row.line).Append(row.bound).Append(row.time);
         var font = Glyphs(all.ToString());
         if (font == null) return null;
         var shapes = new Builder();
         var text = new Builder();
         shapes.Rect(0, 0, width, height, new Color32(6, 7, 8, 255));
-        const int lines = 2;
         float pitch = (float)height / lines, size = pitch * .66f;
         for (int i = 0; i < Mathf.Min(lines, rows.Count); i++)
         {
@@ -295,8 +294,89 @@ public static class SignFacePainter
             // Line colors are made for paint; lit ones have to be bright.
             Color.RGBToHSV(rows[i].color, out float hue, out float saturation, out _);
             Left(text, font, rows[i].line, width * .02f, middle, width * .30f, size, Color.HSVToRGB(hue, Mathf.Min(saturation, .75f), 1f));
-            Left(text, font, rows[i].bound, width * .35f, middle, width * .42f, size, BoardAmber);
-            Right(text, font, rows[i].time, width * .98f, middle, width * .19f, size, BoardAmber);
+            Left(text, font, rows[i].bound, width * .35f, middle, width * (rows[i].number > 0 ? .38f : .42f), size, BoardAmber);
+            bool numbered = rows[i].number > 0;
+            Right(text, font, rows[i].time, width * (numbered ? .88f : .98f), middle, width * (numbered ? .13f : .19f), size, BoardAmber);
+            if (numbered) Right(text, font, rows[i].number.ToString(), width * .98f, middle, width * .07f, size, Color.white);
+        }
+        return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
+    }
+
+    /// <summary>Over the gates: each platform with a line at it and where it heads, side by side.</summary>
+    internal static RenderTexture PaintGates(IReadOnlyList<(int number, Color color, string line, string bound)> cells, int width, int height)
+    {
+        var all = new System.Text.StringBuilder("0123456789");
+        foreach (var cell in cells) all.Append(cell.line).Append(cell.bound);
+        var font = Glyphs(all.ToString());
+        if (font == null) return null;
+        var shapes = new Builder();
+        var text = new Builder();
+        shapes.Rect(0, 0, width, height, StationNavy);
+        float pitch = (width - height * .2f) / Mathf.Max(2, cells.Count), half = height * .29f;
+        for (int i = 0; i < cells.Count; i++)
+        {
+            float left = height * .2f + pitch * i, bar = left + half * 2f + height * .09f, from = bar + height * .14f, room = left + pitch - height * .12f - from;
+            shapes.Rect(left, height * .5f - half, left + half * 2f, height * .5f + half, StationPaper);
+            Text(text, font, cells[i].number.ToString(), new Vector2(left + half, height * .5f), half * 1.7f, half * 1.5f, StationNavy);
+            shapes.Rect(bar, height * .23f, bar + height * .07f, height * .77f, cells[i].color);
+            bool alone = string.IsNullOrEmpty(cells[i].bound);
+            Left(text, font, cells[i].line, from, height * (alone ? .5f : .65f), room, height * .25f, Color.white);
+            if (!alone) Left(text, font, cells[i].bound, from, height * .34f, room, height * .18f, Color.white);
+        }
+        return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
+    }
+
+    /// <summary>The lines of a station, each with its color.</summary>
+    internal static RenderTexture PaintRoutes(IReadOnlyList<(Color color, string line)> lines, int width, int height)
+    {
+        var all = new System.Text.StringBuilder();
+        foreach (var line in lines) all.Append(line.line);
+        var font = Glyphs(all.ToString());
+        if (font == null) return null;
+        var shapes = new Builder();
+        var text = new Builder();
+        shapes.Rect(0, 0, width, height, StationNavy);
+        float size = height * .58f, x = height * .4f;
+        foreach (var (color, line) in lines)
+        {
+            if (string.IsNullOrEmpty(line)) continue;
+            float wide = TextWidth(font, line) * size;
+            if (x + size * 1.3f + wide > width) break;
+            shapes.Rect(x, height * .5f - size * .5f, x + size * .55f, height * .5f + size * .5f, color);
+            Left(text, font, line, x + size * .85f, height * .5f, width, size, Color.white);
+            x += size * 1.7f + wide;
+        }
+        return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
+    }
+
+    /// <summary>A diagram of each line around a station: its stops in order, with the one at index here set off. Stops without a name keep their mark.</summary>
+    internal static RenderTexture PaintLines(IReadOnlyList<(Color color, string line, IReadOnlyList<string> stops, int here)> lines, int width, int height)
+    {
+        var all = new System.Text.StringBuilder();
+        foreach (var line in lines)
+        {
+            all.Append(line.line);
+            foreach (string stop in line.stops) all.Append(stop);
+        }
+        var font = Glyphs(all.ToString());
+        if (font == null) return null;
+        var shapes = new Builder();
+        var text = new Builder();
+        shapes.Rect(0, 0, width, height, StationPaper);
+        float pitch = (float)height / Mathf.Max(1, lines.Count), size = Mathf.Min(pitch * .30f, height * .15f), from = width * .20f, to = width * .97f;
+        for (int i = 0; i < lines.Count; i++)
+        {
+            var (color, line, stops, here) = lines[i];
+            float middle = height - pitch * (i + .40f), step = (to - from) / stops.Count, half = size * .16f;
+            Left(text, font, line, width * .02f, middle, width * .15f, size * 1.1f, StationInk);
+            shapes.Rect(from, middle - half, to, middle + half, color);
+            for (int k = 0; k < stops.Count; k++)
+            {
+                float x = from + step * (k + .5f), ring = size * (k == here ? .52f : .40f);
+                shapes.Rect(x - ring, middle - ring, x + ring, middle + ring, color);
+                shapes.Rect(x - ring * .58f, middle - ring * .58f, x + ring * .58f, middle + ring * .58f, k == here ? StationNavy : StationPaper);
+                if (!string.IsNullOrEmpty(stops[k])) Text(text, font, stops[k], new Vector2(x, middle - size * 1.15f), step * .92f, size * .82f, StationInk);
+            }
         }
         return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
     }

@@ -6,15 +6,15 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// What the boards of station platforms say, around the camera: the station's name and its neighbors, the lines at the platform, the next departures, and
-/// posters with a firm of the city; and the marks on the floor where the doors of its trains stop. The boards themselves are platform furniture
-/// (<see cref="PlatformFurnishing"/>), which has plain faces of its own. They stay visible where there is nothing to say, at a distance, and while
+/// What the boards of stations say, around the camera: the station's name and its neighbors, the lines at the platform, the next departures, and
+/// posters with a firm of the city; and the marks on the floor where the doors of its trains stop. The boards themselves belong to the platform furniture
+/// (<see cref="PlatformFurnishing"/>) and the station buildings (<see cref="StationFaces"/>), which have plain faces of their own. They stay visible where there is nothing to say, at a distance, and while
 /// GraphicsConfig.SignText is off.
 ///
 /// Everything comes from data held for drawing. Departures follow the clock the trains are drawn with, so a train arrives when the board says so.
 /// Names are in the language of the city, like those in the streets.
 /// </summary>
-public sealed class PlatformSigns : MonoBehaviour
+public sealed partial class PlatformSigns : MonoBehaviour
 {
     private const float ScanInterval = .5f;
     private const float Range = 60f, RangeKept = 75f;      // Distance from the camera to a platform that gets and keeps its signs.
@@ -80,11 +80,14 @@ public sealed class PlatformSigns : MonoBehaviour
     {
         foreach (var view in views.Values) view.Release();
         views.Clear();
+        foreach (var view in houses.Values) view.Release();
+        houses.Clear();
     }
 
     private void Scan(Camera camera)
     {
         foreach (var view in views.Values) view.seen = false;
+        foreach (var view in houses.Values) view.seen = false;
         stations.Clear();
         near.Clear();
         if (paths == null) paths = FindAnyObjectByType<PathManager>();
@@ -100,15 +103,23 @@ public sealed class PlatformSigns : MonoBehaviour
             near.Sort((a, b) => a.distance.CompareTo(b.distance));
             bool painted = false;
             foreach (var (distance, deck) in near) Show(deck, distance, ref painted);
+            foreach (var faces in StationFaces.Shown)
+                if (Vector3.Distance(faces.transform.position, eye) <= (houses.ContainsKey(faces) ? RangeKept : Range)) Show(faces, ref painted);
         }
-        var gone = new List<(int, Vector3, Vector3)>();
-        foreach (var (key, view) in views)
+        Discard(views);
+        Discard(houses);
+
+        static void Discard<T>(Dictionary<T, View> shown)
         {
-            if (view.seen) continue;
-            view.Release();
-            gone.Add(key);
+            var gone = new List<T>();
+            foreach (var (key, view) in shown)
+            {
+                if (view.seen) continue;
+                view.Release();
+                gone.Add(key);
+            }
+            foreach (var key in gone) shown.Remove(key);
         }
-        foreach (var key in gone) views.Remove(key);
     }
 
     private static (int, Vector3, Vector3) KeyOf(PlatformDecks.Deck deck)
@@ -147,11 +158,16 @@ public sealed class PlatformSigns : MonoBehaviour
         if (paths.GetPathData(deck.path)?.house_path_id is int id && paths.GetPathData(id) is PathSummary house && house.status == Constants.STATUS_ACTIVE)
         {
             station = house.name;
-            if (!stations.TryGetValue(id, out var platforms)) stations[id] = platforms = StationPlatforms.Of(paths, house);
-            var found = platforms.Find(platform => platform.decks.Contains(deck));
+            var found = PlatformsOf(house).Find(platform => platform.decks.Contains(deck));
             if (found != null) return found;
         }
         return StationPlatforms.Alone(deck);
+    }
+
+    private List<StationPlatforms.Platform> PlatformsOf(PathSummary house)
+    {
+        if (!stations.TryGetValue(house.path_id, out var platforms)) stations[house.path_id] = platforms = StationPlatforms.Of(paths, house);
+        return platforms;
     }
 
     private static long ContentOf(PlatformDecks.Deck deck, StationPlatforms.Platform platform, string station)
@@ -185,7 +201,6 @@ public sealed class PlatformSigns : MonoBehaviour
         var images = new Dictionary<string, Material>();
         foreach (var sign in deck.signs)
         {
-            if (sign.face == "board") continue;
             foreach (var side in Sides(sign))
             {
                 var material = Image(sign, side);
@@ -210,17 +225,12 @@ public sealed class PlatformSigns : MonoBehaviour
                 case "guide":
                     var rows = Rows(platform);
                     return rows.Count == 0 && platform.number == 0 ? null : Once("guide", () => SignFacePainter.PaintPlatformGuide(platform.number, rows, width, height));
+                case "board":
+                    return null;                       // Changes all the time (Departures).
                 case "plate":
                     return string.IsNullOrEmpty(station) ? null : Once("plate", () => SignFacePainter.PaintPost(station, width, height));
                 default:
-                    if (!sign.face.StartsWith("poster", StringComparison.Ordinal) || !int.TryParse(sign.face.Substring("poster".Length), out int picture)
-                        || picture >= PosterPictures.Length) return null;
-                    var firm = SignBoards.Firm(new Vector2(sign.center.x, sign.center.z), deck.path * 31 + picture);
-                    var kit = RoadPath.GetOrCreateRoadMaterialByName("MAT_PLATFORM_KIT");
-                    if (firm == null || kit == null) return null;
-                    Rect at = PosterPictures[picture];
-                    var uv = new Rect(at.x / KitSize, 1f - at.yMax / KitSize, at.width / KitSize, at.height / KitSize);
-                    return Once($"{picture}|{firm.name}", () => SignFacePainter.PaintPoster(kit.GetTexture("_BaseMap"), uv, firm.name, PosterStrip, width, height));
+                    return Poster(sign, deck.path, width, height) is var (key, paint) ? Once(key, paint) : null;
             }
         }
 
@@ -229,6 +239,19 @@ public sealed class PlatformSigns : MonoBehaviour
             if (!images.TryGetValue(key, out var material)) images[key] = material = Painted(view, paint(), false);
             return material;
         }
+    }
+
+    /// <summary>A poster of a firm near the station, as what identifies its picture and how to paint it. Null for other boards, and where there is no firm.</summary>
+    private static (string key, Func<RenderTexture> paint)? Poster(PlatformDecks.Sign sign, int seed, int width, int height)
+    {
+        if (!sign.face.StartsWith("poster", StringComparison.Ordinal) || !int.TryParse(sign.face.Substring("poster".Length), out int picture)
+            || picture >= PosterPictures.Length) return null;
+        var firm = SignBoards.Firm(new Vector2(sign.center.x, sign.center.z), seed * 31 + picture);
+        var kit = RoadPath.GetOrCreateRoadMaterialByName("MAT_PLATFORM_KIT");
+        if (firm == null || kit == null) return null;
+        Rect at = PosterPictures[picture];
+        var uv = new Rect(at.x / KitSize, 1f - at.yMax / KitSize, at.width / KitSize, at.height / KitSize);
+        return ($"{picture}|{firm.name}", () => SignFacePainter.PaintPoster(kit.GetTexture("_BaseMap"), uv, firm.name, PosterStrip, width, height));
     }
 
     private static List<(Color, string, string)> Rows(StationPlatforms.Platform platform)
@@ -244,8 +267,10 @@ public sealed class PlatformSigns : MonoBehaviour
     private static string Bound(StationPlatforms.Service service)
         => StationPlatforms.StopName(service.bound) is { Length: > 0 } name ? string.Format(Say().bound, name) : null;
 
-    private static Color ColorOf(StationPlatforms.Service service)
-        => TransitLivery.Parse(service?.line.line_color) is Color32 color ? new Color32(color.r, color.g, color.b, 255) : PlainLine;
+    private static Color ColorOf(StationPlatforms.Service service) => ColorOf(service?.line);
+
+    private static Color ColorOf(TransitLineSummary line)
+        => TransitLivery.Parse(line?.line_color) is Color32 color ? new Color32(color.r, color.g, color.b, 255) : PlainLine;
 
     private static Phrases Say()
     {
@@ -259,26 +284,34 @@ public sealed class PlatformSigns : MonoBehaviour
 
     private void Departures(View view, PlatformDecks.Deck deck, StationPlatforms.Platform platform)
     {
+        var trains = new List<(StationPlatforms.Service, int)>();
+        foreach (var service in platform.services) trains.Add((service, 0));
+        Departures(view, deck.signs, trains, BoardRows);
+    }
+
+    /// <param name="trains">Each with the number of its platform, or 0 to leave it out.</param>
+    private void Departures(View view, List<PlatformDecks.Sign> signs, List<(StationPlatforms.Service service, int number)> trains, int lines)
+    {
         var transit = TransitVehicleManager.Instance;
-        if (transit == null || !deck.signs.Exists(sign => sign.face == "board")) return;
-        var next = new List<(double wait, StationPlatforms.Service service)>();
-        foreach (var service in platform.services)
+        if (transit == null || !signs.Exists(IsBoard)) return;
+        var next = new List<(double wait, StationPlatforms.Service service, int number)>();
+        foreach (var (service, number) in trains)
         {
             if (!transit.TryGetLine(service.line.line_agent_id, out var motion, out _, out _)
                 || !transit.TryGetTrainPhases(service.line.line_agent_id, phases, out double cycle)) continue;
             motion.Service(service.arrival, phases, cycle, transit.Clock, out double arriving, out _, out _, out bool dwelling);
-            next.Add((dwelling ? 0 : arriving - transit.Clock, service));
+            next.Add((dwelling ? 0 : arriving - transit.Clock, service, number));
         }
         next.Sort((a, b) => a.wait.CompareTo(b.wait));
-        var rows = new List<(Color, string, string, string)>();
+        var rows = new List<(Color, string, string, string, int)>();
         string departures = "";
-        for (int i = 0; i < Mathf.Min(BoardRows, next.Count); i++)
+        for (int i = 0; i < Mathf.Min(lines, next.Count); i++)
         {
-            var (wait, service) = next[i];
+            var (wait, service, number) = next[i];
             int minutes = (int)Math.Ceiling(wait / 60);
             string time = minutes <= 0 ? Say().now : string.Format(Say().minutes, minutes);
-            rows.Add((ColorOf(service), service.line.name, StationPlatforms.StopName(service.bound), time));
-            departures += $"{service.line.line_agent_id}|{service.line.name}|{service.bound}|{time}|";
+            rows.Add((ColorOf(service), service.line.name, StationPlatforms.StopName(service.bound), time, number));
+            departures += $"{service.line.line_agent_id}|{service.line.name}|{service.bound}|{time}|{number}|";
         }
         if (view.board != null && !view.board.Lost && view.departures == departures) return;
         view.departures = departures;
@@ -287,16 +320,18 @@ public sealed class PlatformSigns : MonoBehaviour
         if (rows.Count == 0) return;
         view.board = GroundAssembly.Create(transform, "PlatformDepartures");
         Material material = null;
-        foreach (var sign in deck.signs)
+        foreach (var sign in signs)
         {
-            if (sign.face != "board") continue;
+            if (!IsBoard(sign)) continue;
             foreach (var side in Sides(sign))
             {
-                material ??= Painted(view.board, SignFacePainter.PaintDepartures(rows, Mathf.RoundToInt(side.width * PixelsPerMeter), Mathf.RoundToInt(side.height * PixelsPerMeter)), false, 2f);
+                material ??= Painted(view.board, SignFacePainter.PaintDepartures(rows, lines, Mathf.RoundToInt(side.width * PixelsPerMeter), Mathf.RoundToInt(side.height * PixelsPerMeter)), false, 2f);
                 if (material != null) AddQuad(view.board, side, material);
             }
         }
         view.board.gameObject.SetActive(true);
+
+        static bool IsBoard(PlatformDecks.Sign sign) => sign.face.StartsWith("board", StringComparison.Ordinal);
     }
 
     // ------------------------------------------------------------------
@@ -372,16 +407,15 @@ public sealed class PlatformSigns : MonoBehaviour
 
     private static IEnumerable<Side> Sides(PlatformDecks.Sign sign)
     {
-        bool acrossX = sign.size.x < sign.size.z;
-        Vector3 axis = sign.rotation * (acrossX ? Vector3.right : Vector3.forward);
-        float thickness = acrossX ? sign.size.x : sign.size.z;
+        Vector3 axis = sign.rotation * (sign.sideways ? Vector3.right : Vector3.forward);
+        float thickness = sign.sideways ? sign.size.x : sign.size.z;
         for (int s = -1; s <= 1; s += 2)
         {
             Vector3 normal = axis * s;
             yield return new Side
             {
                 center = sign.center + normal * (thickness * .5f + FaceGap), normal = normal, right = Vector3.Cross(Vector3.up, -normal), up = Vector3.up,
-                width = acrossX ? sign.size.z : sign.size.x, height = sign.size.y,
+                width = sign.sideways ? sign.size.z : sign.size.x, height = sign.size.y,
             };
         }
     }

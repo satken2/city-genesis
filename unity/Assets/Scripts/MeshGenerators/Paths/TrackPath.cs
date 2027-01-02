@@ -1116,9 +1116,12 @@ public class TrackPath : IPathMeshGenerator
         List<TrackCorridorInfo.PercentRange> ranges = corridor != null
             ? corridor.GetPlatformWallPercentIntervals(leftSide, MERGE_WALL_MIN_RUN_LENGTH)
             : new List<TrackCorridorInfo.PercentRange> { new TrackCorridorInfo.PercentRange { From = 0.0, To = 1.0 } };
+        // Underground, the tunnel wall stands there.
+        var tunnels = PathTunnelParts.Ranges(spline, path);
         WithWarp(sideWarp, () =>
         {
-            foreach (var range in ranges)
+            foreach (var along in ranges)
+            foreach (var range in PathTunnelParts.Outside(along.From, along.To, tunnels))
             {
                 RoadPath.CreateSplineMesh(container, spline, $"{variantBase}/platform_wall", 0f, trackOffset, RoadPartHeights.PLATFORM_BASE_ABOVE_SPLINE, leftSide, $"{typeBase}/platform_wall", stretchToWidth: false, compensatePivot: false, clipFrom: range.From, clipTo: range.To, maxTileLength: 0f);
                 PlatformFoundationGenerator.Generate(container, spline, variantBase, typeBase, leftSide, trackOffset, range.From, range.To);

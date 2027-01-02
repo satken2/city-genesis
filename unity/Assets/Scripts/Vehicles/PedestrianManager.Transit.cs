@@ -13,7 +13,7 @@ using GeneratedModels;
 ///   Alighting passengers continue as ordinary pedestrians.
 /// - Station exits (buildings and stairs): the path end selects the nearest pedestrian road, matching core station exits. Passing pedestrians
 ///   enter and disappear with probability station boardings / road pedestrian traffic; passengers leave for the sidewalk at the same rate as station boardings.
-/// Do not render underground stops.
+/// Underground stops have people only while the camera is under the ground too.
 /// </summary>
 public sealed partial class PedestrianManager
 {
@@ -121,6 +121,8 @@ public sealed partial class PedestrianManager
         float radius = renderRadius + despawnMargin;
         float dailyToRate = displayScale / Mathf.Max(1, CityDataCache.ActiveHoursPerDay * 3600);   // Convert daily counts to displayed people per second.
         var houseRidership = new Dictionary<int, float>();
+        var eye = Camera.main;
+        bool below = eye != null && eye.transform.position.y < Utils.GetGroundHeight(eye.transform.position);
         if (transit != null && store != null)
             foreach (var data in store.Lines)
             {
@@ -139,7 +141,7 @@ public sealed partial class PedestrianManager
                     var line = StopPolyline(underlay.path_id, generation);
                     if (line == null) continue;
                     line.Sample(point.fraction.Value * line.Length, true, out var position, out _);
-                    if (PathTunnelParts.IsTunnel(underlay, position)) continue;
+                    if (!below && PathTunnelParts.IsTunnel(underlay, position)) continue;
                     long key = ((long)data.line_agent_id << 32) | (uint)point.node_id;
                     if (!transitStops.TryGetValue(key, out var stop))
                         transitStops[key] = stop = new TransitStop { line = data.line_agent_id, node = point.node_id, bus = bus };

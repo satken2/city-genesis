@@ -16,7 +16,7 @@ These are also visual pedestrians. Counts use daily `ridership` in line `stop_po
 
 Platform waiting counts equal boardings per second multiplied by time since the previous departure. They use the vehicle line clock. When a train stops, alighting passengers emerge from doors and waiting passengers enter them.
 
-Underground platforms do not show passengers. Bus stops and station entrances connect to road pedestrians. Passersby enter or queue with probability equal to boardings divided by road pedestrian traffic. Alighting and exiting people join road pedestrians. Normal count adjustment preserves total traffic density.
+Underground platforms show passengers only while the camera is underground too. Bus stops and station entrances connect to road pedestrians. Passersby enter or queue with probability equal to boardings divided by road pedestrian traffic. Alighting and exiting people join road pedestrians. Normal count adjustment preserves total traffic density.
 
 ### Station plazas
 

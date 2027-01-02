@@ -78,6 +78,13 @@ public static class PathTunnelParts
         if (cursor < to) yield return new TrackCorridorInfo.PercentRange { From = cursor, To = to };
     }
 
+    public static IEnumerable<TrackCorridorInfo.PercentRange> Inside(double from, double to, List<TrackCorridorInfo.PercentRange> tunnels)
+    {
+        foreach (var tunnel in tunnels)
+            if (tunnel.To > from && tunnel.From < to)
+                yield return new TrackCorridorInfo.PercentRange { From = Math.Max(from, tunnel.From), To = Math.Min(to, tunnel.To) };
+    }
+
     /// <summary>
     /// Place at outer edges independently of aboveground walls. Use caller ranges for platform/adjacent-track openings.
     /// Dedicated models are right-side parts with origin at bottom (X-mirror left); heights are unscaled, so author to master height clearance.

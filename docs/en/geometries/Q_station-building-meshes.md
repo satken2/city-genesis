@@ -17,7 +17,7 @@ Per-path `passage_mode` (`PASSAGE_ELEVATED`, `PASSAGE_GROUND`, `PASSAGE_UNDER`, 
 
 `start_exit` and `end_exit` (`STATION_EXIT_NONE`, `STATION_EXIT_STAIRS`, or `STATION_EXIT_HOUSE`) select the exit at each end.
 
-Stairs occupy no land. When the passage is above the ground, stairs stand beside the passage end and descend at a right angle to it, so they never come down onto the road or track the passage crosses. A flight unit (`stairs`) is stacked along the slope and a landing (`stairs_top`) joins it to the passage end. Like building parts, both fall back from the variant's folder to the shared ones. An underground passage gets an opening leading underground (`exit_down`). Nothing is placed at the end of a ground passage.
+Stairs occupy no land. When the passage is above the ground, stairs stand beside the passage end and descend at a right angle to it, so they never come down onto the road or track the passage crosses. A flight unit (`stairs`) is stacked along the slope and a landing (`stairs_top`) joins it to the passage end. Like building parts, both fall back from the variant's folder to the shared ones. An underground passage gets an opening leading underground (`exit_down`). Nothing is placed at the end of a ground passage. If a part has a `_foot` (such as `stairs_foot`), it is placed once where people step onto the part. It carries the sign with the station name and the tactile paving.
 
 Buildings stand at ends whose exit is a building and occupy exclusive rectangles of master `house_width × house_depth`, falling back to `STATION_HOUSE_DEFAULT_WIDTH` and `STATION_HOUSE_DEFAULT_DEPTH`.
 
@@ -28,6 +28,13 @@ Buildings stand at ends whose exit is a building and occupy exclusive rectangles
 - Clicking a building or stairs opens path details because the station is the station building path itself.
 
 Each entrance can have walking lines (`crowd_walk`) and standing lines (`crowd_stand`) in the building's `body`. The children `a` and `b` mark the two ends. Place `a` of a walking line just outside the doors or stairs and `b` at the outer edge of the plaza. Place standing lines on the paving clear of walking routes and benches. The lines move and rotate with the building, so the same model works at either end of the passage even for side entrances. See [Pedestrian rendering](W_pedestrian-rendering.md) for counts and routes from the sidewalk.
+
+## Models seen up close
+
+Buildings, stairs, and underground entrances near a street-level camera give way to the model of the same name with `_close` added (`StationCloseModel`). Rooms, ticket gates, and ticket machines can be seen behind the glass. They are only for looks: neither the heights people walk at nor the workings of the station change. Overhead cameras keep the original models such as `body`.
+
+- Models that lead underground have a box marked `cut`, where the terrain is not drawn, so that stairs really lead down. This is the mechanism of tunnel mouths (`TunnelCutVolume`). The paving of the exclusive area always leaves this space open.
+- Boards that carry city data are marked by names starting with `face_`: platforms over the gates (`gates`), departures (`board`), a diagram of the lines (`lines`), a list of the lines (`routes`), and posters (`poster`). `PlatformSigns` paints them like the boards on platforms. Platforms and departures come from the platforms and trains that are drawn.
 
 ## Station names and lighting
 

@@ -30,11 +30,14 @@ public sealed class PlatformFace
 /// of an island, along the outer edge otherwise). A face shared by two paths takes each item if either path selects it,
 /// so the result does not depend on which of the two draws the face. Vending machines come with the bins.
 ///
+/// Under the ground a ceiling with its own posts and lamps takes the place of the shelter, whichever is selected.
+///
 /// Part conventions (resolved variant folder → type folder, like other track parts):
 ///   shelter{n}_roof ... origin on the face centerline at track-surface height, authored AUTHORED_FACE_WIDTH wide
 ///                       (X ±2m); stretched in X to the face width, so only members that tolerate stretching.
 ///   shelter{n}_post ... same origin, actual size; +X is the outer-edge side. Children mark its lamps (lamp_*) and where the station's name is
-///                       put around the posts (plate_*, a box as wide and tall as the name and a little thicker than the post).
+///                       put on either side of the posts along the platform (plate_*, as wide and tall as the name and a little thicker than the post).
+///   underground_roof / underground_post ... the same for the ceiling of underground platforms.
 ///   platform_* ... origin at the foot. A bench faces -X. Children face_* are the boards whose faces are painted with city data
 ///                  (<see cref="PlatformSigns"/>), given as boxes.
 ///   platform_guide / platform_clock ... hang over the centerline, with their faces along the platform. platform_rod, 1 m tall, is stretched to hold
@@ -65,7 +68,8 @@ public static class PlatformFurnishing
         bool bin = Selected(path, face.Partner, p => p.bin_type) != Constants.PATH_EQUIPMENT_NONE;
         bool advert = Selected(path, face.Partner, p => p.advert_type) != Constants.PATH_EQUIPMENT_NONE;
         bool signs = MasterDataStore.Instance?.GetPathMaster(path.path_variant)?.freight_platform == false;
-        if (shelter == Constants.PATH_EQUIPMENT_NONE && !bench && !bin && !advert && !signs) return;
+        var tunnels = PathTunnelParts.Ranges(spline, path);
+        if (shelter == Constants.PATH_EQUIPMENT_NONE && !bench && !bin && !advert && !signs && tunnels.Count == 0) return;
 
         float total = face.CumulativeLength[face.CumulativeLength.Length - 1];
         if (total <= 0f) return;
@@ -73,28 +77,12 @@ public static class PlatformFurnishing
         bool mirror = face.Far[0] < face.Near[0];
         Matrix4x4 toContainer = container.transform.worldToLocalMatrix;
 
-        // Shelters stay out of underground sections; furniture does not.
-        var tunnels = PathTunnelParts.Ranges(spline, path);
-        var roof = shelter != Constants.PATH_EQUIPMENT_NONE ? Part($"shelter{shelter}_roof", out _) : null;
-        var post = shelter != Constants.PATH_EQUIPMENT_NONE ? Part($"shelter{shelter}_post", out _) : null;
         foreach (Vector2 run in WideRuns(face))
         {
             var instances = PathDrawContext.BatchedDrawing ? new List<InstancedPartRenderer.Instance>() : null;
-            var roofed = new List<TrackCorridorInfo.PercentRange>();
-            if (shelter != Constants.PATH_EQUIPMENT_NONE)
-            {
-                roofed.AddRange(PathTunnelParts.Outside(run.x / total, run.y / total, tunnels));
-                foreach (var open in roofed)
-                {
-                    Place($"shelter{shelter}_roof", new PartWarp
-                    {
-                        Shift = percent => Center(face, (float)percent * total),
-                        Scale = percent => Width(face, (float)percent * total) / AUTHORED_FACE_WIDTH,
-                    }, open.From, open.To);
-                    Place($"shelter{shelter}_post", new PartWarp { Shift = percent => Center(face, (float)percent * total) }, open.From, open.To);
-                    if (post != null && instances != null) MarkPosts(open, instances);
-                }
-            }
+            var roofed = new List<(TrackCorridorInfo.PercentRange range, GroundPart roof)>();
+            if (shelter != Constants.PATH_EQUIPMENT_NONE) Cover($"shelter{shelter}", PathTunnelParts.Outside(run.x / total, run.y / total, tunnels));
+            Cover("underground", PathTunnelParts.Inside(run.x / total, run.y / total, tunnels));
             // Tiles from the start of the run to the first place, and between places.
             if (bench) Furniture("platform_bench", .5f, 2f, 0f, Row.TrackFacing);
             if (bin)
@@ -110,6 +98,22 @@ public static class PlatformFurnishing
                 Furniture("platform_guide", 3f, 4f, 0f, Row.Hanging);
             }
             if (instances != null) InstancedPartMember.Add(container, instances, road: true);
+
+            void Cover(string name, IEnumerable<TrackCorridorInfo.PercentRange> ranges)
+            {
+                GroundPart roof = Part(name + "_roof", out _), post = Part(name + "_post", out _);
+                foreach (var range in ranges)
+                {
+                    if (roof != null) roofed.Add((range, roof));
+                    Place(name + "_roof", new PartWarp
+                    {
+                        Shift = percent => Center(face, (float)percent * total),
+                        Scale = percent => Width(face, (float)percent * total) / AUTHORED_FACE_WIDTH,
+                    }, range.From, range.To);
+                    Place(name + "_post", new PartWarp { Shift = percent => Center(face, (float)percent * total) }, range.From, range.To);
+                    if (post != null && instances != null) MarkPosts(post, range, instances);
+                }
+            }
 
             void Furniture(string name, float first, float period, float shift, Row row)
             {
@@ -140,12 +144,12 @@ public static class PlatformFurnishing
                 var rod = Part("platform_rod", out string resource);
                 if (rod == null) return;
                 float top = part.bounds.max.y, bottom = part.bounds.min.y, reach = part.bounds.size.x > 1f ? part.bounds.extents.x * .7f : 0f;
-                bool under = roof != null && roofed.Exists(open => along / total >= open.From && along / total <= open.To);
+                GroundPart roof = roofed.Find(cover => along / total >= cover.range.From && along / total <= cover.range.To).roof;
                 float stretch = Width(face, along) / AUTHORED_FACE_WIDTH;
                 for (int side = reach > 0f ? -1 : 1; side <= 1; side += 2)
                 {
                     float from = 0f, to = bottom;
-                    if (under && Underside(roof, side * reach / stretch, out float ceiling))
+                    if (roof != null && Underside(roof, side * reach / stretch, out float ceiling))
                     {
                         from = top;
                         to = ceiling + RoadPartHeights.PLATFORM_BASE_ABOVE_SPLINE - deckTop;
@@ -179,7 +183,7 @@ public static class PlatformFurnishing
         }
 
         // Lamps and the station's name at every post, on the tiling of the shelter.
-        void MarkPosts(TrackCorridorInfo.PercentRange open, List<InstancedPartRenderer.Instance> instances)
+        void MarkPosts(GroundPart post, TrackCorridorInfo.PercentRange open, List<InstancedPartRenderer.Instance> instances)
         {
             float from = (float)open.From * total, length = (float)(open.To - open.From) * total;
             int tiles = Mathf.Max(1, Mathf.RoundToInt(length / SHELTER_TILE_LENGTH));
@@ -196,7 +200,7 @@ public static class PlatformFurnishing
                     float height = mark.Value.at.y + RoadPartHeights.PLATFORM_BASE_ABOVE_SPLINE;
                     if (!lamp)
                     {
-                        deck?.signs.Add(new PlatformDecks.Sign("plate", foot + Vector3.up * height, Quaternion.LookRotation(forward, Vector3.up), mark.Value.size));
+                        deck?.signs.Add(new PlatformDecks.Sign("plate", foot + Vector3.up * height, Quaternion.LookRotation(forward, Vector3.up), mark.Value.size, false));
                         continue;
                     }
                     const RoadLightBatch.Kind kind = RoadLightBatch.Kind.DeckLight;

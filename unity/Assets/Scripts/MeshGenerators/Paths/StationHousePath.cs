@@ -20,7 +20,8 @@ using GeneratedModels;
 ///      rectangle inner-edge midpoint (modelOrigin, same as path endpoint without sliding)
 ///      because prefab geometry supplies depth/lateral offset. Extend girders to that position too.
 ///   3. Stairs: ends whose exit is stairs get a flight beside the passage end, or an entrance well for an underground passage.
-///      Stairs occupy no land.
+///      Stairs occupy no land. A part may have a `_foot`, placed once where people step onto it, with the sign of the station.
+/// Near a camera at street level, buildings and stairs give way to finer models (StationCloseModel).
 ///
 /// Calculate exclusive rectangles with the same deterministic placement rule as the core
 /// (ComputeEndFootprints), and judge the passage mode of a path being laid by the core's rule (JudgePassageMode).
@@ -316,7 +317,7 @@ public class StationHousePath : IPathMeshGenerator
     {
         CreateFootprintFloor(parent, pathData, footprint);
 
-        GameObject prefab = ResolveStationPart(pathData.path_variant, "body");
+        GameObject prefab = ResolveStationPart(pathData.path_variant, "body", out string resource);
 
         GameObject go;
         Vector2 position;
@@ -369,6 +370,7 @@ public class StationHousePath : IPathMeshGenerator
             BuildingAnimations.AttachStation(go, parts, pathData.path_id, footprint.atEnd);
         }
         CreateHouseEntrance(parent, pathData, footprint, go.transform, parts);
+        if (prefab != null) StationCloseModel.Attach(go, resource, pathData);
 
         EnsureHouseCollider(go);
 
@@ -385,12 +387,15 @@ public class StationHousePath : IPathMeshGenerator
     /// Variant-specific folders take priority; otherwise use shared parts directly under
     /// Stations. Null if absent from both.
     /// </summary>
-    private static GameObject ResolveStationPart(int pathVariant, string partName)
+    private static GameObject ResolveStationPart(int pathVariant, string partName, out string resource)
     {
+        resource = $"Models/Stations/{pathVariant}/{partName}";
         if (ModelManager.Instance == null) return null;
 
-        return ModelManager.Instance.GetModel($"Models/Stations/{pathVariant}/{partName}", suppressWarning: true)
-            ?? ModelManager.Instance.GetModel($"Models/Stations/{partName}", suppressWarning: true);
+        var prefab = ModelManager.Instance.GetModel(resource, suppressWarning: true);
+        if (prefab != null) return prefab;
+        resource = $"Models/Stations/{partName}";
+        return ModelManager.Instance.GetModel(resource, suppressWarning: true);
     }
 
     /// <summary>
@@ -402,37 +407,51 @@ public class StationHousePath : IPathMeshGenerator
     /// </summary>
     private static void CreateFootprintFloor(Transform parent, PathSummary pathData, StationHouseFootprint footprint)
     {
-        GameObject floorPart = ResolveStationPart(pathData.path_variant, "floor");
+        GameObject floorPart = ResolveStationPart(pathData.path_variant, "floor", out _);
         if (floorPart == null) return;
 
         Material[] materials = BuildingMeshUtils.GetModuleMaterials(floorPart);
         if (materials == null || materials.Length == 0 || materials[0] == null) return;
 
-        // Build rectangle corners in unrotated local XZ with center as origin
-        // (same convention as ModularBodyBuilder ground panels). CCW order,
-        // since ear clipping/panel winding reversal assume CCW input; CW would face downward.
-        Vector2 dir = footprint.direction;
-        Vector2 halfDepth = dir * (footprint.depth / 2f);
-        Vector2 halfWidth = RightAxis(dir) * (footprint.width / 2f);
-        var polygon = new Vector2[]
-        {
-            halfWidth - halfDepth,
-            halfWidth + halfDepth,
-            -halfWidth + halfDepth,
-            -halfWidth - halfDepth,
-        };
-
+        Vector2 dir = footprint.direction, right = RightAxis(dir);
         float groundY = Utils.GetGroundHeight(new Vector3(footprint.center.x, 1000f, footprint.center.y));
         Vector3 centerWorld = new Vector3(footprint.center.x, groundY, footprint.center.y);
 
-        Mesh mesh = ModularBodyBuilder.GenerateTerrainConformingFloorMesh(polygon, centerWorld);
-        if (mesh == null) return;
+        // Leave out the way down to an underground station. The plain model covers the ground there by itself.
+        var panel = Rect.MinMaxRect(-footprint.width / 2f, -footprint.depth / 2f, footprint.width / 2f, footprint.depth / 2f);
+        var panels = new List<Rect> { panel };
+        ResolveStationPart(pathData.path_variant, "body", out string body);
+        if (StationCloseModel.Cut(body) is { } cut)
+        {
+            Vector2 fromModel = footprint.center - footprint.modelOrigin;
+            var hole = new Rect(cut.at.x - cut.size.x / 2f - Vector2.Dot(fromModel, right), cut.at.z - cut.size.z / 2f - Vector2.Dot(fromModel, dir), cut.size.x, cut.size.z);
+            panels = new List<Rect>
+            {
+                Rect.MinMaxRect(panel.xMin, panel.yMin, hole.xMin, panel.yMax), Rect.MinMaxRect(hole.xMax, panel.yMin, panel.xMax, panel.yMax),
+                Rect.MinMaxRect(hole.xMin, panel.yMin, hole.xMax, hole.yMin), Rect.MinMaxRect(hole.xMin, hole.yMax, hole.xMax, panel.yMax),
+            };
+        }
+
+        var pieces = new List<CombineInstance>();
+        foreach (Rect rect in panels)
+        {
+            if (rect.width < .01f || rect.height < .01f) continue;
+            // Corners in unrotated local XZ with center as origin (same convention as ModularBodyBuilder ground panels). CCW order,
+            // since ear clipping/panel winding reversal assume CCW input; CW would face downward.
+            var polygon = new[] { new Vector2(rect.xMax, rect.yMin), rect.max, new Vector2(rect.xMin, rect.yMax), rect.min };
+            for (int i = 0; i < polygon.Length; i++) polygon[i] = right * polygon[i].x + dir * polygon[i].y;
+            Mesh piece = ModularBodyBuilder.GenerateTerrainConformingFloorMesh(polygon, centerWorld);
+            if (piece != null) pieces.Add(new CombineInstance { mesh = piece, transform = Matrix4x4.identity });
+        }
+        if (pieces.Count == 0) return;
+        var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+        mesh.CombineMeshes(pieces.ToArray());
+        foreach (var piece in pieces) Object.Destroy(piece.mesh);
         mesh.name = $"StationHouseFloor_{pathData.path_id}";
 
         // 石の目地は駅の正面に平行にし、玄関の床と同じ実寸（2m あたり UV 1）で連続させる。
         if (materials[0].name == "MAT_GRANITE_PAVER")
         {
-            Vector2 right = RightAxis(dir);
             Vector2 offset = footprint.center - footprint.modelOrigin;
             var vertices = mesh.vertices;
             var uv = new Vector2[vertices.Length];
@@ -786,17 +805,18 @@ public class StationHousePath : IPathMeshGenerator
         Quaternion facing = Quaternion.LookRotation(new Vector3(-side.x, 0f, -side.y), Vector3.up);
         if (!floor.HasValue)
         {
-            GameObject well = ResolveStationPart(pathData.path_variant, "exit_down");
+            GameObject well = ResolveStationPart(pathData.path_variant, "exit_down", out string wellResource);
             var wellMesh = well != null ? well.GetComponent<MeshFilter>()?.sharedMesh : null;
             if (wellMesh == null) return;
             Vector2 mouth = tip + side * wellMesh.bounds.max.z;
-            PlaceStairPart(parent, pathData, well, "ExitDown",
-                new Vector3(mouth.x, Utils.GetGroundHeight(new Vector3(mouth.x, 1000f, mouth.y)), mouth.y), facing, Vector3.one);
+            var at = new Vector3(mouth.x, Utils.GetGroundHeight(new Vector3(mouth.x, 1000f, mouth.y)), mouth.y);
+            StationCloseModel.Attach(PlaceStairPart(parent, pathData, well, "ExitDown", at, facing, Vector3.one), wellResource, pathData);
+            PlaceFoot(parent, pathData, "exit_down", at, facing, Vector3.one);
             CreateEntrance(parent, pathData, atEnd, mouth, side);
             return;
         }
 
-        GameObject flight = ResolveStationPart(pathData.path_variant, "stairs");
+        GameObject flight = ResolveStationPart(pathData.path_variant, "stairs", out string flightResource);
         if (flight == null) return;
         Vector2 top = tip + dir * (STAIR_LANDING_DEPTH * .5f) + side * (passageWidth * .5f);
         int units = Mathf.Max(1, Mathf.RoundToInt((floor.Value - Utils.GetGroundHeight(new Vector3(top.x, 1000f, top.y))) / STAIR_RISE));
@@ -806,16 +826,18 @@ public class StationHousePath : IPathMeshGenerator
         if (rise <= 0f) return;
         CreateEntrance(parent, pathData, atEnd, foot, side);
 
-        GameObject landing = ResolveStationPart(pathData.path_variant, "stairs_top");
+        GameObject landing = ResolveStationPart(pathData.path_variant, "stairs_top", out string landingResource);
         if (landing != null && passageWidth > 0f)
-            PlaceStairPart(parent, pathData, landing, "StairsTop", new Vector3(top.x, floor.Value, top.y), facing,
-                new Vector3(1f, 1f, passageWidth / STAIR_LANDING_LENGTH));
+            StationCloseModel.Attach(PlaceStairPart(parent, pathData, landing, "StairsTop", new Vector3(top.x, floor.Value, top.y), facing,
+                new Vector3(1f, 1f, passageWidth / STAIR_LANDING_LENGTH)), landingResource, pathData);
+        var stretch = new Vector3(1f, rise / STAIR_RISE, 1f);
         for (int i = 0; i < units; i++)
         {
             Vector2 at = foot - side * (i * STAIR_RUN);
-            PlaceStairPart(parent, pathData, flight, "Stairs", new Vector3(at.x, ground + rise * i, at.y), facing,
-                new Vector3(1f, rise / STAIR_RISE, 1f));
+            StationCloseModel.Attach(PlaceStairPart(parent, pathData, flight, "Stairs", new Vector3(at.x, ground + rise * i, at.y), facing, stretch),
+                flightResource, pathData);
         }
+        PlaceFoot(parent, pathData, "stairs", new Vector3(foot.x, ground, foot.y), facing, stretch);
     }
 
     /// <summary>
@@ -844,7 +866,16 @@ public class StationHousePath : IPathMeshGenerator
             new Vector3(outward.x, 0f, outward.y));
     }
 
-    private static void PlaceStairPart(Transform parent, PathSummary pathData, GameObject prefab, string name, Vector3 position, Quaternion rotation, Vector3 scale)
+    /// <summary>The sign of the station and the paving where people step onto the stairs.</summary>
+    private static void PlaceFoot(Transform parent, PathSummary pathData, string part, Vector3 position, Quaternion rotation, Vector3 scale)
+    {
+        GameObject prefab = ResolveStationPart(pathData.path_variant, part + "_foot", out string resource);
+        if (prefab == null) return;
+        GameObject go = PlacePart(parent, prefab, "Foot", position, rotation, scale);
+        if (PathDrawContext.BatchedDrawing && PathDrawContext.CurrentDrawLod >= DrawLod.Normal) StationFaces.Attach(go, resource, pathData);
+    }
+
+    private static GameObject PlacePart(Transform parent, GameObject prefab, string name, Vector3 position, Quaternion rotation, Vector3 scale)
     {
         GameObject go = Object.Instantiate(prefab, parent);
         RoadPath.ApplyRoadMaterials(go);
@@ -853,8 +884,15 @@ public class StationHousePath : IPathMeshGenerator
         go.transform.localRotation = rotation;
         go.transform.localScale = Vector3.Scale(prefab.transform.localScale, scale);
         go.SetActive(true);
+        return go;
+    }
+
+    private static GameObject PlaceStairPart(Transform parent, PathSummary pathData, GameObject prefab, string name, Vector3 position, Quaternion rotation, Vector3 scale)
+    {
+        GameObject go = PlacePart(parent, prefab, name, position, rotation, scale);
         EnsureHouseCollider(go);
         foreach (var col in go.GetComponentsInChildren<Collider>()) SetupPathClick(col.gameObject, pathData);
+        return go;
     }
 
     // =====================================================================
