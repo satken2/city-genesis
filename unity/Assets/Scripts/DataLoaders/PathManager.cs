@@ -7310,6 +7310,9 @@ public class PathMasterItem
     /// </summary>
     public float? platform_width;
 
+    /// <summary>Platform for cargo only, without the signs and fittings of passenger stations.</summary>
+    public bool freight_platform;
+
     /// <summary>
     /// Width (m) of exclusive areas (buildings) at both ends of station building paths (PATH_STATION_HOUSE).
     /// Dimension perpendicular to the terminal segment. Null uses STATION_HOUSE_DEFAULT_WIDTH.

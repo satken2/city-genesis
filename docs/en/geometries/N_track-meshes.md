@@ -21,7 +21,8 @@ Prefabs are searched in the same order as for roads ([road meshes](G_road-meshes
 | `platform_panel` | Material-only source for the platform top |
 | `platform_door` | Platform screen doors, placed per track like the edge |
 | `shelter{n}_roof`, `shelter{n}_post` | Platform shelter roof and posts (`n` is the shelter type) |
-| `platform_bench`, `platform_bin`, `platform_advert` | Platform benches, bins, and advertising boards |
+| `platform_bench`, `platform_bin`, `platform_vending`, `platform_advert` | Platform benches, bins, vending machines, and advertising boards |
+| `platform_name`, `platform_guide`, `platform_clock`, `platform_rod` | Station name signs, track and departure guides, clocks, and the rods that hang them |
 | `buffer_stop`, `platform_end` | Buffers and end fences |
 
 Absent parts are omitted. Only when both bed and track are absent does rendering use a white strip so play can continue. Monorails have no bed. On long paths the bed sections lay the far model on distant sections, so a monorail, which has no bed, places sections on its centerline that draw only the far model.
@@ -56,7 +57,7 @@ Station paths are track variants with `platform_width`. Their ordinary `width` j
 
 Double-track stations use side platforms outside the tracks or one island between them. Two-track stations use side platforms unless positive `center_width` selects an island. Two parallel single-track stations with inward platforms merge visually into one island; outward platforms form side platforms.
 
-Platform parts belong either to a track or to a platform face. The edge and platform doors are placed per track. The shelter, benches, bins, and advertising boards are placed once per face of the deck, which runs from a track-side edge to the outer edge or to the facing track's edge. The shelter roof stretches to the face width and its posts stand at actual size on the face centerline. A side platform, an island station, and an island joined from two single tracks are therefore furnished the same way. Face equipment follows the path's equipment selection (`shelter_type`, `bench_type`, and so on); a face spanning two paths gets an item when either path selects it.
+Platform parts belong either to a track or to a platform face. The edge and platform doors are placed per track. The shelter and furniture are placed once per face of the deck, which runs from a track-side edge to the outer edge or to the facing track's edge. The shelter roof stretches to the face width and its posts stand at actual size on the face centerline. A side platform, an island station, and an island joined from two single tracks are therefore furnished the same way. Face equipment follows the path's equipment selection (`shelter_type`, `bench_type`, and so on); a face spanning two paths gets an item when either path selects it. Vending machines come with the bins, and passenger platforms always get name signs, guides, and clocks.
 
 ## Nearby track corridors
 

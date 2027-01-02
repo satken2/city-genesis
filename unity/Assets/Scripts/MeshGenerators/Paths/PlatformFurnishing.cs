@@ -22,18 +22,23 @@ public sealed class PlatformFace
 }
 
 /// <summary>
-/// Furnish platform faces with the equipment selected on the station path: a shelter and point furniture.
+/// Furnish platform faces: the equipment selected on the station path (a shelter and point furniture), and on passenger platforms the signs and clocks
+/// every station has.
 ///
 /// Equipment belongs to the face, not to a track, so a face has one set whatever tracks border it. The shelter roof
 /// stretches to the face width and its posts stand on the face centerline; furniture stands on one row (the centerline
 /// of an island, along the outer edge otherwise). A face shared by two paths takes each item if either path selects it,
-/// so the result does not depend on which of the two draws the face.
+/// so the result does not depend on which of the two draws the face. Vending machines come with the bins.
 ///
 /// Part conventions (resolved variant folder → type folder, like other track parts):
 ///   shelter{n}_roof ... origin on the face centerline at track-surface height, authored AUTHORED_FACE_WIDTH wide
 ///                       (X ±2m); stretched in X to the face width, so only members that tolerate stretching.
-///   shelter{n}_post ... same origin, actual size; +X is the outer-edge side.
-///   platform_bench / platform_bin / platform_advert ... origin at the foot. A bench faces -X.
+///   shelter{n}_post ... same origin, actual size; +X is the outer-edge side. Children mark its lamps (lamp_*) and where the station's name is
+///                       put around the posts (plate_*, a box as wide and tall as the name and a little thicker than the post).
+///   platform_* ... origin at the foot. A bench faces -X. Children face_* are the boards whose faces are painted with city data
+///                  (<see cref="PlatformSigns"/>), given as boxes.
+///   platform_guide / platform_clock ... hang over the centerline, with their faces along the platform. platform_rod, 1 m tall, is stretched to hold
+///                  them: from the shelter, or from the floor where there is none.
 /// </summary>
 public static class PlatformFurnishing
 {
@@ -41,33 +46,45 @@ public static class PlatformFurnishing
     // Narrower stretches of a face (tracks converging at a junction) stay bare.
     private const float MIN_FACE_WIDTH = 2f;
     // Shelter parts are authored as tiles of this length with posts a quarter tile from each end. Furniture stands midway
-    // between posts, on the tiling the shelter gets over the same run: benches and bins mid-tile on alternate tiles,
-    // advertising boards on every other tile boundary.
+    // between posts, on the tiling the shelter gets over the same run.
     private const float SHELTER_TILE_LENGTH = 8f;
     private const float OUTER_ROW_INSET = 0.45f;
     private const float ISLAND_BENCH_OFFSET = 0.35f;
+    // Bins and the pair of vending machines share the gap between two posts.
+    private const float BIN_SHIFT = 1f, VENDING_SHIFT = -.75f;
+    private const string FACE_PREFIX = "face_", LAMP_PREFIX = "lamp_", PLATE_PREFIX = "plate_";
 
+    private enum Row { Furniture, TrackFacing, Hanging }
+
+    /// <param name="deck">Receives the boards to be painted. Null for previews.</param>
     public static void Generate(GameObject container, SplineComputer spline, PathSummary path, PlatformFace face,
-        string variantBase, string typeBase, float deckTop)
+        string variantBase, string typeBase, float deckTop, PlatformDecks.Deck deck)
     {
         int shelter = Selected(path, face.Partner, p => p.shelter_type);
         bool bench = Selected(path, face.Partner, p => p.bench_type) != Constants.PATH_EQUIPMENT_NONE;
         bool bin = Selected(path, face.Partner, p => p.bin_type) != Constants.PATH_EQUIPMENT_NONE;
         bool advert = Selected(path, face.Partner, p => p.advert_type) != Constants.PATH_EQUIPMENT_NONE;
-        if (shelter == Constants.PATH_EQUIPMENT_NONE && !bench && !bin && !advert) return;
+        bool signs = MasterDataStore.Instance?.GetPathMaster(path.path_variant)?.freight_platform == false;
+        if (shelter == Constants.PATH_EQUIPMENT_NONE && !bench && !bin && !advert && !signs) return;
 
         float total = face.CumulativeLength[face.CumulativeLength.Length - 1];
         if (total <= 0f) return;
         // Parts are authored with +X toward the outer edge; a face whose far edge lies to the left is mirrored.
         bool mirror = face.Far[0] < face.Near[0];
+        Matrix4x4 toContainer = container.transform.worldToLocalMatrix;
 
         // Shelters stay out of underground sections; furniture does not.
-        var tunnels = shelter != Constants.PATH_EQUIPMENT_NONE ? PathTunnelParts.Ranges(spline, path) : null;
+        var tunnels = PathTunnelParts.Ranges(spline, path);
+        var roof = shelter != Constants.PATH_EQUIPMENT_NONE ? Part($"shelter{shelter}_roof", out _) : null;
+        var post = shelter != Constants.PATH_EQUIPMENT_NONE ? Part($"shelter{shelter}_post", out _) : null;
         foreach (Vector2 run in WideRuns(face))
         {
+            var instances = PathDrawContext.BatchedDrawing ? new List<InstancedPartRenderer.Instance>() : null;
+            var roofed = new List<TrackCorridorInfo.PercentRange>();
             if (shelter != Constants.PATH_EQUIPMENT_NONE)
             {
-                foreach (var open in PathTunnelParts.Outside(run.x / total, run.y / total, tunnels))
+                roofed.AddRange(PathTunnelParts.Outside(run.x / total, run.y / total, tunnels));
+                foreach (var open in roofed)
                 {
                     Place($"shelter{shelter}_roof", new PartWarp
                     {
@@ -75,13 +92,130 @@ public static class PlatformFurnishing
                         Scale = percent => Width(face, (float)percent * total) / AUTHORED_FACE_WIDTH,
                     }, open.From, open.To);
                     Place($"shelter{shelter}_post", new PartWarp { Shift = percent => Center(face, (float)percent * total) }, open.From, open.To);
+                    if (post != null && instances != null) MarkPosts(open, instances);
                 }
             }
-            var instances = PathDrawContext.BatchedDrawing ? new List<InstancedPartRenderer.Instance>() : null;
-            if (bench) Furniture("platform_bench", .5f, run, instances, facesTrack: true);
-            if (bin) Furniture("platform_bin", 1.5f, run, instances, facesTrack: false);
-            if (advert) Furniture("platform_advert", 2f, run, instances, facesTrack: false);
+            // Tiles from the start of the run to the first place, and between places.
+            if (bench) Furniture("platform_bench", .5f, 2f, 0f, Row.TrackFacing);
+            if (bin)
+            {
+                Furniture("platform_bin", 1.5f, 2f, BIN_SHIFT, Row.Furniture);
+                Furniture("platform_vending", 1.5f, 4f, VENDING_SHIFT, Row.Furniture);
+            }
+            if (advert) Furniture("platform_advert", 2f, 2f, 0f, Row.Furniture);
+            if (signs)
+            {
+                Furniture("platform_name", 1f, 4f, 0f, Row.Furniture);
+                Furniture("platform_clock", 2.5f, 4f, 0f, Row.Hanging);
+                Furniture("platform_guide", 3f, 4f, 0f, Row.Hanging);
+            }
             if (instances != null) InstancedPartMember.Add(container, instances, road: true);
+
+            void Furniture(string name, float first, float period, float shift, Row row)
+            {
+                var part = Part(name, out string resource);
+                if (part == null) return;
+                float tile = (run.y - run.x) / Mathf.Max(1, Mathf.RoundToInt((run.y - run.x) / SHELTER_TILE_LENGTH));
+                for (float place = run.x + tile * first; place < run.y - tile * .25f; place += tile * period)
+                {
+                    float along = place + shift, near = Edge(face, along, face.Near), far = Edge(face, along, face.Far);
+                    float outward = Mathf.Sign(far - near), center = (near + far) * .5f;
+                    if (row == Row.Hanging)
+                    {
+                        Put(part, resource, along, center, -outward, 0f, 1f);
+                        Hang(part, along, center, outward);
+                    }
+                    else if (face.TwoTracks && row == Row.TrackFacing)
+                    {
+                        Put(part, resource, along, center - outward * ISLAND_BENCH_OFFSET, -outward, 0f, 1f);
+                        Put(part, resource, along, center + outward * ISLAND_BENCH_OFFSET, outward, 0f, 1f);
+                    }
+                    else Put(part, resource, along, face.TwoTracks ? center : far - outward * OUTER_ROW_INSET, -outward, 0f, 1f);
+                }
+            }
+
+            // A wide board hangs by two rods.
+            void Hang(GroundPart part, float along, float center, float outward)
+            {
+                var rod = Part("platform_rod", out string resource);
+                if (rod == null) return;
+                float top = part.bounds.max.y, bottom = part.bounds.min.y, reach = part.bounds.size.x > 1f ? part.bounds.extents.x * .7f : 0f;
+                bool under = roof != null && roofed.Exists(open => along / total >= open.From && along / total <= open.To);
+                float stretch = Width(face, along) / AUTHORED_FACE_WIDTH;
+                for (int side = reach > 0f ? -1 : 1; side <= 1; side += 2)
+                {
+                    float from = 0f, to = bottom;
+                    if (under && Underside(roof, side * reach / stretch, out float ceiling))
+                    {
+                        from = top;
+                        to = ceiling + RoadPartHeights.PLATFORM_BASE_ABOVE_SPLINE - deckTop;
+                    }
+                    if (to > from) Put(rod, resource, along, center + outward * side * reach, -outward, from, to - from);
+                }
+            }
+
+            // facing is the lateral direction (±1, positive rightward) the part's -X turns to.
+            void Put(GroundPart part, string resource, float along, float lateral, float facing, float rise, float stretch)
+            {
+                Locate(face, along, out Vector3 point, out Vector3 right, out Vector3 forward);
+                Vector3 position = point + right * lateral + Vector3.up * (deckTop + rise);
+                Quaternion rotation = Quaternion.LookRotation(facing < 0f ? forward : -forward, Vector3.up);
+                GameObject prefab = ModelManager.Instance.GetModel(resource, true);
+                Vector3 scale = Vector3.Scale(prefab.transform.localScale, new Vector3(1f, stretch, 1f));
+                if (deck != null)
+                    foreach (var mark in part.markers)
+                        if (mark.Key.StartsWith(FACE_PREFIX, System.StringComparison.Ordinal))
+                            deck.signs.Add(new PlatformDecks.Sign(mark.Key.Substring(FACE_PREFIX.Length), position + rotation * mark.Value.at, rotation, mark.Value.size));
+                if (instances != null)
+                {
+                    instances.Add(new InstancedPartRenderer.Instance { path = resource, local = toContainer * Matrix4x4.TRS(position, rotation, scale) });
+                    return;
+                }
+                GameObject go = Object.Instantiate(prefab, position, rotation, container.transform);
+                go.transform.localScale = scale;
+                foreach (var collider in go.GetComponentsInChildren<Collider>()) Object.Destroy(collider);
+                RoadPath.ApplyRoadMaterials(go);
+            }
+        }
+
+        // Lamps and the station's name at every post, on the tiling of the shelter.
+        void MarkPosts(TrackCorridorInfo.PercentRange open, List<InstancedPartRenderer.Instance> instances)
+        {
+            float from = (float)open.From * total, length = (float)(open.To - open.From) * total;
+            int tiles = Mathf.Max(1, Mathf.RoundToInt(length / SHELTER_TILE_LENGTH));
+            foreach (var mark in post.markers)
+            {
+                bool lamp = mark.Key.StartsWith(LAMP_PREFIX, System.StringComparison.Ordinal);
+                if (!lamp && !mark.Key.StartsWith(PLATE_PREFIX, System.StringComparison.Ordinal)) continue;
+                float fraction = (mark.Value.at.z - post.bounds.min.z) / post.bounds.size.z;
+                for (int i = 0; i < tiles; i++)
+                {
+                    float along = from + (i + fraction) * length / tiles;
+                    Locate(face, along, out Vector3 point, out Vector3 right, out Vector3 forward);
+                    Vector3 foot = point + right * (Center(face, along) + mark.Value.at.x * (mirror ? -1f : 1f));
+                    float height = mark.Value.at.y + RoadPartHeights.PLATFORM_BASE_ABOVE_SPLINE;
+                    if (!lamp)
+                    {
+                        deck?.signs.Add(new PlatformDecks.Sign("plate", foot + Vector3.up * height, Quaternion.LookRotation(forward, Vector3.up), mark.Value.size));
+                        continue;
+                    }
+                    const RoadLightBatch.Kind kind = RoadLightBatch.Kind.DeckLight;
+                    instances.Add(new InstancedPartRenderer.Instance
+                    {
+                        lamp = kind,
+                        local = toContainer * Matrix4x4.Translate(foot + Vector3.up * deckTop) * RoadLightBatch.LampPose(kind, Vector3.zero, height - deckTop),
+                    });
+                }
+            }
+        }
+
+        GroundPart Part(string name, out string resource)
+        {
+            resource = $"{variantBase}/{name}";
+            var part = GroundModels.Model(resource);
+            if (part != null) return part;
+            resource = $"{typeBase}/{name}";
+            return GroundModels.Model(resource);
         }
 
         void Place(string part, PartWarp warp, double from, double to)
@@ -95,54 +229,23 @@ public static class PlatformFurnishing
             }
             finally { PathDrawContext.Warp = previous; }
         }
+    }
 
-        // firstTile is the first position in tiles from the run start; positions repeat every two tiles.
-        // An island's row is its centerline; benches stand back to back there, each facing its own track.
-        void Furniture(string part, float firstTile, Vector2 run, List<InstancedPartRenderer.Instance> instances, bool facesTrack)
-        {
-            string resource = $"{variantBase}/{part}";
-            GameObject prefab = ModelManager.Instance?.GetModel(resource, true);
-            if (prefab == null)
+    /// <summary>Height of a roof's underside over x, halfway between its posts.</summary>
+    private static bool Underside(GroundPart roof, float x, out float height)
+    {
+        height = float.PositiveInfinity;
+        float z = roof.bounds.center.z + .01f;       // Off the joints between tiles cut every meter.
+        foreach (int[] triangles in roof.triangles)
+            for (int i = 0; i < triangles.Length; i += 3)
             {
-                resource = $"{typeBase}/{part}";
-                prefab = ModelManager.Instance?.GetModel(resource, true);
+                Vector3 a = roof.vertices[triangles[i]], b = roof.vertices[triangles[i + 1]], c = roof.vertices[triangles[i + 2]];
+                float area = (b.x - a.x) * (c.z - a.z) - (c.x - a.x) * (b.z - a.z);
+                if (Mathf.Abs(area) < 1e-8f) continue;
+                float u = ((x - a.x) * (c.z - a.z) - (c.x - a.x) * (z - a.z)) / area, v = ((b.x - a.x) * (z - a.z) - (x - a.x) * (b.z - a.z)) / area;
+                if (u >= 0f && v >= 0f && u + v <= 1f) height = Mathf.Min(height, a.y + (b.y - a.y) * u + (c.y - a.y) * v);
             }
-            if (prefab == null) return;
-            float tile = (run.y - run.x) / Mathf.Max(1, Mathf.RoundToInt((run.y - run.x) / SHELTER_TILE_LENGTH));
-            for (float along = run.x + tile * firstTile; along < run.y - tile * .25f; along += tile * 2f)
-            {
-                float near = Edge(face, along, face.Near), far = Edge(face, along, face.Far);
-                float outward = Mathf.Sign(far - near);
-                if (face.TwoTracks && facesTrack)
-                {
-                    float center = (near + far) * .5f;
-                    Put(prefab, resource, along, center - outward * ISLAND_BENCH_OFFSET, -outward, instances);
-                    Put(prefab, resource, along, center + outward * ISLAND_BENCH_OFFSET, outward, instances);
-                }
-                else
-                    Put(prefab, resource, along, face.TwoTracks ? (near + far) * .5f : far - outward * OUTER_ROW_INSET, -outward, instances);
-            }
-        }
-
-        // facing is the lateral direction (±1, positive rightward) the part's -X turns to.
-        void Put(GameObject prefab, string resource, float along, float lateral, float facing, List<InstancedPartRenderer.Instance> instances)
-        {
-            Locate(face, along, out Vector3 point, out Vector3 right, out Vector3 forward);
-            Vector3 position = point + right * lateral + Vector3.up * deckTop;
-            Quaternion rotation = Quaternion.LookRotation(facing < 0f ? forward : -forward, Vector3.up);
-            if (instances != null)
-            {
-                instances.Add(new InstancedPartRenderer.Instance
-                {
-                    path = resource,
-                    local = container.transform.worldToLocalMatrix * Matrix4x4.TRS(position, rotation, prefab.transform.localScale),
-                });
-                return;
-            }
-            GameObject go = Object.Instantiate(prefab, position, rotation, container.transform);
-            foreach (var collider in go.GetComponentsInChildren<Collider>()) Object.Destroy(collider);
-            RoadPath.ApplyRoadMaterials(go);
-        }
+        return !float.IsPositiveInfinity(height);
     }
 
     private static int Selected(PathSummary path, PathSummary partner, System.Func<PathSummary, int> field)

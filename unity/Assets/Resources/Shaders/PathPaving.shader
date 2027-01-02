@@ -12,6 +12,7 @@ Shader "Custom/PathPaving"
         _Metallic("Metallic", Range(0,1)) = 0
         [KeywordEnum(None, Ballast, Sleeper)] _Track("Track surface", Float) = 0
         [NoScaleOffset] _DirtDetailMap("Soil and dust", 2D) = "gray" {}
+        [NoScaleOffset] _ReliefMap("Ballast height near the camera", 2D) = "white" {}
         [HideInInspector] _SrcBlend("Source blend", Float) = 1
         [HideInInspector] _DstBlend("Destination blend", Float) = 0
         [HideInInspector] _Cull("Cull", Float) = 2
@@ -74,6 +75,30 @@ Shader "Custom/PathPaving"
             TEXTURE2D(_DirtDetailMap);
             SAMPLER(sampler_DirtDetailMap);
 
+            #if defined(_TRACK_BALLAST)
+            #include "Assets/Shaders/RoadRelief.hlsl"
+            TEXTURE2D(_ReliefMap);          // The stones of _BaseMap: 0 at the lowest gap, 1 at the highest corner.
+
+            // Within walking distance, follow the view ray along the height of the stones so near ones hide those behind. Color and normals stay the same pictures.
+            void BallastRelief(float2 p, float3 positionWS, half3 normalWS, inout SurfaceData surface)
+            {
+                static const float Depth = .030;
+                float2 dx = ddx(p) * _BaseMap_ST.xy, dy = ddy(p) * _BaseMap_ST.xy;
+                float range = distance(positionWS, GetCameraPositionWS());
+                UNITY_BRANCH if (range < ReliefNear)
+                {
+                    float3 eye = GetWorldSpaceNormalizeViewDir(positionWS);
+                    float3 view = float3(eye.x, eye.z, dot(eye, normalWS));
+                    float depth = Depth * (1 - smoothstep(ReliefNear * .6, ReliefNear, range));
+                    float2 q = p;
+                    RELIEF_PARALLAX(q, view, depth, SAMPLE_TEXTURE2D_GRAD(_ReliefMap, sampler_BaseMap, q * _BaseMap_ST.xy + _BaseMap_ST.zw, dx, dy).r)
+                    float2 uv = q * _BaseMap_ST.xy + _BaseMap_ST.zw;
+                    surface.albedo = SAMPLE_TEXTURE2D_GRAD(_BaseMap, sampler_BaseMap, uv, dx, dy).rgb * _BaseColor.rgb;
+                    surface.normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D_GRAD(_BumpMap, sampler_BumpMap, uv, dx, dy), _BumpScale);
+                }
+            }
+            #endif
+
             void TrackSurface(float2 p, float2 track, half up, inout SurfaceData surface)
             {
                 float3 grain = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, p * .5).rgb - .5;
@@ -117,6 +142,9 @@ Shader "Custom/PathPaving"
                 float2 p = input.positionWS.xz;
                 SurfaceData surface;
                 InitializeStandardLitSurfaceData(p * _BaseMap_ST.xy + _BaseMap_ST.zw, surface);
+            #if defined(_TRACK_BALLAST)
+                BallastRelief(p, input.positionWS, input.normalWS, surface);
+            #endif
                 TrackSurface(p, input.uv, input.normalWS.y, surface);
 
                 // 斜光では手前の石が光を遮る。法線マップの光源側だけが照り続けないよう、

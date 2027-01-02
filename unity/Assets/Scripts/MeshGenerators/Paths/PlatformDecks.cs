@@ -3,13 +3,33 @@ using GeneratedModels;
 using UnityEngine;
 
 /// <summary>
-/// Platform surfaces of one drawn path, published by its generator for cameras on foot (<see cref="CameraController"/>). Platforms have no collider of
-/// their own: the picking strip of the track runs below their surface. The decks live and die with the path's objects, so a path that is not drawn has none.
+/// Platform surfaces of one drawn path, published by its generator for cameras on foot (<see cref="CameraController"/>) and for the signs on them
+/// (<see cref="PlatformSigns"/>). Platforms have no collider of their own: the picking strip of the track runs below their surface. The decks live and
+/// die with the path's objects, so a path that is not drawn has none.
 /// </summary>
 public sealed class PlatformDecks : MonoBehaviour
 {
     private const float EdgeInset = .3f;      // Half a body, so the camera never cuts into a train passing along the edge.
     private const float EndSlack = .5f;       // Platforms continuing from one path to the next may leave a small gap.
+
+    /// <summary>
+    /// A board on a platform whose two faces are painted with city data. The pose is its center with +Z or +X across the faces, whichever of them the
+    /// size is smaller along.
+    /// </summary>
+    public readonly struct Sign
+    {
+        public readonly string face;
+        public readonly Vector3 center, size;
+        public readonly Quaternion rotation;
+
+        public Sign(string face, Vector3 center, Quaternion rotation, Vector3 size)
+        {
+            this.face = face;
+            this.center = center;
+            this.rotation = rotation;
+            this.size = size;
+        }
+    }
 
     /// <summary>One continuous platform surface around its center line. Every array has one entry per point of that line.</summary>
     public sealed class Deck
@@ -18,6 +38,7 @@ public sealed class PlatformDecks : MonoBehaviour
         public Vector3[] middle;              // On the surface.
         public Vector3[] across;              // Horizontal unit vectors.
         public float[] half;                  // Half the width.
+        public readonly List<Sign> signs = new();
 
         /// <summary>
         /// Nearest point a person can stand on. outside is how far p lies beyond the walkable width and beyond the ends, and along the direction of
@@ -57,16 +78,20 @@ public sealed class PlatformDecks : MonoBehaviour
     private void OnEnable() => shown.Add(this);
     private void OnDisable() => shown.Remove(this);
 
-    /// <summary>Publish a deck given by its center line, called while generating. Previews and unfinished paths have nothing to stand on.</summary>
-    public static void Add(GameObject container, PathSummary path, Vector3[] middle, Vector3[] across, float[] half)
+    /// <summary>
+    /// Publish a deck given by its center line, called while generating. Null for previews and unfinished paths, which have nothing to stand on.
+    /// </summary>
+    public static Deck Add(GameObject container, PathSummary path, Vector3[] middle, Vector3[] across, float[] half)
     {
-        if (!PathDrawContext.BatchedDrawing || path.status != Constants.STATUS_ACTIVE || middle.Length < 2) return;
+        if (!PathDrawContext.BatchedDrawing || path.status != Constants.STATUS_ACTIVE || middle.Length < 2) return null;
         if (!container.TryGetComponent(out PlatformDecks owner)) owner = container.AddComponent<PlatformDecks>();
-        owner.decks.Add(new Deck { path = path.path_id, middle = middle, across = across, half = half });
+        var deck = new Deck { path = path.path_id, middle = middle, across = across, half = half };
+        owner.decks.Add(deck);
+        return deck;
     }
 
     /// <summary>Publish a furnished platform face, whose surface lies above the track's rendering points.</summary>
-    public static void Add(GameObject container, PathSummary path, PlatformFace face, float surface)
+    public static Deck Add(GameObject container, PathSummary path, PlatformFace face, float surface)
     {
         int count = face.End - face.Start + 1;
         var middle = new Vector3[count];
@@ -78,7 +103,7 @@ public sealed class PlatformDecks : MonoBehaviour
             middle[i] = face.Points[face.Start + i] + across[i] * ((face.Near[i] + face.Far[i]) * .5f) + Vector3.up * surface;
             half[i] = Mathf.Abs(face.Far[i] - face.Near[i]) * .5f;
         }
-        Add(container, path, middle, across, half);
+        return Add(container, path, middle, across, half);
     }
 
     public static IEnumerable<Deck> All()

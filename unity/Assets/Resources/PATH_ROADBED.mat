@@ -26,6 +26,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _ReliefMap:
+        m_Texture: {fileID: 2800000, guid: a9c59b435843c097fbc29872c67e859d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _DirtDetailMap:
         m_Texture: {fileID: 2800000, guid: 4cab7aa30cd44b8487cd49407ba6fe8c, type: 3}
         m_Scale: {x: 1, y: 1}

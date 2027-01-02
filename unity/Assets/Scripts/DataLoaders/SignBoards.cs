@@ -228,20 +228,27 @@ public static class SignBoards
     /// </summary>
     private static Content Billboard(Sign sign)
     {
+        var firm = Firm(sign.position, sign.id);
+        if (firm == null) return null;
+        int palette = (int)(unchecked((uint)firm.agent_id * 2246822519u) % (uint)SignFacePainter.PaletteCount);
+        return new Content { kind = Kind.Billboard, name = firm.name, palette = palette, key = $"{Kind.Billboard}|{palette}|{firm.name}" };
+    }
+
+    /// <summary>One of the firms with a building of their own around a place, the same for the same seed. Null where there is none.</summary>
+    public static BuildingSummary Firm(Vector2 position, int seed)
+    {
         var cache = CityDataCache.Instance;
         if (cache == null) return null;
-        var range = new Rect(sign.position.x - BillboardRange, sign.position.y - BillboardRange, BillboardRange * 2f, BillboardRange * 2f);
+        var range = new Rect(position.x - BillboardRange, position.y - BillboardRange, BillboardRange * 2f, BillboardRange * 2f);
         var firms = cache.BuildingsIn(range).FindAll(b =>
         {
             if (b.type != Constants.TYPE_STANDARD || b.public_facility || b.status != Constants.STATUS_ACTIVE || string.IsNullOrEmpty(b.name)) return false;
             var center = b.centerPointArray;
-            return center != null && center.Length >= 2 && (new Vector2(center[0], center[1]) - sign.position).sqrMagnitude <= BillboardRange * BillboardRange;
+            return center != null && center.Length >= 2 && (new Vector2(center[0], center[1]) - position).sqrMagnitude <= BillboardRange * BillboardRange;
         });
         if (firms.Count == 0) return null;
         firms.Sort((a, b) => a.agent_id.CompareTo(b.agent_id));
-        var firm = firms[(int)(unchecked((uint)sign.id * 2654435761u) % (uint)firms.Count)];
-        int palette = (int)(unchecked((uint)firm.agent_id * 2246822519u) % (uint)SignFacePainter.PaletteCount);
-        return new Content { kind = Kind.Billboard, name = firm.name, palette = palette, key = $"{Kind.Billboard}|{palette}|{firm.name}" };
+        return firms[(int)(unchecked((uint)seed * 2654435761u) % (uint)firms.Count)];
     }
 
     /// <summary>Free the least recently drawn face when full. False when every face was drawn this frame.</summary>

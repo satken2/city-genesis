@@ -1048,8 +1048,9 @@ public class TrackPath : IPathMeshGenerator
             face.TwoTracks |= joined != null && joined[s + k];
         }
         if (face.TwoTracks) face.Partner = partner;
-        PlatformDecks.Add(container, path, face, RoadPartHeights.PLATFORM_SURFACE_ABOVE_SPLINE - PLATFORM_DECK_SINK);
-        PlatformFurnishing.Generate(container, spline, path, face, variantBase, typeBase, RoadPartHeights.PLATFORM_SURFACE_ABOVE_SPLINE - PLATFORM_DECK_SINK);
+        float surface = RoadPartHeights.PLATFORM_SURFACE_ABOVE_SPLINE - PLATFORM_DECK_SINK;
+        var deck = PlatformDecks.Add(container, path, face, surface);
+        PlatformFurnishing.Generate(container, spline, path, face, variantBase, typeBase, surface, deck);
     }
 
     /// <summary>
@@ -1315,6 +1316,7 @@ public class TrackPath : IPathMeshGenerator
         mesh.SetNormals(normals);
         mesh.SetUVs(0, uvs);
         mesh.SetTriangles(triangles, 0);
+        mesh.RecalculateTangents();     // The paving's normal map follows the platform.
         mesh.RecalculateBounds();
 
         GameObject go = new GameObject(mesh.name);

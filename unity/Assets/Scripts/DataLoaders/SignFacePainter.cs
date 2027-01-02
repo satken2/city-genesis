@@ -204,6 +204,176 @@ public static class SignFacePainter
         return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
     }
 
+    // Faces of platform boards (PlatformSigns). Every name may be null: what the city has no name for stays blank.
+    private static readonly Color StationNavy = new Color32(20, 27, 44, 255), StationInk = new Color32(24, 30, 42, 255),
+        StationPaper = new Color32(246, 246, 242, 255), PlateBlue = new Color32(22, 48, 96, 255), BoardAmber = new Color32(255, 176, 50, 255);
+
+    /// <summary>The name of a station above a band in the line's color with the stations to either side. number is 0 for a platform without one.</summary>
+    internal static RenderTexture PaintStation(string name, string left, string right, string line, Color color, int number, int width, int height)
+    {
+        var font = Glyphs(name + left + right + line + "0123456789");
+        if (font == null) return null;
+        var shapes = new Builder();
+        var text = new Builder();
+        float band = height * .33f, line0 = height * .035f;
+        shapes.Rect(0, 0, width, height, StationPaper);
+        shapes.Rect(0, 0, width, band, color);
+        if (!Text(text, font, name, new Vector2(width * .5f, height * .67f), width * .72f, height * .40f, StationInk)) return null;
+        for (int side = -1; side <= 1; side += 2)
+        {
+            string stop = side < 0 ? left : right;
+            if (string.IsNullOrEmpty(stop)) continue;
+            float size = height * .15f, room = width * .36f, wide = Mathf.Min(room, TextWidth(font, stop) * size), edge = width * (.5f + side * .455f);
+            Text(text, font, stop, new Vector2(edge - side * (width * .03f + wide * .5f), band * .5f), room, size, Color.white);
+            var tip = new Vector2(edge + side * size * .35f, band * .5f);
+            foreach (float turn in new[] { -1f, 1f })
+            {
+                var tail = new Vector2(edge, band * .5f + turn * size * .38f);
+                var across = Vector2.Perpendicular((tip - tail).normalized) * line0 * .5f;
+                shapes.Quad(tail - across, tip - across, tip + across, tail + across, Color.white);
+            }
+        }
+        if (!string.IsNullOrEmpty(line))
+        {
+            float size = height * .085f, wide = Mathf.Min(width * .2f, TextWidth(font, line) * size);
+            Text(text, font, line, new Vector2(width * .035f + wide * .5f, height * .90f), width * .2f, size, new Color32(90, 96, 106, 255));
+        }
+        if (number > 0)
+        {
+            float half = height * .09f;
+            var center = new Vector2(width * .965f - half, height * .86f);
+            shapes.Rect(center.x - half, center.y - half, center.x + half, center.y + half, StationNavy);
+            Text(text, font, number.ToString(), center, half * 1.6f, half * 1.35f, Color.white);
+        }
+        return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
+    }
+
+    /// <summary>The number of a platform and the lines at it with where they head.</summary>
+    internal static RenderTexture PaintPlatformGuide(int number, IReadOnlyList<(Color color, string line, string bound)> rows, int width, int height)
+    {
+        var all = new System.Text.StringBuilder("0123456789");
+        foreach (var row in rows) all.Append(row.line).Append(row.bound);
+        var font = Glyphs(all.ToString());
+        if (font == null) return null;
+        var shapes = new Builder();
+        var text = new Builder();
+        shapes.Rect(0, 0, width, height, StationNavy);
+        float left = width * .03f;
+        if (number > 0)
+        {
+            shapes.Rect(0, 0, height, height, StationPaper);
+            Text(text, font, number.ToString(), Vector2.one * (height * .5f), height * .86f, height * .68f, StationNavy);
+            left = height + width * .025f;
+        }
+        float pitch = (float)height / Mathf.Max(1, rows.Count), size = Mathf.Min(height * .36f, pitch * .62f), right = width * .975f;
+        for (int i = 0; i < rows.Count; i++)
+        {
+            float middle = height - pitch * (i + .5f), chip = size * 1.05f;
+            shapes.Rect(left, middle - chip * .5f, left + chip, middle + chip * .5f, rows[i].color);
+            float from = left + chip + width * .02f, room = (right - from) * .48f;
+            Left(text, font, rows[i].line, from, middle, room, size, Color.white);
+            Right(text, font, rows[i].bound, right, middle, room, size, Color.white);
+        }
+        return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
+    }
+
+    /// <summary>The next departures, lit on black.</summary>
+    internal static RenderTexture PaintDepartures(IReadOnlyList<(Color color, string line, string bound, string time)> rows, int width, int height)
+    {
+        var all = new System.Text.StringBuilder();
+        foreach (var row in rows) all.Append(row.line).Append(row.bound).Append(row.time);
+        var font = Glyphs(all.ToString());
+        if (font == null) return null;
+        var shapes = new Builder();
+        var text = new Builder();
+        shapes.Rect(0, 0, width, height, new Color32(6, 7, 8, 255));
+        const int lines = 2;
+        float pitch = (float)height / lines, size = pitch * .66f;
+        for (int i = 0; i < Mathf.Min(lines, rows.Count); i++)
+        {
+            float middle = height - pitch * (i + .5f);
+            // Line colors are made for paint; lit ones have to be bright.
+            Color.RGBToHSV(rows[i].color, out float hue, out float saturation, out _);
+            Left(text, font, rows[i].line, width * .02f, middle, width * .30f, size, Color.HSVToRGB(hue, Mathf.Min(saturation, .75f), 1f));
+            Left(text, font, rows[i].bound, width * .35f, middle, width * .42f, size, BoardAmber);
+            Right(text, font, rows[i].time, width * .98f, middle, width * .19f, size, BoardAmber);
+        }
+        return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
+    }
+
+    /// <summary>The name of a station on a tall plate: one character above the other in scripts written so, otherwise turned on its side.</summary>
+    internal static RenderTexture PaintPost(string name, int width, int height)
+    {
+        var font = Glyphs(name);
+        if (font == null || string.IsNullOrWhiteSpace(name)) return null;
+        var shapes = new Builder();
+        var text = new Builder();
+        shapes.Rect(0, 0, width, height, PlateBlue);
+        Frame(shapes, width * .05f, width * .03f, Color.white, width, height);
+        if (name[0] >= FirstIdeographic && name.Length <= 8)
+        {
+            float pitch = Mathf.Min(height * .9f / name.Length, width * 1.25f), size = Mathf.Min(width * .66f, pitch * .86f), top = (height + pitch * name.Length) * .5f;
+            for (int i = 0; i < name.Length; i++)
+                if (!Text(text, font, name[i].ToString(), new Vector2(width * .5f, top - pitch * (i + .5f)), width * .8f, size, Color.white)) return null;
+        }
+        else
+        {
+            if (!Text(text, font, name, new Vector2(height * .5f, width * .5f), height * .88f, width * .52f, Color.white)) return null;
+            for (int i = 0; i < text.vertices.Count; i++) text.vertices[i] = new Vector3(text.vertices[i].y, height - text.vertices[i].x);
+        }
+        return Render(width, height, shapes, Texture2D.whiteTexture, text, font);
+    }
+
+    /// <summary>A picture out of a shared image with a name on the strip left for it at the bottom (strip is its share of the height).</summary>
+    internal static RenderTexture PaintPoster(Texture image, Rect uv, string name, float strip, int width, int height)
+    {
+        var font = Glyphs(name);
+        if (font == null || image == null) return null;
+        var picture = new Builder();
+        var text = new Builder();
+        picture.Quad(Vector2.zero, new(width, 0), new(width, height), new(0, height), Color.white,
+            uv.min, new(uv.xMax, uv.yMin), uv.max, new(uv.xMin, uv.yMax));
+        return Text(text, font, name, new Vector2(width * .5f, height * strip * .5f), width * .86f, height * strip * .46f, StationInk)
+            ? Render(width, height, picture, image, text, font) : null;
+    }
+
+    /// <summary>Paint on the floor where a door stops: two lines to queue between, an arrow to the track at the top, and the door's label. Clear around them.</summary>
+    internal static RenderTexture PaintBoarding(string label, Color color, int width, int height)
+    {
+        var font = Glyphs(label);
+        if (font == null) return null;
+        var shapes = new Builder();
+        var text = new Builder();
+        Color paint = new Color32(236, 236, 228, 255);
+        foreach (float x in new[] { .09f, .91f }) shapes.Rect(width * (x - .03f), height * .03f, width * (x + .03f), height * .97f, paint);
+        shapes.Triangle(new(width * .33f, height * .83f), new(width * .67f, height * .83f), new(width * .5f, height * .95f), paint);
+        shapes.Rect(width * .22f, height * .53f, width * .78f, height * .78f, color);
+        return Text(text, font, label, new Vector2(width * .5f, height * .655f), width * .48f, height * .15f, Color.white)
+            ? Render(width, height, shapes, Texture2D.whiteTexture, text, font, new Color(paint.r, paint.g, paint.b, 0f)) : null;
+    }
+
+    private const char FirstIdeographic = '\u2E80';
+
+    /// <summary>The usual font with every letter of a face requested before any is laid out, as in Paint. Null without a font.</summary>
+    private static Font Glyphs(string letters)
+    {
+        var font = UiFontProvider.GetFont(FontSize);
+        if (font != null) font.RequestCharactersInTexture(letters ?? "", FontSize, Style);
+        return font;
+    }
+
+    private static void Left(Builder text, Font font, string value, float x, float y, float room, float size, Color color)
+    {
+        if (string.IsNullOrEmpty(value)) return;
+        Text(text, font, value, new Vector2(x + Mathf.Min(room, TextWidth(font, value) * size) * .5f, y), room, size, color);
+    }
+
+    private static void Right(Builder text, Font font, string value, float x, float y, float room, float size, Color color)
+    {
+        if (string.IsNullOrEmpty(value)) return;
+        Text(text, font, value, new Vector2(x - Mathf.Min(room, TextWidth(font, value) * size) * .5f, y), room, size, color);
+    }
+
     /// <summary>Lay out a name in a serif font of the OS when one has all its letters, otherwise in the usual font. Null when neither can write it.</summary>
     private static Font WriteName(Builder text, string name, bool serif, Vector2 center, float maxWidth, float height, Color ink)
     {
@@ -256,8 +426,7 @@ public static class SignFacePainter
         for (int i = 1; i < name.Length - 1; i++)
             if (name[i] == ' ' && (at < 0 || Mathf.Abs(i - middle) < Mathf.Abs(at - middle))) at = i;
         if (at > 0) return new[] { name.Substring(0, at), name.Substring(at + 1) };
-        const char firstIdeographic = '\u2E80';
-        return name[middle] < firstIdeographic ? new[] { name } : new[] { name.Substring(0, (name.Length + 1) / 2), name.Substring((name.Length + 1) / 2) };
+        return name[middle] < FirstIdeographic ? new[] { name } : new[] { name.Substring(0, (name.Length + 1) / 2), name.Substring((name.Length + 1) / 2) };
     }
 
     private static Builder PlateBackground(int slot, int left, int bottom)
