@@ -985,6 +985,21 @@
         ]
       }
     },
+    "1041": {
+      "*": {
+        "paints": [["epoxy_grey", "wall_w", "wall_w", "beam"], ["concrete", "wall_w", "wall_w", "beam"]],
+        "signs": [["#F2F2EE", "#2B3440"], ["#2B3440", "#F2F2EE"], ["#C9CBC8", "#23262B"]],
+        "items": [
+          {"m": ["sorter"], "on": "row", "y": 5.4, "pitch": 6.4, "from": 0.3, "to": 20, "mind": 7.4},
+          {"m": ["rollcage0", "rollcage1", "rollcage2"], "on": "row", "y": 3.0, "pitch": 1.35, "from": 0.3, "max": 6},
+          {"m": ["rollcage2", "rollcage0", "rollcage1"], "on": "row", "side": "a", "y": 7.9, "pitch": 1.35, "from": 0.6, "max": 5, "mind": 9.4},
+          {"m": ["racking0", "racking1"], "on": "row", "y": 0.1, "pitch": 2.8, "back": true, "from": 2.2, "max": 2},
+          {"m": ["cartons0", "cartons1", "cartons2"], "on": "row", "side": "b", "y": 2.0, "pitch": 1.5, "back": true, "from": 1.0, "max": 4, "mind": 8.6},
+          {"m": ["forklift"], "on": "aisle", "x": -0.4, "y": 6.6, "yaw": 165, "mind": 9},
+          {"m": ["handlift"], "on": "aisle", "x": 0.9, "y": 3.4, "yaw": 150}
+        ]
+      }
+    },
     "1098": {
       "*": {
         "paints": [["epoxy_g", "wall_g", "wall_w", "beam"], ["epoxy_grey", "wall_w", "wall_w", "beam"], ["epoxy_grey", "wall_b", "wall_w", "beam"]],
@@ -1030,6 +1045,103 @@
     {"m": ["extinguisher"], "on": "aisle", "x": 0.95, "y": 0, "back": true},
     {"m": ["panelbox"], "on": "aisle", "x": 1.7, "y": 0, "back": true}
   ],
+  "offices": {
+    "1035": {
+      "*": {
+        "paints": [["carpet_b", "offwhite", "offwhite"], ["carpet_g", "white", "wall_b"], ["carpet_b", "white", "darkwood"]],
+        "items": [
+          {"m": ["reception"], "on": "aisle", "y": 3.0, "mind": 4.6},
+          {"m": ["whiteboard"], "on": "aisle", "y": 0.02, "back": true},
+          {"m": ["meeting"], "on": "aisle", "y": 6.4, "mind": 8.6},
+          {"m": ["desks2", "desks0"], "on": "row", "y": 2.7, "pitch": 3.5, "from": 0.4, "to": 17, "mind": 4.6},
+          {"m": ["desks0", "desks2"], "on": "row", "y": 6.3, "pitch": 3.5, "from": 0.4, "to": 17, "mind": 8.4},
+          {"m": ["files0", "files1"], "on": "row", "y": 0.02, "pitch": 1.9, "back": true, "from": 1.3, "to": 14},
+          {"m": ["copier"], "on": "row", "side": "a", "y": 0.4, "pitch": 0.9, "back": true, "from": 0.1, "max": 1},
+          {"m": ["water"], "on": "row", "side": "b", "y": 0.25, "pitch": 0.6, "back": true, "from": 0.3, "max": 1},
+          {"m": ["plant1"], "on": "aisle", "x": -1.25, "y": 0.75},
+          {"m": ["plant0"], "on": "aisle", "x": 1.25, "y": 0.75},
+          {"m": ["clock"], "on": "aisle", "x": -1.35, "y": 0, "back": true, "z": 2.3},
+          {"m": ["lamp_panel"], "on": "grid", "pitch": 2.4, "dy": 2.2, "from": 1.4, "to": -0.5, "ceil": true}
+        ]
+      }
+    },
+    "1084": {
+      "*": {
+        "paints": [["carpet_g", "offwhite", "offwhite"], ["carpet_b", "white", "wall_b"], ["carpet_g", "white", "darkwood"]],
+        "items": [
+          {"m": ["reception"], "on": "aisle", "y": 3.0, "mind": 4.6},
+          {"m": ["bookcase"], "on": "aisle", "x": -0.5, "y": 0.02, "back": true},
+          {"m": ["bookcase"], "on": "aisle", "x": 0.45, "y": 0.02, "back": true},
+          {"m": ["meeting"], "on": "aisle", "y": 6.4, "mind": 8.6},
+          {"m": ["desks1", "desks0"], "on": "row", "y": 2.7, "pitch": 3.5, "from": 0.4, "to": 17, "mind": 4.6},
+          {"m": ["desks0", "desks1"], "on": "row", "y": 6.3, "pitch": 3.5, "from": 0.4, "to": 17, "mind": 8.4},
+          {"m": ["files0", "files1"], "on": "row", "y": 0.02, "pitch": 1.9, "back": true, "from": 1.3, "to": 14},
+          {"m": ["copier"], "on": "row", "side": "a", "y": 0.4, "pitch": 0.9, "back": true, "from": 0.1, "max": 1},
+          {"m": ["water"], "on": "row", "side": "b", "y": 0.25, "pitch": 0.6, "back": true, "from": 0.3, "max": 1},
+          {"m": ["plant1"], "on": "aisle", "x": -1.25, "y": 0.75},
+          {"m": ["plant0"], "on": "aisle", "x": 1.25, "y": 0.75},
+          {"m": ["clock"], "on": "aisle", "x": -1.35, "y": 0, "back": true, "z": 2.3},
+          {"m": ["lamp_panel"], "on": "grid", "pitch": 2.4, "dy": 2.2, "from": 1.4, "to": -0.5, "ceil": true}
+        ]
+      }
+    },
+    "1085": {
+      "*": {
+        "paints": [["carpet_g", "offwhite", "offwhite"], ["carpet_b", "white", "wall_b"], ["carpet_g", "white", "darkwood"]],
+        "items": [
+          {"m": ["reception"], "on": "aisle", "y": 3.0, "mind": 4.6},
+          {"m": ["whiteboard"], "on": "aisle", "y": 0.02, "back": true},
+          {"m": ["plans"], "on": "aisle", "y": 6.0, "mind": 8},
+          {"m": ["desks0", "desks2", "desks1"], "on": "row", "y": 2.7, "pitch": 3.5, "from": 0.4, "to": 17, "mind": 4.6},
+          {"m": ["desks2", "desks1", "desks0"], "on": "row", "y": 6.3, "pitch": 3.5, "from": 0.4, "to": 17, "mind": 8.4},
+          {"m": ["files0", "files1"], "on": "row", "y": 0.02, "pitch": 1.9, "back": true, "from": 1.3, "to": 14},
+          {"m": ["copier"], "on": "row", "side": "a", "y": 0.4, "pitch": 0.9, "back": true, "from": 0.1, "max": 1},
+          {"m": ["water"], "on": "row", "side": "b", "y": 0.25, "pitch": 0.6, "back": true, "from": 0.3, "max": 1},
+          {"m": ["plant1"], "on": "aisle", "x": -1.25, "y": 0.75},
+          {"m": ["plant0"], "on": "aisle", "x": 1.25, "y": 0.75},
+          {"m": ["clock"], "on": "aisle", "x": -1.35, "y": 0, "back": true, "z": 2.3},
+          {"m": ["lamp_panel"], "on": "grid", "pitch": 2.4, "dy": 2.2, "from": 1.4, "to": -0.5, "ceil": true}
+        ]
+      }
+    },
+    "1037": {
+      "*": {
+        "paints": [["epoxy_grey", "wall_w", "wall_w"], ["tile", "wall_w", "wall_b"]],
+        "items": [
+          {"m": ["reception"], "on": "aisle", "y": 3.0, "mind": 4.6},
+          {"m": ["schedule"], "on": "aisle", "y": 0.02, "back": true},
+          {"m": ["plans"], "on": "aisle", "y": 5.6, "mind": 7.4},
+          {"m": ["desks1", "desks0"], "on": "row", "side": "a", "y": 2.7, "pitch": 3.5, "from": 0.4, "to": 17, "mind": 4.6},
+          {"m": ["plans"], "on": "row", "side": "b", "y": 2.5, "pitch": 2.6, "from": 0.5, "max": 2, "mind": 4.6},
+          {"m": ["desks0", "desks1"], "on": "row", "side": "b", "y": 2.7, "pitch": 3.5, "from": 5.8, "to": 17, "mind": 4.6},
+          {"m": ["desks0", "desks1"], "on": "row", "y": 6.3, "pitch": 3.5, "from": 0.4, "to": 17, "mind": 8.4},
+          {"m": ["helmets"], "on": "row", "side": "b", "y": 0.02, "pitch": 1.9, "back": true, "from": 1.4, "max": 2},
+          {"m": ["files1", "files0"], "on": "row", "side": "a", "y": 0.02, "pitch": 1.9, "back": true, "from": 1.4, "to": 12},
+          {"m": ["copier"], "on": "row", "side": "a", "y": 0.4, "pitch": 0.8, "back": true, "from": 0.25, "max": 1},
+          {"m": ["extinguisher"], "on": "aisle", "x": -1.55, "y": 0.3},
+          {"m": ["clock"], "on": "aisle", "y": 0, "back": true, "z": 2.35},
+          {"m": ["lamp_panel"], "on": "grid", "pitch": 2.4, "dy": 2.2, "from": 1.4, "to": -0.5, "ceil": true}
+        ]
+      }
+    }
+  },
+  "officeOther": {
+    "paints": [["carpet_g", "offwhite", "offwhite"]],
+    "items": [
+      {"m": ["reception"], "on": "aisle", "y": 3.0, "mind": 4.6},
+      {"m": ["whiteboard"], "on": "aisle", "y": 0.02, "back": true},
+      {"m": ["desks0", "desks1", "desks2"], "on": "row", "y": 2.7, "pitch": 3.5, "from": 0.4, "to": 17, "mind": 4.6},
+      {"m": ["desks1", "desks2", "desks0"], "on": "row", "y": 6.3, "pitch": 3.5, "from": 0.4, "to": 17, "mind": 8.4},
+      {"m": ["files0", "files1"], "on": "row", "y": 0.02, "pitch": 1.9, "back": true, "from": 1.3, "to": 14},
+      {"m": ["copier"], "on": "row", "side": "a", "y": 0.4, "pitch": 0.9, "back": true, "from": 0.1, "max": 1},
+      {"m": ["water"], "on": "row", "side": "b", "y": 0.25, "pitch": 0.6, "back": true, "from": 0.3, "max": 1},
+      {"m": ["plant1"], "on": "aisle", "x": -1.25, "y": 0.75},
+      {"m": ["plant0"], "on": "aisle", "x": 1.25, "y": 0.75},
+      {"m": ["clock"], "on": "aisle", "x": -1.35, "y": 0, "back": true, "z": 2.3},
+      {"m": ["lamp_panel"], "on": "grid", "pitch": 2.4, "dy": 2.2, "from": 1.4, "to": -0.5, "ceil": true}
+    ]
+  },
+  "officeVacant": {"paints": [["concrete", "offwhite", "offwhite"]], "light": [0.1, 0.1, 0.1], "items": []},
   "finishes": {
     "steel": {"back": "#BCBEBE", "ink": "#1C1E22"},
     "bronze": {"back": "#3E2E20", "ink": "#DEB86E", "serif": true},

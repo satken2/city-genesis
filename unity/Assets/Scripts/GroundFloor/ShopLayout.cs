@@ -20,6 +20,9 @@ public sealed class GroundFloorConfig
     public WorksLook worksOther, worksVacant;
     /// <summary>Fixtures on the back wall of every hall in use.</summary>
     public List<ShopFixture> worksCommon = new();
+    /// <summary>Rooms of offices by trade (agent variant) and region. A trade without an entry uses officeOther.</summary>
+    public Dictionary<int, Dictionary<string, OfficeLook>> offices = new();
+    public OfficeLook officeOther, officeVacant;
     /// <summary>Finishes of plates and letters with a building's name.</summary>
     public Dictionary<string, NameFinish> finishes = new();
     /// <summary>Names of the emblems in the order of their cells in Resources/Textures/ground-emblems.</summary>
@@ -34,6 +37,8 @@ public sealed class GroundFloorConfig
     }
 
     public WorksLook FindWorks(int variant, string language) => Find(works, variant, language) ?? worksOther;
+
+    public OfficeLook FindOffice(int variant, string language) => Find(offices, variant, language) ?? officeOther;
 
     private T Find<T>(Dictionary<int, Dictionary<string, T>> table, int variant, string language) where T : class
     {
@@ -78,6 +83,16 @@ public sealed class WorksLook
     public bool crane;
     /// <summary>Background and text colors (#RRGGBB) of the company's board to choose from.</summary>
     public string[][] signs;
+    public List<ShopFixture> items = new();
+}
+
+/// <summary>The open office on the ground floor of an office building.</summary>
+public sealed class OfficeLook
+{
+    /// <summary>Surfaces of the floor, the side walls, and the back wall to choose from.</summary>
+    public string[][] paints;
+    /// <summary>Light of the room as RGB; 0-1.</summary>
+    public float[] light = { 1f, .98f, .94f };
     public List<ShopFixture> items = new();
 }
 

@@ -17,6 +17,11 @@ public abstract class GroundFrontBuilder
     protected const float BoardPixels = 220f;                     // Per meter.
     private const float PictureLift = .0015f;
     private const string DefaultPoster = "en";
+    private const int LetterLayers = 4;
+    private const float LetterDepth = .008f;
+    protected const float StandGap = .9f, StandOut = .8f, DirectoryFoot = .55f, DirectoryFace = .023f;
+    private const float StandRadius = .6f, DirectoryWidth = 1.1f, DirectoryHeight = 1.35f;
+    private const int DirectoryLines = 4, MaxDirectoryLines = 8;
     protected static readonly Color LobbyLight = new(1f, .96f, .88f);
 
     protected static GroundFloorConfig config;
@@ -48,6 +53,7 @@ public abstract class GroundFrontBuilder
     {
         GroundFrontKind.Shops => new GroundFloorBuilder(site, building, tenants, language, view, shown),
         GroundFrontKind.Works => new GroundWorksBuilder(site, building, tenants, language, view, shown),
+        GroundFrontKind.Office => new GroundOfficeBuilder(site, building, tenants, language, view, shown),
         _ => new GroundHomeBuilder(site, building, language, view, shown),
     };
 
@@ -162,5 +168,66 @@ public abstract class GroundFrontBuilder
         var look = config.finishes[finish];
         var image = SignFacePainter.PaintName(building.name, look.Back, look.Ink, look.serif, Mathf.RoundToInt(width * BoardPixels * 1.6f), Mathf.RoundToInt(height * BoardPixels * 1.6f));
         Board(center, forward, width, height, .02f, GroundModels.Surface("grey"), Painted(image, false));
+    }
+
+    /// <summary>The building's name where the entrance has room for it: plates and letters in the finish named by the marker.</summary>
+    protected void EntranceNames(GroundPart entrance)
+    {
+        foreach (var (mark, (at, size)) in entrance.markers)
+        {
+            int split = mark.IndexOf('_');
+            if (split < 0) continue;
+            Vector3 place = site.Point(site.door - at.x, -at.z, at.y);
+            string finish = mark[(split + 1)..];
+            if (mark.StartsWith("plate_", StringComparison.Ordinal)) NamePlate(place, site.outward, size.x, size.y, finish);
+            else if (mark.StartsWith("letters_", StringComparison.Ordinal)) Letters(place, size.x, size.y, finish);
+        }
+    }
+
+    /// <summary>Letters standing off the wall, given depth by layers.</summary>
+    private void Letters(Vector3 center, float width, float height, string finish)
+    {
+        var look = config.finishes[finish];
+        var material = Painted(SignFacePainter.PaintLetters(building.name, look.Ink, look.serif, Mathf.RoundToInt(width * BoardPixels * 1.4f), Mathf.RoundToInt(height * BoardPixels * 1.4f)), building.has_power, true);
+        if (material == null) return;
+        Vector3 corner = center - site.right * (width * .5f) - Vector3.up * (height * .5f);
+        for (int i = 1; i <= LetterLayers; i++) street.Picture(corner + site.outward * (LetterDepth * i), site.right * width, Vector3.up * height, material);
+    }
+
+    protected bool CanStand(float x) => x > StandRadius && x < site.length - StandRadius && IsFree(x, -StandOut, StandRadius);
+
+    /// <summary>The companies in the building and their floors, on a board beside the entrance. A single company needs none.</summary>
+    protected void Directory(WorksPlan plan, float middle, float reach)
+    {
+        if (plan.directory.Count < 2) return;
+        foreach (int s in new[] { -1, 1 })
+        {
+            float x = middle + s * (reach + StandGap);
+            if (!CanStand(x)) continue;
+            int lines = Mathf.Clamp(plan.directory.Count, DirectoryLines, MaxDirectoryLines);
+            var image = SignFacePainter.PaintDirectory(building.name, plan.directory, lines,
+                Mathf.RoundToInt(DirectoryWidth * BoardPixels * 1.6f), Mathf.RoundToInt(DirectoryHeight * BoardPixels * 1.6f));
+            street.Add(GroundModels.Part("item/board_stand"), At(x, -StandOut, 0f));
+            if (image != null)
+                street.Picture(site.Point(x - DirectoryWidth * .5f, -StandOut - DirectoryFace, DirectoryFoot), site.right * DirectoryWidth, Vector3.up * DirectoryHeight, Painted(image, false));
+            return;
+        }
+    }
+
+    /// <summary>The name on the gate posts and the standing sign of the site, over the blank plates their models have.</summary>
+    protected void SiteNames()
+    {
+        foreach (var (place, board) in SiteBoards)
+        {
+            void Write(float x, float y, float z, float width, float height, int side, string finish)
+                => NamePlate(place.MultiplyPoint3x4(new Vector3(x, y, z * side)), place.MultiplyVector(Vector3.forward * side).normalized, width, height, finish);
+            if (board == GroundSiteParts.Board.Gate)
+            {
+                Write(-2.65f, 1.525f, .03f, .4f, .2f, 1, "steel");
+                Write(2.65f, 1.525f, .03f, .4f, .2f, 1, "steel");
+            }
+            else
+                foreach (int side in new[] { -1, 1 }) Write(0f, .9f, .155f, 2.2f, .7f, side, "site");
+        }
     }
 }

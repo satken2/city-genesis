@@ -18,8 +18,6 @@ public sealed class GroundHomeBuilder : GroundFrontBuilder
     private const float StoneOut = 1.1f, StoneGap = 1.5f, StoneRadius = 1f, StoneWidth = 1.5f, StoneHeight = .42f, StoneMiddle = .52f, StoneFace = .174f;
     private const float AgainstWall = .45f, PotRadius = .25f, BikeRadius = .9f, BikePitch = .6f;
     private const float BoxFromEnd = .2f, BoxHeight = 1.1f;
-    private const int LetterLayers = 4;
-    private const float LetterDepth = .008f;
     private static readonly Color Lamplight = new(.9f, .74f, .54f);
 
     private readonly bool apartment;
@@ -111,19 +109,15 @@ public sealed class GroundHomeBuilder : GroundFrontBuilder
         var lobby = Room(building.has_power ? LobbyLight : Color.black);
         foreach (string mark in portal.markers.Keys)
         {
-            var (at, size) = portal.markers[mark];
-            Vector3 place = site.Point(site.door - at.x, -at.z, at.y);
-            int split = mark.IndexOf('_');
-            string finish = split > 0 ? mark[(split + 1)..] : null;
+            Vector3 at = portal.markers[mark].at;
             if (mark.StartsWith("hall", System.StringComparison.Ordinal))
             {
                 var hall = GroundModels.Part("front/" + mark);
                 lobby.Add(hall, At(site.door - at.x, -at.z, at.y), Fit(hall, opening.x, opening.y));
             }
-            else if (mark.StartsWith("plate_", System.StringComparison.Ordinal)) NamePlate(place, site.outward, size.x, size.y, finish);
-            else if (mark.StartsWith("letters_", System.StringComparison.Ordinal)) Letters(place, size.x, size.y, finish);
             else if (mark == "stone") NameStone(half);
         }
+        EntranceNames(portal);
         if (portal.markers.ContainsKey("attended")) return;      // A caretaker keeps the front clear.
         // Bicycles along the wall, on the side with more room first.
         int parked = 2 + random.Next(4);
@@ -131,16 +125,6 @@ public sealed class GroundHomeBuilder : GroundFrontBuilder
             for (float x = site.door + s * (half + 1.4f); parked > 0 && x > .7f && x < site.length - .7f; x += s * BikePitch)
                 if (IsFree(x, -AgainstWall - .5f, BikePitch * .5f) && parked-- > 0)
                     street.Add(GroundModels.Part("item/bicycle" + random.Next(4)), At(x, -AgainstWall - .5f, 0f, 90f + random.Next(9) - 4f));
-    }
-
-    /// <summary>Letters standing off the wall, given depth by layers.</summary>
-    private void Letters(Vector3 center, float width, float height, string finish)
-    {
-        var look = config.finishes[finish];
-        var material = Painted(SignFacePainter.PaintLetters(building.name, look.Ink, look.serif, Mathf.RoundToInt(width * BoardPixels * 1.4f), Mathf.RoundToInt(height * BoardPixels * 1.4f)), building.has_power, true);
-        if (material == null) return;
-        Vector3 corner = center - site.right * (width * .5f) - Vector3.up * (height * .5f);
-        for (int i = 1; i <= LetterLayers; i++) street.Picture(corner + site.outward * (LetterDepth * i), site.right * width, Vector3.up * height, material);
     }
 
     /// <summary>A stone with the name beside the way to the door, where the site leaves room for it.</summary>

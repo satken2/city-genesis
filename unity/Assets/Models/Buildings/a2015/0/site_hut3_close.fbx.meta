@@ -7,13 +7,23 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: BD_WOOD_LOG
-    second: {fileID: 2100000, guid: 166225c70b42ec7f1f26cf255d06a715, type: 2}
+      name: MAT_ROOF_TIN_GREY
+    second: {fileID: 2100000, guid: d838329e61bb0ed19f330408021f1412, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_ROOF_GREEN
-    second: {fileID: 2100000, guid: f9e8799a644131dc7816ae773c010b06, type: 2}
+      name: MAT_ROOF_TIN_WHITE
+    second: {fileID: 2100000, guid: 135815f1ddcc6bc8de3b16c9f802c5b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_METAL_ROOF_RIB
+    second: {fileID: 2100000, guid: 5143443dbc52964d699f8135b5b489b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_WOOD_WEATHERED_LINE
+    second: {fileID: 2100000, guid: e2f89e7d8767e861942567e483b66849, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -2,7 +2,7 @@ using GeneratedModels;
 using UnityEngine;
 
 /// <summary>What the ground-floor front of a look is made of, told by the parts its folder has.</summary>
-public enum GroundFrontKind { Shops, Works, Apartment, House }
+public enum GroundFrontKind { Shops, Works, Office, Apartment, House }
 
 /// <summary>
 /// The stretch of a building's ground-floor front that is drawn at street level, between the corner parts of the front edge (vertex 0 to 1).
@@ -54,7 +54,7 @@ public sealed class GroundFloorSite
 
     /// <summary>
     /// Whether the front is close enough to be built. Measured to the foot of the front, so that a camera looking down from its lowest height does not reach it.
-    /// A name on the site, such as on the gate of a factory, counts as the front (<see cref="GroundSiteParts"/>).
+    /// A name on the site of a factory or an office, such as on its gate, counts as the front (<see cref="GroundSiteParts"/>).
     /// </summary>
     public static bool InReach(BuildingSummary data, GameObject shownObject, Vector3 eye, bool shown)
     {
@@ -71,7 +71,7 @@ public sealed class GroundFloorSite
         float t = Mathf.Clamp01(Vector2.Dot(point - a, edge) / Mathf.Max(1e-4f, edge.sqrMagnitude));
         float height = eye.y - ground;
         if ((a + edge * t - point).sqrMagnitude + height * height <= limit * limit) return true;
-        if (!Has(shell, "gate")) return false;
+        if (!Has(shell, "gate") && !Has(shell, "reception")) return false;
         foreach (var (place, _) in GroundSiteParts.Names(data.agent_id, shownObject))
             if (((Vector3)place.GetColumn(3) + shownObject.transform.position - eye).sqrMagnitude <= limit * limit) return true;
         return false;
@@ -90,13 +90,13 @@ public sealed class GroundFloorSite
         var site = new GroundFloorSite
         {
             kind = Has(shell, "band") ? GroundFrontKind.Shops : Has(shell, "gate") ? GroundFrontKind.Works
-                : Has(shell, "portal") ? GroundFrontKind.Apartment : GroundFrontKind.House,
+                : Has(shell, "reception") ? GroundFrontKind.Office : Has(shell, "portal") ? GroundFrontKind.Apartment : GroundFrontKind.House,
             shell = shell, prefix = prefix, length = edge.magnitude - start - end, door = edge.magnitude * .5f - start,
             right = new Vector3(direction.x, 0f, direction.y), outward = new Vector3(direction.y, 0f, -direction.x),
             floors = Mathf.Max(1, data.floors ?? 1), floorHeight = BuildingMeshUtils.GetFloorHeight(data),
         };
         if (site.length < MinLength) return null;
-        bool shops = site.kind == GroundFrontKind.Shops, works = site.kind == GroundFrontKind.Works;
+        bool shops = site.kind == GroundFrontKind.Shops, works = site.kind == GroundFrontKind.Works, office = site.kind == GroundFrontKind.Office;
         var marks = GroundModels.Part(shell + (shops ? "/band" : "/wall")).markers;
         if (shops) (site.shop, site.top) = (-marks["shop"].at.z, marks["shop"].at.y);
         (site.cutDepth, site.cutTop) = (-marks["cut"].at.z, marks["cut"].at.y);
@@ -110,13 +110,13 @@ public sealed class GroundFloorSite
         }
         site.area = Mathf.Abs(site.area);
         site.back = site.depth;
-        site.depth = works ? Mathf.Clamp(site.depth - HallBack, MinDepth, MaxHallDepth) : Mathf.Clamp(site.depth * .5f - site.shop, MinDepth, MaxDepth);
+        site.depth = works || office ? Mathf.Clamp(site.depth - HallBack, MinDepth, MaxHallDepth) : Mathf.Clamp(site.depth * .5f - site.shop, MinDepth, MaxDepth);
         // On a lot that narrows toward the back, keep the back of the rooms inside the building.
         while (site.depth > MinDepth && !(site.Inside(body, 0f) && site.Inside(body, site.length))) site.depth = Mathf.Max(MinDepth, site.depth - .5f);
         if (shops) return site;
 
         // The gate or the entrance of the look needs the room the building made for its own.
-        string way = works ? "/gate" : site.kind == GroundFrontKind.Apartment ? "/portal" : null;
+        string way = works ? "/gate" : office ? "/reception" : site.kind == GroundFrontKind.Apartment ? "/portal" : null;
         if (way != null && (!site.HasEntrance || GroundModels.Part(shell + way).markers["gate"].size.x > site.length)) return null;
         if (works && site.floors == 1 && body.Length == 4 && ModularBuildingMeshBuilder.GetModelType(data) == Constants.MODEL_MODULAR_GABLE) site.FindRidge(body);
         return site;

@@ -41,7 +41,7 @@ public static partial class OpenSpaceLayout
         "site_furnace", "site_meltshop", "site_mill", "site_hopper", "site_rail", "site_torpedo", "site_gasmain", "site_gaspipe", "site_holder",
         "site_column_base", "site_column_mid", "site_column_top", "site_sphere", "site_silo", "site_screw", "site_mixer",
         "site_switchbay", "site_watertank", "site_treatment", "site_crane", "site_reclaimer", "site_belt", "site_coke", "site_sinter",
-        "site_loco", "site_portal", "site_utility", "site_loading", "site_guard", "site_logs", "site_lumber", "site_cracker", "site_flare",
+        "site_loco", "site_portal", "site_utility", "site_loading", "site_guard", "site_dock", "site_logs", "site_lumber", "site_cracker", "site_flare",
         "site_tower", "site_bridge", "site_well", "site_panel", "site_valve", "site_filter", "site_outfall",
         "site_jetty", "site_dolphin", "site_mooring", "site_catwalk",
         "site_intake", "site_breakwater", "site_beacon", "site_armor", "site_seawall",

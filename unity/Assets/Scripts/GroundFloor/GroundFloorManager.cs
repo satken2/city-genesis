@@ -4,7 +4,7 @@ using GeneratedModels;
 using UnityEngine;
 
 /// <summary>
-/// Shows the ground floors of buildings around a camera near the ground: shops, factories and homes. A building whose look has ground-floor parts gets them
+/// Shows the ground floors of buildings around a camera near the ground: shops, factories, offices and homes. A building whose look has ground-floor parts gets them
 /// while its front is within reach (<see cref="GroundFloorSite.InReach"/>), which happens only when walking or riding because other cameras stay higher.
 /// They appear together with a mesh of the building that leaves them room (<see cref="BuildingManager.SetGroundFloorOpen"/>), so neither shows without the other.
 /// </summary>
@@ -89,7 +89,7 @@ public sealed class GroundFloorManager : MonoBehaviour
             Mix(data.name?.GetHashCode() ?? 0);
             Mix(CityInfoStore.Language?.GetHashCode() ?? 0);
             Mix(GroundSiteParts.Names(data.agent_id, shown).Count);
-            foreach (var tenant in CityDataCache.Instance.Tenants(data.agent_id))
+            foreach (var tenant in Occupants(data))
             {
                 Mix(tenant.id);
                 Mix(tenant.variant);
@@ -101,6 +101,13 @@ public sealed class GroundFloorManager : MonoBehaviour
         }
     }
 
+    /// <summary>Who uses the building. A facility with a building of its own, such as a haulier, is its only occupant.</summary>
+    private static IReadOnlyList<Tenant> Occupants(BuildingSummary data)
+    {
+        if (MasterDataStore.Instance?.GetAgentMaster(data.variant)?.type != Constants.TYPE_STANDARD) return CityDataCache.Instance.Tenants(data.agent_id);
+        return new[] { new Tenant { id = data.agent_id, variant = data.variant, status = data.status, area = 1f, name = data.name } };
+    }
+
     private IEnumerator Build(int id, Front front, BuildingSummary data)
     {
         GroundAssembly view = null;
@@ -109,7 +116,7 @@ public sealed class GroundFloorManager : MonoBehaviour
             var site = GroundFloorSite.Create(data);
             if (site == null) yield break;
             view = GroundAssembly.Create(transform, $"GroundFloor_{id}");
-            yield return GroundFrontBuilder.Create(site, data, CityDataCache.Instance.Tenants(id), CityInfoStore.Language, view,
+            yield return GroundFrontBuilder.Create(site, data, Occupants(data), CityInfoStore.Language, view,
                 BuildingManager.Instance?.GetBuildingObject(id)).Build();
             if (front.view != null) Destroy(front.view.gameObject);
             front.view = view;

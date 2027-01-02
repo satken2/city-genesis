@@ -408,10 +408,25 @@ agents:
     prebuilt: false
     variants:
       - 0
+      - 50
+      - 100
+      - 150
       - 200
+      - 250
+      - 300
+      - 350
       - 400
+      - 450
+      - 500
+      - 550
       - 600
+      - 650
+      - 700
+      - 750
       - 800
+      - 850
+      - 900
+      - 950
   2003:
     model: true
     prebuilt: false
@@ -576,10 +591,6 @@ agents:
     prebuilt: false
     variants:
       - 0
-      - 200
-      - 400
-      - 600
-      - 800
   2016:
     model: true
     prebuilt: true
@@ -595,9 +606,25 @@ agents:
     prebuilt: false
     variants:
       - 0
+      - 50
+      - 100
+      - 150
+      - 200
       - 250
+      - 300
+      - 350
+      - 400
+      - 450
       - 500
+      - 550
+      - 600
+      - 650
+      - 700
       - 750
+      - 800
+      - 850
+      - 900
+      - 950
   2022:
     model: true
     prebuilt: false

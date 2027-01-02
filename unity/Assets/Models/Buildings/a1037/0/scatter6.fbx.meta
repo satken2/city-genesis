@@ -3,7 +3,12 @@ guid: 9127c68104b04e6fadb2b5fd07e48a41
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_WOOD_CUT_GRID
+    second: {fileID: 2100000, guid: a0bbd4d172ed846bc9fad45eb3bef75e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

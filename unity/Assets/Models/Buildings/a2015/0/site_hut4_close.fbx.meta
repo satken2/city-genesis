@@ -7,13 +7,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: BD_FALU_RED_RIB
-    second: {fileID: 2100000, guid: 954bdf623e65ec70d988011e9b789ee8, type: 2}
+      name: MAT_ROOF_TIN_DUST
+    second: {fileID: 2100000, guid: 6ad8ab141220078cb40d620d5986fc93, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_ROOF_CHARCOAL
-    second: {fileID: 2100000, guid: b82b3b33a500c567cb6101000f560f9c, type: 2}
+      name: BD_CONCRETE_BOND
+    second: {fileID: 2100000, guid: b836f5b3e53252ca88e7462368b939c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_TILE_BROWN_LINE
+    second: {fileID: 2100000, guid: 26db7965fa776e70a8167dc4996f29d1, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

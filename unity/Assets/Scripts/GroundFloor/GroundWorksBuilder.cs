@@ -20,9 +20,7 @@ public sealed class GroundWorksBuilder : GroundFrontBuilder
     private const float LampHang = .5f, MaxLampHeight = 3.75f, LampReach = 24f;
     private static readonly float[] LampRows = { 2.2f, 5.4f, 8.8f };
     private const float CraneHeight = 3.24f, CraneHalf = 4.38f;   // Top and half the distance of the beams it runs on.
-    private const float BoardThickness = .04f, StandGap = .9f, StandOut = .8f, StandRadius = .6f;
-    private const float DirectoryWidth = 1.1f, DirectoryHeight = 1.35f, DirectoryFoot = .55f, DirectoryFace = .023f;
-    private const int DirectoryLines = 4, MaxDirectoryLines = 8;
+    private const float BoardThickness = .04f;
     private const float SmallStandWidth = .9f, SmallStandHeight = .3f;
 
     private readonly WorksPlan plan;
@@ -40,7 +38,8 @@ public sealed class GroundWorksBuilder : GroundFrontBuilder
         var tenant = plan.first;
         bool open = tenant != null && tenant.status == Constants.STATUS_ACTIVE, lit = open && building.has_power;
         var look = tenant != null ? config.FindWorks(tenant.variant, language) : config.worksVacant;
-        GroundPart wall = Shell("wall"), gate = Shell("gate");
+        // A depot rolls up the doors along its dock while it works.
+        GroundPart docks = open ? Shell("docks") : null, wall = docks ?? Shell("wall"), gate = Shell("gate");
         var marks = gate.markers;
         float middle = site.door, half = marks["gate"].size.x * .5f, reach = marks["reach"].size.x * .5f;
         float way = middle - marks["opening"].at.x, wayHalf = marks["opening"].size.x * .5f;
@@ -53,7 +52,7 @@ public sealed class GroundWorksBuilder : GroundFrontBuilder
 
         var hall = Room(lit ? new Color(look.light[0], look.light[1], look.light[2]) : Color.black);
         var aisle = (middle: way, half: Mathf.Clamp(wayHalf, MinAisle, MaxAisle));
-        Hall(hall, look, aisle, open ? (middle - half, middle + half) : (0f, 0f));
+        Hall(hall, look, aisle, docks != null ? (0f, site.length) : open ? (middle - half, middle + half) : (0f, 0f));
         yield return RenderWorkScheduler.Continue;
         if (tenant != null)
         {
@@ -68,7 +67,7 @@ public sealed class GroundWorksBuilder : GroundFrontBuilder
             Poster(site.Point(middle - at.x, -at.z, 0f), .7f, at.y);
         }
         BuildingName(wall, marks, middle, reach);
-        if (plan.directory.Count > 1) Directory(middle, reach);
+        Directory(plan, middle, reach);
         SiteNames();
     }
 
@@ -114,7 +113,7 @@ public sealed class GroundWorksBuilder : GroundFrontBuilder
                 hall.Face(corner, P(b, far, Ceiling(b, far)) - corner, P(a, near, Ceiling(a, near)) - corner, deck);
             }
 
-        // An odd number of bays keeps the posts clear of the middle. They stand back from the gate itself.
+        // An odd number of bays keeps the posts clear of the middle. They stand back from the gate itself, and from docks.
         float length = x1 - x0;
         if (open && across)
         {
@@ -264,41 +263,6 @@ public sealed class GroundWorksBuilder : GroundFrontBuilder
             street.Add(GroundModels.Part("item/plate_stand"), At(x, -StandOut, 0f));
             NamePlate(P(x, -StandOut - DirectoryFace + .018f, DirectoryFoot + SmallStandHeight * .5f), site.outward, SmallStandWidth, SmallStandHeight, finish);
             return;
-        }
-    }
-
-    private bool CanStand(float x) => x > StandRadius && x < site.length - StandRadius && IsFree(x, -StandOut, StandRadius);
-
-    private void Directory(float middle, float reach)
-    {
-        foreach (int s in new[] { -1, 1 })
-        {
-            float x = middle + s * (reach + StandGap);
-            if (!CanStand(x)) continue;
-            int lines = Mathf.Clamp(plan.directory.Count, DirectoryLines, MaxDirectoryLines);
-            var image = SignFacePainter.PaintDirectory(building.name, plan.directory, lines,
-                Mathf.RoundToInt(DirectoryWidth * BoardPixels * 1.6f), Mathf.RoundToInt(DirectoryHeight * BoardPixels * 1.6f));
-            street.Add(GroundModels.Part("item/board_stand"), At(x, -StandOut, 0f));
-            if (image != null)
-                street.Picture(P(x - DirectoryWidth * .5f, -StandOut - DirectoryFace, DirectoryFoot), site.right * DirectoryWidth, Vector3.up * DirectoryHeight, Painted(image, false));
-            return;
-        }
-    }
-
-    /// <summary>The name on the gate posts and the standing sign of the site, over the blank plates their models have.</summary>
-    private void SiteNames()
-    {
-        foreach (var (place, board) in SiteBoards)
-        {
-            void Write(float x, float y, float z, float width, float height, int side, string finish)
-                => NamePlate(place.MultiplyPoint3x4(new Vector3(x, y, z * side)), place.MultiplyVector(Vector3.forward * side).normalized, width, height, finish);
-            if (board == GroundSiteParts.Board.Gate)
-            {
-                Write(-2.65f, 1.525f, .03f, .4f, .2f, 1, "steel");
-                Write(2.65f, 1.525f, .03f, .4f, .2f, 1, "steel");
-            }
-            else
-                foreach (int side in new[] { -1, 1 }) Write(0f, .9f, .155f, 2.2f, .7f, side, "site");
         }
     }
 }

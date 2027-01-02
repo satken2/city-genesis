@@ -16,6 +16,7 @@ using UnityEngine;
 /// with a guardhouse beside it, a lane runs in from the gate, and stalls also line the road-facing edge behind the fence.
 /// A lot whose model folder has lorries has loading bays before the building front, and stalls against the front beside them,
 /// in place of the walk; these may stand in a driveway, which on a shallow lot is all the ground before the front.
+/// A lot whose model folder also has the wheel guides of a dock (site_dock) has a loading bay at every place along the front but the door.
 /// Built in local coordinates relative to the road-facing edge (s along the edge, t inward), mirrored left/right by the seed.
 /// Parts missing from the model folder are skipped.
 /// </summary>
@@ -36,6 +37,7 @@ public static partial class OpenSpaceLayout
     const double LotBayWidth = 4.2;       // Width of a loading bay (m).
     const double LotBaySpan = 14.0;       // Run of building front that one loading bay serves (m).
     const int LotBays = 4;                // Most loading bays before one building front.
+    const double LotDockDoor = 4.2;       // Half the run of a front with docks that is kept clear of them at the door (m).
     const double LotBayGap = .4;          // Clear ground between the building front and a lorry's tail (m).
     const float LotLorryAtBay = .6f;      // Chance that a lorry stands in a loading bay.
     const float LotClutterAtWall = .4f;   // Chance that a thing stands at a place along the building front beside the loading bays.
@@ -297,21 +299,30 @@ public static partial class OpenSpaceLayout
     /// Before a building front of the given width centered at s, at depth front: loading bays side by side about the door, each
     /// with the largest lorry (site_lorry1… from the largest) that leaves a drive aisle clear before it, backed up to the front
     /// now and then; beside the bays, parking stalls nose-in to the front; and where neither fits, the things a works keeps
-    /// outside against the wall.
+    /// outside against the wall. With docks the bays fill the front on both sides of the door instead.
     /// </summary>
     static void LotBay(FacilityYard y, uint seed, double s, double front, double width)
     {
-        int bays = Math.Max(1, Math.Min(LotBays, Math.Min((int)(width / LotBaySpan), (int)(width / LotBayWidth))));
-        double half = bays * LotBayWidth * .5;
-        for (int i = 0; i < bays; i++)
+        bool docks = y.Has("site_dock");
+        var bays = new List<double>();
+        if (docks)
+            for (double at = LotDockDoor + LotBayWidth * .5; at + LotBayWidth * .5 <= width * .5; at += LotBayWidth) { bays.Add(-at); bays.Add(at); }
+        else
         {
-            double at = s + (i - (bays - 1) * .5) * LotBayWidth;
+            int count = Math.Max(1, Math.Min(LotBays, Math.Min((int)(width / LotBaySpan), (int)(width / LotBayWidth))));
+            for (int i = 0; i < count; i++) bays.Add((i - (count - 1) * .5) * LotBayWidth);
+        }
+        double half = docks ? width * .5 : bays.Count * LotBayWidth * .5;
+        for (int i = 0; i < bays.Count; i++)
+        {
+            double at = s + bays[i];
             for (int n = 1; y.Has("site_lorry" + n); n++)
             {
                 double depth = y.Sizes["site_lorry" + n].y + LotBayGap;
                 if (!y.Claim(at, front - depth * .5, 0, 1, LotBayWidth, depth, LotAisle, true)) continue;
                 foreach (int side in new[] { -1, 1 })
                     Emit(y.Plan, y.F, Strip(at + side * LotBayWidth * .5, front - depth, 0, 1, depth, .1), "site_marking", .022f);
+                if (docks) y.Add("site_dock", at, front - y.Sizes["site_dock"].y * .5, 0, -1, false);
                 y.Car("site_lorry" + n, at, front - LotBayGap - y.Sizes["site_lorry" + n].y * .5, 0, -1, LotLorryAtBay, Rand(seed, 500 + i));
                 break;
             }
