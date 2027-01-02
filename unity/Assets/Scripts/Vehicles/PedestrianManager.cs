@@ -10,7 +10,7 @@ using GeneratedModels;
 /// 遮断中の踏切の手前で待つ。歩行者同士の追従や衝突判定は行わない。
 /// Entities have no GameObjects; each frame they go to the shared drawing (PedestrianFigures), whose shader moves the limbs.
 /// People leave from and go into entrances in proportion to building use. What a person looks like follows the kinds of pedestrians
-/// in the road's traffic; commuters and shoppers look ordinary, or like the visitors of the building they come out of.
+/// in the road's traffic; commuters and shoppers coming out of a building may look like its visitors instead.
 /// </summary>
 public sealed partial class PedestrianManager : MonoBehaviour
 {
@@ -64,9 +64,11 @@ public sealed partial class PedestrianManager : MonoBehaviour
     private PedestrianFigures figures;
     private readonly Dictionary<int, (int version, float area)> floorAreas = new Dictionary<int, (int, float)>();
     private const int MaxModelVariants = 16;
-    /// <summary>Figure sets of the kinds of pedestrians (VEHICLE_PEDESTRIAN_*) that do not look ordinary.</summary>
+    /// <summary>Figure sets of the kinds of pedestrians (VEHICLE_PEDESTRIAN_*).</summary>
     private static readonly Dictionary<int, string> kindSets = new Dictionary<int, string>
     {
+        { Constants.VEHICLE_PEDESTRIAN_COMMUTER, "commuter" },
+        { Constants.VEHICLE_PEDESTRIAN_SHOPPER, "shopper" },
         { Constants.VEHICLE_PEDESTRIAN_CHILD, "child" },
         { Constants.VEHICLE_PEDESTRIAN_ELDERLY, "elderly" },
         { Constants.VEHICLE_PEDESTRIAN_TOURIST, "suitcase" },
@@ -632,13 +634,13 @@ public sealed partial class PedestrianManager : MonoBehaviour
         }
         var p = new Pedestrian
         {
-            set = FigureSet(walk, origin),
             variant = Random.Range(0, MaxModelVariants),
             speed = Mathf.Max(.1f, WalkSpeed * (1 + Random.Range(-walkSpeedJitter, walkSpeedJitter))),
             walked = Random.value * stepLength * 2,
             age = seeding ? fadeDuration : 0,
             moving = seeding,
         };
+        Dress(p, walk, origin);
         p.SetPath(walk.data.path_id, walk.line, forward, s);
         PlaceOnBand(p, walk, true);
         if (origin != null) Leave(p, walk, origin.side, origin.destination);
@@ -673,11 +675,21 @@ public sealed partial class PedestrianManager : MonoBehaviour
         return Mathf.Max(1, Mathf.Abs(twice) * .5f) * Mathf.Max(1, record.floors ?? 1);
     }
 
-    /// <summary>Figure set of a new person: that of a kind drawn from the road's traffic, or for ordinary-looking kinds that of the building's visitors.</summary>
-    private int FigureSet(Walk walk, Entrance origin)
+    /// <summary>
+    /// Decide what a new person looks like from a kind drawn from the road's traffic. Commuters and shoppers may carry what the building's
+    /// visitors carry (a suitcase at an airport); otherwise everyone is drawn with the set of their kind.
+    /// </summary>
+    private void Dress(Pedestrian p, Walk walk, Entrance origin)
     {
-        if (kindSets.TryGetValue(PedestrianTraffic.Draw(walk.data.path_traffic), out string set) && EnsureFigures()) return figures.Resolve(set);
-        return origin != null ? VisitorSet(origin.building) : StreetSet(walk);
+        int kind = PedestrianTraffic.Draw(walk.data.path_traffic);
+        if (!kindSets.TryGetValue(kind, out string name) || !EnsureFigures()) return;
+        p.set = figures.Resolve(name);
+        if (kind == Constants.VEHICLE_PEDESTRIAN_TOURIST) p.look = p.set;
+        else if (kind == Constants.VEHICLE_PEDESTRIAN_COMMUTER || kind == Constants.VEHICLE_PEDESTRIAN_SHOPPER)
+        {
+            p.look = origin != null ? VisitorSet(origin.building) : StreetSet(walk);
+            if (p.look != PedestrianFigures.ORDINARY_SET) p.set = p.look;
+        }
     }
 
     /// <summary>Figure set of a person coming out of a building, drawn from the looks of its visitors.</summary>
@@ -745,7 +757,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
             float distance = (entry.s - p.s) * (p.forward ? 1 : -1);
             if (distance < -.001f || !ValidEntrance(entry, p.pathId)) continue;
             float use = Use(entry.building);
-            if (use > 0) arrivalOptions.Add((entry, use, use * Suits(p.set, entry.building), p.side == 0 || entry.side == p.side));
+            if (use > 0) arrivalOptions.Add((entry, use, use * Suits(p.look, entry.building), p.side == 0 || entry.side == p.side));
         }
         return PickArrival(true, true) ?? PickArrival(false, true) ?? PickArrival(true, false) ?? PickArrival(false, false);
     }
