@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Caption at the top of the screen showing the controls of camera modes that hide Tauri's UI (fly, walk, capture, drive). Blank while the UI is visible.
+/// Caption at the top of the screen showing the controls of camera modes (fly, walk, capture, drive). Blank outside them.
 /// Keep each caption to one English line: the panel is sized for one line and the font supports only Latin text.
 /// </summary>
 public class ModeTextDisplay : MonoBehaviour

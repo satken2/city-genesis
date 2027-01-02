@@ -4,7 +4,8 @@
  * エポック実行後に、当月の季節イラストを背景にフェード表示しながら、年月と主要3指標(人口と増減・GDP・
  * 失業率)をアイコン付きで知らせ、SHOW_MS 後に自動で左へスライドアウトする。自動承認で登録した道路・公共施設は、
  * 結果より後に届く(`utils/epochProposals`)。届いたら指標の下に1行ずつ並べ、隠れていればもう一度出す。ホバー中はカウントを止め、
- * 離れると残り時間から再開する。クリックで同じ結果の全画面ウィンドウ(`epoch_result`)を開く。
+ * 離れると残り時間から再開する。クリックで同じ結果の全画面ウィンドウ(`epoch_result`)を開く。隅の×は、カードの裏にある
+ * Unity の左上のボタンをすぐ押せるように、スライドを待たずに消す。
  *
  * - 結果は `utils/epochExecution` の EPOCH_RESULT_EVENT で届く。新しい結果が届くと表示中のカードを置き換える。
  * - セッション終了時はカードを破棄し、別の都市の結果を残さない。
@@ -121,52 +122,55 @@ export function EpochResultCard() {
 
   return (
     <div ref={panelRef} className="epoch-result-card-frame" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-      <button
+      <div
         key={card.key}
-        type="button"
-        className={`hud-panel epoch-result-card${leaving ? " epoch-result-card--leaving" : ""}`}
-        onClick={leaving ? undefined : () => open(card.result)}
+        className={`epoch-result-card-slot${leaving ? " epoch-result-card-slot--leaving" : ""}`}
         onAnimationEnd={leaving ? (event) => { if (event.target === event.currentTarget) setCard(null); } : undefined}
       >
-        {backdrop && (
-          <img className="epoch-result-card-backdrop" src={backdrop} alt="" aria-hidden={true} draggable={false} />
-        )}
-        <span className="epoch-result-card-heading">
-          <span className="epoch-result-card-date">{formatEpochMonth(currentDate, locale)}</span>
-          {epochCount > 1 && (
-            <span className="epoch-result-card-count">{t("epochResult.epochCountSuffix", { count: epochCount })}</span>
+        <button type="button" className="hud-panel epoch-result-card" onClick={leaving ? undefined : () => open(card.result)}>
+          {backdrop && (
+            <img className="epoch-result-card-backdrop" src={backdrop} alt="" aria-hidden={true} draggable={false} />
           )}
-        </span>
-        <span className="epoch-result-card-stats">
-          <span className="epoch-result-card-stat" title={`${t("epochResult.statPopulation")}: ${populationAfter} (${deltaText})`}>
-            <img className="epoch-result-card-stat-icon" src={populationIcon} alt={t("epochResult.statPopulation")} draggable={false} />
-            <span className="epoch-result-card-stat-value">{populationAfter}</span>
-            <span className={`epoch-result-card-delta epoch-result-card-delta--${trend}`}>{deltaText}</span>
+          <span className="epoch-result-card-heading">
+            <span className="epoch-result-card-date">{formatEpochMonth(currentDate, locale)}</span>
+            {epochCount > 1 && (
+              <span className="epoch-result-card-count">{t("epochResult.epochCountSuffix", { count: epochCount })}</span>
+            )}
           </span>
-          <span className="epoch-result-card-stat" title={`${t("epochResult.statGdp")}: ${gdpText}`}>
-            <img className="epoch-result-card-stat-icon" src={gdpIcon} alt={t("epochResult.statGdp")} draggable={false} />
-            <span className="epoch-result-card-stat-value">{gdpText}</span>
+          <span className="epoch-result-card-stats">
+            <span className="epoch-result-card-stat" title={`${t("epochResult.statPopulation")}: ${populationAfter} (${deltaText})`}>
+              <img className="epoch-result-card-stat-icon" src={populationIcon} alt={t("epochResult.statPopulation")} draggable={false} />
+              <span className="epoch-result-card-stat-value">{populationAfter}</span>
+              <span className={`epoch-result-card-delta epoch-result-card-delta--${trend}`}>{deltaText}</span>
+            </span>
+            <span className="epoch-result-card-stat" title={`${t("epochResult.statGdp")}: ${gdpText}`}>
+              <img className="epoch-result-card-stat-icon" src={gdpIcon} alt={t("epochResult.statGdp")} draggable={false} />
+              <span className="epoch-result-card-stat-value">{gdpText}</span>
+            </span>
+            <span className="epoch-result-card-stat" title={`${t("epochResult.statUnemployment")}: ${unemploymentText}`}>
+              <img className="epoch-result-card-stat-icon" src={unemploymentIcon} alt={t("epochResult.statUnemployment")} draggable={false} />
+              <span className={`epoch-result-card-stat-value epoch-result-card-stat-value--${unemploymentTone}`}>{unemploymentText}</span>
+            </span>
           </span>
-          <span className="epoch-result-card-stat" title={`${t("epochResult.statUnemployment")}: ${unemploymentText}`}>
-            <img className="epoch-result-card-stat-icon" src={unemploymentIcon} alt={t("epochResult.statUnemployment")} draggable={false} />
-            <span className={`epoch-result-card-stat-value epoch-result-card-stat-value--${unemploymentTone}`}>{unemploymentText}</span>
-          </span>
-        </span>
-        {autoConstructions.length > 0 && (
-          <span className="epoch-result-card-auto">
-            {autoConstructions.map((entry, index) => (
-              <span key={index} className="epoch-result-card-auto-item">
-                {entry.kind === "road"
-                  ? t("epochResult.autoRoad", { count: entry.count })
-                  : t("epochResult.autoFacility", {
-                    name: (entry.variant !== null && masterData?.agents?.[entry.variant]?.display_name) || `#${entry.variant}`,
-                    count: entry.count,
-                  })}
-              </span>
-            ))}
-          </span>
-        )}
-      </button>
+          {autoConstructions.length > 0 && (
+            <span className="epoch-result-card-auto">
+              {autoConstructions.map((entry, index) => (
+                <span key={index} className="epoch-result-card-auto-item">
+                  {entry.kind === "road"
+                    ? t("epochResult.autoRoad", { count: entry.count })
+                    : t("epochResult.autoFacility", {
+                      name: (entry.variant !== null && masterData?.agents?.[entry.variant]?.display_name) || `#${entry.variant}`,
+                      count: entry.count,
+                    })}
+                </span>
+              ))}
+            </span>
+          )}
+        </button>
+        <button type="button" className="epoch-result-card-close" aria-label={t("common.close")} onClick={() => setCard(null)}>
+          ×
+        </button>
+      </div>
     </div>
   );
 }

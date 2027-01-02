@@ -106,7 +106,7 @@ public abstract class RideTarget
 
 /// <summary>
 /// Vehicle clicked in the 3D view: reports it to the vehicle panel (vehicle:state) and rides it with the camera on the panel's request.
-/// While riding, only the vehicle panel stays visible because it switches views. Getting off goes on by foot from the nearest platform or sidewalk;
+/// The vehicle panel stays visible while riding even when the player hides the UI, because it switches views. Getting off goes on by foot from the nearest platform or sidewalk;
 /// without one nearby, or when something else takes over, the camera stays at the current location.
 /// </summary>
 [DefaultExecutionOrder(100)]

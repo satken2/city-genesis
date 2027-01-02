@@ -1,9 +1,10 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Compact top-left toolbar holding the 3D pause toggle and one camera menu button.
+/// Compact top-left toolbar holding the 3D pause toggle, the Tauri UI visibility toggle, and one camera menu button.
 /// Clicking the camera menu button expands a horizontal submenu to the right with the four camera controls
 /// (fly, cinematic, miniature blur, top-down/perspective) so it never overlaps the compass below.
 /// </summary>
@@ -22,6 +23,7 @@ public sealed class CameraToolbarMenu : MonoBehaviour
 
     private RectTransform menuButtonRect;
     private Image menuButtonImage;
+    private Image uiToggleImage;
     private RectTransform subMenuRect;
     private Image dioramaImage;
     private Image flyImage;
@@ -31,7 +33,7 @@ public sealed class CameraToolbarMenu : MonoBehaviour
     private bool anyModeActive;
 
     /// <summary>
-    /// Repack the scene-placed buttons into a 2-button toolbar (pause + camera menu) and move the four camera buttons
+    /// Repack the scene-placed buttons into a 3-button toolbar (pause + UI visibility + camera menu) and move the four camera buttons
     /// into a collapsible submenu panel.
     /// </summary>
     public void Initialize(
@@ -40,7 +42,8 @@ public sealed class CameraToolbarMenu : MonoBehaviour
         Button cinematicButton,
         Button dioramaButton,
         Button cameraModeButton,
-        Sprite menuIcon)
+        Sprite menuIcon,
+        UnityAction toggleUi)
     {
         RectTransform panelRect = transform as RectTransform;
         if (panelRect != null)
@@ -49,7 +52,7 @@ public sealed class CameraToolbarMenu : MonoBehaviour
             panelRect.anchorMax = new Vector2(0f, 1f);
             panelRect.pivot = new Vector2(0f, 1f);
             panelRect.anchoredPosition = new Vector2(LeftMargin, -TopMargin);
-            panelRect.sizeDelta = new Vector2(ButtonStep * 2f, ButtonSize);
+            panelRect.sizeDelta = new Vector2(ButtonStep * 3f, ButtonSize);
         }
 
         Image panelImage = GetComponent<Image>();
@@ -60,18 +63,11 @@ public sealed class CameraToolbarMenu : MonoBehaviour
             PlaceButton(pauseButton.GetComponent<RectTransform>(), transform, ButtonSize * 0.5f);
         }
 
-        // Camera menu toggle button beside pause.
-        var menuGo = new GameObject("CameraMenuButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-        menuGo.layer = gameObject.layer;
-        menuButtonRect = menuGo.GetComponent<RectTransform>();
-        PlaceButton(menuButtonRect, transform, ButtonStep + ButtonSize * 0.5f);
-        menuButtonImage = menuGo.GetComponent<Image>();
+        uiToggleImage = CreateButton("UiVisibilityButton", ButtonStep + ButtonSize * 0.5f, toggleUi);
+        // Last in the row, because the submenu opens to its right.
+        menuButtonImage = CreateButton("CameraMenuButton", ButtonStep * 2f + ButtonSize * 0.5f, ToggleMenu);
         menuButtonImage.sprite = menuIcon;
-        menuButtonImage.color = Color.white;
-        var menuButton = menuGo.GetComponent<Button>();
-        menuButton.targetGraphic = menuButtonImage;
-        menuButton.navigation = new Navigation { mode = Navigation.Mode.None };
-        menuButton.onClick.AddListener(ToggleMenu);
+        menuButtonRect = menuButtonImage.rectTransform;
 
         // Horizontal submenu expanding to the right of the camera menu button.
         Button[] items = { flyButton, cinematicButton, dioramaButton, cameraModeButton };
@@ -86,7 +82,7 @@ public sealed class CameraToolbarMenu : MonoBehaviour
         subMenuRect.anchorMin = new Vector2(0f, 0.5f);
         subMenuRect.anchorMax = new Vector2(0f, 0.5f);
         subMenuRect.pivot = new Vector2(0f, 0.5f);
-        subMenuRect.anchoredPosition = new Vector2(ButtonStep * 2f + SubMenuGap, 0f);
+        subMenuRect.anchoredPosition = new Vector2(ButtonStep * 3f + SubMenuGap, 0f);
         float width = count > 0 ? SubMenuPaddingX * 2f + ButtonStep * (count - 1) + ButtonSize : ButtonSize;
         subMenuRect.sizeDelta = new Vector2(width, ButtonSize + SubMenuPaddingY * 2f);
         Image subBg = subGo.GetComponent<Image>();
@@ -128,9 +124,10 @@ public sealed class CameraToolbarMenu : MonoBehaviour
         RefreshMenuButtonTint();
     }
 
-    /// <summary>Reflect active camera modes on both the menu button and submenu items.</summary>
-    public void UpdateVisuals(bool flyActive, bool cinematicActive, bool dioramaActive, bool topDownActive)
+    /// <summary>Reflect active camera modes on both the menu button and submenu items, and the visibility of Tauri's UI on its toggle.</summary>
+    public void UpdateVisuals(bool flyActive, bool cinematicActive, bool dioramaActive, bool topDownActive, Sprite uiToggleIcon)
     {
+        if (uiToggleImage != null) uiToggleImage.sprite = uiToggleIcon;
         anyModeActive = flyActive || cinematicActive || dioramaActive || topDownActive;
         RefreshMenuButtonTint();
         if (flyImage != null) flyImage.color = flyActive ? ActiveTint : Color.white;
@@ -152,6 +149,19 @@ public sealed class CameraToolbarMenu : MonoBehaviour
         bool insideMenu = subMenuRect != null && RectTransformUtility.RectangleContainsScreenPoint(subMenuRect, pointer, null);
         bool insideToggle = menuButtonRect != null && RectTransformUtility.RectangleContainsScreenPoint(menuButtonRect, pointer, null);
         if (!insideMenu && !insideToggle) CloseMenu();
+    }
+
+    private Image CreateButton(string objectName, float centerX, UnityAction onClick)
+    {
+        var go = new GameObject(objectName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        go.layer = gameObject.layer;
+        PlaceButton(go.GetComponent<RectTransform>(), transform, centerX);
+        var image = go.GetComponent<Image>();
+        var button = go.GetComponent<Button>();
+        button.targetGraphic = image;
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        button.onClick.AddListener(onClick);
+        return image;
     }
 
     private static void PlaceButton(RectTransform rect, Transform parent, float centerX)

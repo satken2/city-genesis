@@ -831,7 +831,8 @@ pub fn handle_incoming_message(
             let _ = app.emit("world:map_pins", envelope.payload);
         }
         "view:ui_visibility" => {
-            // Start/end of fly, capture, drive, or interior mode. Cloak UI windows except any listed in keep_window_types.
+            // The player hid or showed the UI from Unity's toolbar, or an interior presentation started or ended.
+            // Cloak UI windows except any listed in keep_window_types.
             let visible = envelope.payload.get("visible").and_then(|v| v.as_bool()).unwrap_or(true);
             let keep_types: Vec<String> = envelope
                 .payload
@@ -950,7 +951,7 @@ pub fn handle_incoming_message(
             }
         }
         "system:graphic_ready" => {
-            // A newly started Unity instance is not in fly, capture, drive, or interior mode; restore UI hidden by the previous instance.
+            // A newly started Unity instance shows the UI; restore UI hidden by the previous instance.
             window::set_ui_cloaked(app, state, false, Vec::new());
             let expected = crate::version::definition();
             let compatible = envelope.payload["ipc_contract_version"] == expected["ipc_contract_version"]
@@ -1016,7 +1017,7 @@ pub fn handle_incoming_message(
             // Unity shutdown notification (including stopping Play in the Editor); not sent on
             // crashes. If Unity stops while waiting for rendering during development without a Unity
             // launch, game:loaded will never arrive; immediately switch Tips to the Start button. Restore
-            // UI here as well, since stopping in fly or capture mode prevents the usual restore notification.
+            // UI here as well, since stopping while the UI is hidden prevents the usual restore notification.
             window::set_ui_cloaked(app, state, false, Vec::new());
             {
                 let mut guard = state.lock();

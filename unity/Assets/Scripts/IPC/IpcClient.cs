@@ -1880,7 +1880,7 @@ public class IpcClient : MonoBehaviour
     public void EmitStationLeft() => SendEnvelope("station:left", new Dictionary<string, object>());
 
     /// <summary>
-    /// Sends view:ui_visibility. Hides Tauri windows during fly/capture/drive/ride/interior mode.
+    /// Sends view:ui_visibility. Hides Tauri windows while the player hides them with the toolbar button, and during interior presentations.
     /// keepWindowTypes lists window types that remain visible while other UI (HUD, unrelated popups) is cloaked.
     /// </summary>
     public void EmitUiVisibility(bool visible, string[] keepWindowTypes = null)

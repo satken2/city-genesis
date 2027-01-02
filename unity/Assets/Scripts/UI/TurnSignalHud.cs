@@ -12,7 +12,7 @@ public sealed class TurnSignalHud : MonoBehaviour
     private const float DarkPitch = .85f;     // The relay sounds lower when it opens.
     private const int CanvasSortingOrder = 90;
     private static readonly Vector2 ArrowSize = new Vector2(110f, 84f);
-    private static readonly Vector2 ArrowPosition = new Vector2(130f, 130f);   // From the bottom center of the screen, mirrored for the left arrow.
+    private static readonly Vector2 ArrowPosition = new Vector2(130f, 210f);   // From the bottom center of the screen, above Tauri's cockpit. Mirrored for the left arrow.
 
     private TurnSignalArrow arrow;
     private AudioSource audioSource;

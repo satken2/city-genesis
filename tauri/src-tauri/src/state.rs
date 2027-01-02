@@ -128,7 +128,7 @@ pub struct AppState {
     pub world_editing: bool,
     /// Last `system:menu_state` visibility sent to Unity (whether a visible `save_load` popup exists).
     pub system_menu_open: bool,
-    /// Whether Unity currently requests cloaking Tauri UI (fly, capture, drive, or interior mode).
+    /// Whether Unity currently requests cloaking Tauri UI (the player's toolbar button, or an interior presentation).
     pub ui_cloaked: bool,
     /// Window types excluded from UI cloaking (e.g. mayor's office letter, name dialog, insignia editor).
     pub ui_cloak_keep_types: Vec<String>,

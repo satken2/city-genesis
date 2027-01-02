@@ -318,7 +318,9 @@ public static class CameraQA
 
             View(new Vector3(0, 100, -100), Quaternion.Euler(45, 0, 0));
             Call(controller, "ToggleCinematicMode");
-            Check((bool)Get(controller, "tauriUiHidden"), "filming hides the Tauri UI");
+            Check(!(bool)Get(controller, "tauriUiHidden"), "filming keeps the Tauri UI");
+            Call(controller, "ToggleUi");
+            Check((bool)Get(controller, "tauriUiHidden"), "the toolbar button hides the Tauri UI");
             Vector3 lookPivot = (Vector3)Get(controller, "rotationPivot");
             Look(100, 0);
             Check(Mathf.Abs(LookOffset(lookPivot) - 10) < .01f, "mouse turns the filming view");
@@ -332,17 +334,19 @@ public static class CameraQA
             Check(Vector3.Angle((Vector3)Get(controller, "cinematicTravelDirection"), direction) < .001f, "looking around does not steer travel");
             Check(Mathf.Abs(Mathf.Asin(-camera.transform.forward.y) * Mathf.Rad2Deg - 42f) < .01f, "mouse tilts the filming view");
             Tap("Escape");
-            Check(!(bool)Get(controller, "tauriUiHidden"), "leaving filming restores the Tauri UI");
+            Check((bool)Get(controller, "tauriUiHidden"), "leaving filming keeps the Tauri UI hidden");
+            Call(controller, "ToggleUi");
+            Check(!(bool)Get(controller, "tauriUiHidden"), "the toolbar button shows the Tauri UI again");
 
             Frame();
             Frame("LeftShift", "F");
-            Check(Property(controller, "IsFlyMode") && (bool)Get(controller, "tauriUiHidden"), "Shift+F enters fly mode and hides the Tauri UI");
+            Check(Property(controller, "IsFlyMode") && !(bool)Get(controller, "tauriUiHidden"), "Shift+F enters fly mode and keeps the Tauri UI");
             Frame();
             Frame("LeftShift", "F");
             Check(Property(controller, "IsFlyMode"), "Shift+F does not leave fly mode");
             Frame();
             Frame("Escape");
-            Check(!Property(controller, "IsFlyMode") && !(bool)Get(controller, "tauriUiHidden"), "Escape leaves fly mode and restores the Tauri UI");
+            Check(!Property(controller, "IsFlyMode"), "Escape leaves fly mode");
             Check(Property(controller, "BlocksWorldInput") && !WorldEscape(), "the Escape that leaves fly mode is not passed to editors");
             Frame();
             Set(controller, "cameraModeExitFrame", -1);

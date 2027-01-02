@@ -293,7 +293,7 @@ export function setHudVisible(visible: boolean): void {
 /** iframe は常に 3D 画面の上にあるので、最前面の打ち直し(`reassert_topmost`)は要らない。 */
 export function reassertTopmost(): void {}
 
-/** フライ・撮影・室内モードの間、表示状態を変えずに UI を隠す(`set_ui_cloaked`)。keepWindowTypes の種別は除外する。 */
+/** プレイヤーが Unity のボタンで UI を隠している間と室内の演出の間、表示状態を変えずに UI を隠す(`set_ui_cloaked`)。keepWindowTypes の種別は除外する。 */
 export function setUiCloaked(cloaked: boolean, keepWindowTypes: string[] = []): void {
   state.uiCloaked = cloaked;
   state.uiCloakKeepTypes = cloaked ? keepWindowTypes : [];

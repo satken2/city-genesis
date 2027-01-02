@@ -42,6 +42,8 @@ public partial class CameraController : MonoBehaviour
     [SerializeField] private Button flyModeButton;  // Fly mode toggle button.
     [SerializeField] private Sprite flyModeOnIcon;  // Icon while fly mode is active.
     [SerializeField] private Sprite flyModeOffIcon; // Icon in normal mode (fly mode off).
+    [SerializeField] private Sprite uiShownIcon;
+    [SerializeField] private Sprite uiHiddenIcon;
     [SerializeField] private Button trafficPauseButton;  // Pause button for traffic animation, including cars and pedestrians.
     [SerializeField] private Sprite trafficPauseIcon;    // Icon while moving (click to pause).
     [SerializeField] private Sprite trafficResumeIcon;   // Icon while paused (click to resume).
@@ -96,7 +98,8 @@ public partial class CameraController : MonoBehaviour
     private float lookPitch; // Pitch angle in fly/capture/walk mode, in degrees.
     private bool isMouseLooking; // Right-drag look-around state shared by fly, capture, and walk modes.
     private Vector2 lastLookMouse;
-    private bool tauriUiHidden; // Whether a request to hide Tauri's UI has been sent for fly/capture/walk/drive/interior mode.
+    private bool uiHiddenByPlayer; // Set by the toolbar button; camera modes never change it.
+    private bool tauriUiHidden; // Whether the last view:ui_visibility hid Tauri's UI.
     private string tauriUiKeepKey = ""; // Serialized keep_window_types last sent with view:ui_visibility.
 
     // TerrainManager reference used to clamp the camera to the map (heightmap) bounds.
@@ -359,7 +362,7 @@ public partial class CameraController : MonoBehaviour
     /// </summary>
     public void SuspendCameraSync()
     {
-        // Fly/capture/walk/in-game interior modes hide Tauri's UI, so always exit before switching cities or returning to the menu.
+        // Camera modes and in-game interiors belong to the current city, so always exit before switching cities or returning to the menu.
         // Leave the main-menu / loading-backdrop interior alive so the mayor's office stays visible across city loading.
         if (!InteriorMode.IsMenuMode && !InteriorMode.IsLoadingBackdrop)
         {
@@ -368,6 +371,9 @@ public partial class CameraController : MonoBehaviour
         StopCinematicMode();
         StopWalkMode();
         SetFlyMode(false);
+        // The menu and loading windows are Tauri windows too, and the toolbar button is not available there.
+        uiHiddenByPlayer = false;
+        RefreshCameraModePresentation();
         syncEnabled = false;
         syncDirty = false;
         if (applySessionCameraCoroutine != null)
@@ -909,8 +915,9 @@ public partial class CameraController : MonoBehaviour
     }
 
     /// <summary>
-    /// Update camera-only presentation for fly mode, capture mode, walk mode, or vehicle riding.
-    /// Hide Tauri's UI to show only the 3D view, notifying the UI only on changes, and display controls in the caption.
+    /// Update the caption with the controls of fly, capture, walk, or ride mode, and the visibility of Tauri's UI, notifying the UI only on changes.
+    /// The player alone hides the UI, with the toolbar button. The button is not shown inside rooms, so rooms decide for themselves.
+    /// Windows needed to go on riding or walking stay visible even then.
     /// Keep the cursor free because fly/capture/walk modes look around with right-drag, matching vehicle and interior views.
     /// Do not switch captions in scenes without ModeTextDisplay, such as mesh tests.
     /// </summary>
@@ -920,11 +927,9 @@ public partial class CameraController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         if (exclusive || VehicleRide.IsRiding) cameraToolbarMenuRef?.CloseMenu();
-        bool interiorHidesUi = InteriorMode.HidesGameplayUi;
-        bool hideUi = exclusive || VehicleRide.IsRiding || interiorHidesUi;
-        string[] keepTypes = walkMode > WalkMode.Swinging ? WalkWindowTypes
-            : exclusive ? null
-            : interiorHidesUi ? InteriorMode.ActiveKeepWindowTypes
+        bool hideUi = InteriorMode.IsActive ? InteriorMode.HidesGameplayUi : uiHiddenByPlayer;
+        string[] keepTypes = InteriorMode.IsActive ? InteriorMode.ActiveKeepWindowTypes
+            : walkMode > WalkMode.Swinging ? WalkWindowTypes
             : VehicleRide.KeepWindowTypes;
         string keepKey = keepTypes != null && keepTypes.Length > 0 ? string.Join(",", keepTypes) : "";
         if (tauriUiHidden != hideUi || (hideUi && tauriUiKeepKey != keepKey))
@@ -976,7 +981,15 @@ public partial class CameraController : MonoBehaviour
         cameraToolbarMenuRef = cameraPanelRef.GetComponent<CameraToolbarMenu>();
         if (cameraToolbarMenuRef == null) cameraToolbarMenuRef = cameraPanelRef.AddComponent<CameraToolbarMenu>();
         Sprite menuIcon = camera45Icon != null ? camera45Icon : (cameraModeButton != null && cameraModeButton.image != null ? cameraModeButton.image.sprite : null);
-        cameraToolbarMenuRef.Initialize(trafficPauseButton, flyModeButton, cinematicModeButton, dioramaModeButton, cameraModeButton, menuIcon);
+        cameraToolbarMenuRef.Initialize(trafficPauseButton, flyModeButton, cinematicModeButton, dioramaModeButton, cameraModeButton, menuIcon, ToggleUi);
+    }
+
+    private void ToggleUi()
+    {
+        uiHiddenByPlayer = !uiHiddenByPlayer;
+        RefreshCameraModePresentation();
+        // Leaving a Button selected also treats Space/arrow keys as Submit/Navigation.
+        EventSystem.current?.SetSelectedGameObject(null);
     }
 
     private void SyncTopLeftHudVisibility(bool hide)
@@ -1188,7 +1201,7 @@ public partial class CameraController : MonoBehaviour
             trafficPauseButton.image.sprite = TrafficClock.Paused ? trafficResumeIcon : trafficPauseIcon;
         }
 
-        cameraToolbarMenuRef?.UpdateVisuals(isFlyMode, IsCinematicMode, isDioramaMode, isTopDownMode);
+        cameraToolbarMenuRef?.UpdateVisuals(isFlyMode, IsCinematicMode, isDioramaMode, isTopDownMode, uiHiddenByPlayer ? uiHiddenIcon : uiShownIcon);
     }
 
     private float GetAxisRawHorizontal()

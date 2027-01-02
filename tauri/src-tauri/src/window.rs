@@ -754,7 +754,7 @@ pub fn reassert_topmost(app: &AppHandle) {
 
 /// Hide/restore Tauri windows with DWM cloaking without changing show/hide state.
 ///
-/// Use during Unity fly/capture/drive/interior modes. Without changing visibility state, normal
+/// Use while the player hides the UI from Unity's toolbar and during interior presentations. Without changing visibility state, normal
 /// opening/closing continues while cloaked; restoring reveals only windows currently open.
 /// `keep_window_types` lists popup window types that stay visible while HUD and unrelated popups
 /// remain cloaked (e.g. mayor's office letter, name input, and insignia editor).

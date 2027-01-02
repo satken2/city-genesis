@@ -28,7 +28,7 @@ public partial class CameraController
     private const float RisePitchMin = 35f, RisePitchMax = 70f;
     private const float FrontStreetReach = 15f, FrontStandOff = 1.6f, FrontWithoutStreet = 3f;
 
-    // Windows used on foot: the clicked vehicle and the signs of a station.
+    // Windows used on foot, kept even when the player hides the UI: the clicked vehicle and the signs of a station.
     private static readonly string[] WalkWindowTypes = { "vehicle_detail", StationGates.WindowType };
 
     private enum WalkMode { Off, Swinging, Dropping, Walking, Rising }

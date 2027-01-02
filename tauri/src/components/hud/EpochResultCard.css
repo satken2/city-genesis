@@ -12,6 +12,12 @@
   overflow: hidden;
 }
 
+/* カードと×をまとめてスライドさせる枠。 */
+.epoch-result-card-slot {
+  position: relative;
+  animation: epoch-result-card-in 0.45s ease-out;
+}
+
 .epoch-result-card {
   position: relative;
   isolation: isolate;
@@ -28,7 +34,30 @@
   text-align: start;
   cursor: pointer;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  animation: epoch-result-card-in 0.45s ease-out;
+}
+
+.epoch-result-card-close {
+  position: absolute;
+  inset-block-start: 0.3rem;
+  inset-inline-end: 0.3rem;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: rgba(10, 18, 30, 0.6);
+  color: var(--flat-text-body);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* App.css の button:hover の単色白を上書きする。 */
+.epoch-result-card-slot .epoch-result-card-close:hover {
+  background: rgba(10, 18, 30, 0.9);
+  color: var(--flat-text);
 }
 
 /* App.css の button:hover が背景を単色白で上書きするのを防ぎ、ホバー時は縁の光彩と背景の明るさで応える。 */
@@ -64,7 +93,7 @@
   );
 }
 
-.epoch-result-card--leaving {
+.epoch-result-card-slot--leaving {
   animation: epoch-result-card-out 0.45s ease-in forwards;
   pointer-events: none;
 }
