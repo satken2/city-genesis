@@ -366,12 +366,14 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   check(expansion.id, "controls.expansion", "the first epoch teaches automatic expansion");
   const growth = fake();
   check(await findPhase(expansion, growth), 0, "wait for a proposal");
+  growth.facts.windows.card = { window: "epoch_proposals", visible: true };
+  check(await findPhase(expansion, growth), 1, "point at the proposal card");
   growth.facts.windows.proposal = { window: "city_expansion_proposal", visible: true };
-  check(await findPhase(expansion, growth), 1, "show the approval button");
+  check(await findPhase(expansion, growth), 2, "show the approval button");
   growth.facts.windows.proposal.visible = false;
-  check(await findPhase(expansion, growth), 0, "dismissing does not count as approval");
+  check(await findPhase(expansion, growth), 1, "closing without approval returns to the card");
   growth.read = async resource => resource === "tutorial" ? [{ checks: { expansion: true } }] : [];
-  check(await findPhase(expansion, growth), 2, "show the planned streets after approval");
+  check(await findPhase(expansion, growth), 3, "show the planned streets after approval");
   // 街の紹介: 1か所ごとにカメラを動かす。アラートはターンの頭で消えるので、開始を許すより前に終える。
   const tour = DEFINITIONS.controls.steps.filter(s => s.id.startsWith("controls.tour_"));
   check(tour.map(s => s.legacyStep), [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "the tour comes before the first turn");

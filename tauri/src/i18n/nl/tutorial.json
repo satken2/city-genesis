@@ -91,6 +91,7 @@
       "step12": {
         "title": "Laat de stad zelf groeien",
         "run": "Vanaf hier ga je zelf oefenen met het bouwen van een stad. Bouwwerkzaamheden en verhuizingen vorderen als de datum vooruitgaat. Tijdens de tutorial gaat de datum niet vanzelf vooruit, dus houd de knop “Datum vooruitzetten” in de cockpit ingedrukt om een maand verder te gaan.",
+        "open": "De datum is vooruitgegaan en linksboven in het scherm is een kaart met een plan voor wegenuitbreiding verschenen. Klik erop om het plan te bekijken.",
         "proposal": "Elk klein weggetje zelf tekenen is veel werk. Daarom kan het spel automatisch wegen aanleggen als er in de stad weinig vrije percelen zijn. De voorgestelde wegen zijn soms wat onnatuurlijk, dus bekijk ze goed voordat je op “OK” klikt.",
         "explain": "De goedgekeurde wegen zijn toegevoegd aan de bouwplannen. Op dit moment is de bouw nog niet begonnen, dus als er wegen bij zitten die je niet nodig hebt, kun je hun bouwplan verwijderen. Via “Automatische stadsontwikkeling” in het menu links kun je ook een gebied aangeven om wegen in één keer aan te leggen."
       },

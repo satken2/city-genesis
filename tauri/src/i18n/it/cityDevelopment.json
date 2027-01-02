@@ -54,7 +54,9 @@
       "actionApprove": "Approva la proposta",
       "actionAutoApprove": "Approva automaticamente d'ora in poi: {{target}}",
       "actionNever": "Non proporre più: {{target}}",
-      "expansionTarget": "Espansione delle strade"
+      "expansionTarget": "Espansione delle strade",
+      "ready": "Piano di espansione delle strade pronto",
+      "roads": "{{roads}} tratti di strada"
     },
     "facilityProposal": {
       "message": "I servizi pubblici continuano a essere insufficienti. Costruire le seguenti strutture pubbliche?",
@@ -70,7 +72,8 @@
       "total": "Costo totale stimato: {{cost}}",
       "legendSite": "Area della struttura",
       "legendRange": "Area servita",
-      "legendLine": "Linea di collegamento"
+      "legendLine": "Linea di collegamento",
+      "ready": "Piano delle strutture pubbliche pronto"
     }
   }
 }

@@ -54,7 +54,9 @@
       "actionApprove": "Phê duyệt đề xuất",
       "actionAutoApprove": "Từ nay tự động phê duyệt đề xuất {{target}}",
       "actionNever": "Không đề xuất {{target}} nữa",
-      "expansionTarget": "mở rộng đường"
+      "expansionTarget": "mở rộng đường",
+      "ready": "Đã có phương án mở rộng đường",
+      "roads": "{{roads}} đoạn đường"
     },
     "facilityProposal": {
       "message": "Dịch vụ công cộng tiếp tục thiếu hụt. Xây dựng các công trình công cộng sau?",
@@ -70,7 +72,8 @@
       "total": "Tổng chi phí ước tính: {{cost}}",
       "legendSite": "Khu đất công trình",
       "legendRange": "Phạm vi cung cấp",
-      "legendLine": "Đường kết nối"
+      "legendLine": "Đường kết nối",
+      "ready": "Đã có phương án xây công trình công cộng"
     }
   }
 }

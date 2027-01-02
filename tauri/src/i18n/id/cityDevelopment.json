@@ -54,7 +54,9 @@
       "actionApprove": "Setujui usulan",
       "actionAutoApprove": "Setujui otomatis usulan {{target}} mulai sekarang",
       "actionNever": "Jangan usulkan {{target}} lagi",
-      "expansionTarget": "perluasan jalan"
+      "expansionTarget": "perluasan jalan",
+      "ready": "Rencana perluasan jalan siap",
+      "roads": "{{roads}} ruas jalan"
     },
     "facilityProposal": {
       "message": "Layanan publik terus kurang. Bangun fasilitas umum berikut?",
@@ -70,7 +72,8 @@
       "total": "Total perkiraan biaya: {{cost}}",
       "legendSite": "Lahan fasilitas",
       "legendRange": "Jangkauan layanan",
-      "legendLine": "Jalur sambungan"
+      "legendLine": "Jalur sambungan",
+      "ready": "Rencana fasilitas umum siap"
     }
   }
 }

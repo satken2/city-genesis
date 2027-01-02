@@ -91,6 +91,7 @@
       "step12": {
         "title": "Die Stadt von selbst wachsen lassen",
         "run": "Ab hier üben Sie, selbst eine Stadt aufzubauen. Bauarbeiten und Umzüge gehen voran, wenn das Datum vorrückt. Während des Tutorials rückt das Datum nicht von selbst vor. Halten Sie deshalb im Cockpit die Schaltfläche „Datum vorrücken“ gedrückt, um einen Monat weiterzugehen.",
+        "open": "Das Datum ist vorgerückt, und oben links auf dem Bildschirm ist eine Karte mit einem Plan für den Straßenausbau erschienen. Klicken Sie darauf, um den Plan anzusehen.",
         "proposal": "Jede kleine Straße von Hand zu ziehen, ist mühsam. Deshalb kann das Spiel automatisch Straßen anlegen, wenn freie Grundstücke in der Stadt knapp sind. Die vorgeschlagenen Straßen wirken manchmal etwas unnatürlich. Prüfen Sie den Vorschlag also genau, bevor Sie auf „OK“ klicken.",
         "explain": "Die angenommenen Straßen wurden in die Bauplanung aufgenommen. Der Bau hat zu diesem Zeitpunkt noch nicht begonnen. Wenn Sie eine Straße nicht brauchen, können Sie ihren Bauplan also löschen. Über „Automatische Stadtentwicklung“ im Menü auf der linken Seite können Sie außerdem einen Bereich festlegen und Straßen auf einmal anlegen."
       },

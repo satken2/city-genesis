@@ -6,6 +6,7 @@
  * 結果より後に届く(`utils/epochProposals`)。届いたら指標の下に1行ずつ並べ、隠れていればもう一度出す。ホバー中はカウントを止め、
  * 離れると残り時間から再開する。クリックで同じ結果の全画面ウィンドウ(`epoch_result`)を開く。隅の×は、カードの裏にある
  * Unity の左上のボタンをすぐ押せるように、スライドを待たずに消す。
+ * 判断を待っている提案のカード(`EpochProposalCards`)を同じ窓の下側に並べる。こちらは時間では消えない。
  *
  * - 結果は `utils/epochExecution` の EPOCH_RESULT_EVENT で届く。新しい結果が届くと表示中のカードを置き換える。
  * - セッション終了時はカードを破棄し、別の都市の結果を残さない。
@@ -28,6 +29,7 @@ import { seasonImageUrl } from "../../utils/season";
 import populationIcon from "../../assets/images/stats/population.png";
 import gdpIcon from "../../assets/images/stats/gdp.png";
 import unemploymentIcon from "../../assets/images/stats/unemployment.png";
+import { EpochProposalCards, usePendingProposals } from "./EpochProposalCards";
 import { useHudSession } from "./useHudSession";
 import { useCardWindowSize } from "./useCardWindowSize";
 import "./hud.css";
@@ -43,10 +45,9 @@ type Card = { key: number; result: EpochResultParams };
 let nextCardKey = 1;
 
 export function EpochResultCard() {
-  const { t, i18n } = useTranslation();
   useCurrencyUnit();
-  const { visible } = useHudSession();
-  const masterData = useMasterData();
+  const { visible, epochExecuting } = useHudSession();
+  const proposals = usePendingProposals(visible && !epochExecuting);
   const [card, setCard] = useState<Card | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -98,16 +99,43 @@ export function EpochResultCard() {
     };
   }, [counting, cardKey]);
 
-  useCardWindowSize("resize_epoch_result_card", panelRef, card !== null);
+  useCardWindowSize("resize_epoch_result_card", panelRef, card !== null || proposals.length > 0);
 
-  if (!card) return null;
+  if (!card && proposals.length === 0) return null;
 
   function open(result: EpochResultParams) {
     void invoke("open_registered_window", { windowType: "epoch_result", params: { extra: result } }).catch(console.error);
     setLeaving(true);
   }
 
-  const { report, epochCount, currentDate } = card.result;
+  return (
+    <div ref={panelRef} className="epoch-result-card-frame" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+      {card && (
+        <ResultPanel
+          key={card.key}
+          result={card.result}
+          leaving={leaving}
+          onOpen={() => open(card.result)}
+          onLeft={() => setCard(null)}
+        />
+      )}
+      <EpochProposalCards proposals={proposals} />
+    </div>
+  );
+}
+
+type ResultPanelProps = {
+  result: EpochResultParams;
+  leaving: boolean;
+  onOpen: () => void;
+  /** 退場し終えた、または×で閉じた */
+  onLeft: () => void;
+};
+
+function ResultPanel({ result, leaving, onOpen, onLeft }: ResultPanelProps) {
+  const { t, i18n } = useTranslation();
+  const masterData = useMasterData();
+  const { report, epochCount, currentDate } = result;
   const locale = resolveIntlLocale(i18n.language);
   const backdrop = seasonImageUrl(currentDate);
   const populationAfter = report.population.after.toLocaleString(locale);
@@ -121,56 +149,53 @@ export function EpochResultCard() {
   const autoConstructions = report.auto_constructions ?? [];
 
   return (
-    <div ref={panelRef} className="epoch-result-card-frame" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-      <div
-        key={card.key}
-        className={`epoch-result-card-slot${leaving ? " epoch-result-card-slot--leaving" : ""}`}
-        onAnimationEnd={leaving ? (event) => { if (event.target === event.currentTarget) setCard(null); } : undefined}
-      >
-        <button type="button" className="hud-panel epoch-result-card" onClick={leaving ? undefined : () => open(card.result)}>
-          {backdrop && (
-            <img className="epoch-result-card-backdrop" src={backdrop} alt="" aria-hidden={true} draggable={false} />
+    <div
+      className={`epoch-result-card-slot${leaving ? " epoch-result-card-slot--leaving" : ""}`}
+      onAnimationEnd={leaving ? (event) => { if (event.target === event.currentTarget) onLeft(); } : undefined}
+    >
+      <button type="button" className="hud-panel epoch-result-card" onClick={leaving ? undefined : onOpen}>
+        {backdrop && (
+          <img className="epoch-result-card-backdrop" src={backdrop} alt="" aria-hidden={true} draggable={false} />
+        )}
+        <span className="epoch-result-card-heading">
+          <span className="epoch-result-card-date">{formatEpochMonth(currentDate, locale)}</span>
+          {epochCount > 1 && (
+            <span className="epoch-result-card-count">{t("epochResult.epochCountSuffix", { count: epochCount })}</span>
           )}
-          <span className="epoch-result-card-heading">
-            <span className="epoch-result-card-date">{formatEpochMonth(currentDate, locale)}</span>
-            {epochCount > 1 && (
-              <span className="epoch-result-card-count">{t("epochResult.epochCountSuffix", { count: epochCount })}</span>
-            )}
+        </span>
+        <span className="epoch-result-card-stats">
+          <span className="epoch-result-card-stat" title={`${t("epochResult.statPopulation")}: ${populationAfter} (${deltaText})`}>
+            <img className="epoch-result-card-stat-icon" src={populationIcon} alt={t("epochResult.statPopulation")} draggable={false} />
+            <span className="epoch-result-card-stat-value">{populationAfter}</span>
+            <span className={`epoch-result-card-delta epoch-result-card-delta--${trend}`}>{deltaText}</span>
           </span>
-          <span className="epoch-result-card-stats">
-            <span className="epoch-result-card-stat" title={`${t("epochResult.statPopulation")}: ${populationAfter} (${deltaText})`}>
-              <img className="epoch-result-card-stat-icon" src={populationIcon} alt={t("epochResult.statPopulation")} draggable={false} />
-              <span className="epoch-result-card-stat-value">{populationAfter}</span>
-              <span className={`epoch-result-card-delta epoch-result-card-delta--${trend}`}>{deltaText}</span>
-            </span>
-            <span className="epoch-result-card-stat" title={`${t("epochResult.statGdp")}: ${gdpText}`}>
-              <img className="epoch-result-card-stat-icon" src={gdpIcon} alt={t("epochResult.statGdp")} draggable={false} />
-              <span className="epoch-result-card-stat-value">{gdpText}</span>
-            </span>
-            <span className="epoch-result-card-stat" title={`${t("epochResult.statUnemployment")}: ${unemploymentText}`}>
-              <img className="epoch-result-card-stat-icon" src={unemploymentIcon} alt={t("epochResult.statUnemployment")} draggable={false} />
-              <span className={`epoch-result-card-stat-value epoch-result-card-stat-value--${unemploymentTone}`}>{unemploymentText}</span>
-            </span>
+          <span className="epoch-result-card-stat" title={`${t("epochResult.statGdp")}: ${gdpText}`}>
+            <img className="epoch-result-card-stat-icon" src={gdpIcon} alt={t("epochResult.statGdp")} draggable={false} />
+            <span className="epoch-result-card-stat-value">{gdpText}</span>
           </span>
-          {autoConstructions.length > 0 && (
-            <span className="epoch-result-card-auto">
-              {autoConstructions.map((entry, index) => (
-                <span key={index} className="epoch-result-card-auto-item">
-                  {entry.kind === "road"
-                    ? t("epochResult.autoRoad", { count: entry.count })
-                    : t("epochResult.autoFacility", {
-                      name: (entry.variant !== null && masterData?.agents?.[entry.variant]?.display_name) || `#${entry.variant}`,
-                      count: entry.count,
-                    })}
-                </span>
-              ))}
-            </span>
-          )}
-        </button>
-        <button type="button" className="epoch-result-card-close" aria-label={t("common.close")} onClick={() => setCard(null)}>
-          ×
-        </button>
-      </div>
+          <span className="epoch-result-card-stat" title={`${t("epochResult.statUnemployment")}: ${unemploymentText}`}>
+            <img className="epoch-result-card-stat-icon" src={unemploymentIcon} alt={t("epochResult.statUnemployment")} draggable={false} />
+            <span className={`epoch-result-card-stat-value epoch-result-card-stat-value--${unemploymentTone}`}>{unemploymentText}</span>
+          </span>
+        </span>
+        {autoConstructions.length > 0 && (
+          <span className="epoch-result-card-auto">
+            {autoConstructions.map((entry, index) => (
+              <span key={index} className="epoch-result-card-auto-item">
+                {entry.kind === "road"
+                  ? t("epochResult.autoRoad", { count: entry.count })
+                  : t("epochResult.autoFacility", {
+                    name: (entry.variant !== null && masterData?.agents?.[entry.variant]?.display_name) || `#${entry.variant}`,
+                    count: entry.count,
+                  })}
+              </span>
+            ))}
+          </span>
+        )}
+      </button>
+      <button type="button" className="epoch-result-card-close" aria-label={t("common.close")} onClick={onLeft}>
+        ×
+      </button>
     </div>
   );
 }

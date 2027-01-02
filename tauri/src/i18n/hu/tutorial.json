@@ -91,6 +91,7 @@
       "step12": {
         "title": "Hadd nőjön a város magától",
         "run": "Innentől saját kezűleg gyakorolhatod a városépítést. Az építkezések és a költözések a dátum előrelépésével haladnak. Az oktatóanyag alatt a dátum nem lép előre magától, ezért tartsd lenyomva a műszerfalon a „Dátum léptetése” gombot, és lépj előre egy hónapot.",
+        "open": "A dátum előrelépett, és a képernyő bal felső részén megjelent egy kártya az útbővítési tervvel. Kattints rá, és nézd meg a tervet.",
         "proposal": "Minden apró utat kézzel meghúzni fáradságos, ezért ha kevés az üres terület a városban, a játék automatikusan is tud utakat létrehozni. A javasolt utak néha kissé természetellenesek, ezért alaposan nézd át őket, mielőtt megnyomod az „OK” gombot.",
         "explain": "A jóváhagyott utak bekerültek az építési tervek közé. Az építkezés ekkor még nem kezdődött el, így ha van köztük felesleges út, törölheted az építési tervét. A bal oldali menüben található „Automatikus városfejlesztés” segítségével egy területet kijelölve egyszerre is készíthetsz utakat."
       },

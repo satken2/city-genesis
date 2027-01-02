@@ -54,7 +54,9 @@
       "actionApprove": "Approve the proposal",
       "actionAutoApprove": "Auto-approve {{target}} proposals from now on",
       "actionNever": "Don't propose {{target}} anymore",
-      "expansionTarget": "road expansion"
+      "expansionTarget": "road expansion",
+      "ready": "Road expansion plan ready",
+      "roads": "{{roads}} road segments"
     },
     "facilityProposal": {
       "message": "Public services keep falling short. Build the following public facilities?",
@@ -70,7 +72,8 @@
       "total": "Total est. cost: {{cost}}",
       "legendSite": "Facility site",
       "legendRange": "Service range",
-      "legendLine": "Connection line"
+      "legendLine": "Connection line",
+      "ready": "Public facility plan ready"
     }
   }
 }

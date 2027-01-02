@@ -91,6 +91,7 @@
       "step12": {
         "title": "Try automatic city expansion",
         "run": "From here, you will practice building a city with your own hands. Construction and people moving home progress as the date moves forward. The date doesn't move on its own during the tutorial, so press and hold the “Advance Date” button in the cockpit to move forward one month.",
+        "open": "The date has moved forward, and a card with a road expansion plan has arrived at the top left of the screen. Click it to see the plan.",
         "proposal": "Drawing every small road by hand is a lot of work, so the game can create roads automatically when the city is short of vacant lots. The proposed roads can be a little unnatural, so check them carefully before you press “OK”.",
         "explain": "The roads you approved have been added to the construction plans. Construction hasn't started yet at this point, so if there are roads you don't need, you can delete their plans. You can also use “Automatic City Development” in the menu on the left to specify an area and build roads all at once."
       },

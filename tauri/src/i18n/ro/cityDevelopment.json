@@ -54,7 +54,9 @@
       "actionApprove": "Aprobă propunerea",
       "actionAutoApprove": "Aprobă automat de acum înainte: {{target}}",
       "actionNever": "Nu mai propune: {{target}}",
-      "expansionTarget": "Extinderea drumurilor"
+      "expansionTarget": "Extinderea drumurilor",
+      "ready": "Planul de extindere a drumurilor este gata",
+      "roads": "{{roads}} segmente de drum"
     },
     "facilityProposal": {
       "message": "Serviciile publice sunt în continuare insuficiente. Construiți următoarele facilități publice?",
@@ -70,7 +72,8 @@
       "total": "Cost total estimat: {{cost}}",
       "legendSite": "Terenul facilității",
       "legendRange": "Zonă deservită",
-      "legendLine": "Linie de racordare"
+      "legendLine": "Linie de racordare",
+      "ready": "Planul de facilități publice este gata"
     }
   }
 }

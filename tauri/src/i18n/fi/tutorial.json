@@ -91,6 +91,7 @@
       "step12": {
         "title": "Anna kaupungin kasvaa itsestään",
         "run": "Nyt pääset itse harjoittelemaan kaupungin rakentamista. Rakennustyöt ja muutot edistyvät, kun päivämäärä etenee. Opetusohjelman aikana päivämäärä ei etene itsestään, joten pidä ohjaamon ”Siirrä päivämäärää eteenpäin” -painiketta painettuna ja etene yksi kuukausi.",
+        "open": "Päivämäärä eteni, ja näytön vasempaan yläkulmaan ilmestyi kortti, jossa on tieverkon laajennussuunnitelma. Napsauta korttia ja katso suunnitelma.",
         "proposal": "Kaikkien pienten teiden vetäminen käsin on työlästä, joten peli voi luoda teitä automaattisesti, kun kaupungissa on vähän tyhjää maata. Ehdotetut tiet voivat joskus olla hieman luonnottomia, joten tarkista ne huolellisesti, ennen kuin painat ”OK”-painiketta.",
         "explain": "Hyväksymäsi tiet on lisätty rakennussuunnitelmiin. Rakentaminen ei ole vielä alkanut, joten voit poistaa tarpeettomien teiden rakennussuunnitelmat. Voit myös luoda teitä kerralla rajaamalla alueen vasemmanpuoleisen valikon ”Kaupungin automaattinen kehitys” -toiminnolla."
       },

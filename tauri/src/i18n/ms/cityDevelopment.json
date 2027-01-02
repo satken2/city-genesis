@@ -54,7 +54,9 @@
       "actionApprove": "Luluskan cadangan",
       "actionAutoApprove": "Luluskan cadangan {{target}} secara automatik mulai sekarang",
       "actionNever": "Jangan cadangkan {{target}} lagi",
-      "expansionTarget": "peluasan jalan"
+      "expansionTarget": "peluasan jalan",
+      "ready": "Pelan peluasan jalan sudah siap",
+      "roads": "{{roads}} segmen jalan"
     },
     "facilityProposal": {
       "message": "Perkhidmatan awam terus tidak mencukupi. Bina kemudahan awam berikut?",
@@ -70,7 +72,8 @@
       "total": "Jumlah anggaran kos: {{cost}}",
       "legendSite": "Tapak kemudahan",
       "legendRange": "Kawasan perkhidmatan",
-      "legendLine": "Talian sambungan"
+      "legendLine": "Talian sambungan",
+      "ready": "Pelan kemudahan awam sudah siap"
     }
   }
 }

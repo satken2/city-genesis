@@ -54,7 +54,9 @@
       "actionApprove": "批准建议",
       "actionAutoApprove": "今后自动批准{{target}}的建议",
       "actionNever": "今后不再建议{{target}}",
-      "expansionTarget": "道路扩展"
+      "expansionTarget": "道路扩展",
+      "ready": "道路扩展方案已拟好",
+      "roads": "道路 {{roads}} 段"
     },
     "facilityProposal": {
       "message": "公共服务持续不足。是否建设以下公共设施？",
@@ -70,7 +72,8 @@
       "total": "预估费用合计：{{cost}}",
       "legendSite": "设施用地",
       "legendRange": "供应范围",
-      "legendLine": "连接线路"
+      "legendLine": "连接线路",
+      "ready": "公共设施建设方案已拟好"
     }
   }
 }

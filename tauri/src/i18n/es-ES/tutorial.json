@@ -91,6 +91,7 @@
       "step12": {
         "title": "Deja que la ciudad crezca sola",
         "run": "A partir de aquí vas a practicar cómo construir una ciudad con tus propias manos. Las obras y las mudanzas progresan a medida que avanza la fecha. Durante el tutorial la fecha no avanza sola, así que mantén pulsado el botón «Avanzar la fecha» en el panel de mando para avanzar un mes.",
+        "open": "La fecha ha avanzado y en la parte superior izquierda de la pantalla ha aparecido una tarjeta con un plan de ampliación de vías. Haz clic en ella para ver el plan.",
         "proposal": "Trazar a mano todas las vías pequeñas da mucho trabajo, así que el juego puede crear vías automáticamente cuando a la ciudad le quedan pocos terrenos vacíos. Las vías propuestas a veces quedan un poco raras, así que revísalas bien antes de pulsar el botón «Aceptar».",
         "explain": "Las vías que has aprobado se han añadido a los planes de construcción. Las obras aún no han empezado, así que, si hay alguna vía que no necesites, puedes eliminar su plan. También puedes usar «Desarrollo urbano automático» en el menú de la izquierda para indicar un área y crear vías de una sola vez."
       },

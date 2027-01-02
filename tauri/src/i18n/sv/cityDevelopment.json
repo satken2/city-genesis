@@ -54,7 +54,9 @@
       "actionApprove": "Godkänn förslaget",
       "actionAutoApprove": "Godkänn förslag automatiskt hädanefter: {{target}}",
       "actionNever": "Föreslå inte längre: {{target}}",
-      "expansionTarget": "Vägutbyggnad"
+      "expansionTarget": "Vägutbyggnad",
+      "ready": "Plan för vägutbyggnad klar",
+      "roads": "{{roads}} vägavsnitt"
     },
     "facilityProposal": {
       "message": "De offentliga tjänsterna räcker fortfarande inte. Bygga följande offentliga anläggningar?",
@@ -70,7 +72,8 @@
       "total": "Total uppskattad kostnad: {{cost}}",
       "legendSite": "Anläggningens tomt",
       "legendRange": "Försörjningsområde",
-      "legendLine": "Anslutningsledning"
+      "legendLine": "Anslutningsledning",
+      "ready": "Plan för offentliga anläggningar klar"
     }
   }
 }

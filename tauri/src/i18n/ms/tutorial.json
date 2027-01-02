@@ -91,6 +91,7 @@
       "step12": {
         "title": "Biarkan bandar berkembang sendiri",
         "run": "Mulai sekarang, anda akan berlatih membina bandar dengan tangan sendiri. Kerja pembinaan dan perpindahan penduduk berjalan apabila tarikh bergerak ke hadapan. Semasa tutorial, tarikh tidak bergerak sendiri, jadi tekan dan tahan butang “Majukan tarikh” di kokpit untuk memajukannya 1 bulan.",
+        "open": "Tarikh telah bergerak ke hadapan, dan kad pelan peluasan jalan muncul di bahagian kiri atas skrin. Klik kad itu untuk melihat pelannya.",
         "proposal": "Melukis semua jalan kecil satu demi satu dengan tangan memang meletihkan, jadi permainan ini boleh membuat jalan secara automatik apabila tanah kosong di bandar tinggal sedikit. Jalan yang dicadangkan secara automatik kadangkala agak janggal, jadi semak cadangan itu dengan teliti sebelum menekan butang “OK”.",
         "explain": "Jalan yang anda luluskan telah ditambahkan ke dalam pelan pembinaan. Buat masa ini pembinaannya belum bermula, jadi jika ada jalan yang tidak diperlukan, anda boleh memadamkan pelannya. Anda juga boleh menggunakan “Pembangunan bandar automatik” pada menu di sebelah kiri untuk menetapkan kawasan dan membina jalan secara serentak."
       },

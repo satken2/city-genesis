@@ -91,6 +91,7 @@
       "step12": {
         "title": "Deixe a cidade crescer sozinha",
         "run": "Daqui em diante, você vai praticar a construção de uma cidade com as próprias mãos. As obras e as mudanças de moradores acontecem conforme a data avança. Durante o tutorial, a data não avança sozinha, então mantenha o botão “Avançar a data” pressionado no cockpit para avançar 1 mês.",
+        "open": "A data avançou, e um cartão com um plano de expansão de vias apareceu no canto superior esquerdo da tela. Clique nele para ver o plano.",
         "proposal": "Traçar à mão todas as vias pequenas dá muito trabalho, então o jogo pode criar vias automaticamente quando a cidade tem poucos lotes vazios. As vias propostas às vezes ficam um pouco estranhas, então confira bem antes de clicar no botão “OK”.",
         "explain": "As vias que você aprovou foram incluídas nos planos de construção. A obra ainda não começou, então, se houver alguma via desnecessária, você pode excluir o plano dela. Você também pode usar “Desenvolvimento automático da cidade” no menu à esquerda para definir uma área e criar vias de uma só vez."
       },

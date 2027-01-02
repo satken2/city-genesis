@@ -91,6 +91,7 @@
       "step12": {
         "title": "Låt staden växa av sig själv",
         "run": "Nu får du själv öva på att bygga en stad. Byggen och flyttar fortskrider när datumet går framåt. Under handledningen går datumet inte framåt av sig självt, så håll knappen ”Flytta fram datumet” i cockpiten intryckt för att gå fram en månad.",
+        "open": "Datumet har gått framåt och ett kort med en plan för vägutbyggnad har dykt upp högst upp till vänster på skärmen. Klicka på det för att se planen.",
         "proposal": "Det är mycket jobb att dra varenda liten väg för hand, så spelet kan skapa vägar automatiskt när staden har ont om ledig mark. De föreslagna vägarna kan ibland se lite onaturliga ut, så granska dem noga innan du trycker på ”OK”.",
         "explain": "Vägarna du godkände har lagts till i byggplanerna. Än så länge har bygget inte börjat, så om det finns vägar du inte behöver kan du ta bort deras byggplaner. Du kan också använda ”Automatisk stadsutveckling” i menyn till vänster för att ange ett område och anlägga vägar samlat."
       },

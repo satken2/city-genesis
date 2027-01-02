@@ -54,7 +54,9 @@
       "actionApprove": "Zatwierdź propozycję",
       "actionAutoApprove": "Odtąd zatwierdzaj propozycje automatycznie: {{target}}",
       "actionNever": "Nie proponuj więcej: {{target}}",
-      "expansionTarget": "Rozbudowa dróg"
+      "expansionTarget": "Rozbudowa dróg",
+      "ready": "Plan rozbudowy dróg jest gotowy",
+      "roads": "{{roads}} odcinków dróg"
     },
     "facilityProposal": {
       "message": "Usług publicznych wciąż brakuje. Zbudować poniższe obiekty publiczne?",
@@ -70,7 +72,8 @@
       "total": "Łączny szacowany koszt: {{cost}}",
       "legendSite": "Teren obiektu",
       "legendRange": "Zasięg obsługi",
-      "legendLine": "Linia przyłączeniowa"
+      "legendLine": "Linia przyłączeniowa",
+      "ready": "Plan obiektów publicznych jest gotowy"
     }
   }
 }

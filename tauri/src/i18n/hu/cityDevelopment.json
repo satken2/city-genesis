@@ -54,7 +54,9 @@
       "actionApprove": "A javaslat jóváhagyása",
       "actionAutoApprove": "Mostantól automatikus jóváhagyás: {{target}}",
       "actionNever": "Ne javasolja többé: {{target}}",
-      "expansionTarget": "Útbővítés"
+      "expansionTarget": "Útbővítés",
+      "ready": "Elkészült az útbővítési terv",
+      "roads": "{{roads}} útszakasz"
     },
     "facilityProposal": {
       "message": "A közszolgáltatások továbbra sem elegendők. Megépítsük a következő közlétesítményeket?",
@@ -70,7 +72,8 @@
       "total": "Becsült összköltség: {{cost}}",
       "legendSite": "A létesítmény telke",
       "legendRange": "Szolgáltatási körzet",
-      "legendLine": "Bekötővezeték"
+      "legendLine": "Bekötővezeték",
+      "ready": "Elkészült a közlétesítmények terve"
     }
   }
 }

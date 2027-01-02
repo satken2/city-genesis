@@ -167,7 +167,7 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
         if (data.expansionBounds) {
           const until = step?.phases[phaseIndex]?.until;
           const bounds = data.expansionBounds;
-          if (until?.type === "window" && until.window === "city_expansion_proposal" && bounds.length === 4 && bounds.every(Number.isFinite)) {
+          if (until?.type === "window" && until.window === "epoch_proposals" && bounds.length === 4 && bounds.every(Number.isFinite)) {
             expansionCenter = [(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2];
           }
           return;

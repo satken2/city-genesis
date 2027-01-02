@@ -91,6 +91,7 @@
       "step12": {
         "title": "Lasă orașul să crească singur",
         "run": "De aici începi să exersezi construirea unui oraș cu propriile mâini. Lucrările și mutările progresează pe măsură ce data avansează. În tutorial, data nu avansează singură, așa că ține apăsat butonul „Avansează data” din cockpit ca să avansezi cu o lună.",
+        "open": "Data a avansat, iar în stânga sus pe ecran a apărut un card cu un plan de extindere a drumurilor. Dă clic pe el ca să vezi planul.",
         "proposal": "E obositor să tragi de mână fiecare drum mic, așa că jocul poate crea drumuri automat atunci când orașul are puține terenuri libere. Drumurile propuse pot fi uneori puțin nefirești, așa că verifică-le cu atenție înainte să apeși „OK”.",
         "explain": "Drumurile aprobate au fost adăugate la planurile de construcție. În acest moment lucrările încă nu au început, așa că, dacă unele drumuri sunt inutile, le poți șterge planurile. Poți folosi și „Dezvoltare automată a orașului” din meniul din stânga pentru a delimita o zonă și a crea drumuri toate odată."
       },

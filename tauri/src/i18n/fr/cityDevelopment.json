@@ -54,7 +54,9 @@
       "actionApprove": "Approuver la proposition",
       "actionAutoApprove": "Approuver automatiquement désormais : {{target}}",
       "actionNever": "Ne plus proposer : {{target}}",
-      "expansionTarget": "Extension des routes"
+      "expansionTarget": "Extension des routes",
+      "ready": "Plan d’extension des routes prêt",
+      "roads": "{{roads}} tronçons de route"
     },
     "facilityProposal": {
       "message": "Les services publics restent insuffisants. Construire les équipements publics suivants ?",
@@ -70,7 +72,8 @@
       "total": "Coût total estimé : {{cost}}",
       "legendSite": "Terrain de l'équipement",
       "legendRange": "Zone desservie",
-      "legendLine": "Ligne de raccordement"
+      "legendLine": "Ligne de raccordement",
+      "ready": "Plan d’équipements publics prêt"
     }
   }
 }

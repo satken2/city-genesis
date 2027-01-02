@@ -94,7 +94,7 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
 
 // 3. CityFacilityProposalWindow はカテゴリー見出しを出し、選んだ操作を OK で該当カテゴリーに限定して送る。
 {
-  const requests = [];
+  const requests = [], decided = [], editing = [];
   let closed = 0;
   const master = {
     products: { 401: { display_name: "高圧電力" } },
@@ -118,6 +118,9 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
       if (name === "react") return react;
       if (name === "react/jsx-runtime") return { jsx, jsxs: jsx, Fragment };
       if (name === "react-i18next") return i18n;
+      if (name === "@tauri-apps/api/event") return { emit: async (event, id) => { decided.push([event, id]); } };
+      if (name === "../../hooks/useWindowEditing") return { useReportEditing: (value) => editing.push(value) };
+      if (name === "../../utils/epochProposals") return { EPOCH_PROPOSAL_DECIDED_EVENT: "epoch:proposal_decided" };
       if (name === "../../constants") return constants;
       if (name === "../../utils/api") {
         return {
@@ -227,6 +230,8 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
   assert.equal(select.props.disabled, false);
   assert.equal(check.props.disabled, false);
   assert.equal(ok.props.disabled, false);
+  assert.ok(editing.length > 0 && editing.every(Boolean), "開いている間は次のターンを待たせる");
+  assert.deepEqual(decided, []);
 
   ok.props.onClick();
   await flush();
@@ -255,18 +260,19 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
   await flush();
   assert.deepEqual(sent(), [dismissRequest(true)]);
   assert.equal(closed, 4);
+  // 承認・見送りのどれでも、判断が済んだ提案のカードを片付けさせる。
+  assert.deepEqual(decided, Array(4).fill(["epoch:proposal_decided", "prop-power"]));
 }
 
-// 4. followEpoch は拡張の提案と、複数の facility_proposals をカテゴリーごとの entityId 付きの別ウィンドウで開く。
+// 4. followEpoch はウィンドウを開かず、拡張と公共施設の提案を1つのイベントでカードへ渡す。次のターンが始まっていれば渡さない。
 //    自動承認の工事は結果カードと3Dへ伝える。提案の後に自動保存し、設定で止めた・別の都市を開いた・次のターンが始まったときは
 //    しない。提案に失敗しても自動保存へ進む。
 for (const scenario of ["success", "failed", "replaced", "next-epoch", "autosave-off"]) {
-  const opened = [], emitted = [], requests = [];
+  const emitted = [], requests = [];
   let turnsPassed = 0, saves = 0, current = true;
   const { followEpoch } = loadModule("../src/utils/epochProposals.ts", {
     console: { error() {} },
     require: (name) => {
-      if (name === "@tauri-apps/api/core") return { invoke: async (_cmd, args) => opened.push(args) };
       if (name === "@tauri-apps/api/event") return { emit: async (event, payload) => { emitted.push([event, payload]); } };
       if (name === "../tutorial/bus") return { observe: async () => {} };
       if (name === "./api") {
@@ -293,18 +299,15 @@ for (const scenario of ["success", "failed", "replaced", "next-epoch", "autosave
   await followEpoch("http://core", () => current, () => scenario !== "next-epoch");
   assert.deepEqual(requests, [["POST", "http://core/api/v1/epochs/proposals"]]);
   const shown = scenario !== "failed" && scenario !== "replaced";
+  const proposed = emitted.find(([event]) => event === "epoch:proposals")?.[1];
   assert.deepEqual(
-    opened.map((o) => [o.windowType, o.entityId, o.params?.extra?.proposal?.proposal_id]),
-    shown ? [
-      ["city_expansion_proposal", undefined, "e1"],
-      ["city_facility_proposal", "303", "p1"],
-      ["city_facility_proposal", "education", "p2"],
-    ] : [],
+    JSON.parse(JSON.stringify(proposed?.map(({ kind, proposal }) => [kind, proposal.proposal_id]) ?? [])),
+    shown && scenario !== "next-epoch" ? [["expansion", "e1"], ["facility", "p1"], ["facility", "p2"]] : [],
     scenario,
   );
-  assert.deepEqual(emitted.map(([event]) => event), shown ? ["epoch:auto_constructions"] : []);
+  assert.equal(emitted.some(([event]) => event === "epoch:auto_constructions"), shown);
   assert.equal(turnsPassed, shown ? 1 : 0);
   assert.equal(saves, ["success", "failed"].includes(scenario) ? 1 : 0, scenario);
 }
 
-console.log("PASS: proposal modes and per-category facility proposal windows");
+console.log("PASS: proposal modes, proposal windows, and proposal delivery");

@@ -91,6 +91,7 @@
       "step12": {
         "title": "Niech miasto rozrasta się samo",
         "run": "Teraz poćwiczysz budowanie miasta własnymi rękami. Budowy i przeprowadzki posuwają się naprzód wraz z datą. W samouczku data nie przesuwa się sama, więc naciśnij i przytrzymaj przycisk „Przesuń datę” w kokpicie, aby przesunąć ją o 1 miesiąc.",
+        "open": "Data przesunęła się naprzód i w lewym górnym rogu ekranu pojawiła się karta z planem rozbudowy dróg. Kliknij ją, aby zobaczyć plan.",
         "proposal": "Ręczne prowadzenie każdej małej drogi jest żmudne, dlatego gdy w mieście jest mało wolnych działek, gra może tworzyć drogi automatycznie. Proponowane drogi bywają trochę nienaturalne, więc sprawdź je uważnie, zanim naciśniesz przycisk „OK”.",
         "explain": "Zatwierdzone drogi trafiły do planów budowy. Budowa jeszcze się nie zaczęła, więc jeśli któraś droga jest zbędna, możesz usunąć jej plan. W opcji „Automatyczna rozbudowa miasta” w menu po lewej możesz też wskazać obszar i utworzyć drogi za jednym razem."
       },

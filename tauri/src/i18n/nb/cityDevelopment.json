@@ -54,7 +54,9 @@
       "actionApprove": "Godkjenn forslaget",
       "actionAutoApprove": "Godkjenn forslag automatisk heretter: {{target}}",
       "actionNever": "Ikke foreslå mer: {{target}}",
-      "expansionTarget": "Veiutbygging"
+      "expansionTarget": "Veiutbygging",
+      "ready": "Plan for veiutbygging er klar",
+      "roads": "{{roads}} veistrekninger"
     },
     "facilityProposal": {
       "message": "De offentlige tjenestene strekker fortsatt ikke til. Bygge følgende offentlige anlegg?",
@@ -70,7 +72,8 @@
       "total": "Samlet anslått kostnad: {{cost}}",
       "legendSite": "Anleggets tomt",
       "legendRange": "Forsyningsområde",
-      "legendLine": "Tilkoblingsledning"
+      "legendLine": "Tilkoblingsledning",
+      "ready": "Plan for offentlige anlegg er klar"
     }
   }
 }

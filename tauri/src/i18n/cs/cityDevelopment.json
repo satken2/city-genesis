@@ -54,7 +54,9 @@
       "actionApprove": "Schválit návrh",
       "actionAutoApprove": "Nadále automaticky schvalovat návrhy: {{target}}",
       "actionNever": "Už nenavrhovat: {{target}}",
-      "expansionTarget": "Rozšiřování silnic"
+      "expansionTarget": "Rozšiřování silnic",
+      "ready": "Plán rozšíření silnic je připraven",
+      "roads": "{{roads}} úseků silnic"
     },
     "facilityProposal": {
       "message": "Veřejných služeb stále není dost. Postavit následující veřejná zařízení?",
@@ -70,7 +72,8 @@
       "total": "Celkové odhadované náklady: {{cost}}",
       "legendSite": "Pozemek zařízení",
       "legendRange": "Oblast obsluhy",
-      "legendLine": "Přípojka"
+      "legendLine": "Přípojka",
+      "ready": "Plán veřejných zařízení je připraven"
     }
   }
 }

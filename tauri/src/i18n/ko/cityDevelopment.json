@@ -54,7 +54,9 @@
       "actionApprove": "제안 승인",
       "actionAutoApprove": "앞으로 {{target}} 제안을 자동 승인",
       "actionNever": "앞으로 {{target}} 제안하지 않기",
-      "expansionTarget": "도로 확장"
+      "expansionTarget": "도로 확장",
+      "ready": "도로 확장안이 나왔습니다",
+      "roads": "도로 {{roads}}구간"
     },
     "facilityProposal": {
       "message": "공공 서비스 부족이 계속되고 있습니다. 다음 공공시설을 건설하시겠습니까?",
@@ -70,7 +72,8 @@
       "total": "예상 비용 합계: {{cost}}",
       "legendSite": "시설 부지",
       "legendRange": "공급 범위",
-      "legendLine": "연결선"
+      "legendLine": "연결선",
+      "ready": "공공시설 건설안이 나왔습니다"
     }
   }
 }

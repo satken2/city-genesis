@@ -91,6 +91,7 @@
       "step12": {
         "title": "Nechte město růst samo",
         "run": "Odteď si budete stavbu města zkoušet vlastníma rukama. Stavby a stěhování pokračují s tím, jak se datum posouvá. V tutoriálu se datum neposouvá samo, proto v kokpitu stiskněte a podržte tlačítko „Posunout datum“ a posuňte datum o 1 měsíc.",
+        "open": "Datum se posunulo a vlevo nahoře na obrazovce se objevila karta s plánem rozšíření silnic. Klikněte na ni a plán si prohlédněte.",
         "proposal": "Vést ručně každou malou silnici je pracné, proto umí hra při nedostatku volných parcel ve městě vytvářet silnice automaticky. Navržené silnice mohou být trochu nepřirozené, takže je pečlivě zkontrolujte, než stisknete tlačítko „OK“.",
         "explain": "Schválené silnice přibyly do plánů výstavby. Stavba zatím nezačala, takže pokud některou silnici nepotřebujete, můžete její plán smazat. Pomocí položky „Automatický rozvoj města“ v nabídce vlevo můžete také určit oblast a vytvořit silnice najednou."
       },

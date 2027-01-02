@@ -54,7 +54,9 @@
       "actionApprove": "Vorschlag genehmigen",
       "actionAutoApprove": "Vorschläge künftig automatisch genehmigen: {{target}}",
       "actionNever": "Nicht mehr vorschlagen: {{target}}",
-      "expansionTarget": "Straßenausbau"
+      "expansionTarget": "Straßenausbau",
+      "ready": "Plan für den Straßenausbau liegt vor",
+      "roads": "{{roads}} Straßenabschnitte"
     },
     "facilityProposal": {
       "message": "Öffentliche Dienste reichen weiterhin nicht aus. Sollen die folgenden öffentlichen Einrichtungen gebaut werden?",
@@ -70,7 +72,8 @@
       "total": "Geschätzte Gesamtkosten: {{cost}}",
       "legendSite": "Standort der Einrichtung",
       "legendRange": "Versorgungsbereich",
-      "legendLine": "Anschlussleitung"
+      "legendLine": "Anschlussleitung",
+      "ready": "Plan für öffentliche Einrichtungen liegt vor"
     }
   }
 }

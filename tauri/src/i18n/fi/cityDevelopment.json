@@ -54,7 +54,9 @@
       "actionApprove": "Hyväksy ehdotus",
       "actionAutoApprove": "Hyväksy ehdotukset jatkossa automaattisesti: {{target}}",
       "actionNever": "Älä ehdota enää: {{target}}",
-      "expansionTarget": "Tieverkon laajennus"
+      "expansionTarget": "Tieverkon laajennus",
+      "ready": "Tieverkon laajennussuunnitelma on valmis",
+      "roads": "{{roads}} tieosuutta"
     },
     "facilityProposal": {
       "message": "Julkiset palvelut eivät edelleenkään riitä. Rakennetaanko seuraavat julkiset laitokset?",
@@ -70,7 +72,8 @@
       "total": "Arvioidut kokonaiskustannukset: {{cost}}",
       "legendSite": "Laitoksen tontti",
       "legendRange": "Palvelualue",
-      "legendLine": "Liitäntälinja"
+      "legendLine": "Liitäntälinja",
+      "ready": "Julkisten laitosten suunnitelma on valmis"
     }
   }
 }

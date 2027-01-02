@@ -11,7 +11,7 @@
  * | `system-tray` | `SystemTray` | Bottom right | System statistics, settings, save |
  * | `display-tray` | `DisplayTray` | Bottom left | Quick layer toggles (buildings, paths, props, parcels, terrain, districts) and planned roads and buildings |
  * | `citizen-voice` | `CitizenVoice` | Top right | Sliding cards of citizens' remarks with action buttons |
- * | `epoch-result-card` | `EpochResultCard` | Top left | Date and population change after an epoch run; opens the full results |
+ * | `epoch-result-card` | `EpochResultCard` | Top left | Date and population change after an epoch run; opens the full results. Proposals waiting for a decision below it |
  *
  * Cockpit/system tray icons sit directly on the panel, so individual padding fields compensate for image size
  * differences.

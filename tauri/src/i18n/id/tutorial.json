@@ -91,6 +91,7 @@
       "step12": {
         "title": "Biarkan kota berkembang sendiri",
         "run": "Mulai dari sini, Anda akan berlatih membangun kota secara langsung. Pembangunan dan perpindahan penduduk berlangsung seiring majunya tanggal. Selama tutorial, tanggal tidak maju dengan sendirinya, jadi tekan dan tahan tombol “Majukan tanggal” di kokpit untuk maju 1 bulan.",
+        "open": "Tanggal telah maju, dan kartu berisi rencana perluasan jalan muncul di kiri atas layar. Klik kartu itu untuk melihat rencananya.",
         "proposal": "Menggambar semua jalan kecil satu per satu dengan tangan cukup merepotkan, jadi game ini dapat membuat jalan secara otomatis saat lahan kosong di kota tinggal sedikit. Jalan yang diusulkan secara otomatis kadang terlihat agak janggal, jadi periksa baik-baik isinya sebelum menekan tombol “OK”.",
         "explain": "Jalan yang Anda setujui telah masuk ke rencana pembangunan. Saat ini pembangunannya belum dimulai, jadi jika ada jalan yang tidak diperlukan, Anda bisa menghapus rencananya. Anda juga bisa menggunakan “Pengembangan kota otomatis” di menu sebelah kiri untuk menentukan area dan membuat jalan sekaligus."
       },

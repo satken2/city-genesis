@@ -4,15 +4,21 @@
  * OK runs the action chosen in the menu: approve this proposal, approve it and switch this kind of proposal to
  * auto-approval, or dismiss it and stop proposing this kind. The last two set the same mode as the regulations
  * window's proposal tab. While "don't suggest again for a while" is checked, the menu is disabled and OK only
- * dismisses the proposal with suppression. Escape dismisses with the current checkbox state.
+ * dismisses the proposal with suppression. Closing the window decides nothing: the proposal's card stays on the HUD
+ * and opens it again.
+ *
+ * The next epoch replaces the proposal, so it waits while the window is open.
  *
  * The windows are reused after closing, so the state resets whenever proposal_id changes.
  */
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { emit } from "@tauri-apps/api/event";
 
 import { PROPOSAL_MODE_AUTO, PROPOSAL_MODE_NEVER } from "../../constants";
+import { useReportEditing } from "../../hooks/useWindowEditing";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { EPOCH_PROPOSAL_DECIDED_EVENT } from "../../utils/epochProposals";
 import { describeError } from "../../utils/errors";
 import { sendSessionReload } from "../../utils/ipc";
 
@@ -39,6 +45,7 @@ export function useProposalDecision({
   onClose,
 }: DecisionOptions) {
   const { t } = useTranslation();
+  useReportEditing(true);
   const [suppress, setSuppress] = useState(false);
   const [action, setAction] = useState<ProposalAction>("approve");
   const [submitting, setSubmitting] = useState<"apply" | "dismiss" | null>(null);
@@ -74,15 +81,6 @@ export function useProposalDecision({
     }
   }, [dismissFields, endpoint, proposalId, request]);
 
-  const dismiss = useCallback(async () => {
-    if (submitting !== null) return;
-    setSubmitting("dismiss");
-    setError(null);
-    await postDismiss(suppress);
-    setSubmitting(null);
-    await onClose();
-  }, [onClose, postDismiss, submitting, suppress]);
-
   const submit = useCallback(async () => {
     if (!proposalId || submitting !== null) return;
     const applying = !suppress && action !== "never";
@@ -99,6 +97,7 @@ export function useProposalDecision({
       } else {
         await postDismiss(suppress);
       }
+      await emit(EPOCH_PROPOSAL_DECIDED_EVENT, proposalId).catch(console.error);
       setSubmitting(null);
       await onClose();
     } catch (err) {
@@ -106,16 +105,6 @@ export function useProposalDecision({
       setSubmitting(null);
     }
   }, [action, endpoint, modePatch, onClose, postDismiss, proposalId, request, submitting, suppress, t]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.stopPropagation();
-      void dismiss();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [dismiss]);
 
   return { suppress, setSuppress, action, setAction, submitting, error, submit };
 }

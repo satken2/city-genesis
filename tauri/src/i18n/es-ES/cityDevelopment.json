@@ -54,7 +54,9 @@
       "actionApprove": "Aprobar la propuesta",
       "actionAutoApprove": "Aprobar automáticamente a partir de ahora: {{target}}",
       "actionNever": "No volver a proponer: {{target}}",
-      "expansionTarget": "Ampliación de vías"
+      "expansionTarget": "Ampliación de vías",
+      "ready": "Plan de ampliación de vías listo",
+      "roads": "{{roads}} tramos de vía"
     },
     "facilityProposal": {
       "message": "Los servicios públicos siguen siendo insuficientes. ¿Construir las siguientes instalaciones públicas?",
@@ -70,7 +72,8 @@
       "total": "Coste total estimado: {{cost}}",
       "legendSite": "Terreno de la instalación",
       "legendRange": "Área de servicio",
-      "legendLine": "Línea de conexión"
+      "legendLine": "Línea de conexión",
+      "ready": "Plan de instalaciones públicas listo"
     }
   }
 }

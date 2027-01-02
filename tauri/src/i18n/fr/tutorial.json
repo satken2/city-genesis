@@ -91,6 +91,7 @@
       "step12": {
         "title": "Laisser la ville s’étendre toute seule",
         "run": "À partir d’ici, vous allez vous exercer à bâtir une ville par vous-même. Les travaux et les emménagements progressent à mesure que la date avance. Pendant le tutoriel, la date n’avance pas toute seule : maintenez le bouton « Faire avancer la date » enfoncé dans le cockpit pour avancer d’un mois.",
+        "open": "La date a avancé, et une carte présentant un plan d’extension des routes est apparue en haut à gauche de l’écran. Cliquez dessus pour voir le plan.",
         "proposal": "Tracer chaque petite route à la main serait fastidieux : quand la ville manque de terrains vacants, le jeu peut donc créer des routes automatiquement. Les routes proposées sont parfois un peu étranges : vérifiez-les bien avant d’appuyer sur « OK ».",
         "explain": "Les routes approuvées ont été ajoutées aux projets de construction. À ce stade, les travaux n’ont pas encore commencé : si certaines routes sont inutiles, vous pouvez supprimer leur projet. Vous pouvez aussi passer par « Développement urbain automatique » dans le menu de gauche pour définir une zone et créer des routes en une fois."
       },

@@ -54,7 +54,9 @@
       "actionApprove": "Voorstel goedkeuren",
       "actionAutoApprove": "Voorstellen voortaan automatisch goedkeuren: {{target}}",
       "actionNever": "Niet meer voorstellen: {{target}}",
-      "expansionTarget": "Wegenuitbreiding"
+      "expansionTarget": "Wegenuitbreiding",
+      "ready": "Plan voor wegenuitbreiding klaar",
+      "roads": "{{roads}} wegdelen"
     },
     "facilityProposal": {
       "message": "Openbare diensten blijven tekortschieten. De volgende openbare voorzieningen bouwen?",
@@ -70,7 +72,8 @@
       "total": "Totale geschatte kosten: {{cost}}",
       "legendSite": "Terrein van de voorziening",
       "legendRange": "Verzorgingsgebied",
-      "legendLine": "Aansluitlijn"
+      "legendLine": "Aansluitlijn",
+      "ready": "Plan voor openbare voorzieningen klaar"
     }
   }
 }

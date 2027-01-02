@@ -39,6 +39,8 @@ await import(pathToFileURL(shapeOutput).href + `?run=${Date.now()}`);
 const registry = JSON.parse(await readFile("src-tauri/config/window-registry.json", "utf8"));
 const LANGS = ["ja", "en", "es-419", "fr", "ko", "zh-Hans", "zh-Hant"];
 const SCENARIOS = ["controls"];
+// ポップアップではなく、常駐の窓の中のカードが知らせる名前。
+const HUD_SURFACES = ["epoch_proposals"];
 const walk = (value, visit) => { if (value && typeof value === "object") { visit(value); Object.values(value).forEach(v => walk(v, visit)); } };
 const lookup = (text, key) => key.split(".").reduce((v, k) => v?.[k], text);
 for (const name of SCENARIOS) {
@@ -47,7 +49,7 @@ for (const name of SCENARIOS) {
     const text = JSON.parse(await readFile(`src/i18n/${lang}/tutorial.json`, "utf8"));
     walk(definition, value => {
       if (value.textKey && !lookup(text, value.textKey)) throw new Error(`Missing translation ${lang}:${value.textKey}`);
-      if (value.type === "window" && !registry[value.window]) throw new Error(`Unknown window ${value.window}`);
+      if (value.type === "window" && !registry[value.window] && !HUD_SURFACES.includes(value.window)) throw new Error(`Unknown window ${value.window}`);
     });
     for (const step of definition.steps) {
       const key = `tutorial.${name}.step${step.legacyStep}.title`;

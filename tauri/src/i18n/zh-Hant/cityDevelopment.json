@@ -54,7 +54,9 @@
       "actionApprove": "核准建議",
       "actionAutoApprove": "今後自動核准{{target}}的建議",
       "actionNever": "今後不再建議{{target}}",
-      "expansionTarget": "道路擴展"
+      "expansionTarget": "道路擴展",
+      "ready": "道路擴展方案已擬好",
+      "roads": "道路 {{roads}} 段"
     },
     "facilityProposal": {
       "message": "公共服務持續不足。是否建設以下公共設施？",
@@ -70,7 +72,8 @@
       "total": "預估費用合計：{{cost}}",
       "legendSite": "設施用地",
       "legendRange": "供應範圍",
-      "legendLine": "連接線路"
+      "legendLine": "連接線路",
+      "ready": "公共設施建設方案已擬好"
     }
   }
 }

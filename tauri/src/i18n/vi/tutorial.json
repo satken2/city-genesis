@@ -91,6 +91,7 @@
       "step12": {
         "title": "Để thành phố tự mở rộng",
         "run": "Từ đây, bạn sẽ tự tay tập xây dựng thành phố. Việc thi công và dọn nhà sẽ tiến triển mỗi khi chuyển ngày. Trong phần hướng dẫn, ngày không tự động chuyển, nên hãy nhấn giữ nút “Chuyển ngày” trên buồng lái để chuyển tới 1 tháng sau.",
+        "open": "Ngày đã chuyển, và một thẻ chứa phương án mở rộng đường đã xuất hiện ở góc trên bên trái màn hình. Hãy nhấp vào thẻ để xem phương án.",
         "proposal": "Tự tay kẻ từng con đường nhỏ rất vất vả, nên trò chơi có chức năng tự động làm đường khi thành phố còn ít đất trống. Đường được đề xuất tự động đôi khi hơi thiếu tự nhiên, nên hãy xem kỹ nội dung rồi mới nhấn nút “OK”.",
         "explain": "Những con đường bạn phê duyệt đã được thêm vào kế hoạch xây dựng. Lúc này việc thi công chưa bắt đầu, nên nếu có con đường nào không cần thiết, bạn có thể xóa kế hoạch xây dựng của nó. Bạn cũng có thể dùng “Tự động phát triển đô thị” trong menu bên trái để chỉ định khu vực và tạo đường đồng loạt."
       },

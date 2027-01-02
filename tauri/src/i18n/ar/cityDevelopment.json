@@ -54,7 +54,9 @@
       "actionApprove": "الموافقة على المقترح",
       "actionAutoApprove": "الموافقة تلقائيًا على مقترحات {{target}} من الآن فصاعدًا",
       "actionNever": "عدم اقتراح {{target}} بعد الآن",
-      "expansionTarget": "توسعة الطرق"
+      "expansionTarget": "توسعة الطرق",
+      "ready": "خطة توسعة الطرق جاهزة",
+      "roads": "{{roads}} مقاطع طرق"
     },
     "facilityProposal": {
       "message": "لا تزال الخدمات العامة غير كافية. هل تريد بناء المنشآت العامة التالية؟",
@@ -70,7 +72,8 @@
       "total": "إجمالي التكلفة التقديرية: {{cost}}",
       "legendSite": "موقع المنشأة",
       "legendRange": "نطاق الخدمة",
-      "legendLine": "خط التوصيل"
+      "legendLine": "خط التوصيل",
+      "ready": "خطة المنشآت العامة جاهزة"
     }
   }
 }

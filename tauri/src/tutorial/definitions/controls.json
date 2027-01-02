@@ -1408,6 +1408,26 @@
           },
           "until": {
             "type": "window",
+            "window": "epoch_proposals"
+          }
+        },
+        {
+          "id": "open",
+          "textKey": "tutorial.controls.step12.open",
+          "ui": {
+            "policy": "highlight",
+            "allow": [
+              "proposal.open"
+            ],
+            "highlight": [
+              "proposal.open"
+            ]
+          },
+          "world": {
+            "mode": "observe"
+          },
+          "until": {
+            "type": "window",
             "window": "city_expansion_proposal"
           }
         },

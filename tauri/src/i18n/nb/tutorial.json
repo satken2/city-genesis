@@ -91,6 +91,7 @@
       "step12": {
         "title": "La byen vokse av seg selv",
         "run": "Nå skal du selv øve på å bygge en by. Byggearbeid og flytting skjer etter hvert som datoen går fremover. Under opplæringen går ikke datoen fremover av seg selv, så hold knappen «Flytt datoen frem» i cockpiten inne for å gå én måned frem.",
+        "open": "Datoen har gått fremover, og et kort med en plan for veiutbygging har dukket opp øverst til venstre på skjermen. Klikk på det for å se planen.",
         "proposal": "Det er mye arbeid å trekke hver eneste lille vei for hånd, så spillet kan lage veier automatisk når byen har lite ledig areal. Veiene som foreslås, kan av og til se litt unaturlige ut, så se nøye over dem før du trykker på «OK».",
         "explain": "Veiene du godkjente, er lagt til i byggeplanene. Byggingen har ikke startet ennå, så hvis det er veier du ikke trenger, kan du slette byggeplanene for dem. Du kan også bruke «Automatisk byutvikling» i menyen til venstre til å angi et område og anlegge veier samlet."
       },

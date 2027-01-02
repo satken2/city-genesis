@@ -91,6 +91,7 @@
       "step12": {
         "title": "Deixe a cidade crescer sozinha",
         "run": "A partir daqui, vai praticar a construção de uma cidade com as suas próprias mãos. As obras e as mudanças de casa progridem à medida que a data avança. Durante o tutorial, a data não avança sozinha, por isso mantenha premido o botão «Avançar a data» no painel de comando para avançar 1 mês.",
+        "open": "A data avançou e apareceu, no canto superior esquerdo do ecrã, um cartão com um plano de expansão de vias. Clique nele para ver o plano.",
         "proposal": "Traçar à mão todas as estradas pequenas dá muito trabalho, por isso o jogo pode criar estradas automaticamente quando a cidade tem poucos lotes vazios. As estradas propostas ficam, por vezes, um pouco estranhas, por isso verifique-as bem antes de clicar no botão «OK».",
         "explain": "As estradas que aprovou foram acrescentadas aos planos de construção. A obra ainda não começou, por isso, se houver alguma estrada desnecessária, pode eliminar o respetivo plano. Também pode usar «Desenvolvimento urbano automático» no menu à esquerda para definir uma área e criar estradas de uma só vez."
       },
