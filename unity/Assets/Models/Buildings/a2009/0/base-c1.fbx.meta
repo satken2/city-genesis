@@ -3,7 +3,12 @@ guid: c1c168a8ef9846b438e77f1f8914a5ea
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_LIMESTONE_CREAM
+    second: {fileID: 2100000, guid: 2890d208949a9e72590cfd6dac35b54c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

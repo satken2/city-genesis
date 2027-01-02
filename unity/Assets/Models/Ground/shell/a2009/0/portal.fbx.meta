@@ -3,7 +3,22 @@ guid: f8d02e988f5743caee366ed411f2a088
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GL_PALETTE
+    second: {fileID: 2100000, guid: 7d28562fa763660f81db4dd57d9269d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_LIMESTONE_CREAM
+    second: {fileID: 2100000, guid: 2890d208949a9e72590cfd6dac35b54c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_LIMESTONE_CREAM_BOND
+    second: {fileID: 2100000, guid: 7747f51bb48c672b162f9e7a7c8c8a70, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

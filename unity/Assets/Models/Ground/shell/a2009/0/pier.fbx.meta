@@ -3,7 +3,12 @@ guid: a556c593fd1d01a3eea3c33eb2416b95
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_BRICK_MAROON_BOND
+    second: {fileID: 2100000, guid: f664348f198a6f3f968aab39adb89cf9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
