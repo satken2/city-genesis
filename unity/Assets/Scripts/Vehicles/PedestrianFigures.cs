@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 /// <summary>
 /// Instanced drawing of every person the effects show: road pedestrians, people at stops, and crowds on building sites.
 /// People are grouped into figure sets by what they look like. The ordinary set is Models/Props/pedestrian_{n}; a set named S
-/// (people carrying something) is pedestrian_S_{n}. A set without models is drawn with the ordinary set, so a model may name a set
+/// (people carrying something, children, humanoid robots and so on) is pedestrian_S_{n}. A set without models is drawn with the ordinary set, so a model may name a set
 /// before its figures exist. Sets load on first use and are owned by one instance; set numbers are valid only within it.
 /// People next to the camera, as when walking, are drawn with Models/Ground/person/{model name} where it exists: the same build and clothes in detail.
 ///
@@ -20,6 +20,7 @@ public sealed class PedestrianFigures
     private const string MODEL_PREFIX = "pedestrian_";
     private const string NEAR_FOLDER = GroundModels.Root + "person/";
     private const float NEAR_DISTANCE = 15f;
+    private const float STEP_HEIGHT = 1.7f;   // Body height (m) at which a person walks with StepLength.
 
     /// <summary>An effect that adds people to the frame being drawn.</summary>
     public interface ISource { void AddFigures(PedestrianFigures figures); }
@@ -68,6 +69,7 @@ public sealed class PedestrianFigures
     {
         public PropRenderModel source;   // Null for the box used without FBX assets.
         public string name;
+        public float step = 1;           // Step length relative to StepLength. Follows body height so that a child's feet reach the ground.
         public Model near;               // Detailed version, looked up when someone first comes close.
         public bool nearResolved;
         public readonly List<PropRenderModel.Part> parts = new List<PropRenderModel.Part>();   // Materials use the Pedestrian shader and are owned here.
@@ -97,7 +99,7 @@ public sealed class PedestrianFigures
     private bool nearModels;
     private bool any;
 
-    /// <summary>Step length (m) the gait phase is measured in. One gait cycle of the shader is two steps.</summary>
+    /// <summary>Step length (m) of an adult of STEP_HEIGHT, which the gait phase is measured in. One gait cycle of the shader is two steps.</summary>
     public float StepLength { get; set; } = .65f;
 
     /// <summary>Load the ordinary set. False until ModelManager exists, when nothing can be drawn yet.</summary>
@@ -142,8 +144,8 @@ public sealed class PedestrianFigures
         var models = sets[set >= 0 && set < sets.Count ? set : ORDINARY_SET];
         heading.y = 0;
         heading = heading.sqrMagnitude < .0001f ? Vector3.forward : heading.normalized;
-        float phase = StepLength > 0 ? Mathf.Repeat(walked / (StepLength * 2), 1) : 0;
         var model = models[Mathf.Abs(variant) % models.Count];
+        float phase = StepLength > 0 ? Mathf.Repeat(walked / (StepLength * model.step * 2), 1) : 0;
         if (nearModels && (position - eye).sqrMagnitude < NEAR_DISTANCE * NEAR_DISTANCE) model = Near(model) ?? model;
         model.figures.Add(new Figure { positionScale = new Vector4(position.x, position.y, position.z, scale),
             headingGait = new Vector4(heading.x, heading.z, phase, moving ? 1 : 0) });
@@ -165,7 +167,6 @@ public sealed class PedestrianFigures
         if (!any) return;
         var bounds = new Bounds((low + high) * .5f, high - low + new Vector3(4, 4, 4));
         properties ??= new MaterialPropertyBlock();
-        properties.SetFloat(StepLengthId, StepLength);
         foreach (var model in models)
         {
             int count = model.figures.Count;
@@ -177,6 +178,7 @@ public sealed class PedestrianFigures
             }
             model.buffer.SetData(model.figures);
             properties.SetBuffer(FiguresId, model.buffer);
+            properties.SetFloat(StepLengthId, StepLength * model.step);
             foreach (var part in model.parts)
             {
                 properties.SetMatrix(PartLocalId, part.local);
@@ -211,14 +213,17 @@ public sealed class PedestrianFigures
             var source = new PropRenderModel(name);
             if (source.normal.Count == 0) { source.Dispose(); break; }
             var model = new Model { source = source, name = name };
+            float height = 0;
             foreach (var part in source.normal)
             {
+                height = Mathf.Max(height, Utils.TransformBounds(part.mesh.bounds, part.local).max.y);
                 var color = part.material.HasProperty("_BaseColor") ? part.material.GetColor("_BaseColor") : part.material.color;
                 model.parts.Add(new PropRenderModel.Part { mesh = part.mesh, submesh = part.submesh, local = part.local,
                     material = FigureMaterial(part.material.name, color,
                         part.material.HasProperty("_Smoothness") ? part.material.GetFloat("_Smoothness") : .15f,
                         part.material.HasProperty("_Metallic") ? part.material.GetFloat("_Metallic") : 0f) });
             }
+            model.step = height / STEP_HEIGHT;
             loaded.Add(model);
             models.Add(model);
         }
@@ -236,7 +241,7 @@ public sealed class PedestrianFigures
         var material = FigureMaterial(source.name, source.GetColor("_BaseColor"), source.GetFloat("_Smoothness"), source.GetFloat("_Metallic"));
         material.SetTexture("_BaseMap", source.GetTexture("_BaseMap"));
         material.SetTexture("_BumpMap", source.GetTexture("_BumpMap"));
-        model.near = new Model();
+        model.near = new Model { step = model.step };
         model.near.parts.Add(new PropRenderModel.Part { mesh = filter.sharedMesh, submesh = 0, material = material,
             local = prefab.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix });
         models.Add(model.near);

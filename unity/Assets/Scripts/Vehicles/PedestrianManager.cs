@@ -9,7 +9,8 @@ using GeneratedModels;
 /// to regulate spawning and roadside arrivals. Do not remove at path ends.
 /// 遮断中の踏切の手前で待つ。歩行者同士の追従や衝突判定は行わない。
 /// Entities have no GameObjects; each frame they go to the shared drawing (PedestrianFigures), whose shader moves the limbs.
-/// People leave from and go into entrances in proportion to building use, and a person coming out of a building looks like its visitors.
+/// People leave from and go into entrances in proportion to building use. What a person looks like follows the kinds of pedestrians
+/// in the road's traffic; commuters and shoppers look ordinary, or like the visitors of the building they come out of.
 /// </summary>
 public sealed partial class PedestrianManager : MonoBehaviour
 {
@@ -63,6 +64,14 @@ public sealed partial class PedestrianManager : MonoBehaviour
     private PedestrianFigures figures;
     private readonly Dictionary<int, (int version, float area)> floorAreas = new Dictionary<int, (int, float)>();
     private const int MaxModelVariants = 16;
+    /// <summary>Figure sets of the kinds of pedestrians (VEHICLE_PEDESTRIAN_*) that do not look ordinary.</summary>
+    private static readonly Dictionary<int, string> kindSets = new Dictionary<int, string>
+    {
+        { Constants.VEHICLE_PEDESTRIAN_CHILD, "child" },
+        { Constants.VEHICLE_PEDESTRIAN_ELDERLY, "elderly" },
+        { Constants.VEHICLE_PEDESTRIAN_TOURIST, "suitcase" },
+        { Constants.VEHICLE_PEDESTRIAN_HUMANOID, "humanoid" },
+    };
 
     private sealed class Walk
     {
@@ -623,7 +632,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
         }
         var p = new Pedestrian
         {
-            set = origin != null ? VisitorSet(origin.building) : StreetSet(walk),
+            set = FigureSet(walk, origin),
             variant = Random.Range(0, MaxModelVariants),
             speed = Mathf.Max(.1f, WalkSpeed * (1 + Random.Range(-walkSpeedJitter, walkSpeedJitter))),
             walked = Random.value * stepLength * 2,
@@ -662,6 +671,13 @@ public sealed partial class PedestrianManager : MonoBehaviour
             for (int i = 0, j = footprint.Length - 1; i < footprint.Length; j = i++)
                 twice += footprint[j].x * footprint[i].y - footprint[i].x * footprint[j].y;
         return Mathf.Max(1, Mathf.Abs(twice) * .5f) * Mathf.Max(1, record.floors ?? 1);
+    }
+
+    /// <summary>Figure set of a new person: that of a kind drawn from the road's traffic, or for ordinary-looking kinds that of the building's visitors.</summary>
+    private int FigureSet(Walk walk, Entrance origin)
+    {
+        if (kindSets.TryGetValue(PedestrianTraffic.Draw(walk.data.path_traffic), out string set) && EnsureFigures()) return figures.Resolve(set);
+        return origin != null ? VisitorSet(origin.building) : StreetSet(walk);
     }
 
     /// <summary>Figure set of a person coming out of a building, drawn from the looks of its visitors.</summary>
@@ -953,9 +969,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
 
     private static bool Walkable(PathSummary p) => p != null && p.status == Constants.STATUS_ACTIVE &&
         (p.path_type == Constants.PATH_STREET || p.path_type == Constants.PATH_WALKWAY);
-    private static float Traffic(PathSummary p)
-        => p.path_traffic != null && p.path_traffic.TryGetValue(Constants.VEHICLE_PEDESTRIAN.ToString(), out float value)
-            && !float.IsNaN(value) && !float.IsInfinity(value) ? Mathf.Max(0, value) : 0;
+    private static float Traffic(PathSummary p) => PedestrianTraffic.Total(p.path_traffic);
 
     private void OnGUI()
     {

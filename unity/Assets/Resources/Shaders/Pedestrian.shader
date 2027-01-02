@@ -33,10 +33,10 @@ Shader "CityGenesis/Pedestrian"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
         float4x4 _PartLocal, _PartNormal;
-        float _StepLength;   // 1歩の長さ(m)。位相を決めた値と同じにして、接地した足が地面を滑らないようにする
+        float _StepLength;   // このモデルの1歩の長さ(m)。位相を決めた値と同じにして、接地した足が地面を滑らないようにする
         float3 _LightDirection;
 
-        static const float GaitLegLength = .78;      // 腰の上下動を決める脚の長さ(m)。体格ごとの差は膝の曲がりが吸収する
+        static const float GaitLegLength = 1.2;      // 腰の上下動を決める脚の長さ(歩幅に対する比)。歩幅は身長に比例するので、体格によらない
         static const float GaitDropTop = .005;       // 片足で立つ瞬間の腰の下がり(m)。0だと膝が伸び切る
         static const float GaitToe = .13;            // 足首からつま先の接地点までの距離(m)
         static const float GaitClearance = .05;      // 振り出す足を地面から浮かせる高さ(m)
@@ -59,7 +59,7 @@ Shader "CityGenesis/Pedestrian"
         // 腰の下がり。両足が開いて着く瞬間(位相0と0.5)に最も下がり、脚が届く高さにする。
         float BodyDrop(float phase, float amount)
         {
-            float low = 1.02 * (GaitLegLength - sqrt(max(0, GaitLegLength * GaitLegLength - .25 * _StepLength * _StepLength)));
+            float low = 1.02 * _StepLength * (GaitLegLength - sqrt(GaitLegLength * GaitLegLength - .25));
             return amount * lerp(GaitDropTop, low, .5 + .5 * cos(12.566371 * phase));
         }
 

@@ -220,7 +220,7 @@ public static partial class VehicleQA
                 var path = New("GeneratedModels.PathSummary");
                 Set(path, "path_id", i + 1); Set(path, "start_node_id", 10 + i * 2); Set(path, "end_node_id", 11 + i * 2);
                 Set(path, "path_type", street); Set(path, "status", status);
-                Set(path, "path_traffic", new Dictionary<string, float> { { pedestrian ? "0" : "10", traffic } });
+                Set(path, "path_traffic", new Dictionary<string, float> { { pedestrian ? "1" : "10", traffic } });
                 Call(paths, "SavePathToCache", path); data.Add(path);
                 lines.Add(Line(new Vector3(-1000, 0, i * 20), new Vector3(1000, 0, i * 20)));
             }
@@ -1266,10 +1266,13 @@ public static partial class VehicleQA
         var manager=new GameObject("PedestrianModelsQA").AddComponent(game.GetType("ModelManager"));
         game.GetType("ModelManager").GetProperty("Instance").SetValue(null,manager);
         var getModel=game.GetType("ModelManager").GetMethod("GetModel");
+        // Sets of whole people by kind of pedestrian. People carrying something are left out because a holding arm does not swing.
+        foreach(var (set,low,high,hair) in new[]{("",1.4f,2f,true),("child_",1f,1.5f,true),("elderly_",1.4f,1.8f,true),("humanoid_",1.5f,2f,false)})
+        {
         int count=0;
         for(int i=0;i<16;i++)
         {
-            string name=$"pedestrian_{i}";
+            string name=$"pedestrian_{set}{i}";
             var prefab=(GameObject)getModel.Invoke(manager,new object[]{$"Models/Props/{name}",true});
             if(prefab==null) break;
             var filters=prefab.GetComponentsInChildren<MeshFilter>(true);Check(filters.Length>0,"Pedestrian FBX has no mesh");
@@ -1289,16 +1292,17 @@ public static partial class VehicleQA
                 }
                 foreach(var material in filter.GetComponent<MeshRenderer>().sharedMaterials) anyHair|=material!=null && material.name.Contains("HAIR");
             }
-            Check(anyHair,$"{name} has no hair part");
+            Check(anyHair==hair,$"{name} hair does not match its kind");
             Check(limbs.SetEquals(new[]{-2,-1,1,2}),$"{name} does not carry both legs and both arms in the joint data");
             Check(triangles<600,$"{name} exceeds 600 triangles: {triangles}");
-            Check(bounds.size.y>1.4f && bounds.size.y<2f,$"{name} height is not human scale: {bounds.size}");
+            Check(bounds.size.y>low && bounds.size.y<high,$"{name} height is not human scale: {bounds.size}");
             Check(Mathf.Abs(bounds.min.y)<.05f,$"{name} is not grounded: {bounds.min.y}");
             Check(Mathf.Abs(bounds.center.x)<.3f && Mathf.Abs(bounds.center.z)<.3f,$"{name} is off centre: {bounds.center}");
             accessTimings.Add($"{name} triangles={triangles} size={bounds.size}");
             count++;
         }
-        Check(count>=1,"No pedestrian model found");
+        Check(count>=1,$"No pedestrian model found in set '{set}'");
+        }
         UnityEngine.Object.DestroyImmediate(manager.gameObject);
     }
     // The Pedestrian shader reads joint data from UV channels 0-3 (see its header). A limb vertex needs joints stacked root > middle > tip

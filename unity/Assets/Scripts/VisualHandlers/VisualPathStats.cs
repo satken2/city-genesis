@@ -5,7 +5,6 @@ using UnityEngine;
 /// <summary>道路本体と交差点の各入口で、同じパスの値を同じ色にする。</summary>
 public class VisualPathStats : MonoBehaviour
 {
-    private static readonly string PedestrianKey = Constants.VEHICLE_PEDESTRIAN.ToString();
     private PathSummary path;
     private PathManager paths;
     private (int id, Vector4 edge)[] entrances;
@@ -44,8 +43,7 @@ public class VisualPathStats : MonoBehaviour
             case VisualModePath.SPEED:
                 return HeatMapColors.FromGoodness(data.base_speed / 100f);
             case VisualModePath.PEDESTRIAN when !rail:
-                float walkers = data.path_traffic != null && data.path_traffic.TryGetValue(PedestrianKey, out float n) ? n : 0f;
-                return HeatMapColors.FromGoodness(1f - walkers / 100f);
+                return HeatMapColors.FromGoodness(1f - PedestrianTraffic.Total(data.path_traffic) / 100f);
             case VisualModePath.DURABILITY:
                 return HeatMapColors.FromGoodness(data.durability);
             case VisualModePath.ACCIDENT_RISK when data.path_type is Constants.PATH_STREET or Constants.PATH_MOTORWAY:

@@ -8,7 +8,8 @@ import { describeError } from "../../utils/errors";
  * - On-street parking: a donut colored by congestionColor. Parking counts can exceed capacity (overflow from
  *   building parking), so show actual counts too. Show only for roads with capacity (active ground-level local
  *   roads) or roads with parked vehicles. Utilization is a meter in the basic information section (PathConditionPanel).
- * - Daily traffic: one icon-based vehicle list, with bar lengths relative to the list maximum.
+ * - Daily traffic: one icon-based vehicle list, with bar lengths relative to the list maximum. Pedestrians of every
+ *   kind share one row.
  *
  * Show speed limits and passing speeds only for PATH_TYPES_WITH_SPEED_LIMIT, since other types have no
  * meaningful values.
@@ -22,7 +23,8 @@ import { useMasterData } from "../../contexts/MasterDataContext";
 import { resolveIntlLocale } from "../../utils/locale";
 import { parkingUsage } from "../../utils/parking";
 import { buildApiUrl, fetchApi } from "../../utils/api";
-import { PATH_TYPES_WITH_SPEED_LIMIT } from "../../local-constants";
+import { pedestrianTraffic } from "../../utils/pedestrianTraffic";
+import { ALL_PEDESTRIANS, PATH_TYPES_WITH_SPEED_LIMIT } from "../../local-constants";
 import { DonutGauge } from "../common/DonutGauge";
 import {
   PATH_CONVEYOR,
@@ -37,7 +39,6 @@ import {
   RAIL_VEHICLE_KEYS,
   ROAD_VEHICLE_KEYS,
   RUNWAY_TRAFFIC_AIRLINER,
-  TRAFFIC_PEDESTRIAN,
   TRAFFIC_RAIL,
   VEHICLE_MONORAIL,
   VEHICLE_TO_TRAFFIC,
@@ -59,13 +60,13 @@ import "./PathTrafficPanel.css";
 function listedVehicleKeys(pathType: number): number[] {
   const roadVehicles = ROAD_VEHICLE_KEYS.filter((key) => key !== VEHICLE_TRAM);
   if (pathType === PATH_STREET) {
-    return [...PEDESTRIAN_VEHICLE_KEYS, ...roadVehicles];
+    return [ALL_PEDESTRIANS, ...roadVehicles];
   }
   if (pathType === PATH_MOTORWAY) {
     return roadVehicles;
   }
   if (pathType === PATH_WALKWAY || pathType === PATH_CONVEYOR || pathType === PATH_TRANSPORT) {
-    return [...PEDESTRIAN_VEHICLE_KEYS];
+    return [ALL_PEDESTRIANS];
   }
   if (pathType === PATH_TRACK) {
     return RAIL_VEHICLE_KEYS.filter((key) => key !== VEHICLE_MONORAIL);
@@ -88,9 +89,8 @@ export function congestionColor(ratio: number): string {
 
 /** Icons and bar colors by traffic category (walking/road/rail). */
 function trafficCategoryModifier(vehicleType: number): string {
-  const category = VEHICLE_TO_TRAFFIC[vehicleType];
-  if (category === TRAFFIC_PEDESTRIAN) return "pedestrian";
-  if (category === TRAFFIC_RAIL) return "rail";
+  if (vehicleType === ALL_PEDESTRIANS) return "pedestrian";
+  if (VEHICLE_TO_TRAFFIC[vehicleType] === TRAFFIC_RAIL) return "rail";
   return "road";
 }
 
@@ -141,7 +141,10 @@ export function PathTrafficPanel({ path, apiBaseUrl, onSaved, disabled = false }
   const formatParkingCars = (value: number) =>
     value.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-  const trafficCounts = path.path_traffic ?? {};
+  const trafficCounts: Record<string, number> = { [ALL_PEDESTRIANS]: pedestrianTraffic(path.path_traffic) };
+  for (const [key, count] of Object.entries(path.path_traffic ?? {})) {
+    if (!PEDESTRIAN_VEHICLE_KEYS.includes(Number(key))) trafficCounts[key] = count;
+  }
   const vehicleKeys = new Set(listedVehicleKeys(path.path_type));
   for (const [key, count] of Object.entries(trafficCounts)) {
     if (count > 0) vehicleKeys.add(Number(key));

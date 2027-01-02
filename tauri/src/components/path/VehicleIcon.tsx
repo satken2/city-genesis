@@ -17,16 +17,16 @@ import {
   VEHICLE_METRO_TRAIN,
   VEHICLE_MONORAIL,
   VEHICLE_PASSANGER_TRAIN,
-  VEHICLE_PEDESTRIAN,
   VEHICLE_STANDARD,
   VEHICLE_TRAM,
   VEHICLE_TRUCK,
 } from "../../constants";
+import { ALL_PEDESTRIANS } from "../../local-constants";
 
 const RAIL = <path d="M1.5 21.5H22.5" />;
 
 const VEHICLE_SHAPES: Record<number, ReactNode> = {
-  [VEHICLE_PEDESTRIAN]: (
+  [ALL_PEDESTRIANS]: (
     <>
       <circle cx="12.5" cy="4" r="2" />
       <path d="M12 7.5L10.8 13.5L8.5 17L7.5 21.5M10.8 13.5L13.8 16.8L14.8 21.5M11.8 9L8.3 11.8M11.8 9L15.3 11.5" />

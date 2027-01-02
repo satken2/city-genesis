@@ -301,7 +301,12 @@ public static class Constants
     public const int TRAFFIC_PEDESTRIAN = 0;
     public const int TRAFFIC_ROAD = 1;
     public const int TRAFFIC_RAIL = 2;
-    public const int VEHICLE_PEDESTRIAN = 0;
+    public const int VEHICLE_PEDESTRIAN_COMMUTER = 1;
+    public const int VEHICLE_PEDESTRIAN_SHOPPER = 2;
+    public const int VEHICLE_PEDESTRIAN_CHILD = 3;
+    public const int VEHICLE_PEDESTRIAN_ELDERLY = 4;
+    public const int VEHICLE_PEDESTRIAN_TOURIST = 5;
+    public const int VEHICLE_PEDESTRIAN_HUMANOID = 6;
     public const int VEHICLE_STANDARD = 10;
     public const int VEHICLE_TRUCK = 11;
     public const int VEHICLE_BUS = 12;
@@ -591,7 +596,12 @@ public static class Constants
 
     public static readonly Dictionary<int, int> VEHICLE_TO_TRAFFIC = new Dictionary<int, int>
     {
-        { VEHICLE_PEDESTRIAN, TRAFFIC_PEDESTRIAN },
+        { VEHICLE_PEDESTRIAN_COMMUTER, TRAFFIC_PEDESTRIAN },
+        { VEHICLE_PEDESTRIAN_SHOPPER, TRAFFIC_PEDESTRIAN },
+        { VEHICLE_PEDESTRIAN_CHILD, TRAFFIC_PEDESTRIAN },
+        { VEHICLE_PEDESTRIAN_ELDERLY, TRAFFIC_PEDESTRIAN },
+        { VEHICLE_PEDESTRIAN_TOURIST, TRAFFIC_PEDESTRIAN },
+        { VEHICLE_PEDESTRIAN_HUMANOID, TRAFFIC_PEDESTRIAN },
         { VEHICLE_STANDARD, TRAFFIC_ROAD },
         { VEHICLE_TRUCK, TRAFFIC_ROAD },
         { VEHICLE_BUS, TRAFFIC_ROAD },
@@ -645,7 +655,7 @@ public static class Constants
 
     public static readonly int[] ALL_TRAFFICS = new int[] { TRAFFIC_PEDESTRIAN, TRAFFIC_ROAD, TRAFFIC_RAIL };
 
-    public static readonly int[] PEDESTRIAN_VEHICLE_KEYS = new int[] { VEHICLE_PEDESTRIAN };
+    public static readonly int[] PEDESTRIAN_VEHICLE_KEYS = new int[] { VEHICLE_PEDESTRIAN_COMMUTER, VEHICLE_PEDESTRIAN_SHOPPER, VEHICLE_PEDESTRIAN_CHILD, VEHICLE_PEDESTRIAN_ELDERLY, VEHICLE_PEDESTRIAN_TOURIST, VEHICLE_PEDESTRIAN_HUMANOID };
 
     public static readonly int[] ROAD_VEHICLE_KEYS = new int[] { VEHICLE_STANDARD, VEHICLE_TRUCK, VEHICLE_BUS, VEHICLE_COMMERCIAL, VEHICLE_TRAM, VEHICLE_CONSTRUCTION };
 

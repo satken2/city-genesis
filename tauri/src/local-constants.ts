@@ -181,3 +181,6 @@ export const SPACE_CATEGORY_COLORS: readonly string[] = [
   "#F39C12",
   "#34495E",
 ];
+
+/** List and icon key for pedestrians of every kind together. path_traffic itself is keyed by kind (PEDESTRIAN_VEHICLE_KEYS). */
+export const ALL_PEDESTRIANS = 0;

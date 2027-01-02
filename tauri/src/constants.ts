@@ -296,7 +296,12 @@ export const UNREACHABLE_TRAVEL_TIME: number = 1000000000.0;
 export const TRAFFIC_PEDESTRIAN: number = 0;
 export const TRAFFIC_ROAD: number = 1;
 export const TRAFFIC_RAIL: number = 2;
-export const VEHICLE_PEDESTRIAN: number = 0;
+export const VEHICLE_PEDESTRIAN_COMMUTER: number = 1;
+export const VEHICLE_PEDESTRIAN_SHOPPER: number = 2;
+export const VEHICLE_PEDESTRIAN_CHILD: number = 3;
+export const VEHICLE_PEDESTRIAN_ELDERLY: number = 4;
+export const VEHICLE_PEDESTRIAN_TOURIST: number = 5;
+export const VEHICLE_PEDESTRIAN_HUMANOID: number = 6;
 export const VEHICLE_STANDARD: number = 10;
 export const VEHICLE_TRUCK: number = 11;
 export const VEHICLE_BUS: number = 12;
@@ -584,7 +589,12 @@ export const DIRECT_SITE_MARGIN_MAP: Record<number, number> = {
 };
 
 export const VEHICLE_TO_TRAFFIC: Record<number, number> = {
-  0: 0,
+  1: 0,
+  2: 0,
+  3: 0,
+  4: 0,
+  5: 0,
+  6: 0,
   10: 1,
   11: 1,
   12: 1,
@@ -636,7 +646,7 @@ export const ALL_ROUTES: number[] = [0, 1];
 
 export const ALL_TRAFFICS: number[] = [0, 1, 2];
 
-export const PEDESTRIAN_VEHICLE_KEYS: number[] = [0];
+export const PEDESTRIAN_VEHICLE_KEYS: number[] = [1, 2, 3, 4, 5, 6];
 
 export const ROAD_VEHICLE_KEYS: number[] = [10, 11, 12, 13, 14, 15];
 

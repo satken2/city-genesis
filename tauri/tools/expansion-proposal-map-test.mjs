@@ -175,6 +175,7 @@ function loadModule(path, sandbox) {
         VALUE_NONE: -1, PATH_TYPES_NAMED_ROAD: [2, 1],
       },
       "../../utils/ipc": { sendRefreshRoads: async () => {} },
+      "../../utils/pedestrianTraffic": { pedestrianTraffic: () => 0 },
       "@tauri-apps/api/event": { listen: async () => () => {}, emit: async () => {} },
       "@tauri-apps/api/window": { getCurrentWindow: () => ({ isVisible: async () => true, onFocusChanged: async () => () => {} }) },
     };

@@ -7,9 +7,10 @@
  */
 
 import {
-  PARCEL_TEMPORARY, PATH_MOTORWAY, PATH_STREET, PATH_TRACK, VEHICLE_PEDESTRIAN,
+  PARCEL_TEMPORARY, PATH_MOTORWAY, PATH_STREET, PATH_TRACK,
 } from "../../constants";
 import { resolveIndicatorStops } from "../../utils/indicatorScale";
+import { pedestrianTraffic } from "../../utils/pedestrianTraffic";
 import { pointInRing, type Ring } from "../zone/zoneBrushTargets";
 
 /** space is a SPACE_* bit; buildings having that floor type take the color and all others keep theirs. */
@@ -116,7 +117,7 @@ export function pathColorOf(
     case "rail":
       return isTrack === (coloring === "rail") && path.utilization !== undefined ? goodness(1 - path.utilization) : null;
     case "pedestrian":
-      return isTrack ? null : goodness(1 - (path.path_traffic?.[VEHICLE_PEDESTRIAN] ?? 0) / PEDESTRIAN_FULL_SCALE);
+      return isTrack ? null : goodness(1 - pedestrianTraffic(path.path_traffic) / PEDESTRIAN_FULL_SCALE);
     case "speed":
       return path.base_speed === undefined ? null : goodness(path.base_speed / SPEED_FULL_SCALE);
     case "durability":

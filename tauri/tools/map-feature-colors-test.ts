@@ -48,7 +48,7 @@ assert.equal(path(PATH_STREET, { utilization: 1.4 }, "traffic"), goodness(0));
 assert.equal(path(PATH_STREET, { utilization: 1.4 }, "rail"), null, "rail traffic colors tracks only");
 assert.equal(path(PATH_TRACK, { utilization: 0 }, "rail"), goodness(1));
 assert.equal(path(PATH_TRACK, { utilization: 0 }, "traffic"), null);
-assert.equal(path(PATH_WALKWAY, { path_traffic: { "0": 100 } }, "pedestrian"), goodness(0));
+assert.equal(path(PATH_WALKWAY, { path_traffic: { "1": 60, "3": 40 } }, "pedestrian"), goodness(0));
 assert.equal(path(PATH_STREET, { path_traffic: {} }, "pedestrian"), goodness(1));
 assert.equal(path(PATH_STREET, { base_speed: 100 }, "speed"), goodness(1));
 assert.equal(path(PATH_STREET, {}, "speed"), null);

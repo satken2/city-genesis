@@ -102,9 +102,10 @@ const imports = {
   "../../constants": { PATH_MOTORWAY: 1, PATH_STREET: 2, PATH_WALKWAY: 3, PATH_TRACK: 4, ROAD_COLOR_PALETTE: ["#7F77DD"],
     PATH_ELECTRICITY: 11, PATH_WATER: 12, PATH_PIPELINE: 13,
     RESOURCE_OIL: 1, RESOURCE_ORE: 2, RESOURCE_WATER: 5, RESOURCE_NONMETALLIC: 6,
-    VALUE_NONE: -1, PATH_TYPES_NAMED_ROAD: [2, 1], PARCEL_TEMPORARY: 9, VEHICLE_PEDESTRIAN: 0,
+    VALUE_NONE: -1, PATH_TYPES_NAMED_ROAD: [2, 1], PARCEL_TEMPORARY: 9,
     MODEL_PARK: 4, MODEL_MODULAR_GROUND: 5 },
   "../../utils/ipc": { sendRefreshRoads: async () => {} },
+  "../../utils/pedestrianTraffic": { pedestrianTraffic: () => 0 },
   "@tauri-apps/api/window": { getCurrentWindow: () => ({ isVisible: async () => true, onFocusChanged: async () => () => {} }) },
 };
 function load(path) {
